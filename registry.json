@@ -52,6 +52,10 @@
           "target": "styles/fenix/motion.css"
         },
         {
+          "path": "registry/fenix-ui/lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
           "path": "registry/fenix-ui/lib/motion.ts",
           "type": "registry:lib"
         },
