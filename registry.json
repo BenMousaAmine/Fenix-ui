@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "fenix-ui",
+  "homepage": "http://localhost:3000",
+  "items": [
+    {
+      "name": "base",
+      "type": "registry:style",
+      "extends": "none",
+      "title": "Fenix UI base",
+      "description": "Token di colore, tipografia, spazi, raggi, ombre, materiali e molle di Fenix UI.",
+      "dependencies": [
+        "motion",
+        "next-themes",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/tokens/index.css",
+          "type": "registry:file",
+          "target": "styles/fenix/index.css"
+        },
+        {
+          "path": "registry/fenix-ui/tokens/color.css",
+          "type": "registry:file",
+          "target": "styles/fenix/color.css"
+        },
+        {
+          "path": "registry/fenix-ui/tokens/typography.css",
+          "type": "registry:file",
+          "target": "styles/fenix/typography.css"
+        },
+        {
+          "path": "registry/fenix-ui/tokens/space.css",
+          "type": "registry:file",
+          "target": "styles/fenix/space.css"
+        },
+        {
+          "path": "registry/fenix-ui/tokens/elevation.css",
+          "type": "registry:file",
+          "target": "styles/fenix/elevation.css"
+        }
+      ],
+      "docs": "Importa i token in globals.css subito dopo @import \"tailwindcss\": @import \"../styles/fenix/index.css\". Carica Geist e Geist Mono con next/font/google usando le variabili --font-geist-sans e --font-geist-mono. Monta <LensFilter /> una volta nel layout per attivare il vetro liquid."
+    }
+  ]
+}
