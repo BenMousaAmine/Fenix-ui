@@ -3774,6 +3774,767 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Pannelli ridimensionabili trascinando o da tastiera.",
+      "dependencies": [
+        "lucide-react",
+        "react-resizable-panels"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "app-demo-data",
+      "type": "registry:component",
+      "title": "App Demo Data",
+      "description": "Dati di esempio condivisi dalle schermate: team, clienti, attività e notifiche.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/app-demo-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "app-page-header",
+      "type": "registry:component",
+      "title": "App Page Header",
+      "description": "Intestazione di pagina per app con azioni, metadati e tab.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/app-page-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "action-panel",
+      "type": "registry:component",
+      "title": "Action Panel",
+      "description": "Riquadro con un'impostazione e la sua azione, anche in versione pericolosa.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/action-panel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "notifications-panel",
+      "type": "registry:component",
+      "title": "Notifications Panel",
+      "description": "Centro notifiche in popover con tab e segna come lette.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/app-demo-data",
+        "@fenix-ui/button",
+        "@fenix-ui/popover",
+        "@fenix-ui/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/notifications-panel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-layout",
+      "type": "registry:component",
+      "title": "Settings Layout",
+      "description": "Layout delle impostazioni con navigazione, sezioni e barra di salvataggio.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/settings-layout.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "auth-layout",
+      "type": "registry:component",
+      "title": "Auth Layout",
+      "description": "Layout diviso per le pagine di accesso, con pannello del marchio su shader.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/shader-background"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/auth-layout.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:block",
+      "title": "App Shell",
+      "description": "Sidebar che si comprime, breadcrumb, ricerca ⌘K, notifiche e menu utente.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/app-demo-data",
+        "@fenix-ui/notifications-panel",
+        "@fenix-ui/avatar",
+        "@fenix-ui/breadcrumb",
+        "@fenix-ui/button",
+        "@fenix-ui/collapsible",
+        "@fenix-ui/command",
+        "@fenix-ui/dropdown-menu",
+        "@fenix-ui/kbd",
+        "@fenix-ui/meter",
+        "@fenix-ui/sidebar"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/app-shell.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-overview",
+      "type": "registry:block",
+      "title": "Dashboard Overview",
+      "description": "KPI con andamento, grafici, clienti principali e attività recente.",
+      "dependencies": [
+        "recharts",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/app-demo-data",
+        "@fenix-ui/app-page-header",
+        "@fenix-ui/badge",
+        "@fenix-ui/button",
+        "@fenix-ui/card",
+        "@fenix-ui/chart",
+        "@fenix-ui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/dashboard-overview.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "resource-list",
+      "type": "registry:block",
+      "title": "Resource List",
+      "description": "Pagina lista con viste salvate, filtri e azioni di massa.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/app-demo-data",
+        "@fenix-ui/app-page-header",
+        "@fenix-ui/badge",
+        "@fenix-ui/button",
+        "@fenix-ui/data-table",
+        "@fenix-ui/dropdown-menu",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/resource-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "resource-detail",
+      "type": "registry:block",
+      "title": "Resource Detail",
+      "description": "Pagina dettaglio con tab, cronologia e pannello laterale.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/app-demo-data",
+        "@fenix-ui/badge",
+        "@fenix-ui/button",
+        "@fenix-ui/card",
+        "@fenix-ui/dropdown-menu",
+        "@fenix-ui/meter",
+        "@fenix-ui/tabs",
+        "@fenix-ui/textarea",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/resource-detail.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "search-results",
+      "type": "registry:block",
+      "title": "Search Results",
+      "description": "Risultati di ricerca con filtri, ordinamento ed evidenziazione.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/button",
+        "@fenix-ui/checkbox",
+        "@fenix-ui/empty",
+        "@fenix-ui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/search-results.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "crud-admin",
+      "type": "registry:block",
+      "title": "CRUD Admin",
+      "description": "Crea, modifica ed elimina con form in drawer e annulla.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/app-demo-data",
+        "@fenix-ui/app-page-header",
+        "@fenix-ui/alert-dialog",
+        "@fenix-ui/badge",
+        "@fenix-ui/button",
+        "@fenix-ui/drawer",
+        "@fenix-ui/input",
+        "@fenix-ui/segmented-control",
+        "@fenix-ui/select",
+        "@fenix-ui/table",
+        "@fenix-ui/textarea",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/crud-admin.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-profile",
+      "type": "registry:block",
+      "title": "Settings Profile",
+      "description": "Profilo con foto, dati personali e preferenze.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/app-demo-data",
+        "@fenix-ui/settings-layout",
+        "@fenix-ui/button",
+        "@fenix-ui/input",
+        "@fenix-ui/select",
+        "@fenix-ui/textarea",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/settings-profile.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-account",
+      "type": "registry:block",
+      "title": "Settings Account",
+      "description": "Email, password, verifica in due passaggi, sessioni e zona pericolosa.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/action-panel",
+        "@fenix-ui/settings-layout",
+        "@fenix-ui/alert-dialog",
+        "@fenix-ui/badge",
+        "@fenix-ui/button",
+        "@fenix-ui/dialog",
+        "@fenix-ui/input",
+        "@fenix-ui/otp-input",
+        "@fenix-ui/switch",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/settings-account.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-team",
+      "type": "registry:block",
+      "title": "Settings Team",
+      "description": "Inviti, membri e ruoli con posti disponibili.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/app-demo-data",
+        "@fenix-ui/settings-layout",
+        "@fenix-ui/badge",
+        "@fenix-ui/button",
+        "@fenix-ui/input",
+        "@fenix-ui/meter",
+        "@fenix-ui/select",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/settings-team.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-billing",
+      "type": "registry:block",
+      "title": "Settings Billing",
+      "description": "Piano, consumi, metodi di pagamento e fatture.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/app-demo-data",
+        "@fenix-ui/action-panel",
+        "@fenix-ui/settings-layout",
+        "@fenix-ui/badge",
+        "@fenix-ui/button",
+        "@fenix-ui/dialog",
+        "@fenix-ui/dropdown-menu",
+        "@fenix-ui/meter",
+        "@fenix-ui/radio-group",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/settings-billing.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-notifications",
+      "type": "registry:block",
+      "title": "Settings Notifications",
+      "description": "Matrice eventi e canali, frequenza e non disturbare.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/settings-layout",
+        "@fenix-ui/checkbox",
+        "@fenix-ui/radio-group",
+        "@fenix-ui/select",
+        "@fenix-ui/switch",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/settings-notifications.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-api-keys",
+      "type": "registry:block",
+      "title": "Settings API Keys",
+      "description": "Creazione, copia una sola volta e revoca delle chiavi API.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/settings-layout",
+        "@fenix-ui/alert-dialog",
+        "@fenix-ui/badge",
+        "@fenix-ui/button",
+        "@fenix-ui/dialog",
+        "@fenix-ui/input",
+        "@fenix-ui/radio-group",
+        "@fenix-ui/select",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/settings-api-keys.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "login-form",
+      "type": "registry:block",
+      "title": "Login Form",
+      "description": "Accesso con password, link via email, passkey e SSO.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/auth-layout",
+        "@fenix-ui/button",
+        "@fenix-ui/checkbox",
+        "@fenix-ui/input"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/login-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "signup-form",
+      "type": "registry:block",
+      "title": "Signup Form",
+      "description": "Registrazione con requisiti della password in tempo reale.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/auth-layout",
+        "@fenix-ui/button",
+        "@fenix-ui/checkbox",
+        "@fenix-ui/input"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/signup-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "forgot-password",
+      "type": "registry:block",
+      "title": "Forgot Password",
+      "description": "Recupero password con nuovo invio dopo un'attesa.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/auth-layout",
+        "@fenix-ui/button",
+        "@fenix-ui/input"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/forgot-password.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "verify-code",
+      "type": "registry:block",
+      "title": "Verify Code",
+      "description": "Verifica con codice a 6 cifre e invio di un nuovo codice.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/auth-layout",
+        "@fenix-ui/button",
+        "@fenix-ui/otp-input",
+        "@fenix-ui/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/verify-code.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "onboarding-wizard",
+      "type": "registry:block",
+      "title": "Onboarding Wizard",
+      "description": "Onboarding a passi con avanzamento e inviti.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/confetti",
+        "@fenix-ui/button",
+        "@fenix-ui/input",
+        "@fenix-ui/progress"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/onboarding-wizard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "onboarding-checklist",
+      "type": "registry:block",
+      "title": "Onboarding Checklist",
+      "description": "Checklist dei primi passi con anello di avanzamento.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/confetti",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/onboarding-checklist.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "inbox",
+      "type": "registry:block",
+      "title": "Inbox",
+      "description": "Lista e lettura ridimensionabili, navigabili da tastiera.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/app-demo-data",
+        "@fenix-ui/use-mobile",
+        "@fenix-ui/button",
+        "@fenix-ui/empty",
+        "@fenix-ui/kbd",
+        "@fenix-ui/resizable",
+        "@fenix-ui/segmented-control",
+        "@fenix-ui/textarea",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/inbox.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chat",
+      "type": "registry:block",
+      "title": "Chat",
+      "description": "Chat del team con canali, reazioni, allegati e sta scrivendo.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/app-demo-data",
+        "@fenix-ui/use-mobile",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/chat.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "file-manager",
+      "type": "registry:block",
+      "title": "File Manager",
+      "description": "Cartelle, griglia o lista, caricamento trascinando e anteprima.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/breadcrumb",
+        "@fenix-ui/button",
+        "@fenix-ui/drawer",
+        "@fenix-ui/meter",
+        "@fenix-ui/progress",
+        "@fenix-ui/segmented-control",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/file-manager.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "document-editor",
+      "type": "registry:block",
+      "title": "Document Editor",
+      "description": "Editor di testo ricco su Tiptap con salvataggio automatico.",
+      "dependencies": [
+        "@tiptap/react",
+        "@tiptap/pm",
+        "@tiptap/core",
+        "@tiptap/extension-placeholder",
+        "@tiptap/starter-kit",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/toolbar",
+        "@fenix-ui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/document-editor.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "roles-permissions",
+      "type": "registry:block",
+      "title": "Roles and Permissions",
+      "description": "Matrice dei permessi per ruolo con gruppi.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/app-page-header",
+        "@fenix-ui/settings-layout",
+        "@fenix-ui/button",
+        "@fenix-ui/checkbox",
+        "@fenix-ui/input",
+        "@fenix-ui/popover",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/roles-permissions.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "data-import",
+      "type": "registry:block",
+      "title": "Data Import",
+      "description": "Importazione CSV con mappatura colonne, errori e avanzamento.",
+      "dependencies": [
+        "motion",
+        "papaparse",
+        "lucide-react"
+      ],
+      "devDependencies": [
+        "@types/papaparse"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/badge",
+        "@fenix-ui/button",
+        "@fenix-ui/checkbox",
+        "@fenix-ui/progress",
+        "@fenix-ui/select"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/data-import.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "task-list",
+      "type": "registry:block",
+      "title": "Task List",
+      "description": "Attività per scadenza con aggiunta rapida e riordino trascinando.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/button",
+        "@fenix-ui/checkbox",
+        "@fenix-ui/select",
+        "@fenix-ui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/task-list.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
