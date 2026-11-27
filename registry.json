@@ -6284,6 +6284,457 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "template-link",
+      "type": "registry:component",
+      "title": "Template Link",
+      "description": "Base comune dei template: indirizzo di partenza, link interni e navigazione senza ricaricare.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/templates/template-link.tsx",
+          "type": "registry:component",
+          "target": "components/templates/template-link.tsx"
+        }
+      ]
+    },
+    {
+      "name": "template-startup",
+      "type": "registry:block",
+      "title": "Template Startup",
+      "description": "Sito marketing SaaS: home, prezzi, changelog, blog con articolo, contatti e accesso.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/announcement-bar",
+        "@fenix-ui/footer",
+        "@fenix-ui/landing-navbar",
+        "@fenix-ui/toast",
+        "@fenix-ui/template-link",
+        "@fenix-ui/cta",
+        "@fenix-ui/faq",
+        "@fenix-ui/feature-grid",
+        "@fenix-ui/feature-tabs",
+        "@fenix-ui/hero-product",
+        "@fenix-ui/how-it-works",
+        "@fenix-ui/integrations-orbit",
+        "@fenix-ui/logo-cloud",
+        "@fenix-ui/pricing",
+        "@fenix-ui/stats",
+        "@fenix-ui/testimonials-wall",
+        "@fenix-ui/pricing-calculator",
+        "@fenix-ui/pricing-table",
+        "@fenix-ui/trust-strip",
+        "@fenix-ui/changelog",
+        "@fenix-ui/newsletter",
+        "@fenix-ui/blog",
+        "@fenix-ui/article-page",
+        "@fenix-ui/book-demo",
+        "@fenix-ui/contact",
+        "@fenix-ui/auth-layout",
+        "@fenix-ui/login-form"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/templates/startup/startup-shell.tsx",
+          "type": "registry:component",
+          "target": "components/templates/startup/startup-shell.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/startup/startup-plans.ts",
+          "type": "registry:component",
+          "target": "components/templates/startup/startup-plans.ts"
+        },
+        {
+          "path": "registry/fenix-ui/templates/startup/layout.tsx",
+          "type": "registry:page",
+          "target": "app/startup/layout.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/startup/startup-home.tsx",
+          "type": "registry:page",
+          "target": "app/startup/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/startup/startup-prezzi.tsx",
+          "type": "registry:page",
+          "target": "app/startup/prezzi/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/startup/startup-changelog.tsx",
+          "type": "registry:page",
+          "target": "app/startup/changelog/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/startup/startup-blog.tsx",
+          "type": "registry:page",
+          "target": "app/startup/blog/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/startup/startup-articolo.tsx",
+          "type": "registry:page",
+          "target": "app/startup/blog/articolo/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/startup/startup-contatti.tsx",
+          "type": "registry:page",
+          "target": "app/startup/contatti/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/startup/startup-accesso.tsx",
+          "type": "registry:page",
+          "target": "app/startup/accesso/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "template-workspace",
+      "type": "registry:block",
+      "title": "Template Workspace",
+      "description": "App SaaS: panoramica, clienti con scheda, integrazioni e webhook, fatturazione e impostazioni.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/app-shell",
+        "@fenix-ui/toast",
+        "@fenix-ui/template-link",
+        "@fenix-ui/dashboard-overview",
+        "@fenix-ui/trial-banner",
+        "@fenix-ui/resource-list",
+        "@fenix-ui/button",
+        "@fenix-ui/resource-detail",
+        "@fenix-ui/app-page-header",
+        "@fenix-ui/connected-integrations",
+        "@fenix-ui/event-log",
+        "@fenix-ui/webhooks",
+        "@fenix-ui/plan-usage",
+        "@fenix-ui/settings-billing",
+        "@fenix-ui/audit-log",
+        "@fenix-ui/settings-account",
+        "@fenix-ui/settings-api-keys",
+        "@fenix-ui/settings-layout",
+        "@fenix-ui/settings-notifications",
+        "@fenix-ui/settings-profile",
+        "@fenix-ui/settings-team"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/templates/workspace/workspace-shell.tsx",
+          "type": "registry:component",
+          "target": "components/templates/workspace/workspace-shell.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/workspace/layout.tsx",
+          "type": "registry:page",
+          "target": "app/workspace/layout.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/workspace/workspace-panoramica.tsx",
+          "type": "registry:page",
+          "target": "app/workspace/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/workspace/workspace-clienti.tsx",
+          "type": "registry:page",
+          "target": "app/workspace/clienti/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/workspace/workspace-scheda.tsx",
+          "type": "registry:page",
+          "target": "app/workspace/clienti/scheda/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/workspace/workspace-integrazioni.tsx",
+          "type": "registry:page",
+          "target": "app/workspace/integrazioni/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/workspace/workspace-fatturazione.tsx",
+          "type": "registry:page",
+          "target": "app/workspace/fatturazione/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/workspace/workspace-impostazioni.tsx",
+          "type": "registry:page",
+          "target": "app/workspace/impostazioni/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "template-negozio",
+      "type": "registry:block",
+      "title": "Template Negozio",
+      "description": "E-commerce: home, categoria, prodotto, checkout, area cliente e resi con carrello condiviso.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/cart",
+        "@fenix-ui/footer",
+        "@fenix-ui/mini-cart",
+        "@fenix-ui/purchase-benefits",
+        "@fenix-ui/button",
+        "@fenix-ui/drawer",
+        "@fenix-ui/toast",
+        "@fenix-ui/template-link",
+        "@fenix-ui/category-preview",
+        "@fenix-ui/commerce-demo-data",
+        "@fenix-ui/newsletter",
+        "@fenix-ui/product-art",
+        "@fenix-ui/product-card",
+        "@fenix-ui/promo-section",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/shop-the-look",
+        "@fenix-ui/category-page",
+        "@fenix-ui/recently-viewed",
+        "@fenix-ui/product-page",
+        "@fenix-ui/reviews-summary",
+        "@fenix-ui/checkout",
+        "@fenix-ui/customer-account",
+        "@fenix-ui/order-tracking",
+        "@fenix-ui/faq",
+        "@fenix-ui/returns",
+        "@fenix-ui/store-locator"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/templates/negozio/negozio-shell.tsx",
+          "type": "registry:component",
+          "target": "components/templates/negozio/negozio-shell.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/negozio/layout.tsx",
+          "type": "registry:page",
+          "target": "app/negozio/layout.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/negozio/negozio-home.tsx",
+          "type": "registry:page",
+          "target": "app/negozio/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/negozio/negozio-categoria.tsx",
+          "type": "registry:page",
+          "target": "app/negozio/categoria/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/negozio/negozio-prodotto.tsx",
+          "type": "registry:page",
+          "target": "app/negozio/prodotto/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/negozio/negozio-checkout.tsx",
+          "type": "registry:page",
+          "target": "app/negozio/checkout/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/negozio/negozio-account.tsx",
+          "type": "registry:page",
+          "target": "app/negozio/account/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/negozio/negozio-resi.tsx",
+          "type": "registry:page",
+          "target": "app/negozio/resi/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "template-banca",
+      "type": "registry:block",
+      "title": "Template Banca",
+      "description": "App fintech: conto, carte, pagamenti e cambio, investimenti e fatture, con schede in basso su mobile.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/toast",
+        "@fenix-ui/template-link",
+        "@fenix-ui/account-switcher",
+        "@fenix-ui/balance-card",
+        "@fenix-ui/budget",
+        "@fenix-ui/fintech-demo-data",
+        "@fenix-ui/spending-categories",
+        "@fenix-ui/transaction-list",
+        "@fenix-ui/card-controls",
+        "@fenix-ui/currency-converter",
+        "@fenix-ui/send-money",
+        "@fenix-ui/portfolio",
+        "@fenix-ui/ticker",
+        "@fenix-ui/invoice-editor"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/templates/banca/banca-shell.tsx",
+          "type": "registry:component",
+          "target": "components/templates/banca/banca-shell.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/banca/layout.tsx",
+          "type": "registry:page",
+          "target": "app/banca/layout.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/banca/banca-conto.tsx",
+          "type": "registry:page",
+          "target": "app/banca/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/banca/banca-carte.tsx",
+          "type": "registry:page",
+          "target": "app/banca/carte/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/banca/banca-pagamenti.tsx",
+          "type": "registry:page",
+          "target": "app/banca/pagamenti/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/banca/banca-investimenti.tsx",
+          "type": "registry:page",
+          "target": "app/banca/investimenti/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/banca/banca-fatture.tsx",
+          "type": "registry:page",
+          "target": "app/banca/fatture/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "template-assistente",
+      "type": "registry:block",
+      "title": "Template Assistente",
+      "description": "App AI: chat a tutta pagina, immagini, agenti, voce e consumi con barra laterale stretta.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/toast",
+        "@fenix-ui/tooltip",
+        "@fenix-ui/template-link",
+        "@fenix-ui/ai-chat",
+        "@fenix-ui/image-generator",
+        "@fenix-ui/agent-run",
+        "@fenix-ui/voice-mode",
+        "@fenix-ui/ai-demo-data",
+        "@fenix-ui/settings-api-keys",
+        "@fenix-ui/upgrade-dialog",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/templates/assistente/assistente-shell.tsx",
+          "type": "registry:component",
+          "target": "components/templates/assistente/assistente-shell.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/assistente/layout.tsx",
+          "type": "registry:page",
+          "target": "app/assistente/layout.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/assistente/assistente-chat.tsx",
+          "type": "registry:page",
+          "target": "app/assistente/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/assistente/assistente-immagini.tsx",
+          "type": "registry:page",
+          "target": "app/assistente/immagini/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/assistente/assistente-agenti.tsx",
+          "type": "registry:page",
+          "target": "app/assistente/agenti/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/assistente/assistente-voce.tsx",
+          "type": "registry:page",
+          "target": "app/assistente/voce/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/assistente/assistente-uso.tsx",
+          "type": "registry:page",
+          "target": "app/assistente/uso/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "template-creator",
+      "type": "registry:block",
+      "title": "Template Creator",
+      "description": "Social e media: feed con storie, profilo, esplora, podcast e video, statistiche.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/post-composer",
+        "@fenix-ui/social-avatar",
+        "@fenix-ui/social-demo-data",
+        "@fenix-ui/button",
+        "@fenix-ui/dialog",
+        "@fenix-ui/toast",
+        "@fenix-ui/template-link",
+        "@fenix-ui/social-feed",
+        "@fenix-ui/stories",
+        "@fenix-ui/comments-thread",
+        "@fenix-ui/feed-post",
+        "@fenix-ui/media-gallery",
+        "@fenix-ui/profile-header",
+        "@fenix-ui/podcast-player",
+        "@fenix-ui/video-player",
+        "@fenix-ui/creator-stats"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/templates/creator/creator-shell.tsx",
+          "type": "registry:component",
+          "target": "components/templates/creator/creator-shell.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/creator/layout.tsx",
+          "type": "registry:page",
+          "target": "app/creator/layout.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/creator/creator-feed.tsx",
+          "type": "registry:page",
+          "target": "app/creator/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/creator/creator-profilo.tsx",
+          "type": "registry:page",
+          "target": "app/creator/profilo/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/creator/creator-esplora.tsx",
+          "type": "registry:page",
+          "target": "app/creator/esplora/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/creator/creator-media.tsx",
+          "type": "registry:page",
+          "target": "app/creator/media/page.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/templates/creator/creator-statistiche.tsx",
+          "type": "registry:page",
+          "target": "app/creator/statistiche/page.tsx"
+        }
+      ]
     }
   ]
 }
