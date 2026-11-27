@@ -2401,6 +2401,113 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "dither",
+      "type": "registry:component",
+      "title": "Dither",
+      "description": "Sfondo in dithering con Paper Shaders.",
+      "dependencies": [
+        "@paper-design/shaders-react@0.0.82",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/dither.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ascii-art",
+      "type": "registry:component",
+      "title": "ASCII Art",
+      "description": "Immagine o scena animata resa in caratteri ASCII.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/ascii-art.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pixelate-image",
+      "type": "registry:component",
+      "title": "Pixelate Image",
+      "description": "Immagine che si compone da pixel grossi a nitida.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/pixelate-image.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "fluted-glass",
+      "type": "registry:component",
+      "title": "Fluted Glass",
+      "description": "Immagine dietro un vetro a coste, con Paper Shaders.",
+      "dependencies": [
+        "@paper-design/shaders-react@0.0.82",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/fluted-glass.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "gooey",
+      "type": "registry:component",
+      "title": "Gooey",
+      "description": "Filtro SVG che fonde gli elementi vicini.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/gooey.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "motion-blur",
+      "type": "registry:component",
+      "title": "Motion Blur",
+      "description": "Sfocatura orizzontale proporzionale alla velocità.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/motion-blur.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
