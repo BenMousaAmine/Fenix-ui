@@ -1,0 +1,169 @@
+"use client";
+
+import { useId, useState, type FormEvent } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { Mail, RotateCw, UserPlus, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { hueOf, initials, team as demoTeam, type Person } from "@/registry/fenix-ui/blocks/app-demo-data";
+import { SettingsSection } from "@/registry/fenix-ui/blocks/settings-layout";
+import { spring } from "@/registry/fenix-ui/lib/motion";
+import { Badge } from "@/registry/fenix-ui/ui/badge";
+import { Button } from "@/registry/fenix-ui/ui/button";
+import { Input } from "@/registry/fenix-ui/ui/input";
+import { Meter } from "@/registry/fenix-ui/ui/meter";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/fenix-ui/ui/select";
+import { toast } from "@/registry/fenix-ui/ui/toast";
+
+const roles = [
+  { value: "Admin", label: "Admin" },
+  { value: "Membro", label: "Membro" },
+  { value: "Ospite", label: "Ospite" },
+];
+
+type Invite = { id: string; email: string; role: string; sent: string };
+
+type SettingsTeamProps = {
+  members?: ReadonlyArray<Person>;
+  seats?: number;
+  className?: string;
+};
+
+function RoleSelect({ value, onChange, label, disabled }: { value: string; onChange: (value: string) => void; label: string; disabled?: boolean }) {
+  return (
+    <Select items={roles} value={value} onValueChange={(next) => onChange(String(next))} disabled={disabled}>
+      <SelectTrigger size="sm" aria-label={label} className="w-32">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {roles.map((role) => (
+          <SelectItem key={role.value} value={role.value}>
+            {role.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+}
+
+function SettingsTeam({ members: initialMembers = demoTeam, seats = 10, className }: SettingsTeamProps) {
+  const id = useId();
+  const [members, setMembers] = useState(() => [...initialMembers]);
+  const [invites, setInvites] = useState<Array<Invite>>([{ id: "i1", email: "paolo@lumen.example", role: "Membro", sent: "2 giorni fa" }]);
+  const [email, setEmail] = useState("");
+  const [role, setRole] = useState("Membro");
+  const [error, setError] = useState<string | null>(null);
+  const used = members.length + invites.length;
+
+  const invite = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const value = email.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return setError("Controlla l'indirizzo email.");
+    if (members.some((member) => member.email === value) || invites.some((item) => item.email === value)) return setError("Questa persona è già nel team o invitata.");
+    if (used >= seats) return setError("Hai finito i posti: aggiungine altri dalla fatturazione.");
+    setError(null);
+    setInvites((current) => [{ id: `i${Date.now()}`, email: value, role, sent: "adesso" }, ...current]);
+    setEmail("");
+    toast.success(`Invito inviato a ${value}`);
+  };
+
+  const remove = (person: Person) => {
+    setMembers((current) => current.filter((member) => member.id !== person.id));
+    toast(`${person.name} rimosso dal team`, { action: { label: "Annulla", onClick: () => setMembers((current) => [...current, person]) } });
+  };
+
+  return (
+    <div data-slot="settings-team" className={cn("flex flex-col", className)}>
+      <SettingsSection title="Invita persone" description="Ricevono un'email con il link per entrare nel workspace.">
+        <form onSubmit={invite} noValidate className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <label htmlFor={`${id}-email`} className="sr-only">
+              Email da invitare
+            </label>
+            <Input id={`${id}-email`} type="email" placeholder="nome@azienda.it" value={email} onChange={(event) => setEmail(event.target.value)} aria-invalid={error ? true : undefined} aria-describedby={error ? `${id}-error` : undefined} className="flex-1" />
+            <Select items={roles} value={role} onValueChange={(next) => setRole(String(next))}>
+              <SelectTrigger aria-label="Ruolo dell'invitato" className="sm:w-36">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {roles.map((item) => (
+                  <SelectItem key={item.value} value={item.value}>
+                    {item.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Button type="submit">
+              <UserPlus />
+              Invita
+            </Button>
+          </div>
+          {error && (
+            <p id={`${id}-error`} className="text-footnote text-danger-text">
+              {error}
+            </p>
+          )}
+        </form>
+        <Meter label={`${used} di ${seats} posti usati`} value={(used / seats) * 100} />
+      </SettingsSection>
+      {invites.length > 0 && (
+        <SettingsSection title="Inviti in attesa">
+          <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
+            <AnimatePresence initial={false}>
+              {invites.map((item) => (
+                <motion.li key={item.id} layout initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }} transition={spring.snappy} className="flex items-center gap-3 px-4 py-3">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-dashed border-border text-muted-foreground">
+                    <Mail className="size-4" aria-hidden="true" />
+                  </span>
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="truncate text-body-sm font-medium">{item.email}</span>
+                    <span className="text-caption text-muted-foreground">
+                      {item.role} · inviato {item.sent}
+                    </span>
+                  </span>
+                  <Button variant="ghost" size="icon-sm" aria-label={`Invia di nuovo a ${item.email}`} onClick={() => toast(`Invito inviato di nuovo a ${item.email}`)}>
+                    <RotateCw />
+                  </Button>
+                  <Button variant="ghost" size="icon-sm" aria-label={`Annulla l'invito a ${item.email}`} onClick={() => setInvites((current) => current.filter((invite) => invite.id !== item.id))}>
+                    <X />
+                  </Button>
+                </motion.li>
+              ))}
+            </AnimatePresence>
+          </ul>
+        </SettingsSection>
+      )}
+      <SettingsSection title="Membri" description={`${members.length} persone nel workspace.`}>
+        <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
+          <AnimatePresence initial={false}>
+            {members.map((member) => {
+              const owner = member.role === "Proprietario";
+              return (
+                <motion.li key={member.id} layout exit={{ opacity: 0, height: 0 }} transition={spring.snappy} className="flex flex-wrap items-center gap-3 px-4 py-3">
+                  <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full text-caption font-medium text-white" style={{ background: `oklch(0.6 0.15 ${hueOf(member.name)})` }}>
+                    {initials(member.name)}
+                  </span>
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="truncate text-body-sm font-medium">{member.name}</span>
+                    <span className="truncate text-caption text-muted-foreground">{member.email}</span>
+                  </span>
+                  {owner ? (
+                    <Badge variant="soft">Proprietario</Badge>
+                  ) : (
+                    <>
+                      <RoleSelect value={member.role} label={`Ruolo di ${member.name}`} onChange={(value) => setMembers((current) => current.map((item) => (item.id === member.id ? { ...item, role: value } : item)))} />
+                      <Button variant="ghost" size="icon-sm" aria-label={`Rimuovi ${member.name}`} onClick={() => remove(member)}>
+                        <X />
+                      </Button>
+                    </>
+                  )}
+                </motion.li>
+              );
+            })}
+          </AnimatePresence>
+        </ul>
+      </SettingsSection>
+    </div>
+  );
+}
+
+export { SettingsTeam };
