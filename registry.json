@@ -66,6 +66,10 @@
         {
           "path": "registry/fenix-ui/components/lens-filter.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "registry/fenix-ui/components/theme-toggle.tsx",
+          "type": "registry:component"
         }
       ],
       "docs": "Importa i token in globals.css subito dopo @import \"tailwindcss\": @import \"../styles/fenix/index.css\". Carica Geist e Geist Mono con next/font/google usando le variabili --font-geist-sans e --font-geist-mono. Monta <LensFilter /> una volta nel layout per attivare il vetro liquid."
