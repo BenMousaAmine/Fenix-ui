@@ -4535,6 +4535,938 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "commerce-demo-data",
+      "type": "registry:component",
+      "title": "Commerce Demo Data",
+      "description": "Catalogo, ordini e formattazione dei prezzi per i blocchi e-commerce.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/commerce-demo-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "product-art",
+      "type": "registry:component",
+      "title": "Product Art",
+      "description": "Immagine prodotto segnaposto con gradiente e icona, tinta dal colore scelto.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/commerce-demo-data"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/product-art.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cart",
+      "type": "registry:component",
+      "title": "Cart",
+      "description": "Provider del carrello con righe per variante, quantità e subtotale.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/commerce-demo-data"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/cart.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "wishlist-button",
+      "type": "registry:component",
+      "title": "Wishlist Button",
+      "description": "Cuore dei preferiti con esplosione di particelle.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/wishlist-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "product-card",
+      "type": "registry:component",
+      "title": "Product Card",
+      "description": "Scheda prodotto con colori, badge, preferiti, vista rapida e aggiunta al carrello.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/commerce-demo-data",
+        "@fenix-ui/product-art",
+        "@fenix-ui/wishlist-button",
+        "@fenix-ui/badge",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/product-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "color-swatches",
+      "type": "registry:component",
+      "title": "Color Swatches",
+      "description": "Selettore di colori con anello animato e varianti esaurite.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/commerce-demo-data"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/color-swatches.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "size-guide",
+      "type": "registry:component",
+      "title": "Size Guide",
+      "description": "Selettore taglie e guida alle taglie in cm o pollici.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/drawer",
+        "@fenix-ui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/size-guide.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "free-shipping-bar",
+      "type": "registry:component",
+      "title": "Free Shipping Bar",
+      "description": "Barra che mostra quanto manca alla spedizione gratuita.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/commerce-demo-data"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/free-shipping-bar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "discount-code",
+      "type": "registry:component",
+      "title": "Discount Code",
+      "description": "Campo codice sconto con verifica, errore e codice applicato.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/button",
+        "@fenix-ui/input"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/discount-code.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "order-summary",
+      "type": "registry:component",
+      "title": "Order Summary",
+      "description": "Riepilogo ordine con sconto, spedizione, IVA e versione mobile a scomparsa.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/cart",
+        "@fenix-ui/commerce-demo-data",
+        "@fenix-ui/discount-code",
+        "@fenix-ui/product-art"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/order-summary.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "subscription-selector",
+      "type": "registry:component",
+      "title": "Subscription Selector",
+      "description": "Acquisto singolo o abbonamento con sconto e frequenza.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/commerce-demo-data",
+        "@fenix-ui/select"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/subscription-selector.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "quick-view",
+      "type": "registry:block",
+      "title": "Quick View",
+      "description": "Vista rapida del prodotto in dialog con colori, taglie e quantità.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/cart",
+        "@fenix-ui/color-swatches",
+        "@fenix-ui/commerce-demo-data",
+        "@fenix-ui/product-art",
+        "@fenix-ui/size-guide",
+        "@fenix-ui/button",
+        "@fenix-ui/dialog"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/quick-view.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "mini-cart",
+      "type": "registry:block",
+      "title": "Mini Cart",
+      "description": "Carrello laterale con quantità, spedizione gratuita e subtotale.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/cart",
+        "@fenix-ui/commerce-demo-data",
+        "@fenix-ui/free-shipping-bar",
+        "@fenix-ui/product-art",
+        "@fenix-ui/button",
+        "@fenix-ui/drawer"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/mini-cart.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "reviews-summary",
+      "type": "registry:block",
+      "title": "Reviews Summary",
+      "description": "Media, distribuzione delle stelle filtrabile e recensioni utili.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/reviews-summary.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "order-tracking",
+      "type": "registry:block",
+      "title": "Order Tracking",
+      "description": "Stato della spedizione a passi con aggiornamenti del corriere.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/order-tracking.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "product-compare",
+      "type": "registry:block",
+      "title": "Product Compare",
+      "description": "Tabella di confronto con aggiunta, rimozione e solo differenze.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/commerce-demo-data",
+        "@fenix-ui/product-art",
+        "@fenix-ui/button",
+        "@fenix-ui/popover",
+        "@fenix-ui/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/product-compare.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "recently-viewed",
+      "type": "registry:block",
+      "title": "Recently Viewed",
+      "description": "Carosello dei prodotti visti di recente.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/cart",
+        "@fenix-ui/commerce-demo-data",
+        "@fenix-ui/product-card",
+        "@fenix-ui/button",
+        "@fenix-ui/quick-view"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/recently-viewed.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "product-page",
+      "type": "registry:block",
+      "title": "Product Page",
+      "description": "Pagina prodotto con galleria e zoom, varianti, quantità e dettagli.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/cart",
+        "@fenix-ui/color-swatches",
+        "@fenix-ui/commerce-demo-data",
+        "@fenix-ui/product-art",
+        "@fenix-ui/size-guide",
+        "@fenix-ui/wishlist-button",
+        "@fenix-ui/accordion",
+        "@fenix-ui/badge",
+        "@fenix-ui/breadcrumb",
+        "@fenix-ui/button",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/product-page.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "category-page",
+      "type": "registry:block",
+      "title": "Category Page",
+      "description": "Catalogo con filtri, ordinamento, filtri attivi e vista rapida.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/cart",
+        "@fenix-ui/commerce-demo-data",
+        "@fenix-ui/product-card",
+        "@fenix-ui/quick-view",
+        "@fenix-ui/button",
+        "@fenix-ui/checkbox",
+        "@fenix-ui/drawer",
+        "@fenix-ui/select",
+        "@fenix-ui/slider"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/category-page.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "category-preview",
+      "type": "registry:block",
+      "title": "Category Preview",
+      "description": "Griglia di categorie a mosaico.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/commerce-demo-data",
+        "@fenix-ui/product-art",
+        "@fenix-ui/section-heading"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/category-preview.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "promo-section",
+      "type": "registry:block",
+      "title": "Promo Section",
+      "description": "Offerta a tempo con conto alla rovescia e kit di prodotti.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/cart",
+        "@fenix-ui/commerce-demo-data",
+        "@fenix-ui/product-art",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/button",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/promo-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "purchase-benefits",
+      "type": "registry:block",
+      "title": "Purchase Benefits",
+      "description": "Spedizione, resi, pagamenti e assistenza in riga o in card.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/purchase-benefits.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "shop-the-look",
+      "type": "registry:block",
+      "title": "Shop the Look",
+      "description": "Immagine con punti cliccabili e lista dei capi del look.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/cart",
+        "@fenix-ui/commerce-demo-data",
+        "@fenix-ui/product-art",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/button",
+        "@fenix-ui/popover",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/shop-the-look.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "recent-purchases",
+      "type": "registry:block",
+      "title": "Recent Purchases",
+      "description": "Notifiche discrete degli acquisti recenti.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/commerce-demo-data",
+        "@fenix-ui/product-art"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/recent-purchases.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "order-history",
+      "type": "registry:block",
+      "title": "Order History",
+      "description": "Ordini con stato, tracking, riordino e fattura.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/cart",
+        "@fenix-ui/commerce-demo-data",
+        "@fenix-ui/product-art",
+        "@fenix-ui/badge",
+        "@fenix-ui/button",
+        "@fenix-ui/segmented-control",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/order-history.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "customer-account",
+      "type": "registry:block",
+      "title": "Customer Account",
+      "description": "Area cliente con punti fedeltà, ordini, preferiti e indirizzi.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/commerce-demo-data",
+        "@fenix-ui/order-history",
+        "@fenix-ui/product-card",
+        "@fenix-ui/badge",
+        "@fenix-ui/button",
+        "@fenix-ui/progress"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/customer-account.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "returns",
+      "type": "registry:block",
+      "title": "Returns",
+      "description": "Reso guidato: prodotti, motivo, rimborso e etichetta.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/commerce-demo-data",
+        "@fenix-ui/product-art",
+        "@fenix-ui/button",
+        "@fenix-ui/checkbox",
+        "@fenix-ui/radio-group",
+        "@fenix-ui/select",
+        "@fenix-ui/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/returns.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "store-locator",
+      "type": "registry:block",
+      "title": "Store Locator",
+      "description": "Ricerca negozi con lista, mappa e scheda del negozio.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/badge",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/store-locator.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "checkout",
+      "type": "registry:block",
+      "title": "Checkout",
+      "description": "Checkout in tre passi con validazione, spedizione, pagamento e conferma.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/cart",
+        "@fenix-ui/discount-code",
+        "@fenix-ui/order-summary",
+        "@fenix-ui/commerce-demo-data",
+        "@fenix-ui/button",
+        "@fenix-ui/checkbox",
+        "@fenix-ui/input"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/checkout.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "fintech-demo-data",
+      "type": "registry:component",
+      "title": "Fintech Demo Data",
+      "description": "Conti, movimenti, contatti, titoli, tassi e formattazione degli importi.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/fintech-demo-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "animated-amount",
+      "type": "registry:component",
+      "title": "Animated Amount",
+      "description": "Importo che scorre al nuovo valore e si può nascondere.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/fintech-demo-data"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/animated-amount.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "transaction-list",
+      "type": "registry:block",
+      "title": "Transaction List",
+      "description": "Movimenti per giorno con ricerca, filtri e dettaglio in drawer.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/fintech-demo-data",
+        "@fenix-ui/badge",
+        "@fenix-ui/drawer",
+        "@fenix-ui/button",
+        "@fenix-ui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/transaction-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "account-switcher",
+      "type": "registry:block",
+      "title": "Account Switcher",
+      "description": "Menu per passare da un conto all'altro con i saldi.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/fintech-demo-data",
+        "@fenix-ui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/account-switcher.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "balance-card",
+      "type": "registry:block",
+      "title": "Balance Card",
+      "description": "Saldo con andamento a 30 giorni, privacy e azioni rapide.",
+      "dependencies": [
+        "lucide-react",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/animated-amount",
+        "@fenix-ui/fintech-demo-data",
+        "@fenix-ui/chart"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/balance-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "spending-categories",
+      "type": "registry:block",
+      "title": "Spending Categories",
+      "description": "Ciambella delle spese per categoria con confronto sul mese prima.",
+      "dependencies": [
+        "motion",
+        "lucide-react",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/transaction-list",
+        "@fenix-ui/fintech-demo-data",
+        "@fenix-ui/button",
+        "@fenix-ui/chart"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/spending-categories.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "budget",
+      "type": "registry:block",
+      "title": "Budget",
+      "description": "Budget per categoria con ritmo di spesa e limiti modificabili.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/transaction-list",
+        "@fenix-ui/fintech-demo-data",
+        "@fenix-ui/button",
+        "@fenix-ui/slider"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/budget.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "card-controls",
+      "type": "registry:block",
+      "title": "Card Controls",
+      "description": "Carta con inclinazione 3D, blocco, dati nascosti, limiti e permessi.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/fintech-demo-data",
+        "@fenix-ui/button",
+        "@fenix-ui/slider",
+        "@fenix-ui/switch",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/card-controls.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "send-money",
+      "type": "registry:block",
+      "title": "Send Money",
+      "description": "Bonifico in tre passi con tastierino e conferma tenendo premuto.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/confetti",
+        "@fenix-ui/fintech-demo-data",
+        "@fenix-ui/button",
+        "@fenix-ui/input"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/send-money.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "currency-converter",
+      "type": "registry:block",
+      "title": "Currency Converter",
+      "description": "Cambio valuta con inversione, commissione e andamento del tasso.",
+      "dependencies": [
+        "motion",
+        "lucide-react",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/fintech-demo-data",
+        "@fenix-ui/button",
+        "@fenix-ui/chart",
+        "@fenix-ui/select"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/currency-converter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ticker",
+      "type": "registry:block",
+      "title": "Ticker",
+      "description": "Striscia di quotazioni che lampeggia a ogni variazione.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/marquee"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/ticker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "portfolio",
+      "type": "registry:block",
+      "title": "Portfolio",
+      "description": "Valore, grafico per periodo, allocazione e titoli ordinabili.",
+      "dependencies": [
+        "motion",
+        "lucide-react",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/animated-amount",
+        "@fenix-ui/fintech-demo-data",
+        "@fenix-ui/chart",
+        "@fenix-ui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/portfolio.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "invoice-editor",
+      "type": "registry:block",
+      "title": "Invoice Editor",
+      "description": "Fattura con righe riordinabili, IVA per aliquota e ritenuta d'acconto.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/fintech-demo-data",
+        "@fenix-ui/button",
+        "@fenix-ui/input",
+        "@fenix-ui/select",
+        "@fenix-ui/switch",
+        "@fenix-ui/textarea",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/invoice-editor.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
