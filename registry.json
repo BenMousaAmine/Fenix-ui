@@ -69,6 +69,293 @@
         }
       ],
       "docs": "Importa i token in globals.css subito dopo @import \"tailwindcss\": @import \"../styles/fenix/index.css\". Carica Geist e Geist Mono con next/font/google usando le variabili --font-geist-sans e --font-geist-mono. Monta <LensFilter /> una volta nel layout per attivare il vetro liquid."
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Indicatore di caricamento accessibile.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Bottone con 8 varianti, 8 misure, stato loading e variante in vetro liquid.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "Bottone acceso o spento.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "Gruppo di toggle a scelta singola o multipla.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/toggle"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "description": "Scelta tra poche opzioni con indicatore che scorre, anche in vetro liquid.",
+      "dependencies": [
+        "@base-ui/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Etichetta per controlli di form.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Campo di testo collegato a Field.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Area di testo che si allunga con il contenuto.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Etichetta, descrizione ed errore collegati al controllo.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Casella con stato indeterminato e spunta animata.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Scelta singola tra opzioni.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Interruttore acceso o spento con molla micro.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Selezione da elenco in vetro smerigliato.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Cursore singolo o a intervallo.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Linea di separazione orizzontale o verticale.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Tasti delle scorciatoie.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
