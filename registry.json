@@ -631,6 +631,21 @@
       ]
     },
     {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Tabella semplice con header, righe e didascalia.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",
@@ -850,6 +865,24 @@
       ]
     },
     {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Contenitore, tooltip e legenda per Recharts con i colori Fenix.",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
@@ -927,6 +960,36 @@
       "files": [
         {
           "path": "registry/fenix-ui/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "Tabella con ordinamento, filtri, selezione, colonne, paginazione e virtualizzazione.",
+      "dependencies": [
+        "@tanstack/react-table",
+        "@tanstack/react-virtual",
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/badge",
+        "@fenix-ui/button",
+        "@fenix-ui/checkbox",
+        "@fenix-ui/dropdown-menu",
+        "@fenix-ui/input",
+        "@fenix-ui/popover",
+        "@fenix-ui/select",
+        "@fenix-ui/separator",
+        "@fenix-ui/table"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/data-table.tsx",
           "type": "registry:ui"
         }
       ]
