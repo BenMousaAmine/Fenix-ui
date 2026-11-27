@@ -1,0 +1,64 @@
+"use client";
+
+import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/utils";
+
+function Tabs({ className, ...props }: TabsPrimitive.Root.Props) {
+  return (
+    <TabsPrimitive.Root
+      data-slot="tabs"
+      className={cn("group/tabs flex gap-3 data-[orientation=horizontal]:flex-col", className)}
+      {...props}
+    />
+  );
+}
+
+const tabsListVariants = cva("group/tabs-list relative inline-flex w-fit items-center text-muted-foreground group-data-[orientation=vertical]/tabs:flex-col", {
+  variants: {
+    variant: {
+      segment: "h-9 rounded-xl bg-muted p-0.5",
+      line: "h-10 gap-1 border-b border-border group-data-[orientation=vertical]/tabs:h-fit group-data-[orientation=vertical]/tabs:border-b-0 group-data-[orientation=vertical]/tabs:border-r",
+    },
+  },
+  defaultVariants: {
+    variant: "segment",
+  },
+});
+
+function TabsList({ className, variant = "segment", children, ...props }: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>) {
+  return (
+    <TabsPrimitive.List data-slot="tabs-list" data-variant={variant} className={cn(tabsListVariants({ variant }), className)} {...props}>
+      <TabsPrimitive.Indicator
+        data-slot="tabs-indicator"
+        className={cn(
+          "absolute transition-[left,top,width,height] duration-[var(--fenix-duration-snappy)] ease-spring motion-reduce:transition-none",
+          variant === "segment" &&
+            "left-(--active-tab-left) top-(--active-tab-top) h-(--active-tab-height) w-(--active-tab-width) rounded-[calc(var(--radius-xl)-2px)] bg-card shadow-sm",
+          variant === "line" &&
+            "-bottom-px left-(--active-tab-left) h-0.5 w-(--active-tab-width) rounded-full bg-primary group-data-[orientation=vertical]/tabs:-right-px group-data-[orientation=vertical]/tabs:bottom-auto group-data-[orientation=vertical]/tabs:left-auto group-data-[orientation=vertical]/tabs:top-(--active-tab-top) group-data-[orientation=vertical]/tabs:h-(--active-tab-height) group-data-[orientation=vertical]/tabs:w-0.5",
+        )}
+      />
+      {children}
+    </TabsPrimitive.List>
+  );
+}
+
+function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
+  return (
+    <TabsPrimitive.Tab
+      data-slot="tabs-trigger"
+      className={cn(
+        "relative z-10 inline-flex h-full flex-1 select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-[calc(var(--radius-xl)-2px)] px-3 text-body-sm font-medium outline-none transition-colors duration-150 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-active:text-foreground data-disabled:pointer-events-none data-disabled:opacity-[var(--fenix-opacity-disabled)] group-data-[variant=line]/tabs-list:rounded-md group-data-[orientation=vertical]/tabs:h-9 group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start [&_svg]:size-4 [&_svg]:shrink-0",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
+  return <TabsPrimitive.Panel data-slot="tabs-content" className={cn("flex-1 text-body-sm outline-none", className)} {...props} />;
+}
+
+export { Tabs, TabsContent, TabsList, TabsTrigger, tabsListVariants };
