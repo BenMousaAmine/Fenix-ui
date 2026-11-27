@@ -52,6 +52,11 @@
           "target": "styles/fenix/motion.css"
         },
         {
+          "path": "registry/fenix-ui/tokens/effects.css",
+          "type": "registry:file",
+          "target": "styles/fenix/effects.css"
+        },
+        {
           "path": "registry/fenix-ui/lib/utils.ts",
           "type": "registry:lib"
         },
@@ -1058,6 +1063,149 @@
         {
           "path": "registry/fenix-ui/ui/navbar.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "use-pointer-vars",
+      "type": "registry:hook",
+      "title": "Use Pointer Vars",
+      "description": "Scrive la posizione del puntatore in variabili CSS.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/hooks/use-pointer-vars.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "spotlight-card",
+      "type": "registry:component",
+      "title": "Spotlight Card",
+      "description": "Card con una luce che segue il cursore.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/use-pointer-vars"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/spotlight-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tilt-card",
+      "type": "registry:component",
+      "title": "Tilt Card",
+      "description": "Card che si inclina in 3D con riflesso, anche col giroscopio.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/tilt-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "gradient-border",
+      "type": "registry:component",
+      "title": "Gradient Border",
+      "description": "Bordo con gradiente conico che ruota.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/gradient-border.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "border-beam",
+      "type": "registry:component",
+      "title": "Border Beam",
+      "description": "Raggio di luce che percorre il bordo.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/border-beam.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "glow-card",
+      "type": "registry:component",
+      "title": "Glow Card",
+      "description": "Card con alone colorato all'hover.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/glow-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "magic-card",
+      "type": "registry:component",
+      "title": "Magic Card",
+      "description": "Bordo che si illumina vicino al cursore.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/use-pointer-vars"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/magic-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "shine-card",
+      "type": "registry:component",
+      "title": "Shine Card",
+      "description": "Riflesso che attraversa la card.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/shine-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "holo-card",
+      "type": "registry:component",
+      "title": "Holo Card",
+      "description": "Card olografica con foil che cambia con l'angolo.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/holo-card.tsx",
+          "type": "registry:component"
         }
       ]
     }
