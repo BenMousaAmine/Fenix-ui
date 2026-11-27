@@ -2574,6 +2574,243 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "announcement-bar",
+      "type": "registry:block",
+      "title": "Announcement Bar",
+      "description": "Barra annunci chiudibile che si ricorda della scelta.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/announcement-bar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "landing-navbar",
+      "type": "registry:block",
+      "title": "Landing Navbar",
+      "description": "Navbar trasparente che diventa vetro allo scroll, con mega menu e menu mobile.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/button",
+        "@fenix-ui/navbar",
+        "@fenix-ui/navigation-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/landing-navbar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-centered",
+      "type": "registry:block",
+      "title": "Hero Centered",
+      "description": "Hero centrato con annuncio, titolo a gradiente, due CTA e prova sociale.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/gradient-text",
+        "@fenix-ui/pattern",
+        "@fenix-ui/reveal",
+        "@fenix-ui/avatar",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/hero-centered.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-split",
+      "type": "registry:block",
+      "title": "Hero Split",
+      "description": "Hero diviso con punti chiave e schermata di prodotto con raggio sul bordo.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/product-mock",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/border-beam",
+        "@fenix-ui/reveal",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/hero-split.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-video",
+      "type": "registry:block",
+      "title": "Hero Video",
+      "description": "Hero con video di sfondo, ripiego animato e video completo in un dialog.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/aurora",
+        "@fenix-ui/grain",
+        "@fenix-ui/reveal",
+        "@fenix-ui/button",
+        "@fenix-ui/dialog"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/hero-video.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-shader",
+      "type": "registry:block",
+      "title": "Hero Shader",
+      "description": "Hero su shader WebGL con bottoni e statistiche in liquid glass.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/reveal",
+        "@fenix-ui/shader-background",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/hero-shader.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-waitlist",
+      "type": "registry:block",
+      "title": "Hero Waitlist",
+      "description": "Hero con iscrizione alla lista e conferma animata.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/aurora",
+        "@fenix-ui/reveal",
+        "@fenix-ui/avatar",
+        "@fenix-ui/button",
+        "@fenix-ui/input"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/hero-waitlist.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-product",
+      "type": "registry:block",
+      "title": "Hero Product",
+      "description": "Hero con prodotto in 3D che si raddrizza allo scroll.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/product-mock",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/reveal",
+        "@fenix-ui/scroll-tilt",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/hero-product.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "logo-cloud",
+      "type": "registry:block",
+      "title": "Logo Cloud",
+      "description": "Loghi dei clienti in marquee o in griglia.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/demo-logos",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/marquee"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/logo-cloud.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:block",
+      "title": "Page Header",
+      "description": "Intestazione per pagine interne con breadcrumb.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/pattern",
+        "@fenix-ui/breadcrumb"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/page-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "trust-strip",
+      "type": "registry:block",
+      "title": "Trust Strip",
+      "description": "Valutazioni e certificazioni sotto la CTA.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/trust-strip.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
