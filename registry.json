@@ -3663,6 +3663,117 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "article-page",
+      "type": "registry:block",
+      "title": "Article Page",
+      "description": "Pagina articolo con indice, avanzamento e correlati.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/badge",
+        "@fenix-ui/breadcrumb",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/article-page.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "help-center",
+      "type": "registry:block",
+      "title": "Help Center",
+      "description": "Centro assistenza con ricerca istantanea e categorie.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/pattern",
+        "@fenix-ui/button",
+        "@fenix-ui/kbd"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/help-center.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "integrations-directory",
+      "type": "registry:block",
+      "title": "Integrations Directory",
+      "description": "Directory delle integrazioni con filtri e scheda.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/demo-logos",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/badge",
+        "@fenix-ui/button",
+        "@fenix-ui/dialog"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/integrations-directory.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "legal-page",
+      "type": "registry:block",
+      "title": "Legal Page",
+      "description": "Pagina legale con riassunto e indice numerato.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/legal-page.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "coming-soon",
+      "type": "registry:block",
+      "title": "Coming Soon",
+      "description": "Pagina di lancio con conto alla rovescia e lista.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/shader-background",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/coming-soon.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
