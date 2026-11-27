@@ -3280,6 +3280,389 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "testimonials-wall",
+      "type": "registry:block",
+      "title": "Testimonials Wall",
+      "description": "Muro di testimonianze a colonne che si espande.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/testimonial-card",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/testimonials-wall.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "testimonials-carousel",
+      "type": "registry:block",
+      "title": "Testimonials Carousel",
+      "description": "Carousel di citazioni con avanzamento automatico.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/testimonial-card",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/testimonials-carousel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "testimonials-marquee",
+      "type": "registry:block",
+      "title": "Testimonials Marquee",
+      "description": "Due file di testimonianze in movimento.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/testimonial-card",
+        "@fenix-ui/marquee"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/testimonials-marquee.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricing",
+      "type": "registry:block",
+      "title": "Pricing",
+      "description": "Piani con prezzo mensile o annuale animato.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/border-beam",
+        "@fenix-ui/badge",
+        "@fenix-ui/button",
+        "@fenix-ui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/pricing.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricing-table",
+      "type": "registry:block",
+      "title": "Pricing Table",
+      "description": "Tabella di confronto completa dei piani.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/pricing-table.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "faq",
+      "type": "registry:block",
+      "title": "FAQ",
+      "description": "Domande frequenti in accordion.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/accordion",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/faq.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cta",
+      "type": "registry:block",
+      "title": "CTA",
+      "description": "Banda finale con l'azione principale.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/grain",
+        "@fenix-ui/pattern",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/cta.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "newsletter",
+      "type": "registry:block",
+      "title": "Newsletter",
+      "description": "Iscrizione alla newsletter con conferma.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/button",
+        "@fenix-ui/input"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/newsletter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "book-demo",
+      "type": "registry:block",
+      "title": "Book Demo",
+      "description": "Prenotazione di una demo con calendario e orari.",
+      "dependencies": [
+        "motion",
+        "date-fns",
+        "react-day-picker",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/button",
+        "@fenix-ui/calendar",
+        "@fenix-ui/input"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/book-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "team",
+      "type": "registry:block",
+      "title": "Team",
+      "description": "Persone del team con ruolo e contatti.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/reveal"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/team.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "careers",
+      "type": "registry:block",
+      "title": "Careers",
+      "description": "Posizioni aperte filtrabili e benefit.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/badge"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/careers.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "blog",
+      "type": "registry:block",
+      "title": "Blog",
+      "description": "Articolo in evidenza e ultimi articoli.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/badge",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/blog.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "changelog",
+      "type": "registry:block",
+      "title": "Changelog",
+      "description": "Versioni con data, anteprima e modifiche.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/badge"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/changelog.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact",
+      "type": "registry:block",
+      "title": "Contact",
+      "description": "Form di contatto, canali e mappa.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/pattern",
+        "@fenix-ui/button",
+        "@fenix-ui/input",
+        "@fenix-ui/select",
+        "@fenix-ui/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/contact.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "app-download",
+      "type": "registry:block",
+      "title": "App Download",
+      "description": "Telefono con l'app, pulsanti degli store e QR.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/scroll-tilt"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/app-download.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "footer",
+      "type": "registry:block",
+      "title": "Footer",
+      "description": "Footer grande con colonne, newsletter e marchio.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/input"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/footer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cookie-banner",
+      "type": "registry:block",
+      "title": "Cookie Banner",
+      "description": "Consenso ai cookie con preferenze per categoria.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/button",
+        "@fenix-ui/dialog",
+        "@fenix-ui/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/cookie-banner.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "promo-popup",
+      "type": "registry:block",
+      "title": "Promo Popup",
+      "description": "Popup di sconto all'uscita con conto alla rovescia.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/button",
+        "@fenix-ui/dialog",
+        "@fenix-ui/input"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/promo-popup.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
