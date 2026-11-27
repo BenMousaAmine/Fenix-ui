@@ -89,6 +89,7 @@ function Checkout({ lines: provided, onComplete, className }: CheckoutProps) {
   const [touched, setTouched] = useState(false);
   const [placing, setPlacing] = useState(false);
   const [orderId, setOrderId] = useState<string | null>(null);
+  const [paid, setPaid] = useState(0);
 
   const shippingPrice = shippingOptions.find((option) => option.id === shipping)?.price ?? 0;
   const threshold = shipping === "standard" ? 79 : Number.POSITIVE_INFINITY;
@@ -135,6 +136,7 @@ function Checkout({ lines: provided, onComplete, className }: CheckoutProps) {
     setPlacing(true);
     const result = onComplete ? await onComplete({ address, shipping, payment, total: totals.total }) : await new Promise<string>((resolve) => setTimeout(() => resolve(`FX-${10500 + Math.floor(Math.random() * 400)}`), 900));
     setPlacing(false);
+    setPaid(totals.total);
     setOrderId(typeof result === "string" ? result : "FX-10511");
     cart?.clear();
   };
@@ -152,7 +154,7 @@ function Checkout({ lines: provided, onComplete, className }: CheckoutProps) {
         <p className="text-body text-muted-foreground">
           Il numero d&apos;ordine è <strong className="font-mono font-medium text-foreground">{orderId}</strong>. Ti abbiamo mandato la conferma a {address.email || "la tua email"}.
         </p>
-        <p className="text-body-sm text-muted-foreground">Totale pagato {price(totals.total)}</p>
+        <p className="text-body-sm text-muted-foreground">Totale pagato {price(paid)}</p>
         <Button onClick={() => { setOrderId(null); setStep(0); }}>Torna al negozio</Button>
       </section>
     );
