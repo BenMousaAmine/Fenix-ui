@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+build
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+.env*
+.vercel
+npm-debug.log*
+.idea
+research_notes/
+reports/
+public/r/
