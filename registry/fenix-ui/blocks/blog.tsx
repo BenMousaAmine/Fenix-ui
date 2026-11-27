@@ -12,6 +12,7 @@ type BlogProps = {
   description?: string;
   posts?: ReadonlyArray<Post>;
   allHref?: string;
+  postHref?: (post: Post) => string;
   className?: string;
 };
 
@@ -32,6 +33,7 @@ function Blog({
   description = "Guide, dietro le quinte e casi reali.",
   posts = defaultPosts,
   allHref = "#",
+  postHref = (post) => `#${post.slug}`,
   className,
 }: BlogProps) {
   const [featured, ...rest] = posts;
@@ -46,7 +48,7 @@ function Blog({
           </a>
         </div>
         {featured && (
-          <a href={`#${featured.slug}`} className="group/post mt-12 grid gap-6 rounded-3xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-2 md:items-center">
+          <a href={postHref(featured)} className="group/post mt-12 grid gap-6 rounded-3xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-2 md:items-center">
             <Cover hue={featured.hue} className="aspect-[16/10] transition-transform duration-[var(--fenix-duration-smooth)] ease-spring group-hover/post:scale-[1.01] motion-reduce:transform-none" />
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-2 text-footnote text-muted-foreground">
@@ -65,7 +67,7 @@ function Blog({
         )}
         <div className="mt-12 grid gap-8 border-t border-border pt-12 md:grid-cols-3">
           {rest.map((post) => (
-            <a key={post.slug} href={`#${post.slug}`} className="group/post flex flex-col gap-3 rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+            <a key={post.slug} href={postHref(post)} className="group/post flex flex-col gap-3 rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
               <Cover hue={post.hue} className="aspect-[16/10]" />
               <div className="mt-1 flex items-center gap-2 text-footnote text-muted-foreground">
                 <span className="font-medium text-foreground">{post.category}</span>

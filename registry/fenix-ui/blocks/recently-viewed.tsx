@@ -12,10 +12,11 @@ import { Button } from "@/registry/fenix-ui/ui/button";
 type RecentlyViewedProps = {
   title?: string;
   products?: ReadonlyArray<Product>;
+  productHref?: (product: Product) => string;
   className?: string;
 };
 
-function RecentlyViewed({ title = "Visti di recente", products = catalog.slice(2, 9), className }: RecentlyViewedProps) {
+function RecentlyViewed({ title = "Visti di recente", products = catalog.slice(2, 9), productHref, className }: RecentlyViewedProps) {
   const cart = useCartOptional();
   const scroller = useRef<HTMLUListElement>(null);
   const [items, setItems] = useState(() => [...products]);
@@ -43,11 +44,11 @@ function RecentlyViewed({ title = "Visti di recente", products = catalog.slice(2
       <ul ref={scroller} className="-mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-2 [scrollbar-width:none]">
         {items.map((product) => (
           <li key={product.id} className="w-44 shrink-0 snap-start sm:w-52">
-            <ProductCard product={product} onQuickView={setQuick} onAdd={cart ? (item, color) => (item.sizes ? setQuick(item) : cart.add(item, { color })) : undefined} />
+            <ProductCard product={product} href={productHref?.(product)} onQuickView={setQuick} onAdd={cart ? (item, color) => (item.sizes ? setQuick(item) : cart.add(item, { color })) : undefined} />
           </li>
         ))}
       </ul>
-      <QuickView product={quick} onOpenChange={(open) => !open && setQuick(null)} />
+      <QuickView product={quick} detailsHref={quick && productHref ? productHref(quick) : undefined} onOpenChange={(open) => !open && setQuick(null)} />
     </section>
   );
 }

@@ -30,6 +30,7 @@ type CategoryPageProps = {
   title?: string;
   description?: string;
   products?: ReadonlyArray<Product>;
+  productHref?: (product: Product) => string;
   className?: string;
 };
 
@@ -42,7 +43,7 @@ function FilterGroup({ title, children }: { title: string; children: ReactNode }
   );
 }
 
-function CategoryPage({ title = "Nuovi arrivi", description = "Capi e accessori pensati per durare, scelti dal nostro team.", products = catalog, className }: CategoryPageProps) {
+function CategoryPage({ title = "Nuovi arrivi", description = "Capi e accessori pensati per durare, scelti dal nostro team.", products = catalog, productHref, className }: CategoryPageProps) {
   const cart = useCartOptional();
   const ceiling = Math.ceil(Math.max(...products.map((product) => product.price)) / 50) * 50;
   const empty: Filters = { categories: [], colors: [], max: ceiling, onSale: false };
@@ -179,7 +180,7 @@ function CategoryPage({ title = "Nuovi arrivi", description = "Capi e accessori 
             <AnimatePresence initial={false} mode="popLayout">
               {visible.map((product) => (
                 <motion.li key={product.id} layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={spring.smooth}>
-                  <ProductCard product={product} onQuickView={setQuick} onAdd={cart ? (item, color) => (item.sizes ? setQuick(item) : cart.add(item, { color })) : undefined} />
+                  <ProductCard product={product} href={productHref?.(product)} onQuickView={setQuick} onAdd={cart ? (item, color) => (item.sizes ? setQuick(item) : cart.add(item, { color })) : undefined} />
                 </motion.li>
               ))}
             </AnimatePresence>
@@ -203,7 +204,7 @@ function CategoryPage({ title = "Nuovi arrivi", description = "Capi e accessori 
           </DrawerFooter>
         </DrawerContent>
       </Drawer>
-      <QuickView product={quick} onOpenChange={(open) => !open && setQuick(null)} />
+      <QuickView product={quick} detailsHref={quick && productHref ? productHref(quick) : undefined} onOpenChange={(open) => !open && setQuick(null)} />
     </section>
   );
 }
