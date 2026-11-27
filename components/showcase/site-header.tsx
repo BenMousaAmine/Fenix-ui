@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ThemeToggle, TransparencyToggle } from "@/registry/fenix-ui/components/theme-toggle";
 
 type SiteHeaderProps = {
-  current: "fondamenta" | "componenti" | "effetti" | "dashboard";
+  current: "fondamenta" | "componenti" | "effetti" | "blocchi" | "dashboard";
   sections: ReadonlyArray<{ id: string; label: string }>;
 };
 
@@ -10,6 +10,7 @@ const pages = [
   { key: "fondamenta", href: "/", label: "Fondamenta" },
   { key: "componenti", href: "/componenti", label: "Componenti" },
   { key: "effetti", href: "/effetti", label: "Effetti" },
+  { key: "blocchi", href: "/blocchi", label: "Blocchi" },
   { key: "dashboard", href: "/dashboard", label: "Dashboard" },
 ] as const;
 

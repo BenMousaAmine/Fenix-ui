@@ -1,0 +1,62 @@
+"use client";
+
+import { useState } from "react";
+import { AnnouncementBar } from "@/registry/fenix-ui/blocks/announcement-bar";
+import { HeroCentered } from "@/registry/fenix-ui/blocks/hero-centered";
+import { HeroProduct } from "@/registry/fenix-ui/blocks/hero-product";
+import { HeroShader } from "@/registry/fenix-ui/blocks/hero-shader";
+import { HeroSplit } from "@/registry/fenix-ui/blocks/hero-split";
+import { HeroVideo } from "@/registry/fenix-ui/blocks/hero-video";
+import { HeroWaitlist } from "@/registry/fenix-ui/blocks/hero-waitlist";
+import { LandingNavbar } from "@/registry/fenix-ui/blocks/landing-navbar";
+import { LogoCloud } from "@/registry/fenix-ui/blocks/logo-cloud";
+import { PageHeader } from "@/registry/fenix-ui/blocks/page-header";
+import { TrustStrip } from "@/registry/fenix-ui/blocks/trust-strip";
+import { BlockFrame } from "@/components/showcase/blocks-frame";
+
+export function BlocksOpening() {
+  const [announcement, setAnnouncement] = useState(0);
+  const [waitlist, setWaitlist] = useState(0);
+
+  return (
+    <div>
+      <BlockFrame name="announcement-bar" title="Barra annunci" onReset={() => setAnnouncement((value) => value + 1)}>
+        <AnnouncementBar key={announcement} storageKey={null} />
+      </BlockFrame>
+      <BlockFrame name="landing-navbar" title="Navbar landing">
+        <div className="relative bg-[radial-gradient(60%_120%_at_50%_0%,color-mix(in_oklch,var(--fenix-blue-9)_18%,transparent),transparent)] pb-24">
+          <LandingNavbar position="relative" />
+          <p className="mx-auto mt-10 max-w-content px-[var(--fenix-gutter)] text-footnote text-muted-foreground">Passa sopra Prodotto e Risorse per il mega menu. Su telefono il menu si apre dal basso.</p>
+        </div>
+      </BlockFrame>
+      <BlockFrame name="hero-centered" title="Hero centrato">
+        <HeroCentered />
+      </BlockFrame>
+      <BlockFrame name="hero-split" title="Hero diviso">
+        <HeroSplit />
+      </BlockFrame>
+      <BlockFrame name="hero-video" title="Hero con video">
+        <HeroVideo />
+      </BlockFrame>
+      <BlockFrame name="hero-shader" title="Hero con shader">
+        <HeroShader />
+      </BlockFrame>
+      <BlockFrame name="hero-waitlist" title="Hero con waitlist" onReset={() => setWaitlist((value) => value + 1)}>
+        <HeroWaitlist key={waitlist} />
+      </BlockFrame>
+      <BlockFrame name="hero-product" title="Hero con prodotto 3D">
+        <HeroProduct />
+      </BlockFrame>
+      <BlockFrame name="logo-cloud" title="Logo cloud · marquee e griglia">
+        <LogoCloud />
+        <LogoCloud variant="grid" title="Oppure in griglia" className="pt-0" />
+      </BlockFrame>
+      <BlockFrame name="page-header" title="Intestazione di pagina interna">
+        <PageHeader />
+      </BlockFrame>
+      <BlockFrame name="trust-strip" title="Striscia di fiducia">
+        <TrustStrip />
+      </BlockFrame>
+    </div>
+  );
+}
