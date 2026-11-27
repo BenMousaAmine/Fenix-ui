@@ -40,6 +40,19 @@
           "path": "registry/fenix-ui/tokens/elevation.css",
           "type": "registry:file",
           "target": "styles/fenix/elevation.css"
+        },
+        {
+          "path": "registry/fenix-ui/tokens/material.css",
+          "type": "registry:file",
+          "target": "styles/fenix/material.css"
+        },
+        {
+          "path": "registry/fenix-ui/lib/refraction.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/fenix-ui/components/lens-filter.tsx",
+          "type": "registry:component"
         }
       ],
       "docs": "Importa i token in globals.css subito dopo @import \"tailwindcss\": @import \"../styles/fenix/index.css\". Carica Geist e Geist Mono con next/font/google usando le variabili --font-geist-sans e --font-geist-mono. Monta <LensFilter /> una volta nel layout per attivare il vetro liquid."

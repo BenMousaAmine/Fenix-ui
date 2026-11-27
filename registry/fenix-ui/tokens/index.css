@@ -2,6 +2,7 @@
 @import "./typography.css";
 @import "./space.css";
 @import "./elevation.css";
+@import "./material.css";
 
 @theme inline {
   --color-background: var(--background);
