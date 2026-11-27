@@ -1501,6 +1501,186 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "mesh-gradient",
+      "type": "registry:component",
+      "title": "Mesh Gradient",
+      "description": "Gradiente mesh animato in CSS.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/mesh-gradient.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "aurora",
+      "type": "registry:component",
+      "title": "Aurora",
+      "description": "Bande di luce in movimento.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/aurora.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "grain",
+      "type": "registry:component",
+      "title": "Grain",
+      "description": "Texture di grana sopra qualsiasi sfondo.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/grain.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pattern",
+      "type": "registry:component",
+      "title": "Pattern",
+      "description": "Punti, griglia, linee, croci e griglia retro.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/pattern.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "shader-background",
+      "type": "registry:component",
+      "title": "Shader Background",
+      "description": "Sfondo WebGL con Paper Shaders, in pausa fuori schermo.",
+      "dependencies": [
+        "@paper-design/shaders-react@0.0.82",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/shader-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "particles",
+      "type": "registry:component",
+      "title": "Particles",
+      "description": "Particelle su canvas attratte dal cursore.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/particles.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "meteors",
+      "type": "registry:component",
+      "title": "Meteors",
+      "description": "Meteore che attraversano lo sfondo.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/meteors.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "lamp",
+      "type": "registry:component",
+      "title": "Lamp",
+      "description": "Cono di luce dall'alto.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/lamp.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ripple",
+      "type": "registry:component",
+      "title": "Ripple",
+      "description": "Cerchi concentrici che pulsano.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/ripple.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "globe",
+      "type": "registry:component",
+      "title": "Globe",
+      "description": "Globo 3D trascinabile con le sedi.",
+      "dependencies": [
+        "cobe@2.0.1",
+        "next-themes",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/globe.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "animated-beam",
+      "type": "registry:component",
+      "title": "Animated Beam",
+      "description": "Linea animata che collega due elementi.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/animated-beam.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
