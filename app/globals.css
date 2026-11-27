@@ -1,0 +1,18 @@
+@import "tailwindcss";
+@import "../registry/fenix-ui/tokens/index.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}

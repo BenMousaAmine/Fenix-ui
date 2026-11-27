@@ -1,0 +1,53 @@
+import Link from "next/link";
+import { ThemeToggle, TransparencyToggle } from "@/registry/fenix-ui/components/theme-toggle";
+
+type SiteHeaderProps = {
+  current: "fondamenta";
+  sections: ReadonlyArray<{ id: string; label: string }>;
+};
+
+const pages = [
+  { key: "fondamenta", href: "/", label: "Fondamenta" },
+] as const;
+
+export function SiteHeader({ current, sections }: SiteHeaderProps) {
+  return (
+    <header
+      data-material="frosted-regular"
+      className="sticky top-0 z-[var(--fenix-z-sticky)] rounded-none border-x-0 border-t-0 shadow-none"
+    >
+      <div className="mx-auto flex max-w-content items-center gap-4 px-[var(--fenix-gutter)] py-3">
+        <span className="whitespace-nowrap font-semibold tracking-tight">
+          Fenix <span className="text-primary">UI</span>
+        </span>
+        <nav aria-label="Pagine" className="flex min-w-0 gap-1 overflow-x-auto [scrollbar-width:none]">
+          {pages.map((page) => (
+            <Link
+              key={page.key}
+              href={page.href}
+              aria-current={current === page.key ? "page" : undefined}
+              className="whitespace-nowrap rounded-full px-3 py-1 text-footnote text-muted-foreground transition-colors duration-150 hover:text-foreground aria-[current=page]:bg-accent aria-[current=page]:text-foreground"
+            >
+              {page.label}
+            </Link>
+          ))}
+        </nav>
+        <nav aria-label="Sezioni" className="hidden min-w-0 gap-1 overflow-x-auto lg:flex">
+          {sections.map((section) => (
+            <a
+              key={section.id}
+              href={`#${section.id}`}
+              className="whitespace-nowrap rounded-full px-3 py-1 text-footnote text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground"
+            >
+              {section.label}
+            </a>
+          ))}
+        </nav>
+        <div className="ml-auto flex shrink-0 items-center gap-2">
+          <TransparencyToggle className="hidden lg:inline-flex" />
+          <ThemeToggle className="hidden sm:inline-flex" />
+        </div>
+      </div>
+    </header>
+  );
+}
