@@ -1681,6 +1681,445 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "typewriter",
+      "type": "registry:component",
+      "title": "Typewriter",
+      "description": "Testo scritto a macchina che alterna più parole.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/typewriter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "split-text",
+      "type": "registry:component",
+      "title": "Split Text",
+      "description": "Testo spezzato in parole o lettere che entrano a turno.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/split-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "gradient-text",
+      "type": "registry:component",
+      "title": "Gradient Text",
+      "description": "Testo con gradiente animato.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/gradient-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "shimmer-text",
+      "type": "registry:component",
+      "title": "Shimmer Text",
+      "description": "Riflesso che scorre sul testo, per gli stati di attesa.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/shimmer-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "rotating-words",
+      "type": "registry:component",
+      "title": "Rotating Words",
+      "description": "Parola che cambia a rotazione con la larghezza animata.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/rotating-words.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "highlighter",
+      "type": "registry:component",
+      "title": "Highlighter",
+      "description": "Evidenziatore, sottolineatura, cerchio o riquadro disegnati a mano.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/highlighter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scroll-color-text",
+      "type": "registry:component",
+      "title": "Scroll Color Text",
+      "description": "Parole che si accendono mentre scorri.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/scroll-color-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "variable-weight-text",
+      "type": "registry:component",
+      "title": "Variable Weight Text",
+      "description": "Peso del font che cresce vicino al cursore.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/variable-weight-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "morphing-text",
+      "type": "registry:component",
+      "title": "Morphing Text",
+      "description": "Parole che si fondono l'una nell'altra.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/morphing-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "circular-text",
+      "type": "registry:component",
+      "title": "Circular Text",
+      "description": "Testo disposto in cerchio che ruota.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/circular-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "box-reveal",
+      "type": "registry:component",
+      "title": "Box Reveal",
+      "description": "Un blocco colorato scopre il contenuto.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/box-reveal.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "masked-text",
+      "type": "registry:component",
+      "title": "Masked Text",
+      "description": "Immagine, gradiente o video dentro le lettere.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/masked-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sparkles-text",
+      "type": "registry:component",
+      "title": "Sparkles Text",
+      "description": "Testo con stelline che brillano intorno.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/sparkles-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "roll-text",
+      "type": "registry:component",
+      "title": "Roll Text",
+      "description": "Lettere che rotolano all'hover.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/roll-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "outline-text",
+      "type": "registry:component",
+      "title": "Outline Text",
+      "description": "Testo a contorno che si riempie sotto il cursore.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/use-pointer-vars"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/outline-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "split-flap",
+      "type": "registry:component",
+      "title": "Split Flap",
+      "description": "Tabellone a palette che gira fino al testo.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/split-flap.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "glitch-text",
+      "type": "registry:component",
+      "title": "Glitch Text",
+      "description": "Testo con disturbo RGB.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/glitch-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "particle-text",
+      "type": "registry:component",
+      "title": "Particle Text",
+      "description": "Testo fatto di particelle che scappano dal cursore.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/particle-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pixel-text",
+      "type": "registry:component",
+      "title": "Pixel Text",
+      "description": "Testo a pixel o a LED su canvas.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/pixel-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "text-3d",
+      "type": "registry:component",
+      "title": "Text 3D",
+      "description": "Testo estruso che si inclina col cursore.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/text-3d.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "physics-letters",
+      "type": "registry:component",
+      "title": "Physics Letters",
+      "description": "Lettere che cadono e si trascinano con la gravità.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/physics-letters.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "text-on-path",
+      "type": "registry:component",
+      "title": "Text On Path",
+      "description": "Testo che scorre lungo una curva SVG, in loop o allo scroll.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/text-on-path.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "focus-words",
+      "type": "registry:component",
+      "title": "Focus Words",
+      "description": "Una parola nitida alla volta con cornice che si sposta.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/focus-words.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "kinetic-text",
+      "type": "registry:component",
+      "title": "Kinetic Text",
+      "description": "Testo grande che si muove e si inclina con lo scroll.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/kinetic-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "wavy-text",
+      "type": "registry:component",
+      "title": "Wavy Text",
+      "description": "Lettere che si alzano a onda sotto il cursore.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/wavy-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "line-shadow-text",
+      "type": "registry:component",
+      "title": "Line Shadow Text",
+      "description": "Testo con ombra a righe animata.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/line-shadow-text.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
