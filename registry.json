@@ -2811,6 +2811,475 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "feature-grid",
+      "type": "registry:block",
+      "title": "Feature Grid",
+      "description": "Griglia di funzioni con icone.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/reveal"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/feature-grid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bento-grid",
+      "type": "registry:block",
+      "title": "Bento Grid",
+      "description": "Bento con anteprime animate in ogni cella.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/demo-logos",
+        "@fenix-ui/product-mock",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/border-beam",
+        "@fenix-ui/marquee",
+        "@fenix-ui/reveal",
+        "@fenix-ui/spotlight-card",
+        "@fenix-ui/typewriter"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/bento-grid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "feature-tabs",
+      "type": "registry:block",
+      "title": "Feature Tabs",
+      "description": "Tab di funzioni con anteprima che cambia.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/product-mock",
+        "@fenix-ui/section-heading"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/feature-tabs.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scroll-features",
+      "type": "registry:block",
+      "title": "Scroll Features",
+      "description": "Funzioni raccontate allo scroll con immagine fissa.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/product-mock",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/scroll-story"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/scroll-features.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stats",
+      "type": "registry:block",
+      "title": "Stats",
+      "description": "Numeri grandi che contano fino al valore.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/stats.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "how-it-works",
+      "type": "registry:block",
+      "title": "How It Works",
+      "description": "Passi numerati collegati da una linea.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/reveal"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/how-it-works.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "integrations-orbit",
+      "type": "registry:block",
+      "title": "Integrations Orbit",
+      "description": "Loghi in orbita intorno al prodotto.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/demo-logos",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/integrations-orbit.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "comparison",
+      "type": "registry:block",
+      "title": "Comparison",
+      "description": "Tabella noi contro le alternative.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/comparison.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "install-command",
+      "type": "registry:block",
+      "title": "Install Command",
+      "description": "Comando di installazione con tab e copia.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/install-command.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricing-calculator",
+      "type": "registry:block",
+      "title": "Pricing Calculator",
+      "description": "Cursori che aggiornano il prezzo in tempo reale.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/button",
+        "@fenix-ui/segmented-control",
+        "@fenix-ui/slider"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/pricing-calculator.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "roadmap",
+      "type": "registry:block",
+      "title": "Roadmap",
+      "description": "Roadmap pubblica a colonne con voti.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/badge"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/roadmap.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "press",
+      "type": "registry:block",
+      "title": "Press",
+      "description": "Citazioni della stampa e premi.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/press.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "content-section",
+      "type": "registry:block",
+      "title": "Content Section",
+      "description": "Testo lungo con immagine, elenco e citazione.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/content-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "about",
+      "type": "registry:block",
+      "title": "About",
+      "description": "Chi siamo: missione, numeri, foto, valori e investitori.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/demo-logos",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/reveal"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/about.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "case-studies",
+      "type": "registry:block",
+      "title": "Case Studies",
+      "description": "Casi studio con risultato e citazione.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/demo-logos",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/reveal"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/case-studies.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "services",
+      "type": "registry:block",
+      "title": "Services",
+      "description": "Pacchetti di servizi con prezzo, tempi e consegne.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/services.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "use-cases",
+      "type": "registry:block",
+      "title": "Use Cases",
+      "description": "Casi d'uso filtrati per settore.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/use-cases.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "code-section",
+      "type": "registry:block",
+      "title": "Code Section",
+      "description": "Esempi di codice con tab per linguaggio, evidenziazione e copia.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/code-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "community",
+      "type": "registry:block",
+      "title": "Community",
+      "description": "Numeri della community e muro di volti.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/community.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "security",
+      "type": "registry:block",
+      "title": "Security",
+      "description": "Certificazioni e funzioni di sicurezza.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/border-beam",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/security.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "resources",
+      "type": "registry:block",
+      "title": "Resources",
+      "description": "Libreria di guide, ebook e webinar con filtri.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/resources.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "experience",
+      "type": "registry:block",
+      "title": "Experience",
+      "description": "Timeline del curriculum e competenze.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/reveal",
+        "@fenix-ui/badge"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/experience.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "event-schedule",
+      "type": "registry:block",
+      "title": "Event Schedule",
+      "description": "Programma di un evento diviso per giorni.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/section-heading",
+        "@fenix-ui/avatar",
+        "@fenix-ui/button",
+        "@fenix-ui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/event-schedule.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
