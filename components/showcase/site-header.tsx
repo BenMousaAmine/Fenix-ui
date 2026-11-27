@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ThemeToggle, TransparencyToggle } from "@/registry/fenix-ui/components/theme-toggle";
 
 type SiteHeaderProps = {
-  current: "fondamenta" | "componenti" | "effetti" | "blocchi" | "dashboard";
+  current: "fondamenta" | "componenti" | "effetti" | "blocchi" | "schermate" | "dashboard";
   sections: ReadonlyArray<{ id: string; label: string }>;
 };
 
@@ -11,6 +11,7 @@ const pages = [
   { key: "componenti", href: "/componenti", label: "Componenti" },
   { key: "effetti", href: "/effetti", label: "Effetti" },
   { key: "blocchi", href: "/blocchi", label: "Blocchi" },
+  { key: "schermate", href: "/schermate", label: "Schermate" },
   { key: "dashboard", href: "/dashboard", label: "Dashboard" },
 ] as const;
 
@@ -24,7 +25,7 @@ export function SiteHeader({ current, sections }: SiteHeaderProps) {
         <span className="whitespace-nowrap font-semibold tracking-tight">
           Fenix <span className="text-primary">UI</span>
         </span>
-        <nav aria-label="Pagine" className="flex min-w-0 gap-1 overflow-x-auto [scrollbar-width:none]">
+        <nav aria-label="Pagine" className="flex min-w-0 gap-1 overflow-x-auto [scrollbar-width:none] lg:shrink-0">
           {pages.map((page) => (
             <Link
               key={page.key}
