@@ -47,6 +47,15 @@
           "target": "styles/fenix/material.css"
         },
         {
+          "path": "registry/fenix-ui/tokens/motion.css",
+          "type": "registry:file",
+          "target": "styles/fenix/motion.css"
+        },
+        {
+          "path": "registry/fenix-ui/lib/motion.ts",
+          "type": "registry:lib"
+        },
+        {
           "path": "registry/fenix-ui/lib/refraction.ts",
           "type": "registry:lib"
         },
