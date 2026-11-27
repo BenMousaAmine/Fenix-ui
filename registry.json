@@ -1208,6 +1208,299 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "flip-card",
+      "type": "registry:component",
+      "title": "Flip Card",
+      "description": "Card che si gira in 3D.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/flip-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "expandable-card",
+      "type": "registry:component",
+      "title": "Expandable Card",
+      "description": "Card che si espande in un dialog con elemento condiviso.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/expandable-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "swipe-deck",
+      "type": "registry:component",
+      "title": "Swipe Deck",
+      "description": "Pila di card da scorrere con la fisica del gesto.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/swipe-deck.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "depth-stack",
+      "type": "registry:component",
+      "title": "Depth Stack",
+      "description": "Card in profondità da scorrere con rotella o frecce.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/depth-stack.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cover-flow",
+      "type": "registry:component",
+      "title": "Cover Flow",
+      "description": "Carousel 3D di copertine.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/cover-flow.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sticky-stack",
+      "type": "registry:component",
+      "title": "Sticky Stack",
+      "description": "Card che si impilano mentre scorri.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/sticky-stack.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "marquee",
+      "type": "registry:component",
+      "title": "Marquee",
+      "description": "Scorrimento continuo orizzontale o verticale.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/marquee.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "focus-cards",
+      "type": "registry:component",
+      "title": "Focus Cards",
+      "description": "Griglia in cui le altre card si sfocano.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/focus-cards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "direction-aware-card",
+      "type": "registry:component",
+      "title": "Direction Aware Card",
+      "description": "Overlay che entra dal lato del cursore.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/direction-aware-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "video-preview-card",
+      "type": "registry:component",
+      "title": "Video Preview Card",
+      "description": "Video che parte all'hover.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/video-preview-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "wobble-card",
+      "type": "registry:component",
+      "title": "Wobble Card",
+      "description": "Card elastica che segue il puntatore.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/wobble-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scramble-text",
+      "type": "registry:component",
+      "title": "Scramble Text",
+      "description": "Testo che si mescola e si ricompone.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/scramble-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "encrypted-card",
+      "type": "registry:component",
+      "title": "Encrypted Card",
+      "description": "Caratteri casuali sotto il cursore.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/encrypted-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "reveal",
+      "type": "registry:component",
+      "title": "Reveal",
+      "description": "Entrate allo scroll, singole o a cascata.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/reveal.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "draggable-card",
+      "type": "registry:component",
+      "title": "Draggable Card",
+      "description": "Card trascinabile con rimbalzo ai bordi.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/draggable-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "peel-sticker",
+      "type": "registry:component",
+      "title": "Peel Sticker",
+      "description": "Adesivo con l'angolo che si stacca.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/peel-sticker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "folder-reveal",
+      "type": "registry:component",
+      "title": "Folder Reveal",
+      "description": "Cartella che si apre e mostra i file.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/folder-reveal.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
