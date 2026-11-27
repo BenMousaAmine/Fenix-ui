@@ -2508,6 +2508,72 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "section-heading",
+      "type": "registry:component",
+      "title": "Section Heading",
+      "description": "Occhiello, titolo e descrizione comuni a tutti i blocchi, più il contenitore.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/section-heading.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "demo-logos",
+      "type": "registry:component",
+      "title": "Demo Logos",
+      "description": "Dieci marchi inventati da usare come segnaposto nei blocchi.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/demo-logos.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "product-mock",
+      "type": "registry:component",
+      "title": "Product Mock",
+      "description": "Finta schermata di prodotto: dashboard, tabella o editor.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/product-mock.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "testimonial-card",
+      "type": "registry:component",
+      "title": "Testimonial Card",
+      "description": "Card di testimonianza con stelle, citazione e autore, più dati di esempio.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/testimonial-card.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
