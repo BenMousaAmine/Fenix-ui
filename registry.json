@@ -5467,6 +5467,823 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "use-text-stream",
+      "type": "registry:hook",
+      "title": "Use Text Stream",
+      "description": "Hook che fa comparire un testo parola per parola, con stop e rispetto delle animazioni ridotte.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/hooks/use-text-stream.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "ai-demo-data",
+      "type": "registry:component",
+      "title": "AI Demo Data",
+      "description": "Modelli, conversazioni, risposte, fonti, strumenti e passi dell'agente per i blocchi AI.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/ai-demo-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "message-content",
+      "type": "registry:component",
+      "title": "Message Content",
+      "description": "Testo formattato delle risposte: titoli, elenchi, codice copiabile e citazioni.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/ai-demo-data",
+        "@fenix-ui/hover-card"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/message-content.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "model-picker",
+      "type": "registry:component",
+      "title": "Model Picker",
+      "description": "Scelta del modello con intelligenza, velocità e contesto.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/ai-demo-data",
+        "@fenix-ui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/model-picker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "reasoning-panel",
+      "type": "registry:component",
+      "title": "Reasoning Panel",
+      "description": "Ragionamento a scomparsa con tempo e passi che compaiono mentre pensa.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/shimmer-text"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/reasoning-panel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tool-call-card",
+      "type": "registry:component",
+      "title": "Tool Call Card",
+      "description": "Strumento chiamato dall'AI con stato, input e risultato.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/ai-demo-data",
+        "@fenix-ui/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/tool-call-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sources-list",
+      "type": "registry:component",
+      "title": "Sources List",
+      "description": "Schede delle fonti citate nella risposta.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/ai-demo-data"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/sources-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chat-message",
+      "type": "registry:component",
+      "title": "Chat Message",
+      "description": "Messaggio utente o assistente con ragionamento, strumenti, fonti e azioni.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/ai-demo-data",
+        "@fenix-ui/message-content",
+        "@fenix-ui/reasoning-panel",
+        "@fenix-ui/sources-list",
+        "@fenix-ui/tool-call-card",
+        "@fenix-ui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/chat-message.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:block",
+      "title": "Prompt Input",
+      "description": "Campo prompt che cresce, con allegati, comandi /, microfono e stop.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/ai-demo-data",
+        "@fenix-ui/model-picker"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/prompt-input.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-chat",
+      "type": "registry:block",
+      "title": "AI Chat",
+      "description": "Chat AI completa con conversazioni, risposte in diretta, stop e rigenera.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/ai-demo-data",
+        "@fenix-ui/chat-message",
+        "@fenix-ui/prompt-input",
+        "@fenix-ui/use-text-stream",
+        "@fenix-ui/button",
+        "@fenix-ui/drawer"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/ai-chat.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "voice-mode",
+      "type": "registry:block",
+      "title": "Voice Mode",
+      "description": "Modalità voce con sfera che reagisce al suono e trascrizione.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/ai-demo-data",
+        "@fenix-ui/button",
+        "@fenix-ui/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/voice-mode.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "image-generator",
+      "type": "registry:block",
+      "title": "Image Generator",
+      "description": "Generatore di immagini con stili, formati, variazioni e anteprima.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/ai-demo-data",
+        "@fenix-ui/button",
+        "@fenix-ui/dialog",
+        "@fenix-ui/segmented-control",
+        "@fenix-ui/textarea",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/image-generator.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "agent-run",
+      "type": "registry:block",
+      "title": "Agent Run",
+      "description": "Agente al lavoro con passi, registro, pausa, stop e risultato.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/ai-demo-data",
+        "@fenix-ui/badge",
+        "@fenix-ui/button",
+        "@fenix-ui/progress",
+        "@fenix-ui/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/agent-run.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "artifact-workspace",
+      "type": "registry:block",
+      "title": "Artifact Workspace",
+      "description": "Chat affiancata a un'anteprima ridimensionabile con versioni e codice.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/message-content",
+        "@fenix-ui/prompt-input",
+        "@fenix-ui/use-mobile",
+        "@fenix-ui/use-text-stream",
+        "@fenix-ui/resizable",
+        "@fenix-ui/segmented-control",
+        "@fenix-ui/select"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/artifact-workspace.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "social-demo-data",
+      "type": "registry:component",
+      "title": "Social Demo Data",
+      "description": "Utenti, post, commenti, storie, galleria, podcast e sottotitoli.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/social-demo-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "media-placeholder",
+      "type": "registry:component",
+      "title": "Media Placeholder",
+      "description": "Paesaggio generato da un seme, al posto delle foto vere.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/media-placeholder.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "social-avatar",
+      "type": "registry:component",
+      "title": "Social Avatar",
+      "description": "Avatar con anello delle storie e nome con spunta verificata.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/social-demo-data"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/social-avatar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "feed-post",
+      "type": "registry:block",
+      "title": "Feed Post",
+      "description": "Post con griglia di foto, like con esplosione, doppio tocco e condivisione.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/media-placeholder",
+        "@fenix-ui/social-avatar",
+        "@fenix-ui/social-demo-data",
+        "@fenix-ui/dropdown-menu",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/feed-post.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "post-composer",
+      "type": "registry:block",
+      "title": "Post Composer",
+      "description": "Nuovo post con contatore ad anello, foto, pubblico e programmazione.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/media-placeholder",
+        "@fenix-ui/social-avatar",
+        "@fenix-ui/social-demo-data",
+        "@fenix-ui/button",
+        "@fenix-ui/select"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/post-composer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "social-feed",
+      "type": "registry:block",
+      "title": "Social Feed",
+      "description": "Feed con tab, nuovi post in arrivo e caricamento continuo.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/feed-post",
+        "@fenix-ui/post-composer",
+        "@fenix-ui/social-avatar",
+        "@fenix-ui/social-demo-data",
+        "@fenix-ui/skeleton",
+        "@fenix-ui/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/social-feed.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "profile-header",
+      "type": "registry:block",
+      "title": "Profile Header",
+      "description": "Testata del profilo con copertina, segui, notifiche e tab.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/media-placeholder",
+        "@fenix-ui/social-avatar",
+        "@fenix-ui/social-demo-data",
+        "@fenix-ui/button",
+        "@fenix-ui/tabs",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/profile-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "comments-thread",
+      "type": "registry:block",
+      "title": "Comments Thread",
+      "description": "Commenti con risposte annidate, mi piace e ordinamento.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/social-avatar",
+        "@fenix-ui/social-demo-data",
+        "@fenix-ui/button",
+        "@fenix-ui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/comments-thread.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stories",
+      "type": "registry:block",
+      "title": "Stories",
+      "description": "Storie con anelli, visore a tutto schermo, barre di avanzamento e pausa.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/media-placeholder",
+        "@fenix-ui/social-avatar",
+        "@fenix-ui/social-demo-data",
+        "@fenix-ui/dialog"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/stories.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "media-gallery",
+      "type": "registry:block",
+      "title": "Media Gallery",
+      "description": "Galleria a mosaico con lightbox, scorrimento e zoom.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/media-placeholder",
+        "@fenix-ui/social-demo-data",
+        "@fenix-ui/dialog"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/media-gallery.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "podcast-player",
+      "type": "registry:block",
+      "title": "Podcast Player",
+      "description": "Lettore podcast con forma d'onda, capitoli, salti e velocità.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/media-placeholder",
+        "@fenix-ui/social-demo-data"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/podcast-player.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "video-player",
+      "type": "registry:block",
+      "title": "Video Player",
+      "description": "Lettore video con controlli completi, sottotitoli, scorciatoie e schermo intero.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/social-demo-data"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/video-player.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "creator-stats",
+      "type": "registry:block",
+      "title": "Creator Stats",
+      "description": "Statistiche per creator: KPI, post migliori e pubblico.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/media-placeholder",
+        "@fenix-ui/social-demo-data",
+        "@fenix-ui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/creator-stats.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "saas-demo-data",
+      "type": "registry:component",
+      "title": "SaaS Demo Data",
+      "description": "Workspace, piani, consumi, webhook, eventi, attività, flag, integrazioni e stato.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/saas-demo-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "workspace-switcher",
+      "type": "registry:block",
+      "title": "Workspace Switcher",
+      "description": "Cambio workspace con piano, ruolo e scorciatoie.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/saas-demo-data",
+        "@fenix-ui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/workspace-switcher.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "upgrade-dialog",
+      "type": "registry:block",
+      "title": "Upgrade Dialog",
+      "description": "Passaggio al piano superiore con fatturazione, conferma e coriandoli.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/confetti",
+        "@fenix-ui/saas-demo-data",
+        "@fenix-ui/button",
+        "@fenix-ui/dialog",
+        "@fenix-ui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/upgrade-dialog.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "plan-usage",
+      "type": "registry:block",
+      "title": "Plan Usage",
+      "description": "Piano attuale e consumi con soglie e avviso sui limiti.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/saas-demo-data",
+        "@fenix-ui/upgrade-dialog",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/plan-usage.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "trial-banner",
+      "type": "registry:block",
+      "title": "Trial Banner",
+      "description": "Avviso della prova gratuita in barra o in card con giorni rimasti.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/upgrade-dialog",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/trial-banner.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "webhooks",
+      "type": "registry:block",
+      "title": "Webhooks",
+      "description": "Endpoint, eventi, segreto di firma, consegne e nuovo tentativo.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/saas-demo-data",
+        "@fenix-ui/badge",
+        "@fenix-ui/button",
+        "@fenix-ui/checkbox",
+        "@fenix-ui/dialog",
+        "@fenix-ui/input",
+        "@fenix-ui/switch",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/webhooks.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "event-log",
+      "type": "registry:block",
+      "title": "Event Log",
+      "description": "Log in diretta con filtri per livello e servizio e dettaglio JSON.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/saas-demo-data",
+        "@fenix-ui/select"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/event-log.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "audit-log",
+      "type": "registry:block",
+      "title": "Audit Log",
+      "description": "Registro delle attività per giorno con categorie e ricerca.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/saas-demo-data",
+        "@fenix-ui/button",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/audit-log.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "feature-flags",
+      "type": "registry:block",
+      "title": "Feature Flags",
+      "description": "Flag per ambiente con conferma in produzione e rilascio graduale.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/saas-demo-data",
+        "@fenix-ui/alert-dialog",
+        "@fenix-ui/button",
+        "@fenix-ui/slider",
+        "@fenix-ui/switch",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/feature-flags.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "connected-integrations",
+      "type": "registry:block",
+      "title": "Connected Integrations",
+      "description": "Integrazioni collegate con autorizzazione e scollegamento.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/saas-demo-data",
+        "@fenix-ui/alert-dialog",
+        "@fenix-ui/badge",
+        "@fenix-ui/button",
+        "@fenix-ui/dialog",
+        "@fenix-ui/segmented-control",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/connected-integrations.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "status-page",
+      "type": "registry:block",
+      "title": "Status Page",
+      "description": "Stato dei servizi con disponibilità a 90 giorni e incidenti.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/saas-demo-data",
+        "@fenix-ui/button",
+        "@fenix-ui/input",
+        "@fenix-ui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/status-page.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
