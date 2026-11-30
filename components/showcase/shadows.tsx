@@ -22,8 +22,8 @@ export function Shadows() {
         ))}
       </div>
       <p className="max-w-prose text-body-sm text-muted-foreground">
-        Ogni ombra è fatta di più strati morbidi. In scuro diventano più profonde e prendono un filo di luce dall&apos;alto
-        al posto del bordo.
+        Every shadow is made of several soft layers. In dark mode they get deeper and pick up a thin line of light from above
+        instead of a border.
       </p>
     </div>
   );

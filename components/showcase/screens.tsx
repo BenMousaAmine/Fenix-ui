@@ -39,60 +39,60 @@ import { SegmentedControl, SegmentedControlItem } from "@/registry/fenix-ui/ui/s
 import { Toaster, toast } from "@/registry/fenix-ui/ui/toast";
 import { screens, type ScreenSlug } from "@/components/showcase/screens-meta";
 
-const href = (slug: ScreenSlug) => `/schermate/${slug}`;
+const href = (slug: ScreenSlug) => `/screens/${slug}`;
 
 const nav: ReadonlyArray<NavSection> = [
   {
-    label: "Generale",
+    label: "General",
     items: [
-      { label: "Panoramica", href: href("panoramica"), icon: LayoutDashboard },
+      { label: "Overview", href: href("overview"), icon: LayoutDashboard },
       { label: "Inbox", href: href("inbox"), icon: Inbox, badge: "2" },
-      { label: "Clienti", href: href("clienti"), icon: Users, items: [{ label: "Elenco", href: href("clienti") }, { label: "Scheda cliente", href: href("cliente") }] },
-      { label: "Prodotti", href: href("prodotti"), icon: Package },
-      { label: "Ricerca", href: href("ricerca"), icon: Search },
+      { label: "Customers", href: href("customers"), icon: Users, items: [{ label: "List", href: href("customers") }, { label: "Customer details", href: href("customer") }] },
+      { label: "Products", href: href("products"), icon: Package },
+      { label: "Search", href: href("search"), icon: Search },
     ],
   },
   {
-    label: "Lavoro",
+    label: "Work",
     items: [
-      { label: "Attività", href: href("attivita"), icon: CheckSquare },
+      { label: "Tasks", href: href("tasks"), icon: CheckSquare },
       { label: "Kanban", href: href("kanban"), icon: Columns3 },
-      { label: "Calendario", href: href("calendario"), icon: CalendarDays },
-      { label: "Documento", href: href("documento"), icon: FileText },
-      { label: "File", href: href("file"), icon: FolderOpen },
+      { label: "Calendar", href: href("calendar"), icon: CalendarDays },
+      { label: "Document", href: href("document"), icon: FileText },
+      { label: "Files", href: href("files"), icon: FolderOpen },
       { label: "Chat", href: href("chat"), icon: MessagesSquare },
-      { label: "Primi passi", href: href("primi-passi"), icon: Rocket },
+      { label: "Getting started", href: href("getting-started"), icon: Rocket },
     ],
   },
   {
-    label: "Amministrazione",
+    label: "Admin",
     items: [
-      { label: "Importa", href: href("importa"), icon: Upload },
-      { label: "Ruoli e permessi", href: href("ruoli"), icon: ShieldCheck },
-      { label: "Impostazioni", href: href("impostazioni"), icon: Settings },
-      { label: "Indice schermate", href: "/schermate", icon: LayoutGrid },
+      { label: "Import", href: href("import"), icon: Upload },
+      { label: "Roles and permissions", href: href("roles"), icon: ShieldCheck },
+      { label: "Settings", href: href("settings"), icon: Settings },
+      { label: "Screen index", href: "/screens", icon: LayoutGrid },
     ],
   },
 ];
 
 const settingsSections = [
-  { id: "profilo", label: "Profilo", icon: User },
-  { id: "account", label: "Account e sicurezza", icon: KeyRound },
+  { id: "profile", label: "Profile", icon: User },
+  { id: "account", label: "Account and security", icon: KeyRound },
   { id: "team", label: "Team", icon: Users },
-  { id: "fatturazione", label: "Fatturazione", icon: CreditCard },
-  { id: "notifiche", label: "Notifiche", icon: Bell },
-  { id: "api", label: "Chiavi API", icon: BarChart3 },
+  { id: "billing", label: "Billing", icon: CreditCard },
+  { id: "notifications", label: "Notifications", icon: Bell },
+  { id: "api", label: "API keys", icon: BarChart3 },
 ];
 
 function SettingsScreen() {
-  const [section, setSection] = useState("profilo");
+  const [section, setSection] = useState("profile");
   return (
     <SettingsLayout sections={settingsSections} value={section} onValueChange={setSection}>
-      {section === "profilo" && <SettingsProfile />}
+      {section === "profile" && <SettingsProfile />}
       {section === "account" && <SettingsAccount />}
       {section === "team" && <SettingsTeam />}
-      {section === "fatturazione" && <SettingsBilling />}
-      {section === "notifiche" && <SettingsNotifications />}
+      {section === "billing" && <SettingsBilling />}
+      {section === "notifications" && <SettingsNotifications />}
       {section === "api" && <SettingsApiKeys />}
     </SettingsLayout>
   );
@@ -101,7 +101,7 @@ function SettingsScreen() {
 function ChecklistScreen() {
   return (
     <div className="flex flex-col">
-      <AppPageHeader title="Primi passi" description="La checklist che vedono i nuovi utenti nei primi giorni." />
+      <AppPageHeader title="Getting started" description="The checklist new users see in their first days." />
       <div className="flex justify-center p-4 md:p-10">
         <OnboardingChecklist />
       </div>
@@ -113,93 +113,93 @@ const errorKinds: Array<{ value: ErrorKind; label: string }> = [
   { value: "404", label: "404" },
   { value: "500", label: "500" },
   { value: "offline", label: "Offline" },
-  { value: "maintenance", label: "Manutenzione" },
+  { value: "maintenance", label: "Maintenance" },
 ];
 
 function ErrorsScreen() {
   const [kind, setKind] = useState<ErrorKind>("404");
   return (
     <div className="flex w-full flex-col items-center gap-2 py-8">
-      <SegmentedControl aria-label="Tipo di errore" size="sm" value={kind} onValueChange={setKind}>
+      <SegmentedControl aria-label="Error type" size="sm" value={kind} onValueChange={setKind}>
         {errorKinds.map((item) => (
           <SegmentedControlItem key={item.value} value={item.value}>
             {item.label}
           </SegmentedControlItem>
         ))}
       </SegmentedControl>
-      <ErrorPage key={kind} kind={kind} homeHref={href("panoramica")} statusHref="/settori/saas" onRetry={() => toast("Riprovo…")} className="w-full" />
+      <ErrorPage key={kind} kind={kind} homeHref={href("overview")} statusHref="/industries/saas" onRetry={() => toast("Retrying…")} className="w-full" />
     </div>
   );
 }
 
 function content(slug: ScreenSlug): ReactNode {
   switch (slug) {
-    case "panoramica":
+    case "overview":
       return <DashboardOverview />;
-    case "clienti":
+    case "customers":
       return <ResourceList />;
-    case "cliente":
+    case "customer":
       return <ResourceDetail />;
-    case "ricerca":
+    case "search":
       return <SearchResults />;
-    case "prodotti":
+    case "products":
       return <CrudAdmin />;
-    case "impostazioni":
+    case "settings":
       return <SettingsScreen />;
-    case "ruoli":
+    case "roles":
       return <RolesPermissions />;
-    case "accesso":
-      return <LoginForm forgotHref={href("password")} signupHref={href("registrazione")} />;
-    case "registrazione":
-      return <SignupForm loginHref={href("accesso")} />;
-    case "password":
-      return <ForgotPassword loginHref={href("accesso")} />;
-    case "verifica":
+    case "login":
+      return <LoginForm forgotHref={href("forgot-password")} signupHref={href("signup")} />;
+    case "signup":
+      return <SignupForm loginHref={href("login")} />;
+    case "forgot-password":
+      return <ForgotPassword loginHref={href("login")} />;
+    case "verify":
       return <VerifyCode />;
-    case "benvenuto":
+    case "onboarding":
       return <OnboardingWizard />;
-    case "primi-passi":
+    case "getting-started":
       return <ChecklistScreen />;
     case "inbox":
       return <InboxScreen />;
     case "chat":
       return <Chat />;
-    case "file":
+    case "files":
       return <FileManager />;
-    case "documento":
+    case "document":
       return <DocumentEditor />;
-    case "importa":
+    case "import":
       return <DataImport />;
-    case "attivita":
+    case "tasks":
       return <TaskList />;
     case "kanban":
       return (
         <div className="flex flex-col">
-          <AppPageHeader title="Bacheca del prodotto" description="Le attività del trimestre, dalla prima idea al rilascio." />
+          <AppPageHeader title="Product board" description="This quarter's work, from the first idea to release." />
           <div className="p-4 md:p-6">
             <Kanban />
           </div>
         </div>
       );
-    case "calendario":
+    case "calendar":
       return (
         <div className="flex flex-col">
-          <AppPageHeader title="Calendario" description="Riunioni, scadenze e appuntamenti del team." />
+          <AppPageHeader title="Calendar" description="Team meetings, deadlines and appointments." />
           <div className="p-4 md:p-6">
             <CalendarView />
           </div>
         </div>
       );
-    case "errori":
+    case "errors":
       return <ErrorsScreen />;
   }
 }
 
 function BackToIndex() {
   return (
-    <Link href="/schermate" data-material="frosted-thick" className="fixed bottom-4 right-4 z-[var(--fenix-z-toast)] inline-flex items-center gap-2 rounded-full px-4 py-2 text-footnote font-medium shadow-lg">
+    <Link href="/screens" data-material="frosted-thick" className="fixed bottom-4 right-4 z-[var(--fenix-z-toast)] inline-flex items-center gap-2 rounded-full px-4 py-2 text-footnote font-medium shadow-lg">
       <ArrowLeft className="size-4" />
-      Tutte le schermate
+      All screens
     </Link>
   );
 }
@@ -233,13 +233,13 @@ export function ScreenView({ slug }: { slug: ScreenSlug }) {
       <AppShell
         nav={nav}
         activeHref={href(slug)}
-        breadcrumbs={[{ label: "Fenix Studio", href: href("panoramica") }, { label: meta.title }]}
+        breadcrumbs={[{ label: "Fenix Studio", href: href("overview") }, { label: meta.title }]}
         renderLink={(target) => <Link href={target} />}
         onNavigate={(target) => router.push(target)}
         commands={[
-          { label: "Nuovo cliente", icon: Plus, shortcut: "⌘N", onSelect: () => toast.success("Nuovo cliente creato") },
-          { label: "Importa da CSV", icon: Upload, onSelect: () => router.push(href("importa")) },
-          { label: "Invita una persona", icon: Users, onSelect: () => router.push(href("impostazioni")) },
+          { label: "New customer", icon: Plus, shortcut: "⌘N", onSelect: () => toast.success("New customer created") },
+          { label: "Import from CSV", icon: Upload, onSelect: () => router.push(href("import")) },
+          { label: "Invite someone", icon: Users, onSelect: () => router.push(href("settings")) },
         ]}
       >
         {content(slug)}

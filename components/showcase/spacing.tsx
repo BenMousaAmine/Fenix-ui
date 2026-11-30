@@ -11,9 +11,9 @@ export function Spacing() {
         </div>
       ))}
       <p className="mt-6 max-w-prose text-body-sm text-muted-foreground">
-        Base di 4 px. Lo spazio tra le sezioni e il margine laterale crescono con lo schermo:{" "}
-        <code className="font-mono">--fenix-section</code> e <code className="font-mono">--fenix-gutter</code>. Area di
-        tocco minima <code className="font-mono">--fenix-target-min</code>, 44 px.
+        A 4 px base. Section spacing and side margins grow with the screen:{" "}
+        <code className="font-mono">--fenix-section</code> and <code className="font-mono">--fenix-gutter</code>. Minimum
+        touch target <code className="font-mono">--fenix-target-min</code>, 44 px.
       </p>
     </div>
   );

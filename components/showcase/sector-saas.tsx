@@ -32,14 +32,14 @@ export function SectorSaas() {
   const [upgrade, setUpgrade] = useState(false);
   return (
     <div>
-      <BlockFrame name="workspace-switcher" title="Cambio workspace">
+      <BlockFrame name="workspace-switcher" title="Workspace switcher">
         <Pad width="max-w-xs">
           <WorkspaceSwitcher />
         </Pad>
       </BlockFrame>
       <Resettable
         name="trial-banner"
-        title="Banner della prova gratuita"
+        title="Free trial banner"
         render={(key) => (
           <div key={key} className="flex flex-col gap-8 py-10">
             <TrialBanner />
@@ -50,30 +50,30 @@ export function SectorSaas() {
           </div>
         )}
       />
-      <BlockFrame name="plan-usage" title="Piano e limiti">
+      <BlockFrame name="plan-usage" title="Plan and limits">
         <Pad width="max-w-3xl">
           <PlanUsage />
         </Pad>
       </BlockFrame>
-      <BlockFrame name="upgrade-dialog" title="Passaggio al piano superiore">
+      <BlockFrame name="upgrade-dialog" title="Upgrade dialog">
         <Pad>
           <Button onClick={() => setUpgrade(true)}>
             <Sparkles />
-            Apri il dialog
+            Open the dialog
           </Button>
           <UpgradeDialog open={upgrade} onOpenChange={setUpgrade} current="free" />
         </Pad>
       </BlockFrame>
-      <Resettable name="webhooks" title="Webhook" render={(key) => <Pad><Webhooks key={key} /></Pad>} />
-      <Resettable name="event-log" title="Log degli eventi" render={(key) => <Pad><EventLog key={key} /></Pad>} />
-      <BlockFrame name="audit-log" title="Registro delle attività">
+      <Resettable name="webhooks" title="Webhooks" render={(key) => <Pad><Webhooks key={key} /></Pad>} />
+      <Resettable name="event-log" title="Event log" render={(key) => <Pad><EventLog key={key} /></Pad>} />
+      <BlockFrame name="audit-log" title="Audit log">
         <Pad width="max-w-3xl">
           <AuditLog />
         </Pad>
       </BlockFrame>
-      <Resettable name="feature-flags" title="Feature flag" render={(key) => <Pad width="max-w-3xl"><FeatureFlags key={key} /></Pad>} />
-      <Resettable name="connected-integrations" title="Integrazioni collegate" render={(key) => <Pad width="max-w-3xl"><ConnectedIntegrations key={key} /></Pad>} />
-      <BlockFrame name="status-page" title="Pagina di stato">
+      <Resettable name="feature-flags" title="Feature flags" render={(key) => <Pad width="max-w-3xl"><FeatureFlags key={key} /></Pad>} />
+      <Resettable name="connected-integrations" title="Connected integrations" render={(key) => <Pad width="max-w-3xl"><ConnectedIntegrations key={key} /></Pad>} />
+      <BlockFrame name="status-page" title="Status page">
         <Pad>
           <StatusPage />
         </Pad>

@@ -32,14 +32,14 @@ function gradient(hue: number): string {
 }
 
 const steps = [
-  { id: "s1", title: "Raccogli", text: "Tutti i dati dei clienti in un posto solo, aggiornati in tempo reale.", hue: 262 },
-  { id: "s2", title: "Capisci", text: "Grafici e segmenti che rispondono alle domande prima che tu le faccia.", hue: 200 },
-  { id: "s3", title: "Agisci", text: "Automazioni che partono da sole quando un cliente cambia comportamento.", hue: 320 },
+  { id: "s1", title: "Collect", text: "All your customer data in one place, updated in real time.", hue: 262 },
+  { id: "s2", title: "Understand", text: "Charts and segments that answer questions before you ask them.", hue: 200 },
+  { id: "s3", title: "Act", text: "Automations that run on their own when a customer changes behavior.", hue: 320 },
 ];
 
 const pages = {
-  a: { title: "Panoramica", text: "Ricavi in crescita del 9% rispetto al mese scorso.", hue: 262 },
-  b: { title: "Clienti", text: "1.133 clienti attivi, 62 nuovi questa settimana.", hue: 160 },
+  a: { title: "Overview", text: "Revenue up 9% compared to last month.", hue: 262 },
+  b: { title: "Customers", text: "1,133 active customers, 62 new this week.", hue: 160 },
 } as const;
 
 export function EffectsScroll() {
@@ -56,16 +56,16 @@ export function EffectsScroll() {
       <div className="flex flex-wrap items-center gap-6 rounded-3xl border border-border bg-card p-6">
         <Label>
           <Switch checked={smooth} onCheckedChange={setSmooth} />
-          Smooth scroll su tutta la pagina
+          Smooth scroll on the whole page
         </Label>
         <Button variant="outline" onClick={() => setLoader((value) => value + 1)}>
-          Mostra il loader iniziale
+          Show the intro loader
         </Button>
         <ConfettiTrigger
           render={
             <Button>
               <PartyPopper />
-              Festeggia
+              Celebrate
             </Button>
           }
         />
@@ -73,49 +73,49 @@ export function EffectsScroll() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="flex flex-col gap-3">
-          <Caption>custom-cursor e magnetic · muovi il mouse nel riquadro</Caption>
+          <Caption>custom-cursor and magnetic · move the mouse inside the box</Caption>
           <div ref={cursorArea} className="relative flex h-64 items-center justify-center gap-6 rounded-3xl border border-border bg-card">
             <CustomCursor scope={cursorArea} />
             <Magnetic>
-              <Button size="lg">Magnetico</Button>
+              <Button size="lg">Magnetic</Button>
             </Magnetic>
             <Magnetic strength={0.5}>
-              <span data-cursor="Apri" className="flex size-20 items-center justify-center rounded-full bg-fenix-blue-3 text-center text-footnote font-medium text-fenix-blue-11">
-                Con etichetta
+              <span data-cursor="Open" className="flex size-20 items-center justify-center rounded-full bg-fenix-blue-3 text-center text-footnote font-medium text-fenix-blue-11">
+                With label
               </span>
             </Magnetic>
           </div>
         </div>
         <div className="flex flex-col gap-3">
-          <Caption>cursor-trail · scia e scintille</Caption>
+          <Caption>cursor-trail · ribbon and sparks</Caption>
           <div className="grid h-64 grid-cols-2 gap-3">
-            <CursorTrail className="flex items-center justify-center rounded-3xl border border-border bg-card text-body-sm text-muted-foreground">Nastro</CursorTrail>
+            <CursorTrail className="flex items-center justify-center rounded-3xl border border-border bg-card text-body-sm text-muted-foreground">Ribbon</CursorTrail>
             <CursorTrail variant="sparks" className="flex items-center justify-center rounded-3xl border border-border bg-card text-body-sm text-muted-foreground">
-              Scintille
+              Sparks
             </CursorTrail>
           </div>
         </div>
       </div>
 
       <div className="flex flex-col gap-3">
-        <Caption>cursor-reveal · il cerchio scopre l&apos;altra versione</Caption>
+        <Caption>cursor-reveal · the circle reveals the other version</Caption>
         <CursorReveal
           className="h-64 rounded-3xl border border-border"
           base={
             <div className="flex size-full items-center justify-center bg-card">
-              <span className="text-display-sm text-muted-foreground">Prima</span>
+              <span className="text-display-sm text-muted-foreground">Before</span>
             </div>
           }
           revealed={
             <div className="flex size-full items-center justify-center" style={{ background: gradient(262) }}>
-              <span className="text-display-sm text-white">Dopo</span>
+              <span className="text-display-sm text-white">After</span>
             </div>
           }
         />
       </div>
 
       <div className="flex flex-col gap-3">
-        <Caption>page-transition · cambio di vista con la View Transition di React</Caption>
+        <Caption>page-transition · view changes with React View Transition</Caption>
         <div className="flex gap-2">
           {(Object.keys(pages) as Array<keyof typeof pages>).map((key) => (
             <Button key={key} variant={page === key ? "primary" : "outline"} size="sm" onClick={() => startTransition(() => setPage(key))}>
@@ -133,11 +133,11 @@ export function EffectsScroll() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="flex flex-col gap-3">
-          <Caption>parallax · l&apos;immagine scorre dentro la cornice</Caption>
-          <ParallaxImage src="/showcase/landscape.svg" alt="Paesaggio al tramonto" className="h-72 rounded-3xl" />
+          <Caption>parallax · the image moves inside the frame</Caption>
+          <ParallaxImage src="/showcase/landscape.svg" alt="Landscape at sunset" className="h-72 rounded-3xl" />
         </div>
         <div className="flex flex-col gap-3">
-          <Caption>scroll-tilt · il prodotto si raddrizza</Caption>
+          <Caption>scroll-tilt · the product straightens up</Caption>
           <ScrollTilt>
             <div className="flex h-72 flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-xl">
               <div className="flex h-8 items-center gap-1.5 border-b border-border px-3">
@@ -152,23 +152,23 @@ export function EffectsScroll() {
       </div>
 
       <div className="flex flex-col gap-3">
-        <Caption>scroll-expand · parte piccolo, arriva a tutta larghezza</Caption>
+        <Caption>scroll-expand · starts small, ends full width</Caption>
         <ScrollExpand>
           <div className="flex h-96 items-center justify-center" style={{ background: gradient(300) }}>
-            <span className="text-display text-white">Benvenuto</span>
+            <span className="text-display text-white">Welcome</span>
           </div>
         </ScrollExpand>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="flex flex-col gap-3">
-          <Caption>mask-reveal · cerchio</Caption>
+          <Caption>mask-reveal · circle</Caption>
           <MaskReveal className="h-80 overflow-hidden rounded-3xl">
-            <img src="/showcase/landscape.svg" alt="Paesaggio" className="size-full object-cover" />
+            <img src="/showcase/landscape.svg" alt="Landscape" className="size-full object-cover" />
           </MaskReveal>
         </div>
         <div className="flex flex-col gap-3">
-          <Caption>mask-reveal · riquadro</Caption>
+          <Caption>mask-reveal · inset</Caption>
           <MaskReveal shape="inset" className="h-80 overflow-hidden rounded-3xl">
             <div className="size-full" style={{ background: gradient(160) }} />
           </MaskReveal>
@@ -177,15 +177,15 @@ export function EffectsScroll() {
 
       <div className="grid gap-6 lg:grid-cols-[1fr_2fr]">
         <div className="flex flex-col gap-3">
-          <Caption>scroll-line · si disegna mentre scorri</Caption>
+          <Caption>scroll-line · draws itself as you scroll</Caption>
           <ScrollLine className="h-[32rem]" />
         </div>
         <div className="flex flex-col gap-3">
-          <Caption>velocity-skew · scorri veloce</Caption>
+          <Caption>velocity-skew · scroll fast</Caption>
           <VelocitySkew className="flex flex-col gap-4">
             {[1, 2, 3].map((index) => (
               <div key={index} className="flex h-40 items-end rounded-3xl p-6 text-title text-white" style={{ background: gradient(200 + index * 40) }}>
-                Blocco {index}
+                Block {index}
               </div>
             ))}
           </VelocitySkew>
@@ -193,7 +193,7 @@ export function EffectsScroll() {
       </div>
 
       <div className="flex flex-col gap-3">
-        <Caption>scroll-story · il testo scorre, l&apos;immagine resta</Caption>
+        <Caption>scroll-story · the text scrolls, the image stays</Caption>
         <ScrollStory
           steps={steps.map((step) => ({
             id: step.id,
@@ -209,11 +209,11 @@ export function EffectsScroll() {
       </div>
 
       <div className="flex flex-col gap-3">
-        <Caption>horizontal-scroll · la sezione scorre di lato</Caption>
+        <Caption>horizontal-scroll · the section scrolls sideways</Caption>
         <HorizontalScroll trackClassName="px-[var(--fenix-gutter)]">
           {[262, 200, 160, 80, 30, 320].map((hue, index) => (
             <div key={hue} className="flex h-[60vh] w-[70vw] max-w-xl shrink-0 items-end rounded-3xl p-8 text-display-sm text-white" style={{ background: gradient(hue) }}>
-              Capitolo {index + 1}
+              Chapter {index + 1}
             </div>
           ))}
         </HorizontalScroll>

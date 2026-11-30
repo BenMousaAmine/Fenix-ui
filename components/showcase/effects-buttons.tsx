@@ -5,7 +5,7 @@ import { ProgressiveBlur } from "@/registry/fenix-ui/effects/progressive-blur";
 import { GradientBorderButton, MovingBorderButton, PulseButton, RainbowButton, ShimmerButton } from "@/registry/fenix-ui/effects/special-buttons";
 import { toast } from "@/registry/fenix-ui/ui/toast";
 
-const names = ["Orbita", "Pagina", "Lumen", "Nuvola", "Marea", "Onda", "Prisma", "Vetro", "Faro", "Atlante", "Cometa", "Brezza"];
+const names = ["Orbit", "Paper", "Lumen", "Nimbus", "Tide", "Wave", "Prism", "Glass", "Beacon", "Atlas", "Comet", "Breeze"];
 
 export function EffectsButtons() {
   return (
@@ -17,17 +17,17 @@ export function EffectsButtons() {
             <Sparkles />
             Shimmer
           </ShimmerButton>
-          <RainbowButton onClick={() => toast("Arcobaleno")}>Inizia gratis</RainbowButton>
-          <MovingBorderButton onClick={() => toast("Bordo in movimento")}>Bordo in movimento</MovingBorderButton>
-          <PulseButton onClick={() => toast("Impulso")}>Prenota la demo</PulseButton>
-          <GradientBorderButton onClick={() => toast("Bordo a gradiente")}>
-            Scopri di più
+          <RainbowButton onClick={() => toast("Rainbow")}>Get started for free</RainbowButton>
+          <MovingBorderButton onClick={() => toast("Moving border")}>Moving border</MovingBorderButton>
+          <PulseButton onClick={() => toast("Pulse")}>Book the demo</PulseButton>
+          <GradientBorderButton onClick={() => toast("Gradient border")}>
+            Learn more
             <ArrowRight />
           </GradientBorderButton>
         </div>
       </div>
       <div className="flex flex-col gap-2">
-        <span className="font-mono text-caption text-muted-foreground">progressive-blur · in fondo alla lista</span>
+        <span className="font-mono text-caption text-muted-foreground">progressive-blur · at the bottom of the list</span>
         <div className="relative h-72 overflow-hidden rounded-3xl border border-border">
           <ul className="flex h-full flex-col gap-2 overflow-y-auto p-4 pb-24">
             {names.map((name, index) => (
@@ -35,7 +35,7 @@ export function EffectsButtons() {
                 <span className="size-10 shrink-0 rounded-xl" style={{ background: `oklch(0.7 0.15 ${(index * 41) % 360})` }} />
                 <span className="flex flex-col">
                   <span className="text-body-sm font-medium">{name}</span>
-                  <span className="text-caption text-muted-foreground">Cliente dal 2026</span>
+                  <span className="text-caption text-muted-foreground">Customer since 2026</span>
                 </span>
               </li>
             ))}

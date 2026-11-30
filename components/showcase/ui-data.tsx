@@ -12,16 +12,16 @@ import { Separator } from "@/registry/fenix-ui/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/fenix-ui/ui/tabs";
 
 const people = [
-  { initials: "GR", status: "online" },
+  { initials: "JR", status: "online" },
   { initials: "ML", status: "busy" },
   { initials: "AB", status: "away" },
   { initials: "SC", status: "online" },
 ] as const;
 
 const faqs = [
-  { q: "Posso cambiare piano in qualsiasi momento?", a: "Sì. Il cambio vale subito e paghi solo la differenza per i giorni che restano." },
-  { q: "Come funziona la prova gratuita?", a: "Hai 14 giorni con tutte le funzioni. Non serve la carta per iniziare." },
-  { q: "Esportate i dati se chiudo l'account?", a: "Puoi scaricare tutto in CSV e JSON dalle impostazioni prima di chiudere." },
+  { q: "Can I change plans at any time?", a: "Yes. The change applies right away and you only pay the difference for the remaining days." },
+  { q: "How does the free trial work?", a: "You get 14 days with every feature. No card needed to start." },
+  { q: "Do you export my data if I close my account?", a: "You can download everything as CSV and JSON from settings before closing." },
 ];
 
 export function UiData() {
@@ -32,17 +32,17 @@ export function UiData() {
           <span className="font-mono text-caption text-muted-foreground">badge</span>
           <div className="flex flex-wrap gap-2">
             <Badge variant="primary">Pro</Badge>
-            <Badge>Nuovo</Badge>
-            <Badge variant="secondary">Bozza</Badge>
+            <Badge>New</Badge>
+            <Badge variant="secondary">Draft</Badge>
             <Badge variant="outline">v0.1</Badge>
             <Badge variant="success" dot>
-              Attivo
+              Active
             </Badge>
             <Badge variant="warning" dot>
-              In revisione
+              In review
             </Badge>
             <Badge variant="danger" dot>
-              Fallito
+              Failed
             </Badge>
           </div>
         </div>
@@ -71,24 +71,24 @@ export function UiData() {
       <div className="grid gap-4 md:grid-cols-3">
         <Card>
           <CardHeader>
-            <CardTitle>Saldo</CardTitle>
-            <CardDescription>Conto principale</CardDescription>
+            <CardTitle>Balance</CardTitle>
+            <CardDescription>Main account</CardDescription>
             <CardAction>
-              <Badge variant="success">+4,2%</Badge>
+              <Badge variant="success">+4.2%</Badge>
             </CardAction>
           </CardHeader>
           <CardContent>
-            <p className="font-mono text-title-lg tabular-nums">€ 12.480,00</p>
+            <p className="font-mono text-title-lg tabular-nums">$12,480.00</p>
           </CardContent>
         </Card>
         <Card interactive>
           <CardHeader>
-            <CardTitle>Card interattiva</CardTitle>
-            <CardDescription>Si alza al passaggio con la molla snappy.</CardDescription>
+            <CardTitle>Interactive card</CardTitle>
+            <CardDescription>Lifts on hover with the snappy spring.</CardDescription>
           </CardHeader>
           <CardFooter>
             <Button variant="link">
-              Apri
+              Open
               <ArrowUpRight />
             </Button>
           </CardFooter>
@@ -96,8 +96,8 @@ export function UiData() {
         <Scene className="p-4">
           <Card material="frosted-regular" className="h-full">
             <CardHeader>
-              <CardTitle>Card in vetro</CardTitle>
-              <CardDescription>Material frosted-regular sopra un contenuto colorato.</CardDescription>
+              <CardTitle>Glass card</CardTitle>
+              <CardDescription>The frosted-regular material over colorful content.</CardDescription>
             </CardHeader>
           </Card>
         </Scene>
@@ -106,28 +106,28 @@ export function UiData() {
       <div className="grid gap-8 md:grid-cols-2">
         <div className="flex flex-col gap-3">
           <span className="font-mono text-caption text-muted-foreground">tabs · segment</span>
-          <Tabs defaultValue="panoramica">
+          <Tabs defaultValue="overview">
             <TabsList>
-              <TabsTrigger value="panoramica">Panoramica</TabsTrigger>
-              <TabsTrigger value="attivita">Attività</TabsTrigger>
-              <TabsTrigger value="impostazioni">Impostazioni</TabsTrigger>
+              <TabsTrigger value="overview">Overview</TabsTrigger>
+              <TabsTrigger value="activity">Activity</TabsTrigger>
+              <TabsTrigger value="settings">Settings</TabsTrigger>
             </TabsList>
-            <TabsContent value="panoramica" className="text-muted-foreground">
-              L&apos;indicatore scorre da una tab all&apos;altra con la molla snappy.
+            <TabsContent value="overview" className="text-muted-foreground">
+              The indicator slides from tab to tab with the snappy spring.
             </TabsContent>
-            <TabsContent value="attivita" className="text-muted-foreground">
-              12 eventi nelle ultime 24 ore.
+            <TabsContent value="activity" className="text-muted-foreground">
+              12 events in the last 24 hours.
             </TabsContent>
-            <TabsContent value="impostazioni" className="text-muted-foreground">
-              Nome, membri e fatturazione.
+            <TabsContent value="settings" className="text-muted-foreground">
+              Name, members and billing.
             </TabsContent>
           </Tabs>
           <span className="mt-4 font-mono text-caption text-muted-foreground">tabs · line</span>
-          <Tabs defaultValue="codice">
+          <Tabs defaultValue="code">
             <TabsList variant="line">
-              <TabsTrigger value="codice">Codice</TabsTrigger>
-              <TabsTrigger value="anteprima">Anteprima</TabsTrigger>
-              <TabsTrigger value="note">Note</TabsTrigger>
+              <TabsTrigger value="code">Code</TabsTrigger>
+              <TabsTrigger value="preview">Preview</TabsTrigger>
+              <TabsTrigger value="notes">Notes</TabsTrigger>
             </TabsList>
           </Tabs>
         </div>

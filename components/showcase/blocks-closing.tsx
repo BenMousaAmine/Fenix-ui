@@ -37,31 +37,31 @@ export function BlocksClosing() {
 
   return (
     <div>
-      <Resettable name="testimonials-wall" title="Testimonianze · muro" render={(key) => <TestimonialsWall key={key} />} />
-      <BlockFrame name="testimonials-carousel" title="Testimonianze · carousel">
+      <Resettable name="testimonials-wall" title="Testimonials · wall" render={(key) => <TestimonialsWall key={key} />} />
+      <BlockFrame name="testimonials-carousel" title="Testimonials · carousel">
         <TestimonialsCarousel />
       </BlockFrame>
-      <BlockFrame name="testimonials-marquee" title="Testimonianze · marquee">
+      <BlockFrame name="testimonials-marquee" title="Testimonials · marquee">
         <TestimonialsMarquee />
       </BlockFrame>
       <BlockFrame name="pricing" title="Pricing">
         <Pricing />
       </BlockFrame>
-      <BlockFrame name="pricing-table" title="Tabella di confronto dei piani">
+      <BlockFrame name="pricing-table" title="Plan comparison table">
         <PricingTable />
       </BlockFrame>
       <BlockFrame name="faq" title="FAQ">
         <Faq />
       </BlockFrame>
-      <BlockFrame name="cta" title="CTA finale">
+      <BlockFrame name="cta" title="Final CTA">
         <Cta />
       </BlockFrame>
       <Resettable name="newsletter" title="Newsletter" render={(key) => <Newsletter key={key} />} />
-      <Resettable name="book-demo" title="Prenota una demo" render={(key) => <BookDemo key={key} />} />
+      <Resettable name="book-demo" title="Book a demo" render={(key) => <BookDemo key={key} />} />
       <BlockFrame name="team" title="Team">
         <Team />
       </BlockFrame>
-      <BlockFrame name="careers" title="Lavora con noi">
+      <BlockFrame name="careers" title="Careers">
         <Careers />
       </BlockFrame>
       <BlockFrame name="blog" title="Blog">
@@ -70,11 +70,11 @@ export function BlocksClosing() {
       <BlockFrame name="changelog" title="Changelog">
         <Changelog />
       </BlockFrame>
-      <Resettable name="contact" title="Contatti" render={(key) => <Contact key={key} />} />
-      <BlockFrame name="app-download" title="Scarica l'app">
+      <Resettable name="contact" title="Contact" render={(key) => <Contact key={key} />} />
+      <BlockFrame name="app-download" title="Download the app">
         <AppDownload />
       </BlockFrame>
-      <Resettable name="footer" title="Footer grande" render={(key) => <Footer key={key} />} />
+      <Resettable name="footer" title="Large footer" render={(key) => <Footer key={key} />} />
       <Resettable
         name="cookie-banner"
         title="Cookie banner"
@@ -86,7 +86,7 @@ export function BlocksClosing() {
       />
       <BlockFrame
         name="promo-popup"
-        title="Popup promozionale"
+        title="Promo popup"
         actions={
           <Button
             size="xs"
@@ -95,12 +95,12 @@ export function BlocksClosing() {
               setPromo(true);
             }}
           >
-            Apri il popup
+            Open the popup
           </Button>
         }
       >
         <div className="mx-auto max-w-content px-[var(--fenix-gutter)] py-10 text-body-sm text-muted-foreground">
-          Si apre quando il cursore esce dalla pagina, dopo un ritardo o da codice. Qui lo apri con il bottone in alto a destra.
+          It opens when the cursor leaves the page, after a delay or from code. Here you open it with the button at the top right.
         </div>
         <PromoPopup key={promoKey} trigger="manual" open={promo} onOpenChange={setPromo} />
       </BlockFrame>

@@ -17,7 +17,7 @@ export function CopyCommand({ command }: { command: string }) {
   return (
     <button type="button" onClick={() => void copy()} className="mt-auto inline-flex min-w-0 items-center gap-2 self-start rounded-lg bg-muted px-3 py-1.5 font-mono text-caption text-muted-foreground transition-colors hover:text-foreground">
       <span className="truncate">{command}</span>
-      {copied ? <Check className="size-3.5 shrink-0 text-success-text" aria-label="Copiato" /> : <Copy className="size-3.5 shrink-0" aria-hidden="true" />}
+      {copied ? <Check className="size-3.5 shrink-0 text-success-text" aria-label="Copied" /> : <Copy className="size-3.5 shrink-0" aria-hidden="true" />}
     </button>
   );
 }

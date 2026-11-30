@@ -31,7 +31,7 @@ function Resettable({ name, title, render }: { name: string; title: string; rend
 export function SectorSocial() {
   return (
     <div>
-      <Resettable name="stories" title="Storie" render={(key) => <Pad width="max-w-2xl"><Stories key={key} /></Pad>} />
+      <Resettable name="stories" title="Stories" render={(key) => <Pad width="max-w-2xl"><Stories key={key} /></Pad>} />
       <Resettable name="social-feed" title="Feed" render={(key) => <Pad width="max-w-2xl"><SocialFeed key={key} /></Pad>} />
       <BlockFrame name="feed-post" title="Post">
         <Pad width="max-w-xl">
@@ -42,17 +42,17 @@ export function SectorSocial() {
           </div>
         </Pad>
       </BlockFrame>
-      <Resettable name="post-composer" title="Nuovo post" render={(key) => <Pad width="max-w-xl"><div className="rounded-3xl border border-border bg-card"><PostComposer key={key} onPublish={({ text, media }) => toast.success(`Pubblicato: ${text.slice(0, 40) || `${media.length} foto`}`)} /></div></Pad>} />
-      <Resettable name="profile-header" title="Profilo" render={(key) => <Pad width="max-w-2xl"><ProfileHeader key={key} /></Pad>} />
-      <Resettable name="comments-thread" title="Commenti" render={(key) => <Pad width="max-w-2xl"><CommentsThread key={key} /></Pad>} />
-      <BlockFrame name="media-gallery" title="Galleria">
+      <Resettable name="post-composer" title="New post" render={(key) => <Pad width="max-w-xl"><div className="rounded-3xl border border-border bg-card"><PostComposer key={key} onPublish={({ text, media }) => toast.success(`Published: ${text.slice(0, 40) || `${media.length} ${media.length === 1 ? "photo" : "photos"}`}`)} /></div></Pad>} />
+      <Resettable name="profile-header" title="Profile" render={(key) => <Pad width="max-w-2xl"><ProfileHeader key={key} /></Pad>} />
+      <Resettable name="comments-thread" title="Comments" render={(key) => <Pad width="max-w-2xl"><CommentsThread key={key} /></Pad>} />
+      <BlockFrame name="media-gallery" title="Gallery">
         <Pad width="max-w-3xl">
           <MediaGallery />
         </Pad>
       </BlockFrame>
-      <Resettable name="podcast-player" title="Lettore podcast" render={(key) => <Pad width="max-w-xl"><PodcastPlayer key={key} /></Pad>} />
-      <Resettable name="video-player" title="Lettore video" render={(key) => <Pad width="max-w-4xl"><VideoPlayer key={key} /></Pad>} />
-      <BlockFrame name="creator-stats" title="Statistiche per creator">
+      <Resettable name="podcast-player" title="Podcast player" render={(key) => <Pad width="max-w-xl"><PodcastPlayer key={key} /></Pad>} />
+      <Resettable name="video-player" title="Video player" render={(key) => <Pad width="max-w-4xl"><VideoPlayer key={key} /></Pad>} />
+      <BlockFrame name="creator-stats" title="Creator analytics">
         <Pad>
           <CreatorStats />
         </Pad>

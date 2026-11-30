@@ -44,43 +44,43 @@ export function EffectsText() {
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <Tile label="typewriter">
           <span className="text-title">
-            Pensato per <Typewriter words={["designer", "sviluppatori", "team"]} className="text-primary" />
+            Made for <Typewriter words={["designers", "developers", "teams"]} className="text-primary" />
           </span>
         </Tile>
-        <Tile label="split-text · parole e lettere">
+        <Tile label="split-text · words and letters">
           <div className="flex flex-col gap-1">
-            <SplitText text="Ogni parola entra a turno" className="text-title" />
-            <SplitText text="Lettera per lettera" by="chars" variant="mask" className="text-title text-primary" />
+            <SplitText text="Each word enters in turn" className="text-title" />
+            <SplitText text="Letter by letter" by="chars" variant="mask" className="text-title text-primary" />
           </div>
         </Tile>
-        <Tile label="gradient-text e shimmer">
+        <Tile label="gradient-text and shimmer">
           <div className="flex flex-col gap-2">
-            <GradientText className="text-display-sm">Gradiente</GradientText>
-            <ShimmerText className="text-body">Sto pensando alla risposta…</ShimmerText>
+            <GradientText className="text-display-sm">Gradient</GradientText>
+            <ShimmerText className="text-body">Thinking about the answer…</ShimmerText>
           </div>
         </Tile>
         <Tile label="rotating-words">
           <span className="text-title">
-            Veloce per{" "}
+            Fast for{" "}
             <RotatingWords words={["fintech", "e-commerce", "SaaS", "AI"]} wordClassName="text-primary" />
           </span>
         </Tile>
-        <Tile label="highlighter · evidenziatore, sottolineatura, cerchio">
+        <Tile label="highlighter · marker, underline, circle">
           <p className="text-title">
-            <Highlighter>Chiaro</Highlighter>, <Highlighter kind="underline" delay={0.3}>veloce</Highlighter> e <Highlighter kind="circle" delay={0.6}>tuo</Highlighter>.
+            <Highlighter>Clear</Highlighter>, <Highlighter kind="underline" delay={0.3}>fast</Highlighter> and <Highlighter kind="circle" delay={0.6}>yours</Highlighter>.
           </p>
         </Tile>
         <Tile label="morphing-text">
-          <MorphingText words={["Idea", "Bozza", "Prodotto", "Lancio"]} className="text-display-sm" />
+          <MorphingText words={["Idea", "Draft", "Product", "Launch"]} className="text-display-sm" />
         </Tile>
-        <Tile label="variable-weight · passa sopra">
-          <VariableWeightText text="Peso variabile" className="text-display-sm" />
+        <Tile label="variable-weight · hover it">
+          <VariableWeightText text="Variable weight" className="text-display-sm" />
         </Tile>
-        <Tile label="roll-text · passa sopra">
-          <RollText text="Scopri di più" className="text-display-sm" />
+        <Tile label="roll-text · hover it">
+          <RollText text="Learn more" className="text-display-sm" />
         </Tile>
-        <Tile label="outline-text · passa sopra">
-          <OutlineText text="CONTORNO" className="text-display-sm font-bold" />
+        <Tile label="outline-text · hover it">
+          <OutlineText text="OUTLINE" className="text-display-sm font-bold" />
         </Tile>
         <Tile label="circular-text">
           <CircularText text="Fenix UI · design system · " className="mx-auto text-foreground">
@@ -90,65 +90,65 @@ export function EffectsText() {
         <Tile label="box-reveal">
           <div className="flex flex-col gap-2">
             <BoxReveal>
-              <span className="text-title">Un blocco scopre il titolo</span>
+              <span className="text-title">A block reveals the title</span>
             </BoxReveal>
             <BoxReveal delay={0.2} color="var(--chart-4)">
-              <span className="text-body text-muted-foreground">e poi il sottotitolo</span>
+              <span className="text-body text-muted-foreground">and then the subtitle</span>
             </BoxReveal>
           </div>
         </Tile>
-        <Tile label="masked-text · immagine nelle lettere">
+        <Tile label="masked-text · image inside the letters">
           <MaskedText image="url(/showcase/landscape.svg)" className="text-display-sm font-bold">
-            Tramonto
+            Sunset
           </MaskedText>
         </Tile>
         <Tile label="sparkles-text">
-          <SparklesText className="text-display-sm font-semibold">Novità</SparklesText>
+          <SparklesText className="text-display-sm font-semibold">New</SparklesText>
         </Tile>
-        <Tile label="split-flap · tabellone">
-          <SplitFlap text="PARTENZA 18:45" className="text-body" />
+        <Tile label="split-flap · departure board">
+          <SplitFlap text="DEPARTS 18:45" className="text-body" />
         </Tile>
         <Tile label="glitch-text">
-          <GlitchText text="ERRORE 404" className="text-display-sm font-bold" />
+          <GlitchText text="ERROR 404" className="text-display-sm font-bold" />
         </Tile>
-        <Tile label="text-3d · passa sopra">
+        <Tile label="text-3d · hover it">
           <Text3D text="Fenix" className="text-display" />
         </Tile>
         <Tile label="focus-words">
-          <FocusWords text="Una parola alla volta" className="text-title" />
+          <FocusWords text="One word at a time" className="text-title" />
         </Tile>
-        <Tile label="wavy-text · passa sopra">
-          <WavyText text="Onda sotto il cursore" className="text-title" />
+        <Tile label="wavy-text · hover it">
+          <WavyText text="A wave under the cursor" className="text-title" />
         </Tile>
         <Tile label="line-shadow-text">
-          <LineShadowText text="Ombra" className="text-display font-bold" />
+          <LineShadowText text="Shadow" className="text-display font-bold" />
         </Tile>
-        <Tile label="scramble-text · passa sopra">
-          <ScrambleText text="ACCESSO CONSENTITO" className="text-title" />
+        <Tile label="scramble-text · hover it">
+          <ScrambleText text="ACCESS GRANTED" className="text-title" />
         </Tile>
         <Tile label="pixel-text · LED">
           <PixelText text="FENIX" cell={7} />
         </Tile>
       </div>
-      <Tile label="particle-text · passa il cursore sulle lettere">
-        <ParticleText text="Particelle" />
+      <Tile label="particle-text · move the cursor over the letters">
+        <ParticleText text="Particles" />
       </Tile>
-      <Tile label="physics-letters · cadono e si trascinano">
-        <PhysicsLetters text="Trascina le lettere" className="w-full" letterClassName="text-display-sm font-bold" />
+      <Tile label="physics-letters · they fall and you can drag them">
+        <PhysicsLetters text="Drag the letters" className="w-full" letterClassName="text-display-sm font-bold" />
       </Tile>
       <Tile label="text-on-path">
-        <TextOnPath text="Fenix UI segue la curva" />
+        <TextOnPath text="Fenix UI follows the curve" />
       </Tile>
       <div className="flex flex-col gap-3 rounded-3xl border border-border bg-card py-6">
-        <span className="px-6 font-mono text-caption text-muted-foreground">kinetic-text · si muove e si inclina con lo scroll</span>
-        <KineticText text="Movimento cinetico" className="text-display-lg font-bold tracking-tight" />
-        <KineticText text="Velocità dello scroll" direction={-1} className="text-display-lg font-bold tracking-tight text-primary" />
+        <span className="px-6 font-mono text-caption text-muted-foreground">kinetic-text · moves and tilts as you scroll</span>
+        <KineticText text="Kinetic motion" className="text-display-lg font-bold tracking-tight" />
+        <KineticText text="Scroll velocity" direction={-1} className="text-display-lg font-bold tracking-tight text-primary" />
       </div>
       <div className="rounded-3xl border border-border bg-card p-6">
-        <span className="font-mono text-caption text-muted-foreground">scroll-color-text · le parole si accendono mentre scorri</span>
+        <span className="font-mono text-caption text-muted-foreground">scroll-color-text · words light up as you scroll</span>
         <ScrollColorText
           className="mt-4 max-w-3xl text-title-lg"
-          text="Un design system non è una raccolta di effetti. È un modo coerente di muoversi, di stare in superficie e di parlare, che resta uguale dalla landing alla dashboard."
+          text="A design system is not a collection of effects. It is a consistent way to move, to sit on a surface and to speak, one that stays the same from the landing page to the dashboard."
         />
       </div>
     </div>

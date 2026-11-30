@@ -34,45 +34,45 @@ export function SectorFintech() {
 
   return (
     <div>
-      <BlockFrame name="ticker" title="Ticker quotazioni">
+      <BlockFrame name="ticker" title="Price ticker">
         <div className="py-10">
           <Ticker />
         </div>
       </BlockFrame>
-      <BlockFrame name="account-switcher" title="Cambio conto">
+      <BlockFrame name="account-switcher" title="Account switcher">
         <Pad width="max-w-sm">
           <AccountSwitcher value={accountId} onValueChange={setAccountId} />
         </Pad>
       </BlockFrame>
-      <BlockFrame name="balance-card" title="Saldo">
+      <BlockFrame name="balance-card" title="Balance">
         <Pad width="max-w-md">
           <BalanceCard key={account.id} account={account} />
         </Pad>
       </BlockFrame>
-      <BlockFrame name="transaction-list" title="Movimenti">
+      <BlockFrame name="transaction-list" title="Transactions">
         <Pad width="max-w-2xl">
           <TransactionList />
         </Pad>
       </BlockFrame>
-      <BlockFrame name="spending-categories" title="Spese per categoria">
+      <BlockFrame name="spending-categories" title="Spending by category">
         <Pad width="max-w-3xl">
           <SpendingCategories />
         </Pad>
       </BlockFrame>
       <Resettable name="budget" title="Budget" render={(key) => <Pad width="max-w-2xl"><Budget key={key} /></Pad>} />
-      <Resettable name="card-controls" title="Gestione carta" render={(key) => <Pad><CardControls key={key} /></Pad>} />
-      <Resettable name="send-money" title="Invia denaro" render={(key) => <Pad><SendMoney key={key} /></Pad>} />
-      <BlockFrame name="currency-converter" title="Cambio valuta">
+      <Resettable name="card-controls" title="Card controls" render={(key) => <Pad><CardControls key={key} /></Pad>} />
+      <Resettable name="send-money" title="Send money" render={(key) => <Pad><SendMoney key={key} /></Pad>} />
+      <BlockFrame name="currency-converter" title="Currency exchange">
         <Pad width="max-w-md">
           <CurrencyConverter />
         </Pad>
       </BlockFrame>
-      <BlockFrame name="portfolio" title="Portafoglio">
+      <BlockFrame name="portfolio" title="Portfolio">
         <Pad>
           <Portfolio />
         </Pad>
       </BlockFrame>
-      <Resettable name="invoice-editor" title="Editor fattura" render={(key) => <Pad><InvoiceEditor key={key} /></Pad>} />
+      <Resettable name="invoice-editor" title="Invoice editor" render={(key) => <Pad><InvoiceEditor key={key} /></Pad>} />
     </div>
   );
 }

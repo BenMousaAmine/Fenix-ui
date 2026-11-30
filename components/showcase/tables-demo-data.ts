@@ -15,17 +15,17 @@ function pick<T>(list: ReadonlyArray<T>, random: () => number): T {
   return list[Math.floor(random() * list.length)] as T;
 }
 
-const firstNames = ["Giulia", "Marco", "Sofia", "Luca", "Chiara", "Matteo", "Elena", "Andrea", "Sara", "Davide", "Francesca", "Paolo", "Martina", "Simone", "Alice", "Lorenzo", "Beatrice", "Tommaso", "Irene", "Riccardo"];
-const lastNames = ["Rossi", "Bianchi", "Romano", "Colombo", "Ricci", "Marino", "Greco", "Bruno", "Gallo", "Conti", "Costa", "Giordano", "Mancini", "Rizzo", "Lombardi", "Moretti", "Barbieri", "Fontana"];
+const firstNames = ["Emma", "Mark", "Sofia", "Luke", "Claire", "Matthew", "Elena", "Andrew", "Sarah", "David", "Frances", "Paul", "Megan", "Simon", "Alice", "Lawrence", "Beatrice", "Thomas", "Irene", "Richard"];
+const lastNames = ["Ross", "Brown", "Robinson", "Coleman", "Richards", "Martin", "Green", "Bennett", "Gale", "Collins", "Cole", "Gordon", "Mitchell", "Reed", "Lambert", "Morgan", "Barnes", "Fisher"];
 const today = Date.UTC(2026, 10, 27);
 const day = 86_400_000;
 
-export const euro = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" });
-export const euroRound = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
-export const integer = new Intl.NumberFormat("it-IT");
-export const shortDate = new Intl.DateTimeFormat("it-IT", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+export const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+export const currencyRound = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+export const integer = new Intl.NumberFormat("en-US");
+export const shortDate = new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
-export type OrderStatus = "consegnato" | "spedito" | "in preparazione" | "annullato" | "reso";
+export type OrderStatus = "delivered" | "shipped" | "processing" | "canceled" | "returned";
 
 export type OrderLine = { name: string; quantity: number; price: number };
 
@@ -35,27 +35,27 @@ export type Order = {
   email: string;
   date: string;
   status: OrderStatus;
-  channel: "Sito" | "App" | "Negozio" | "Marketplace";
-  payment: "Carta" | "PayPal" | "Bonifico" | "Contrassegno";
+  channel: "Web" | "App" | "Store" | "Marketplace";
+  payment: "Card" | "PayPal" | "Transfer" | "Cash on delivery";
   country: string;
   lines: Array<OrderLine>;
   items: number;
   total: number;
 };
 
-const orderStatuses: ReadonlyArray<OrderStatus> = ["consegnato", "consegnato", "consegnato", "spedito", "spedito", "in preparazione", "annullato", "reso"];
-const channels: ReadonlyArray<Order["channel"]> = ["Sito", "Sito", "App", "Negozio", "Marketplace"];
-const payments: ReadonlyArray<Order["payment"]> = ["Carta", "Carta", "PayPal", "Bonifico", "Contrassegno"];
-const countries = ["Italia", "Italia", "Italia", "Svizzera", "Francia", "Germania", "Spagna"];
+const orderStatuses: ReadonlyArray<OrderStatus> = ["delivered", "delivered", "delivered", "shipped", "shipped", "processing", "canceled", "returned"];
+const channels: ReadonlyArray<Order["channel"]> = ["Web", "Web", "App", "Store", "Marketplace"];
+const payments: ReadonlyArray<Order["payment"]> = ["Card", "Card", "PayPal", "Transfer", "Cash on delivery"];
+const countries = ["United States", "United States", "United States", "Canada", "United Kingdom", "Germany", "France"];
 const products = [
-  { name: "Giacca impermeabile", price: 149 },
-  { name: "Maglione in lana merino", price: 89 },
-  { name: "Sneaker in pelle", price: 129 },
-  { name: "Zaino da città", price: 79 },
-  { name: "Borraccia termica", price: 24 },
-  { name: "Cappello in cotone", price: 29 },
-  { name: "Pantaloni chino", price: 69 },
-  { name: "Calzini tecnici, tris", price: 19 },
+  { name: "Waterproof jacket", price: 149 },
+  { name: "Merino wool sweater", price: 89 },
+  { name: "Leather sneakers", price: 129 },
+  { name: "City backpack", price: 79 },
+  { name: "Insulated bottle", price: 24 },
+  { name: "Cotton cap", price: 29 },
+  { name: "Chino pants", price: 69 },
+  { name: "Performance socks, 3-pack", price: 19 },
 ];
 
 export function generateOrders(count: number, seed = 11): Array<Order> {
@@ -71,7 +71,7 @@ export function generateOrders(count: number, seed = 11): Array<Order> {
     return {
       id: `#${String(48210 + count - index)}`,
       customer: `${first} ${last}`,
-      email: `${first}.${last}@esempio.it`.toLowerCase(),
+      email: `${first}.${last}@example.com`.toLowerCase(),
       date: new Date(today - Math.floor(index * 0.7 + random() * 2) * day).toISOString(),
       status: pick(orderStatuses, random),
       channel: pick(channels, random),
@@ -84,7 +84,7 @@ export function generateOrders(count: number, seed = 11): Array<Order> {
   });
 }
 
-export type EmployeeStatus = "attivo" | "remoto" | "ferie" | "in uscita";
+export type EmployeeStatus = "active" | "remote" | "on leave" | "leaving";
 
 export type Employee = {
   id: string;
@@ -94,7 +94,7 @@ export type Employee = {
   team: string;
   office: string;
   status: EmployeeStatus;
-  contract: "Indeterminato" | "Determinato" | "Consulente" | "Apprendistato";
+  contract: "Permanent" | "Fixed term" | "Contractor" | "Apprentice";
   level: string;
   manager: string;
   hired: string;
@@ -118,20 +118,20 @@ export type Employee = {
 
 const roles = [
   { role: "Product designer", team: "Design" },
-  { role: "Frontend engineer", team: "Prodotto" },
-  { role: "Backend engineer", team: "Piattaforma" },
-  { role: "Data analyst", team: "Dati" },
-  { role: "Account manager", team: "Vendite" },
-  { role: "Customer success", team: "Supporto" },
+  { role: "Frontend engineer", team: "Product" },
+  { role: "Backend engineer", team: "Platform" },
+  { role: "Data analyst", team: "Data" },
+  { role: "Account manager", team: "Sales" },
+  { role: "Customer success", team: "Support" },
   { role: "Marketing manager", team: "Marketing" },
-  { role: "Product manager", team: "Prodotto" },
-  { role: "DevOps engineer", team: "Piattaforma" },
-  { role: "HR specialist", team: "Persone" },
+  { role: "Product manager", team: "Product" },
+  { role: "DevOps engineer", team: "Platform" },
+  { role: "HR specialist", team: "People" },
 ];
-const offices = ["Milano", "Roma", "Torino", "Bologna", "Napoli", "Remoto"];
-const employeeStatuses: ReadonlyArray<EmployeeStatus> = ["attivo", "attivo", "attivo", "attivo", "remoto", "remoto", "ferie", "in uscita"];
-const contracts: ReadonlyArray<Employee["contract"]> = ["Indeterminato", "Indeterminato", "Indeterminato", "Determinato", "Consulente", "Apprendistato"];
-const languages = ["Italiano, inglese", "Italiano", "Italiano, spagnolo", "Italiano, tedesco", "Italiano, francese"];
+const offices = ["New York", "San Francisco", "Chicago", "Austin", "Miami", "Remote"];
+const employeeStatuses: ReadonlyArray<EmployeeStatus> = ["active", "active", "active", "active", "remote", "remote", "on leave", "leaving"];
+const contracts: ReadonlyArray<Employee["contract"]> = ["Permanent", "Permanent", "Permanent", "Fixed term", "Contractor", "Apprentice"];
+const languages = ["English, Spanish", "English", "English, French", "English, German", "English, Italian"];
 const laptops = ["MacBook Pro 14", "MacBook Air 13", "ThinkPad X1", "Dell XPS 13"];
 
 export function generateEmployees(count: number, seed = 23): Array<Employee> {
@@ -177,9 +177,9 @@ export function generateEmployees(count: number, seed = 23): Array<Employee> {
 }
 
 export const statusTone: Record<OrderStatus, "success" | "soft" | "warning" | "danger" | "secondary"> = {
-  consegnato: "success",
-  spedito: "soft",
-  "in preparazione": "warning",
-  annullato: "danger",
-  reso: "secondary",
+  delivered: "success",
+  shipped: "soft",
+  processing: "warning",
+  canceled: "danger",
+  returned: "secondary",
 };

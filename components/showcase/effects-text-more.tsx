@@ -18,11 +18,11 @@ function Demo({ label, children, className }: { label: string; children: ReactNo
 export function EffectsTextMore() {
   return (
     <div className="grid gap-6 md:grid-cols-2 [&>*]:min-w-0">
-      <Demo label="draw-text · il contorno si disegna">
+      <Demo label="draw-text · the outline draws itself">
         <DrawText text="Fenix" className="max-w-sm" />
       </Demo>
-      <Demo label="media-text · uno sfondo dentro le lettere" className="flex min-h-48 items-center justify-center rounded-3xl border border-border bg-background p-4">
-        <MediaText text="LUCE" className="max-w-md">
+      <Demo label="media-text · a background inside the letters" className="flex min-h-48 items-center justify-center rounded-3xl border border-border bg-background p-4">
+        <MediaText text="LIGHT" className="max-w-md">
           <div
             data-fenix-motion
             className="size-full [animation:fenix-gradient-pan_6s_linear_infinite]"
@@ -30,19 +30,19 @@ export function EffectsTextMore() {
           />
         </MediaText>
       </Demo>
-      <Demo label="flip-words · il contenitore segue la parola" className="flex min-h-48 items-center justify-center rounded-3xl border border-border p-6 text-center">
+      <Demo label="flip-words · the container follows the word" className="flex min-h-48 items-center justify-center rounded-3xl border border-border p-6 text-center">
         <p className="text-title-lg">
-          Costruisci prodotti <FlipWords words={["veloci", "belli", "accessibili", "in vetro"]} />
+          Build products that are <FlipWords words={["fast", "beautiful", "accessible", "made of glass"]} />
         </p>
       </Demo>
-      <Demo label="velocity-marquee · scorri la pagina" className="flex min-h-48 flex-col justify-center overflow-hidden rounded-3xl border border-border py-6">
+      <Demo label="velocity-marquee · scroll the page" className="flex min-h-48 flex-col justify-center overflow-hidden rounded-3xl border border-border py-6">
         <VelocityMarquee
           rows={[
             <span key="a" className="text-foreground">
-              Vetro · Molle · Tabelle · Tema ·
+              Glass · Springs · Tables · Theme ·
             </span>,
             <span key="b" className="text-muted-foreground">
-              Blocchi · Schermate · Modelli · Effetti ·
+              Blocks · Screens · Templates · Effects ·
             </span>,
           ]}
         />

@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { it } from "react-day-picker/locale";
 import { Bold, ChevronsUpDown, Copy, FileText, Inbox, Italic, Link2, Pencil, Share2, Trash2, Underline, Upload } from "lucide-react";
 import { generateTransactions } from "@/components/showcase/demo-data";
 import { Scene } from "@/components/showcase/scene";
@@ -55,7 +54,7 @@ import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, Pagi
 import { ScrollArea } from "@/registry/fenix-ui/ui/scroll-area";
 import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from "@/registry/fenix-ui/ui/toolbar";
 
-const cities = ["Milano", "Roma", "Torino", "Napoli", "Bologna", "Firenze", "Venezia", "Genova", "Palermo", "Bari", "Verona", "Trieste"];
+const cities = ["New York", "San Francisco", "Chicago", "Miami", "Austin", "Boston", "Portland", "Philadelphia", "Los Angeles", "San Diego", "Denver", "Seattle"];
 
 function Label({ children }: { children: string }) {
   return <span className="font-mono text-caption text-muted-foreground">{children}</span>;
@@ -71,11 +70,11 @@ export function UiSelection() {
     <div className="grid gap-10 lg:grid-cols-2">
       <div className="flex flex-col gap-6">
         <Field>
-          <FieldLabel>Città · combobox</FieldLabel>
+          <FieldLabel>City · combobox</FieldLabel>
           <Combobox items={cities}>
-            <ComboboxInput placeholder="Cerca una città" showClear />
+            <ComboboxInput placeholder="Search a city" showClear />
             <ComboboxContent>
-              <ComboboxEmpty>Nessuna città trovata.</ComboboxEmpty>
+              <ComboboxEmpty>No city found.</ComboboxEmpty>
               <ComboboxList>
                 {(city: string) => (
                   <ComboboxItem key={city} value={city}>
@@ -87,8 +86,8 @@ export function UiSelection() {
           </Combobox>
         </Field>
         <Field>
-          <FieldLabel>Sedi · scelta multipla</FieldLabel>
-          <Combobox items={cities} multiple defaultValue={["Milano", "Roma"]}>
+          <FieldLabel>Offices · multiple choice</FieldLabel>
+          <Combobox items={cities} multiple defaultValue={["New York", "San Francisco"]}>
             <ComboboxChips ref={anchor}>
               <ComboboxValue>
                 {(selected: string[]) =>
@@ -99,10 +98,10 @@ export function UiSelection() {
                   ))
                 }
               </ComboboxValue>
-              <ComboboxChipsInput placeholder="Aggiungi" />
+              <ComboboxChipsInput placeholder="Add" />
             </ComboboxChips>
             <ComboboxContent anchor={anchor}>
-              <ComboboxEmpty>Nessuna città trovata.</ComboboxEmpty>
+              <ComboboxEmpty>No city found.</ComboboxEmpty>
               <ComboboxList>
                 {(city: string) => (
                   <ComboboxItem key={city} value={city}>
@@ -114,28 +113,28 @@ export function UiSelection() {
           </Combobox>
         </Field>
         <Field>
-          <FieldLabel>Data di consegna</FieldLabel>
-          <DatePicker value={date} onValueChange={setDate} locale={it} />
+          <FieldLabel>Delivery date</FieldLabel>
+          <DatePicker value={date} onValueChange={setDate} />
         </Field>
         <Field>
-          <FieldLabel>Periodo del report</FieldLabel>
-          <DateRangePicker value={range} onValueChange={setRange} locale={it} />
+          <FieldLabel>Report period</FieldLabel>
+          <DateRangePicker value={range} onValueChange={setRange} />
         </Field>
         <div className="flex flex-wrap gap-8">
           <Field className="w-auto">
-            <FieldLabel>Posti</FieldLabel>
+            <FieldLabel>Seats</FieldLabel>
             <NumberInput defaultValue={5} min={1} max={50} />
           </Field>
           <div className="flex flex-col gap-1.5">
-            <span className="text-body-sm font-medium">Codice di verifica</span>
-            <OtpInput aria-label="Codice di verifica a 6 cifre" />
+            <span className="text-body-sm font-medium">Verification code</span>
+            <OtpInput aria-label="6-digit verification code" />
           </div>
         </div>
       </div>
       <div className="flex flex-col gap-3">
-        <Label>calendar · inline, in italiano</Label>
+        <Label>calendar · inline</Label>
         <div className="w-fit rounded-2xl border border-border bg-card shadow-xs">
-          <Calendar mode="single" selected={inline} onSelect={setInline} locale={it} />
+          <Calendar mode="single" selected={inline} onSelect={setInline} />
         </div>
       </div>
     </div>
@@ -146,7 +145,7 @@ export function UiNavigation() {
   return (
     <div className="flex flex-col gap-10">
       <div className="flex flex-col gap-3">
-        <Label>navbar · vetro, si nasconde scendendo, menu mobile</Label>
+        <Label>navbar · glass, hides on scroll down, mobile menu</Label>
         <Scene className="p-0">
           <Navbar alwaysMaterial hideOnScroll={false} className="relative">
             <NavbarContent>
@@ -155,21 +154,21 @@ export function UiNavigation() {
               </NavbarBrand>
               <NavbarLinks>
                 <NavbarLink href="#" isActive>
-                  Prodotto
+                  Product
                 </NavbarLink>
-                <NavbarLink href="#">Prezzi</NavbarLink>
-                <NavbarLink href="#">Clienti</NavbarLink>
+                <NavbarLink href="#">Pricing</NavbarLink>
+                <NavbarLink href="#">Customers</NavbarLink>
                 <NavbarLink href="#">Blog</NavbarLink>
               </NavbarLinks>
               <NavbarActions>
                 <Button variant="ghost" size="sm" className="max-sm:hidden">
-                  Accedi
+                  Sign in
                 </Button>
-                <Button size="sm">Prova gratis</Button>
+                <Button size="sm">Try for free</Button>
                 <NavbarMobileMenu>
-                  <a href="#">Prodotto</a>
-                  <a href="#">Prezzi</a>
-                  <a href="#">Clienti</a>
+                  <a href="#">Product</a>
+                  <a href="#">Pricing</a>
+                  <a href="#">Customers</a>
                   <a href="#">Blog</a>
                 </NavbarMobileMenu>
               </NavbarActions>
@@ -184,14 +183,14 @@ export function UiNavigation() {
         <NavigationMenu>
           <NavigationMenuList>
             <NavigationMenuItem>
-              <NavigationMenuTrigger>Prodotto</NavigationMenuTrigger>
+              <NavigationMenuTrigger>Product</NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid w-[32rem] max-w-[calc(100vw-2rem)] grid-cols-2 gap-1">
                   {[
-                    { title: "Dashboard", text: "KPI e grafici in tempo reale", icon: FileText },
-                    { title: "Pagamenti", text: "Incassi, rimborsi e fatture", icon: Inbox },
-                    { title: "Automazioni", text: "Flussi senza scrivere codice", icon: Share2 },
-                    { title: "Integrazioni", text: "Oltre 80 app collegate", icon: Link2 },
+                    { title: "Dashboard", text: "Real-time KPIs and charts", icon: FileText },
+                    { title: "Payments", text: "Collections, refunds and invoices", icon: Inbox },
+                    { title: "Automations", text: "Workflows without writing code", icon: Share2 },
+                    { title: "Integrations", text: "Over 80 connected apps", icon: Link2 },
                   ].map((item) => (
                     <li key={item.title}>
                       <NavigationMenuLink href="#">
@@ -209,10 +208,10 @@ export function UiNavigation() {
               </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem>
-              <NavigationMenuTrigger>Risorse</NavigationMenuTrigger>
+              <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid w-72 gap-1">
-                  {["Documentazione", "Guide", "Changelog", "Community"].map((title) => (
+                  {["Documentation", "Guides", "Changelog", "Community"].map((title) => (
                     <li key={title}>
                       <NavigationMenuLink href="#">
                         <span className="font-medium">{title}</span>
@@ -240,11 +239,11 @@ export function UiNavigation() {
               </BreadcrumbItem>
               <BreadcrumbSeparator />
               <BreadcrumbItem>
-                <BreadcrumbLink href="#">Progetti</BreadcrumbLink>
+                <BreadcrumbLink href="#">Projects</BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
               <BreadcrumbItem>
-                <BreadcrumbPage>Lancio autunno</BreadcrumbPage>
+                <BreadcrumbPage>Fall launch</BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
@@ -277,34 +276,34 @@ export function UiNavigation() {
         <div className="flex flex-col gap-3">
           <Label>menubar</Label>
           <Menubar>
-            {["File", "Modifica", "Vista"].map((menu) => (
+            {["File", "Edit", "View"].map((menu) => (
               <MenubarMenu key={menu}>
                 <MenubarTrigger>{menu}</MenubarTrigger>
                 <MenubarContent>
                   <MenubarItem>
-                    Nuovo
+                    New
                     <MenubarShortcut>⌘N</MenubarShortcut>
                   </MenubarItem>
                   <MenubarItem>
-                    Apri
+                    Open
                     <MenubarShortcut>⌘O</MenubarShortcut>
                   </MenubarItem>
                   <MenubarSeparator />
-                  <MenubarItem>Esporta</MenubarItem>
+                  <MenubarItem>Export</MenubarItem>
                 </MenubarContent>
               </MenubarMenu>
             ))}
           </Menubar>
-          <Label>toolbar · solida e in vetro</Label>
-          <Toolbar aria-label="Formattazione">
+          <Label>toolbar · solid and glass</Label>
+          <Toolbar aria-label="Formatting">
             <ToolbarGroup>
-              <ToolbarButton aria-label="Grassetto">
+              <ToolbarButton aria-label="Bold">
                 <Bold />
               </ToolbarButton>
-              <ToolbarButton aria-label="Corsivo">
+              <ToolbarButton aria-label="Italic">
                 <Italic />
               </ToolbarButton>
-              <ToolbarButton aria-label="Sottolineato">
+              <ToolbarButton aria-label="Underline">
                 <Underline />
               </ToolbarButton>
             </ToolbarGroup>
@@ -315,18 +314,18 @@ export function UiNavigation() {
             </ToolbarButton>
           </Toolbar>
           <Scene className="p-4">
-            <Toolbar material="liquid" aria-label="Azioni sul file">
-              <ToolbarButton aria-label="Modifica">
+            <Toolbar material="liquid" aria-label="File actions">
+              <ToolbarButton aria-label="Edit">
                 <Pencil />
               </ToolbarButton>
-              <ToolbarButton aria-label="Duplica">
+              <ToolbarButton aria-label="Duplicate">
                 <Copy />
               </ToolbarButton>
-              <ToolbarButton aria-label="Condividi">
+              <ToolbarButton aria-label="Share">
                 <Share2 />
               </ToolbarButton>
               <ToolbarSeparator />
-              <ToolbarButton aria-label="Elimina">
+              <ToolbarButton aria-label="Delete">
                 <Trash2 />
               </ToolbarButton>
             </Toolbar>
@@ -338,67 +337,67 @@ export function UiNavigation() {
 }
 
 export function UiContent() {
-  const releases = useMemo(() => Array.from({ length: 30 }, (_, index) => `v0.${30 - index}.0 · ${index + 2} novembre`), []);
+  const releases = useMemo(() => Array.from({ length: 30 }, (_, index) => `v0.${30 - index}.0 · November ${index + 2}`), []);
   return (
     <div className="grid gap-10 md:grid-cols-2">
       <div className="flex flex-col gap-3">
-        <Label>context menu · tasto destro</Label>
+        <Label>context menu · right click</Label>
         <ContextMenu>
           <ContextMenuTrigger className="flex h-40 items-center justify-center rounded-2xl border border-dashed border-border text-body-sm text-muted-foreground">
-            Fai clic con il tasto destro qui
+            Right-click here
           </ContextMenuTrigger>
           <ContextMenuContent>
             <ContextMenuItem>
               <Pencil />
-              Rinomina
+              Rename
             </ContextMenuItem>
             <ContextMenuItem>
               <Copy />
-              Duplica
+              Duplicate
             </ContextMenuItem>
             <ContextMenuSub>
               <ContextMenuSubTrigger>
                 <Share2 />
-                Condividi
+                Share
               </ContextMenuSubTrigger>
               <ContextMenuSubContent>
-                <ContextMenuItem>Copia link</ContextMenuItem>
-                <ContextMenuItem>Invia per email</ContextMenuItem>
+                <ContextMenuItem>Copy link</ContextMenuItem>
+                <ContextMenuItem>Send by email</ContextMenuItem>
               </ContextMenuSubContent>
             </ContextMenuSub>
             <ContextMenuSeparator />
             <ContextMenuItem variant="destructive">
               <Trash2 />
-              Elimina
+              Delete
             </ContextMenuItem>
           </ContextMenuContent>
         </ContextMenu>
         <Label>hover card</Label>
         <p className="text-body-sm">
-          Progetto curato da{" "}
+          Project led by{" "}
           <HoverCard>
             <HoverCardTrigger href="#" className="font-medium text-primary underline-offset-4 hover:underline">
-              @giulia
+              @julia
             </HoverCardTrigger>
             <HoverCardContent>
               <div className="flex gap-3">
                 <Avatar>
-                  <AvatarFallback>GR</AvatarFallback>
+                  <AvatarFallback>JR</AvatarFallback>
                 </Avatar>
                 <div className="flex flex-col gap-1">
-                  <span className="font-medium">Giulia Rossi</span>
-                  <span className="text-footnote text-muted-foreground">Design lead · 48 progetti</span>
+                  <span className="font-medium">Julia Ross</span>
+                  <span className="text-footnote text-muted-foreground">Design lead · 48 projects</span>
                 </div>
               </div>
             </HoverCardContent>
           </HoverCard>{" "}
-          con il team prodotto.
+          with the product team.
         </p>
-        <Label>meter · soglie</Label>
+        <Label>meter · thresholds</Label>
         <div className="flex flex-col gap-4">
-          <Meter label="Chiamate API" value={42} />
-          <Meter label="Spazio usato" value={81} />
-          <Meter label="Posti del piano" value={96} />
+          <Meter label="API calls" value={42} />
+          <Meter label="Storage used" value={81} />
+          <Meter label="Plan seats" value={96} />
         </div>
       </div>
       <div className="flex flex-col gap-3">
@@ -415,14 +414,14 @@ export function UiContent() {
         <Label>collapsible</Label>
         <Collapsible className="rounded-2xl border border-border bg-card">
           <CollapsibleTrigger className="group flex w-full items-center justify-between rounded-2xl px-4 py-3 text-body-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-            3 file allegati
+            3 attached files
             <ChevronsUpDown className="size-4 text-muted-foreground" />
           </CollapsibleTrigger>
           <CollapsibleContent>
             <ul className="flex flex-col gap-1 px-4 pb-3 font-mono text-footnote text-muted-foreground">
-              <li>contratto-firmato.pdf · 420 KB</li>
-              <li>brief-campagna.docx · 88 KB</li>
-              <li>moodboard.png · 2,1 MB</li>
+              <li>signed-contract.pdf · 420 KB</li>
+              <li>campaign-brief.docx · 88 KB</li>
+              <li>moodboard.png · 2.1 MB</li>
             </ul>
           </CollapsibleContent>
         </Collapsible>
@@ -432,13 +431,13 @@ export function UiContent() {
             <EmptyMedia>
               <Upload />
             </EmptyMedia>
-            <EmptyTitle>Nessun file ancora</EmptyTitle>
-            <EmptyDescription>Trascina qui i documenti del progetto o caricali dal computer.</EmptyDescription>
+            <EmptyTitle>No files yet</EmptyTitle>
+            <EmptyDescription>Drag the project documents here or upload them from your computer.</EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <Button size="sm">Carica file</Button>
+            <Button size="sm">Upload files</Button>
             <Button size="sm" variant="ghost">
-              Scopri come
+              Learn how
             </Button>
           </EmptyContent>
         </Empty>

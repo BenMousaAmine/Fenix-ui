@@ -43,9 +43,9 @@ function ShaderGallery() {
   return (
     <div className="flex flex-col gap-2 lg:col-span-2">
       <div className="flex items-center justify-between gap-3">
-        <span className="font-mono text-caption text-muted-foreground">shader-background · 10 nuovi stili</span>
+        <span className="font-mono text-caption text-muted-foreground">shader-background · 10 new styles</span>
         <Select items={shaders.map((item) => ({ value: item.value, label: item.label }))} value={kind} onValueChange={(value) => setKind(value as ShaderKind)}>
-          <SelectTrigger size="sm" aria-label="Stile dello shader" className="min-w-36">
+          <SelectTrigger size="sm" aria-label="Shader style" className="min-w-36">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -68,33 +68,33 @@ function ShaderGallery() {
 export function EffectsBackgroundsMore() {
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
-      <Frame label="background-beams · con esplosione" className="border-transparent bg-[oklch(0.16_0.02_262)] text-white">
+      <Frame label="background-beams · with explosions" className="border-transparent bg-[oklch(0.16_0.02_262)] text-white">
         <BackgroundBeams />
-        <span className="relative text-title-sm">Fasci che cadono</span>
+        <span className="relative text-title-sm">Falling beams</span>
       </Frame>
       <Frame label="wavy-lines" className="border-transparent bg-[oklch(0.14_0.02_262)] text-white">
         <WavyLines />
-        <span className="relative text-title-sm">Linee ondulate</span>
+        <span className="relative text-title-sm">Wavy lines</span>
       </Frame>
       <Frame label="vortex" className="border-transparent bg-[oklch(0.12_0.02_262)] text-white">
         <Vortex />
-        <span className="relative text-title-sm">Vortice</span>
+        <span className="relative text-title-sm">Vortex</span>
       </Frame>
-      <Frame label="starfield · stelle cadenti" className="border-transparent bg-[oklch(0.12_0.03_262)] text-white">
+      <Frame label="starfield · shooting stars" className="border-transparent bg-[oklch(0.12_0.03_262)] text-white">
         <Starfield />
-        <span className="relative text-title-sm">Cielo stellato</span>
+        <span className="relative text-title-sm">Starry sky</span>
       </Frame>
       <Frame label="flickering-grid">
         <FlickeringGrid />
-        <span className="relative text-title-sm">Griglia che lampeggia</span>
+        <span className="relative text-title-sm">Flickering grid</span>
       </Frame>
-      <Frame label="interactive-grid · passa il cursore">
+      <Frame label="interactive-grid · hover it">
         <InteractiveGrid />
-        <span className="pointer-events-none relative text-title-sm">Griglia che si accende</span>
+        <span className="pointer-events-none relative text-title-sm">Grid that lights up</span>
       </Frame>
       <Frame label="light-rays" className="border-transparent bg-[oklch(0.16_0.03_262)] text-white">
         <LightRays />
-        <span className="relative text-title-sm">Raggi di luce</span>
+        <span className="relative text-title-sm">Light rays</span>
       </Frame>
       <Frame label="spotlight" className="border-transparent bg-[oklch(0.13_0.01_262)] text-white">
         <Spotlight />
@@ -105,9 +105,9 @@ export function EffectsBackgroundsMore() {
           <span className="rounded-2xl border border-border bg-card px-4 py-2 text-body-sm font-medium shadow-sm">Tunnel</span>
         </WarpTunnel>
       </Frame>
-      <Frame label="dot-reveal · passa il cursore" className="border-transparent bg-[oklch(0.12_0.02_262)] p-0 text-white">
+      <Frame label="dot-reveal · hover it" className="border-transparent bg-[oklch(0.12_0.02_262)] p-0 text-white">
         <DotReveal className="flex size-full items-center justify-center">
-          <span className="text-title-sm">Puntini che si aprono</span>
+          <span className="text-title-sm">Dots that open up</span>
         </DotReveal>
       </Frame>
       <ShaderGallery />

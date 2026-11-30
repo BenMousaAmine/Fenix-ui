@@ -26,7 +26,7 @@ function Item({ name, children }: { name: string; children: ReactNode }) {
 }
 
 export function GlassComponents() {
-  const [view, setView] = useState("griglia");
+  const [view, setView] = useState("grid");
   const [volume, setVolume] = useState<number | readonly number[]>(64);
   return (
     <div className="relative isolate overflow-hidden rounded-3xl p-5 sm:p-8">
@@ -39,44 +39,44 @@ export function GlassComponents() {
       <div className="grid gap-8 md:grid-cols-2">
         <Item name="GlassSurface">
           <GlassSurface radius={28} className="flex w-full max-w-sm flex-col gap-1 p-5">
-            <span className="text-body font-medium">Superficie in vetro</span>
-            <span className="text-footnote text-foreground/75">La base per costruire i tuoi componenti: rifrange in Chromium, si sfoca altrove.</span>
+            <span className="text-body font-medium">Glass surface</span>
+            <span className="text-footnote text-foreground/75">The base for building your own components: it refracts in Chromium and blurs elsewhere.</span>
           </GlassSurface>
         </Item>
         <Item name='button variant="glass" · segmented material="liquid"'>
           <Button variant="glass">
             <Sparkles />
-            Prova
+            Try it
           </Button>
-          <SegmentedControl aria-label="Vista" material="liquid" value={view} onValueChange={setView}>
-            <SegmentedControlItem value="griglia">
+          <SegmentedControl aria-label="View" material="liquid" value={view} onValueChange={setView}>
+            <SegmentedControlItem value="grid">
               <LayoutGrid />
-              Griglia
+              Grid
             </SegmentedControlItem>
-            <SegmentedControlItem value="lista">
+            <SegmentedControlItem value="list">
               <List />
-              Lista
+              List
             </SegmentedControlItem>
           </SegmentedControl>
         </Item>
         <Item name='input · input group appearance="glass"'>
-          <Input appearance="glass" placeholder="Il tuo nome" aria-label="Nome" className="max-w-56" />
+          <Input appearance="glass" placeholder="Your name" aria-label="Name" className="max-w-56" />
           <InputGroup appearance="glass" className="max-w-64">
             <InputGroupAddon>
               <Search />
             </InputGroupAddon>
-            <InputGroupInput placeholder="Cerca" aria-label="Cerca" />
+            <InputGroupInput placeholder="Search" aria-label="Search" />
             <InputGroupAddon align="end" className="pr-2">
               <Kbd material="glass">⌘K</Kbd>
             </InputGroupAddon>
           </InputGroup>
         </Item>
         <Item name='tabs variant="glass"'>
-          <Tabs defaultValue="oggi">
-            <TabsList variant="glass" aria-label="Periodo">
-              <TabsTrigger value="oggi">Oggi</TabsTrigger>
-              <TabsTrigger value="settimana">Settimana</TabsTrigger>
-              <TabsTrigger value="mese">Mese</TabsTrigger>
+          <Tabs defaultValue="today">
+            <TabsList variant="glass" aria-label="Period">
+              <TabsTrigger value="today">Today</TabsTrigger>
+              <TabsTrigger value="week">Week</TabsTrigger>
+              <TabsTrigger value="month">Month</TabsTrigger>
             </TabsList>
           </Tabs>
         </Item>
@@ -88,7 +88,7 @@ export function GlassComponents() {
             Online
           </Badge>
           <Badge variant="warning" appearance="glass" dot>
-            In attesa
+            Pending
           </Badge>
           <Badge variant="danger" appearance="glass" dot>
             Offline
@@ -119,11 +119,11 @@ export function GlassComponents() {
           <Kbd material="glass">⇧</Kbd>
           <TooltipProvider>
             <Tooltip open>
-              <TooltipTrigger render={<Button variant="glass" size="icon" aria-label="Notifiche" />}>
+              <TooltipTrigger render={<Button variant="glass" size="icon" aria-label="Notifications" />}>
                 <Bell />
               </TooltipTrigger>
               <TooltipContent material="glass" side="right">
-                3 nuove notifiche
+                3 new notifications
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>
@@ -134,18 +134,18 @@ export function GlassComponents() {
 }
 
 const rules = [
-  { title: "Quando usarlo", items: ["Sopra contenuti ricchi: foto, colore, mappe", "Per ciò che galleggia: dock, barre, menu, controlli", "Un solo livello di vetro alla volta, mai vetro su vetro"] },
-  { title: "Leggibilità", items: ["Testo sempre sopra una tinta minima", "Contrasto almeno 4,5:1 sul punto più chiaro dello sfondo", "Niente paragrafi lunghi su vetro trasparente"] },
-  { title: "Prestazioni", items: ["La rifrazione dal vivo si attiva sotto i 720.000 px² di area", "Una sola scena WebGL per vista, disegnata solo quando cambia", "Le mappe di rifrazione restano in memoria per misura"] },
+  { title: "When to use it", items: ["Over rich content: photos, color, maps", "For what floats: docks, bars, menus, controls", "One glass layer at a time, never glass on glass"] },
+  { title: "Readability", items: ["Text always sits on a minimum tint", "Contrast of at least 4.5:1 against the lightest point of the background", "No long paragraphs on clear glass"] },
+  { title: "Performance", items: ["Live refraction turns on below 720,000 px² of area", "One WebGL scene per view, drawn only when it changes", "Refraction maps are cached per size"] },
 ];
 
 const support = [
-  { where: "Chrome, Edge, Arc", live: "Rifrazione", scene: "Rifrazione" },
-  { where: "Safari", live: "Sfocatura e bordo", scene: "Rifrazione" },
-  { where: "Firefox", live: "Sfocatura e bordo", scene: "Rifrazione" },
-  { where: "Trasparenza ridotta", live: "Solido", scene: "Solido" },
-  { where: "Contrasto alto, colori forzati", live: "Solido con bordo", scene: "Solido" },
-  { where: "Senza WebGL2", live: "—", scene: "Sfondo fermo e smerigliato" },
+  { where: "Chrome, Edge, Arc", live: "Refraction", scene: "Refraction" },
+  { where: "Safari", live: "Blur and edge", scene: "Refraction" },
+  { where: "Firefox", live: "Blur and edge", scene: "Refraction" },
+  { where: "Reduced transparency", live: "Solid", scene: "Solid" },
+  { where: "High contrast, forced colors", live: "Solid with border", scene: "Solid" },
+  { where: "No WebGL2", live: "—", scene: "Static, frosted background" },
 ];
 
 export function GlassRules() {
@@ -168,12 +168,12 @@ export function GlassRules() {
       </div>
       <div className="overflow-x-auto rounded-3xl border border-border bg-card">
         <table className="w-full min-w-[32rem] text-body-sm">
-          <caption className="sr-only">Supporto dei browser</caption>
+          <caption className="sr-only">Browser support</caption>
           <thead>
             <tr className="border-b border-border text-left text-footnote text-muted-foreground">
-              <th scope="col" className="px-5 py-3 font-medium">Dove</th>
-              <th scope="col" className="px-5 py-3 font-medium">Sui contenuti dal vivo</th>
-              <th scope="col" className="px-5 py-3 font-medium">Dentro GlassScene</th>
+              <th scope="col" className="px-5 py-3 font-medium">Where</th>
+              <th scope="col" className="px-5 py-3 font-medium">On live content</th>
+              <th scope="col" className="px-5 py-3 font-medium">Inside GlassScene</th>
             </tr>
           </thead>
           <tbody>

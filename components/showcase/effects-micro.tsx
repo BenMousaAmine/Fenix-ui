@@ -31,36 +31,36 @@ function Demo({ name, title, children, className }: { name: string; title: strin
 }
 
 const islandViews = [
-  { value: "riposo", label: "Riposo" },
-  { value: "chiamata", label: "Chiamata" },
-  { value: "musica", label: "Musica" },
+  { value: "idle", label: "Idle" },
+  { value: "call", label: "Call" },
+  { value: "music", label: "Music" },
   { value: "timer", label: "Timer" },
 ] as const;
 
 type IslandView = (typeof islandViews)[number]["value"];
 
 function IslandContent({ view }: { view: IslandView }) {
-  if (view === "chiamata")
+  if (view === "call")
     return (
       <div className="flex w-64 items-center gap-3 px-4 py-3">
         <span className="flex size-9 items-center justify-center rounded-full bg-fenix-green-9">
           <Phone className="size-4" aria-hidden="true" />
         </span>
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="text-caption text-white/60">Chiamata in corso</span>
-          <span className="text-body-sm font-medium">Giulia Rossi</span>
+          <span className="text-caption text-white/60">Call in progress</span>
+          <span className="text-body-sm font-medium">Julia Ross</span>
         </span>
         <span className="font-mono text-footnote tabular-nums text-fenix-green-9">02:14</span>
       </div>
     );
-  if (view === "musica")
+  if (view === "music")
     return (
       <div className="flex w-72 max-w-full flex-col gap-3 p-4">
         <div className="flex items-center gap-3">
           <span className="size-12 rounded-xl bg-linear-to-br from-fenix-pink-9 to-fenix-purple-9" />
           <span className="flex min-w-0 flex-1 flex-col">
-            <span className="text-body-sm font-medium">Rifrazioni</span>
-            <span className="text-caption text-white/60">Lago di Notte</span>
+            <span className="text-body-sm font-medium">Refractions</span>
+            <span className="text-caption text-white/60">Night Lake</span>
           </span>
           <span className="flex h-6 items-end gap-0.5" aria-hidden="true">
             {[0.6, 1, 0.4, 0.8].map((height, index) => (
@@ -84,49 +84,49 @@ function IslandContent({ view }: { view: IslandView }) {
 }
 
 const inbox = [
-  { id: "1", from: "Giulia", text: "Ti mando il file del preventivo" },
-  { id: "2", from: "Banca", text: "Accredito di 1.250,00 € ricevuto" },
-  { id: "3", from: "Marco", text: "Ci vediamo alle 15 per la demo?" },
+  { id: "1", from: "Emma", text: "Sending you the quote file" },
+  { id: "2", from: "Bank", text: "Deposit of $1,250.00 received" },
+  { id: "3", from: "Mark", text: "See you at 3 PM for the demo?" },
 ];
 
 export function EffectsMicro() {
   const [amount, setAmount] = useState(12480.5);
-  const [view, setView] = useState<IslandView>("musica");
+  const [view, setView] = useState<IslandView>("music");
   const [rows, setRows] = useState(inbox);
   return (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      <Demo name="number-ticker" title="Numero che scorre" className="flex min-h-32 flex-1 flex-col items-center justify-center gap-4">
-        <NumberTicker value={amount} format={{ style: "currency", currency: "EUR" }} className="text-display-sm font-semibold tracking-tight" />
+      <Demo name="number-ticker" title="Rolling number" className="flex min-h-32 flex-1 flex-col items-center justify-center gap-4">
+        <NumberTicker value={amount} format={{ style: "currency", currency: "USD" }} className="text-display-sm font-semibold tracking-tight" />
         <div className="flex gap-2">
           <Button size="sm" variant="outline" onClick={() => setAmount((current) => Math.max(0, Math.round((current - 1375.25) * 100) / 100))}>
-            − 1.375,25
+            − 1,375.25
           </Button>
           <Button size="sm" onClick={() => setAmount((current) => Math.round((current + 2468.75) * 100) / 100)}>
-            + 2.468,75
+            + 2,468.75
           </Button>
         </div>
       </Demo>
 
-      <Demo name="stateful-button" title="Pulsante con stati">
-        <StatefulButton action={() => new Promise((resolve) => window.setTimeout(resolve, 1200))}>Salva le modifiche</StatefulButton>
+      <Demo name="stateful-button" title="Button with states">
+        <StatefulButton action={() => new Promise((resolve) => window.setTimeout(resolve, 1200))}>Save changes</StatefulButton>
         <StatefulButton variant="outline" action={() => new Promise((_, reject) => window.setTimeout(() => reject(new Error("no")), 1200))}>
-          Pubblica
+          Publish
         </StatefulButton>
       </Demo>
 
-      <Demo name="slide-to-confirm" title="Scorri per confermare">
-        <SlideToConfirm label="Scorri per pagare 49 €" confirmedLabel="Pagamento inviato" onConfirm={() => toast.success("Pagamento inviato")} />
+      <Demo name="slide-to-confirm" title="Slide to confirm">
+        <SlideToConfirm label="Slide to pay $49" confirmedLabel="Payment sent" onConfirm={() => toast.success("Payment sent")} />
       </Demo>
 
-      <Demo name="swipe-row" title="Riga con azioni a scorrimento" className="flex flex-1 flex-col gap-2">
+      <Demo name="swipe-row" title="Row with swipe actions" className="flex flex-1 flex-col gap-2">
         {rows.map((row) => (
           <SwipeRow
             key={row.id}
             label={row.from}
             actions={[
-              { id: "fissa", label: "Fissa", icon: <Pin />, tone: "primary", onSelect: () => toast(`${row.from} fissato in alto`) },
-              { id: "archivia", label: "Archivia", icon: <Archive />, onSelect: () => toast(`${row.from} archiviato`) },
-              { id: "elimina", label: "Elimina", icon: <Trash2 />, tone: "danger", onSelect: () => setRows((current) => current.filter((entry) => entry.id !== row.id)) },
+              { id: "pin", label: "Pin", icon: <Pin />, tone: "primary", onSelect: () => toast(`${row.from} pinned to the top`) },
+              { id: "archive", label: "Archive", icon: <Archive />, onSelect: () => toast(`${row.from} archived`) },
+              { id: "delete", label: "Delete", icon: <Trash2 />, tone: "danger", onSelect: () => setRows((current) => current.filter((entry) => entry.id !== row.id)) },
             ]}
           >
             <p className="text-body-sm font-medium">{row.from}</p>
@@ -135,27 +135,27 @@ export function EffectsMicro() {
         ))}
         {rows.length < inbox.length && (
           <Button variant="ghost" size="sm" className="self-start" onClick={() => setRows(inbox)}>
-            Ripristina
+            Restore
           </Button>
         )}
       </Demo>
 
-      <Demo name="click-spark" title="Scintille al clic">
+      <Demo name="click-spark" title="Sparks on click">
         <ClickSpark className="rounded-2xl">
-          <div className="flex h-32 w-56 items-center justify-center rounded-2xl bg-muted text-body-sm text-muted-foreground">Clicca ovunque qui</div>
+          <div className="flex h-32 w-56 items-center justify-center rounded-2xl bg-muted text-body-sm text-muted-foreground">Click anywhere here</div>
         </ClickSpark>
       </Demo>
 
-      <Demo name="theme-transition" title="Cambio tema con cerchio">
+      <Demo name="theme-transition" title="Circular theme switch">
         <ThemeTransitionToggle />
-        <p className="max-w-[14rem] text-footnote text-muted-foreground">Il nuovo tema si apre a cerchio dal pulsante, con le View Transition del browser.</p>
+        <p className="max-w-[14rem] text-footnote text-muted-foreground">The new theme opens in a circle from the button, using the browser's View Transitions.</p>
       </Demo>
 
       <Demo name="dynamic-island" title="Dynamic island" className="flex min-h-40 flex-1 flex-col items-center justify-between gap-4">
         <DynamicIsland view={view} label={islandViews.find((item) => item.value === view)?.label}>
           <IslandContent view={view} />
         </DynamicIsland>
-        <SegmentedControl aria-label="Stato dell'isola" size="sm" value={view} onValueChange={setView}>
+        <SegmentedControl aria-label="Island state" size="sm" value={view} onValueChange={setView}>
           {islandViews.map((item) => (
             <SegmentedControlItem key={item.value} value={item.value}>
               {item.label}
@@ -164,25 +164,25 @@ export function EffectsMicro() {
         </SegmentedControl>
       </Demo>
 
-      <Demo name="morphing-popover" title="Popover che si trasforma" className="flex min-h-52 flex-1 items-start justify-center pt-6">
+      <Demo name="morphing-popover" title="Morphing popover" className="flex min-h-52 flex-1 items-start justify-center pt-6">
         <MorphingPopover>
           <MorphingPopoverTrigger>
             <Bell />
-            Lascia un commento
+            Leave a comment
           </MorphingPopoverTrigger>
-          <MorphingPopoverContent title="Lascia un commento">
+          <MorphingPopoverContent title="Leave a comment">
             <form
               className="flex flex-col gap-2"
               onSubmit={(event) => {
                 event.preventDefault();
-                toast.success("Commento inviato");
+                toast.success("Comment sent");
               }}
             >
-              <Textarea placeholder="Scrivi qui…" aria-label="Commento" className="min-h-24" />
+              <Textarea placeholder="Write here…" aria-label="Comment" className="min-h-24" />
               <div className="flex justify-end gap-2">
-                <MorphingPopoverClose className="rounded-lg px-3 py-1.5 text-footnote font-medium text-muted-foreground hover:bg-accent">Annulla</MorphingPopoverClose>
+                <MorphingPopoverClose className="rounded-lg px-3 py-1.5 text-footnote font-medium text-muted-foreground hover:bg-accent">Cancel</MorphingPopoverClose>
                 <Button size="sm" type="submit">
-                  Invia
+                  Send
                 </Button>
               </div>
             </form>
@@ -190,36 +190,36 @@ export function EffectsMicro() {
         </MorphingPopover>
       </Demo>
 
-      <Demo name="expandable-toolbar" title="Toolbar espandibile" className="flex min-h-52 flex-1 items-start justify-center pt-6">
+      <Demo name="expandable-toolbar" title="Expandable toolbar" className="flex min-h-52 flex-1 items-start justify-center pt-6">
         <ExpandableToolbar
-          label="Formattazione"
+          label="Formatting"
           tools={[
-            { id: "grassetto", label: "Grassetto", icon: <Bold />, onSelect: () => toast("Grassetto") },
-            { id: "corsivo", label: "Corsivo", icon: <Italic />, onSelect: () => toast("Corsivo") },
-            { id: "link", label: "Link", icon: <Link2 />, panel: <Input autoFocus size="sm" placeholder="https://" aria-label="Indirizzo del link" /> },
+            { id: "bold", label: "Bold", icon: <Bold />, onSelect: () => toast("Bold") },
+            { id: "italic", label: "Italic", icon: <Italic />, onSelect: () => toast("Italic") },
+            { id: "link", label: "Link", icon: <Link2 />, panel: <Input autoFocus size="sm" placeholder="https://" aria-label="Link address" /> },
             {
-              id: "colore",
-              label: "Colore",
+              id: "color",
+              label: "Color",
               icon: <Palette />,
               panel: (
                 <div className="flex gap-2 p-1">
                   {["blue", "pink", "amber", "green", "purple"].map((color) => (
-                    <button key={color} type="button" aria-label={`Colore ${color}`} className="size-7 rounded-full ring-1 ring-black/10" style={{ background: `var(--fenix-${color}-9)` }} />
+                    <button key={color} type="button" aria-label={`Color ${color}`} className="size-7 rounded-full ring-1 ring-black/10" style={{ background: `var(--fenix-${color}-9)` }} />
                   ))}
                 </div>
               ),
             },
-            { id: "evidenzia", label: "Evidenzia", icon: <Highlighter />, onSelect: () => toast("Evidenziato") },
-            { id: "testo", label: "Stile del testo", icon: <Type />, panel: <p className="px-1 text-footnote text-muted-foreground">Titolo, sottotitolo, paragrafo, citazione.</p> },
+            { id: "highlight", label: "Highlight", icon: <Highlighter />, onSelect: () => toast("Highlighted") },
+            { id: "text", label: "Text style", icon: <Type />, panel: <p className="px-1 text-footnote text-muted-foreground">Title, subtitle, paragraph, quote.</p> },
           ]}
         />
       </Demo>
 
-      <Demo name="vanish-input" title="Campo che svanisce" className="flex min-h-32 flex-1 items-center justify-center md:col-span-2">
+      <Demo name="vanish-input" title="Vanishing input" className="flex min-h-32 flex-1 items-center justify-center md:col-span-2">
         <VanishInput
-          placeholders={["Come creo un tema in vetro?", "Mostrami le tabelle da 28 colonne", "Qual è il componente più usato?", "Scrivi un'email al team"]}
-          onSubmit={(value) => toast(`Inviato: ${value}`)}
-          label="Chiedi all'assistente"
+          placeholders={["How do I create a glass theme?", "Show me the 28-column tables", "Which component is used the most?", "Write an email to the team"]}
+          onSubmit={(value) => toast(`Sent: ${value}`)}
+          label="Ask the assistant"
         />
       </Demo>
     </div>

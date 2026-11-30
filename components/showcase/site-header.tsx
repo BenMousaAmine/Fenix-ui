@@ -3,19 +3,19 @@ import { ThemeCustomizer } from "@/registry/fenix-ui/components/theme-customizer
 import { ThemeToggle, TransparencyToggle } from "@/registry/fenix-ui/components/theme-toggle";
 
 type SiteHeaderProps = {
-  current: "fondamenta" | "componenti" | "effetti" | "vetro" | "blocchi" | "schermate" | "settori" | "modelli" | "dashboard";
+  current: "foundations" | "components" | "effects" | "liquid-glass" | "blocks" | "screens" | "industries" | "templates" | "dashboard";
   sections: ReadonlyArray<{ id: string; label: string }>;
 };
 
 const pages = [
-  { key: "fondamenta", href: "/", label: "Fondamenta" },
-  { key: "componenti", href: "/componenti", label: "Componenti" },
-  { key: "effetti", href: "/effetti", label: "Effetti" },
-  { key: "vetro", href: "/vetro", label: "Vetro" },
-  { key: "blocchi", href: "/blocchi", label: "Blocchi" },
-  { key: "schermate", href: "/schermate", label: "Schermate" },
-  { key: "settori", href: "/settori", label: "Settori" },
-  { key: "modelli", href: "/modelli", label: "Modelli" },
+  { key: "foundations", href: "/", label: "Foundations" },
+  { key: "components", href: "/components", label: "Components" },
+  { key: "effects", href: "/effects", label: "Effects" },
+  { key: "liquid-glass", href: "/liquid-glass", label: "Liquid Glass" },
+  { key: "blocks", href: "/blocks", label: "Blocks" },
+  { key: "screens", href: "/screens", label: "Screens" },
+  { key: "industries", href: "/industries", label: "Industries" },
+  { key: "templates", href: "/templates", label: "Templates" },
   { key: "dashboard", href: "/dashboard", label: "Dashboard" },
 ] as const;
 
@@ -29,7 +29,7 @@ export function SiteHeader({ current, sections }: SiteHeaderProps) {
         <span className="whitespace-nowrap font-semibold tracking-tight">
           Fenix <span className="text-primary">UI</span>
         </span>
-        <nav aria-label="Pagine" className="flex min-w-0 gap-1 overflow-x-auto [scrollbar-width:none] lg:shrink-0">
+        <nav aria-label="Pages" className="flex min-w-0 gap-1 overflow-x-auto [scrollbar-width:none] lg:shrink-0">
           {pages.map((page) => (
             <Link
               key={page.key}
@@ -41,7 +41,7 @@ export function SiteHeader({ current, sections }: SiteHeaderProps) {
             </Link>
           ))}
         </nav>
-        <nav aria-label="Sezioni" className="hidden min-w-0 gap-1 overflow-x-auto lg:flex">
+        <nav aria-label="Sections" className="hidden min-w-0 gap-1 overflow-x-auto lg:flex">
           {sections.map((section) => (
             <a
               key={section.id}

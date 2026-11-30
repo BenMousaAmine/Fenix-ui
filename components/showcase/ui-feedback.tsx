@@ -24,42 +24,42 @@ export function UiFeedback() {
       <div className="flex flex-col gap-4">
         <span className="font-mono text-caption text-muted-foreground">toast</span>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => toast.success("Pagamento inviato", { description: "€ 120,00 a Giulia Rossi" })}>
-            Successo
+          <Button variant="outline" onClick={() => toast.success("Payment sent", { description: "$120.00 to Julia Ross" })}>
+            Success
           </Button>
-          <Button variant="outline" onClick={() => toast.error("Carta rifiutata", { description: "Controlla i dati o usa un'altra carta." })}>
-            Errore
+          <Button variant="outline" onClick={() => toast.error("Card declined", { description: "Check the details or use another card." })}>
+            Error
           </Button>
           <Button
             variant="outline"
             onClick={() =>
-              toast("Progetto archiviato", {
-                action: { label: "Annulla", onClick: () => toast("Progetto ripristinato") },
+              toast("Project archived", {
+                action: { label: "Undo", onClick: () => toast("Project restored") },
               })
             }
           >
-            Con annulla
+            With undo
           </Button>
           <Button
             variant="outline"
             onClick={() =>
               toast.promise(wait(1800), {
-                loading: "Esporto il report…",
-                success: "Report pronto",
-                error: "Esportazione non riuscita",
+                loading: "Exporting the report…",
+                success: "Report ready",
+                error: "Export failed",
               })
             }
           >
-            In attesa
+            Pending
           </Button>
         </div>
         <span className="mt-4 font-mono text-caption text-muted-foreground">progress</span>
         <Progress value={upload}>
-          <ProgressLabel>Caricamento file</ProgressLabel>
+          <ProgressLabel>Uploading files</ProgressLabel>
           <ProgressValue />
         </Progress>
-        <Progress value={null} aria-label="Sincronizzazione in corso">
-          <ProgressLabel>Sincronizzazione</ProgressLabel>
+        <Progress value={null} aria-label="Syncing">
+          <ProgressLabel>Syncing</ProgressLabel>
         </Progress>
         <span className="mt-4 font-mono text-caption text-muted-foreground">spinner</span>
         <div className="flex items-center gap-4 text-muted-foreground">

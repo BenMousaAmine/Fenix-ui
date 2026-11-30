@@ -53,10 +53,10 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/regi
 import { Kbd } from "@/registry/fenix-ui/ui/kbd";
 
 const tools = [
-  { label: "Modifica", icon: Pencil, shortcut: "E" },
-  { label: "Duplica", icon: Copy, shortcut: "D" },
-  { label: "Condividi", icon: Share2, shortcut: "S" },
-  { label: "Archivia", icon: Archive, shortcut: "A" },
+  { label: "Edit", icon: Pencil, shortcut: "E" },
+  { label: "Duplicate", icon: Copy, shortcut: "D" },
+  { label: "Share", icon: Share2, shortcut: "S" },
+  { label: "Archive", icon: Archive, shortcut: "A" },
 ];
 
 export function UiOverlays() {
@@ -64,67 +64,67 @@ export function UiOverlays() {
     <TooltipProvider>
       <div className="flex flex-wrap items-center gap-3">
         <Dialog>
-          <DialogTrigger render={<Button variant="outline" />}>Apri dialog</DialogTrigger>
+          <DialogTrigger render={<Button variant="outline" />}>Open dialog</DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Rinomina il progetto</DialogTitle>
-              <DialogDescription>Il nuovo nome compare in tutte le pagine e nei link condivisi.</DialogDescription>
+              <DialogTitle>Rename the project</DialogTitle>
+              <DialogDescription>The new name appears on every page and in shared links.</DialogDescription>
             </DialogHeader>
             <Field>
-              <FieldLabel>Nome</FieldLabel>
-              <Input defaultValue="Lancio autunno" />
+              <FieldLabel>Name</FieldLabel>
+              <Input defaultValue="Fall launch" />
             </Field>
             <DialogFooter>
-              <DialogClose render={<Button variant="outline" />}>Annulla</DialogClose>
-              <DialogClose render={<Button />}>Salva</DialogClose>
+              <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
+              <DialogClose render={<Button />}>Save</DialogClose>
             </DialogFooter>
           </DialogContent>
         </Dialog>
 
         <AlertDialog>
-          <AlertDialogTrigger render={<Button variant="destructive-soft" />}>Elimina progetto</AlertDialogTrigger>
+          <AlertDialogTrigger render={<Button variant="destructive-soft" />}>Delete project</AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Eliminare il progetto?</AlertDialogTitle>
+              <AlertDialogTitle>Delete the project?</AlertDialogTitle>
               <AlertDialogDescription>
-                Perderai 24 file e tutta la cronologia. Non si può annullare.
+                You will lose 24 files and the whole history. This cannot be undone.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogClose render={<Button variant="outline" />}>Annulla</AlertDialogClose>
-              <AlertDialogClose render={<Button variant="destructive" />}>Elimina</AlertDialogClose>
+              <AlertDialogClose render={<Button variant="outline" />}>Cancel</AlertDialogClose>
+              <AlertDialogClose render={<Button variant="destructive" />}>Delete</AlertDialogClose>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
 
         <Drawer>
-          <DrawerTrigger render={<Button variant="outline" />}>Drawer dal basso</DrawerTrigger>
+          <DrawerTrigger render={<Button variant="outline" />}>Bottom drawer</DrawerTrigger>
           <DrawerContent>
             <DrawerHeader>
-              <DrawerTitle>Invia denaro</DrawerTitle>
-              <DrawerDescription>Trascina verso il basso per chiudere, oppure tocca fuori.</DrawerDescription>
+              <DrawerTitle>Send money</DrawerTitle>
+              <DrawerDescription>Drag down to close, or tap outside.</DrawerDescription>
             </DrawerHeader>
             <div className="p-5">
               <Field>
-                <FieldLabel>Importo</FieldLabel>
-                <Input inputMode="decimal" defaultValue="120,00" />
+                <FieldLabel>Amount</FieldLabel>
+                <Input inputMode="decimal" defaultValue="120.00" />
               </Field>
             </div>
             <DrawerFooter>
-              <DrawerClose render={<Button size="lg" />}>Continua</DrawerClose>
+              <DrawerClose render={<Button size="lg" />}>Continue</DrawerClose>
             </DrawerFooter>
           </DrawerContent>
         </Drawer>
 
         <Drawer swipeDirection="right">
-          <DrawerTrigger render={<Button variant="outline" />}>Drawer laterale</DrawerTrigger>
+          <DrawerTrigger render={<Button variant="outline" />}>Side drawer</DrawerTrigger>
           <DrawerContent>
             <DrawerHeader>
-              <DrawerTitle>Filtri</DrawerTitle>
-              <DrawerDescription>Trascina verso destra per chiudere.</DrawerDescription>
+              <DrawerTitle>Filters</DrawerTitle>
+              <DrawerDescription>Drag right to close.</DrawerDescription>
             </DrawerHeader>
             <DrawerFooter>
-              <DrawerClose render={<Button />}>Applica</DrawerClose>
+              <DrawerClose render={<Button />}>Apply</DrawerClose>
             </DrawerFooter>
           </DrawerContent>
         </Drawer>
@@ -133,10 +133,10 @@ export function UiOverlays() {
           <PopoverTrigger render={<Button variant="outline" />}>Popover</PopoverTrigger>
           <PopoverContent>
             <PopoverHeader>
-              <PopoverTitle>Condividi il link</PopoverTitle>
-              <PopoverDescription>Chi ha il link può vedere il progetto.</PopoverDescription>
+              <PopoverTitle>Share the link</PopoverTitle>
+              <PopoverDescription>Anyone with the link can view the project.</PopoverDescription>
             </PopoverHeader>
-            <Input readOnly value="fenix.app/p/lancio-autunno" />
+            <Input readOnly value="fenix.app/p/fall-launch" />
           </PopoverContent>
         </Popover>
 
@@ -144,7 +144,7 @@ export function UiOverlays() {
           <DropdownMenuTrigger render={<Button variant="outline" />}>Menu</DropdownMenuTrigger>
           <DropdownMenuContent>
             <DropdownMenuGroup>
-              <DropdownMenuLabel>Progetto</DropdownMenuLabel>
+              <DropdownMenuLabel>Project</DropdownMenuLabel>
               {tools.map((tool) => (
                 <DropdownMenuItem key={tool.label}>
                   <tool.icon />
@@ -154,19 +154,19 @@ export function UiOverlays() {
               ))}
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuCheckboxItem defaultChecked>Mostra la griglia</DropdownMenuCheckboxItem>
+            <DropdownMenuCheckboxItem defaultChecked>Show grid</DropdownMenuCheckboxItem>
             <DropdownMenuSub>
-              <DropdownMenuSubTrigger>Sposta in</DropdownMenuSubTrigger>
+              <DropdownMenuSubTrigger>Move to</DropdownMenuSubTrigger>
               <DropdownMenuSubContent>
                 <DropdownMenuItem>Marketing</DropdownMenuItem>
-                <DropdownMenuItem>Prodotto</DropdownMenuItem>
-                <DropdownMenuItem>Archivio</DropdownMenuItem>
+                <DropdownMenuItem>Product</DropdownMenuItem>
+                <DropdownMenuItem>Archive</DropdownMenuItem>
               </DropdownMenuSubContent>
             </DropdownMenuSub>
             <DropdownMenuSeparator />
             <DropdownMenuItem variant="destructive">
               <Trash2 />
-              Elimina
+              Delete
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -185,7 +185,7 @@ export function UiOverlays() {
           </Tooltip>
         ))}
         <span className="ml-3 text-footnote text-muted-foreground">
-          Il primo tooltip aspetta, quelli vicini compaiono subito.
+          The first tooltip waits, the ones next to it appear right away.
         </span>
       </div>
     </TooltipProvider>

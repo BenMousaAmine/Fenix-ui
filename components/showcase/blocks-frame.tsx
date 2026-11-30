@@ -39,7 +39,7 @@ export function BlockFrame({ name, title, children, onReset, actions }: BlockFra
           {onReset && (
             <button type="button" onClick={onReset} className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-caption text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
               <RotateCcw className="size-3.5" />
-              Ripristina
+              Reset
             </button>
           )}
         </div>
@@ -52,12 +52,12 @@ export function BlockFrame({ name, title, children, onReset, actions }: BlockFra
 export function BackToBlocks() {
   return (
     <Link
-      href="/blocchi#pagine"
+      href="/blocks#pages"
       data-material="frosted-thick"
       className="fixed bottom-4 right-4 z-[var(--fenix-z-toast)] inline-flex items-center gap-2 rounded-full px-4 py-2 text-footnote font-medium shadow-lg"
     >
       <ArrowLeft className="size-4" />
-      Torna ai blocchi
+      Back to blocks
     </Link>
   );
 }

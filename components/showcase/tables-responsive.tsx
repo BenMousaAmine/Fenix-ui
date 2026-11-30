@@ -18,10 +18,10 @@ const presets = [
 type Preset = (typeof presets)[number]["value"] | "custom";
 
 const rules = [
-  { from: "oltre 1024 px", text: "Tutte le colonne" },
-  { from: "768 – 1024 px", text: "Spariscono canale e pagamento (priorità 3)" },
-  { from: "672 – 768 px", text: "Spariscono anche ordine e articoli (priorità 2)" },
-  { from: "sotto 672 px", text: "Ogni riga diventa una card, con ordinamento e selezione" },
+  { from: "over 1024 px", text: "All columns" },
+  { from: "768 – 1024 px", text: "Channel and payment hide (priority 3)" },
+  { from: "672 – 768 px", text: "Order and items hide too (priority 2)" },
+  { from: "under 672 px", text: "Each row becomes a card, with sorting and selection" },
 ];
 
 const minWidth = 340;
@@ -87,7 +87,7 @@ export function ResponsiveFrame({ children }: { children: ReactNode }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <SegmentedControl aria-label="Larghezza della cornice" size="sm" value={preset} onValueChange={choose}>
+        <SegmentedControl aria-label="Frame width" size="sm" value={preset} onValueChange={choose}>
           {presets.map((item) => (
             <SegmentedControlItem key={item.value} value={item.value}>
               <item.icon />
@@ -109,17 +109,17 @@ export function ResponsiveFrame({ children }: { children: ReactNode }) {
             <span className="size-2.5 rounded-full bg-fenix-red-9/70" />
             <span className="size-2.5 rounded-full bg-fenix-amber-9/70" />
             <span className="size-2.5 rounded-full bg-fenix-green-9/70" />
-            <span className="ml-2 truncate rounded-md bg-card px-2 py-0.5 font-mono text-caption text-muted-foreground">negozio.example/ordini</span>
+            <span className="ml-2 truncate rounded-md bg-card px-2 py-0.5 font-mono text-caption text-muted-foreground">store.example/orders</span>
           </div>
           <div className="p-3 sm:p-4">{children}</div>
           <div
             role="slider"
             tabIndex={0}
-            aria-label="Allarga o stringi la cornice"
+            aria-label="Widen or narrow the frame"
             aria-valuemin={minWidth}
             aria-valuemax={1200}
             aria-valuenow={measured ?? 0}
-            aria-valuetext={measured ? `${measured} pixel` : undefined}
+            aria-valuetext={measured ? `${measured} pixels` : undefined}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={stop}
@@ -129,7 +129,7 @@ export function ResponsiveFrame({ children }: { children: ReactNode }) {
           />
         </div>
       </div>
-      <ul className="grid gap-2 text-footnote sm:grid-cols-2 lg:grid-cols-4" aria-label="Larghezza della tabella">
+      <ul className="grid gap-2 text-footnote sm:grid-cols-2 lg:grid-cols-4" aria-label="Table width">
         {rules.map((rule) => (
           <li key={rule.from} className="rounded-xl bg-muted/60 p-3">
             <span className="font-mono font-medium tabular-nums">{rule.from}</span>
@@ -152,11 +152,11 @@ export function TablesResponsive() {
         mobile="cards"
         pagination="numbers"
         pageSize={6}
-        searchPlaceholder="Cerca cliente o ordine…"
+        searchPlaceholder="Search customer or order…"
         toolbar={(table) => (
           <>
-            <DataTableFacetFilter column={table.getColumn("status")} title="Stato" options={orderStatusOptions} />
-            <DataTableFacetFilter column={table.getColumn("channel")} title="Canale" options={orderChannelOptions} />
+            <DataTableFacetFilter column={table.getColumn("status")} title="Status" options={orderStatusOptions} />
+            <DataTableFacetFilter column={table.getColumn("channel")} title="Channel" options={orderChannelOptions} />
           </>
         )}
       />

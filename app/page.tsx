@@ -9,83 +9,83 @@ import { Spacing } from "@/components/showcase/spacing";
 import { Typography } from "@/components/showcase/typography";
 
 const sections = [
-  { id: "colori", label: "Colori" },
-  { id: "tipografia", label: "Tipografia" },
-  { id: "spazi", label: "Spazi" },
-  { id: "raggi", label: "Raggi" },
-  { id: "ombre", label: "Ombre" },
-  { id: "materiali", label: "Materiali" },
-  { id: "molle", label: "Molle" },
+  { id: "colors", label: "Colors" },
+  { id: "typography", label: "Typography" },
+  { id: "spacing", label: "Spacing" },
+  { id: "radius", label: "Radius" },
+  { id: "shadows", label: "Shadows" },
+  { id: "materials", label: "Materials" },
+  { id: "springs", label: "Springs" },
 ] as const;
 
 export default function Page() {
   return (
     <>
-      <SiteHeader current="fondamenta" sections={sections} />
+      <SiteHeader current="foundations" sections={sections} />
 
       <main>
         <div className="mx-auto max-w-content px-[var(--fenix-gutter)] pb-16 pt-20">
-          <p className="font-mono text-caption uppercase tracking-widest text-primary">Fenix UI · fondamenta · v0.1</p>
-          <h1 className="mt-4 max-w-[16ch] text-display text-balance">Le fondamenta di Fenix UI.</h1>
+          <p className="font-mono text-caption uppercase tracking-widest text-primary">Fenix UI · foundations · v0.1</p>
+          <h1 className="mt-4 max-w-[16ch] text-display text-balance">The foundations of Fenix UI.</h1>
           <p className="mt-6 max-w-prose text-body-lg text-muted-foreground">
-            Colori, tipografia, spazi, raggi, ombre, materiali e molle. Tutto quello che vedi arriva dai token in{" "}
-            <code className="font-mono text-body">registry/fenix-ui/tokens</code> e si installa con il registry.
+            Colors, typography, spacing, radius, shadows, materials and springs. Everything you see comes from the tokens in{" "}
+            <code className="font-mono text-body">registry/fenix-ui/tokens</code> and installs with the registry.
           </p>
         </div>
 
         <Section
-          id="colori"
-          eyebrow="01 · Colori"
-          title="Il tuo colore, su tutto il sistema"
-          description="Scegli colore, grigi, angoli e carattere: l'intera libreria si aggiorna dal vivo. Sotto trovi 14 scale da 12 gradini in OKLCH, separate per chiaro e scuro, e i ruoli semantici con i nomi di shadcn."
+          id="colors"
+          eyebrow="01 · Colors"
+          title="Your color, across the whole system"
+          description="Pick a color, grays, corners and typeface: the whole library updates live. Below are 14 scales of 12 steps in OKLCH, separate for light and dark, and the semantic roles with shadcn names."
         >
           <Colors />
         </Section>
         <Section
-          id="tipografia"
-          eyebrow="02 · Tipografia"
-          title="Geist e Geist Mono"
-          description="Una scala con nomi semantici. I display crescono con lo schermo, i testi dell'interfaccia restano fissi."
+          id="typography"
+          eyebrow="02 · Typography"
+          title="Geist and Geist Mono"
+          description="A scale with semantic names. Display sizes grow with the screen, interface text stays fixed."
         >
           <Typography />
         </Section>
         <Section
-          id="spazi"
-          eyebrow="03 · Spazi"
-          title="Base di 4 px"
-          description="La scala di Tailwind con base 4 px, più gutter e spazio tra sezioni fluidi."
+          id="spacing"
+          eyebrow="03 · Spacing"
+          title="A 4 px base"
+          description="The Tailwind scale on a 4 px base, plus fluid gutters and section spacing."
         >
           <Spacing />
         </Section>
         <Section
-          id="raggi"
-          eyebrow="04 · Raggi"
-          title="Una scala da un solo valore"
-          description="Da xs a 4xl, tutti calcolati da --radius."
+          id="radius"
+          eyebrow="04 · Radius"
+          title="A scale from a single value"
+          description="From xs to 4xl, all derived from --radius."
         >
           <Radius />
         </Section>
         <Section
-          id="ombre"
-          eyebrow="05 · Ombre"
-          title="Ombre a strati"
-          description="Cinque livelli, un alone per gli accenti e un'ombra interna per i campi."
+          id="shadows"
+          eyebrow="05 · Shadows"
+          title="Layered shadows"
+          description="Five levels, a glow for accents and an inner shadow for fields."
         >
           <Shadows />
         </Section>
         <Section
-          id="materiali"
-          eyebrow="06 · Materiali"
-          title="Dal solido al liquid glass"
-          description="Sette materiali in quattro famiglie. Ogni livello ha un ripiego per i browser che non lo supportano e per chi riduce la trasparenza."
+          id="materials"
+          eyebrow="06 · Materials"
+          title="From solid to liquid glass"
+          description="Seven materials in four families. Every level has a fallback for browsers that do not support it and for people who reduce transparency."
         >
           <Materials />
         </Section>
         <Section
-          id="molle"
-          eyebrow="07 · Molle"
-          title="Un solo modo di muoversi"
-          description="Otto token di movimento. Le molle senza rimbalzo condividono la stessa curva: cambia solo la durata."
+          id="springs"
+          eyebrow="07 · Springs"
+          title="One way to move"
+          description="Eight motion tokens. Springs without bounce share the same curve: only the duration changes."
         >
           <Motion />
         </Section>
@@ -93,7 +93,7 @@ export default function Page() {
 
       <footer className="border-t border-border">
         <div className="mx-auto max-w-content px-[var(--fenix-gutter)] py-10 text-footnote text-muted-foreground">
-          Fenix UI v0.1 · fondamenta
+          Fenix UI v0.1 · foundations
         </div>
       </footer>
     </>

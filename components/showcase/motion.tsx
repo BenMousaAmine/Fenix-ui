@@ -14,14 +14,14 @@ type Row = {
 };
 
 const rows: Row[] = [
-  { token: "none", use: "Azioni da tastiera, ⌘K, cambio tema", mode: "move" },
-  { token: "micro", use: "Press, toggle, checkbox, thumb dello switch", mode: "move" },
-  { token: "snappy", use: "Popover, menu, select, indicatore delle tab", mode: "move" },
-  { token: "smooth", use: "Dialog, accordion, layout, riordino", mode: "move" },
-  { token: "sheet", use: "Drawer, sheet, sidebar, pannelli", mode: "move" },
-  { token: "release", use: "Rilascio di una gesture con la sua velocità", mode: "move" },
-  { token: "delight", use: "Momenti rari: onboarding, successo", mode: "move" },
-  { token: "effect", use: "Opacità e colore, nessuno spostamento", mode: "fade" },
+  { token: "none", use: "Keyboard actions, ⌘K, theme switch", mode: "move" },
+  { token: "micro", use: "Press, toggle, checkbox, switch thumb", mode: "move" },
+  { token: "snappy", use: "Popover, menu, select, tab indicator", mode: "move" },
+  { token: "smooth", use: "Dialog, accordion, layout, reorder", mode: "move" },
+  { token: "sheet", use: "Drawer, sheet, sidebar, panels", mode: "move" },
+  { token: "release", use: "Releasing a gesture with its velocity", mode: "move" },
+  { token: "delight", use: "Rare moments: onboarding, success", mode: "move" },
+  { token: "effect", use: "Opacity and color, no movement", mode: "fade" },
 ];
 
 const PUCK = 32;
@@ -42,7 +42,7 @@ function useTrackWidth() {
 }
 
 function format(value: number, digits: number): string {
-  return value.toFixed(digits).replace(".", ",");
+  return value.toFixed(digits);
 }
 
 function Values({ token }: { token: Token }) {
@@ -93,7 +93,7 @@ function SpringRow({ row, on, onPlay }: { row: Row; on: boolean; onPlay: () => v
         onClick={onPlay}
         className="justify-self-start rounded-full border border-border bg-card px-4 py-1.5 text-footnote font-medium shadow-xs transition-transform duration-150 hover:bg-accent active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
-        Prova
+        Play
       </button>
     </div>
   );
@@ -125,15 +125,15 @@ function TokenRows() {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <p className="max-w-prose text-body-sm text-muted-foreground">
-          Ogni molla è definita da durata percepita e rimbalzo. Rigidità e smorzamento si calcolano con la formula di
-          Apple: k = (2π ÷ durata)², c = 4π(1 − rimbalzo) ÷ durata.
+          Every spring is defined by perceived duration and bounce. Stiffness and damping come from Apple's
+          formula: k = (2π ÷ duration)², c = 4π(1 − bounce) ÷ duration.
         </p>
         <button
           type="button"
           onClick={toggleAll}
           className="rounded-full bg-primary px-4 py-2 text-footnote font-medium text-primary-foreground shadow-sm transition-transform duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
-          Prova tutte
+          Play all
         </button>
       </div>
       <div className="mt-6">
@@ -146,12 +146,12 @@ function TokenRows() {
 }
 
 const cssMap: Record<Token, { duration: string; ease: string; note?: string }> = {
-  none: { duration: "0ms", ease: "linear", note: "Nessuna transizione: cambia subito." },
+  none: { duration: "0ms", ease: "linear", note: "No transition: it changes right away." },
   micro: { duration: "--fenix-duration-micro", ease: "spring" },
   snappy: { duration: "--fenix-duration-snappy", ease: "spring" },
   smooth: { duration: "--fenix-duration-smooth", ease: "spring" },
   sheet: { duration: "--fenix-duration-sheet", ease: "drawer" },
-  release: { duration: "--fenix-duration-sheet", ease: "delight", note: "In CSS manca la velocità del gesto: per il rilascio vero usa motion." },
+  release: { duration: "--fenix-duration-sheet", ease: "delight", note: "CSS has no gesture velocity: for a real release use motion." },
   delight: { duration: "--fenix-duration-delight", ease: "delight" },
   effect: { duration: "--fenix-duration-effect", ease: "fenix-out" },
 };
@@ -165,7 +165,7 @@ function snippets(token: Token) {
   const property = token === "effect" ? "opacity" : "transform";
   return {
     motion: `import { motion } from "motion/react";\nimport { spring } from "@/lib/motion";\n\n<motion.div\n  animate={{ ${token === "effect" ? "opacity: 1" : "x: 120"} }}\n  transition={spring.${token}}\n/>`,
-    css: `.elemento {\n  transition: ${property} ${duration} ${ease};\n}`,
+    css: `.element {\n  transition: ${property} ${duration} ${ease};\n}`,
     tailwind: `<div className="transition-${token === "effect" ? "opacity" : "transform"} duration-[${duration}] ${css.ease === "linear" ? "ease-linear" : `ease-${css.ease}`}" />`,
     note: css.note,
   };
@@ -191,7 +191,7 @@ function CodeBlock({ code }: { code: string }) {
         }}
         className="absolute right-2 top-2 rounded-md bg-white/10 px-2 py-1 text-caption text-white/80 transition-colors hover:bg-white/20"
       >
-        {copied ? "Copiato" : "Copia"}
+        {copied ? "Copied" : "Copy"}
       </button>
     </div>
   );
@@ -204,7 +204,7 @@ function Usage() {
   return (
     <div className="grid gap-6 lg:grid-cols-[18rem_1fr]">
       <div className="flex flex-col gap-3">
-        <p className="text-body-sm text-muted-foreground">Scegli il token: il codice cambia per motion, CSS e Tailwind. In CSS le molle diventano una curva <code className="font-mono">linear()</code> con la durata giusta.</p>
+        <p className="text-body-sm text-muted-foreground">Pick a token: the code changes for motion, CSS and Tailwind. In CSS springs become a <code className="font-mono">linear()</code> curve with the right duration.</p>
         <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Token">
           {rows.map((row) => (
             <button key={row.token} type="button" role="radio" aria-checked={token === row.token} onClick={() => setToken(row.token)} className="rounded-full border border-border px-3 py-1 font-mono text-caption transition-colors aria-checked:border-primary aria-checked:bg-primary aria-checked:text-primary-foreground">
@@ -215,7 +215,7 @@ function Usage() {
         <p className="text-footnote text-muted-foreground">{rows.find((row) => row.token === token)?.use}</p>
       </div>
       <div className="flex min-w-0 flex-col gap-3">
-        <div className="flex gap-1" role="tablist" aria-label="Linguaggio">
+        <div className="flex gap-1" role="tablist" aria-label="Language">
           {(["motion", "css", "tailwind"] as const).map((item) => (
             <button key={item} type="button" role="tab" aria-selected={tab === item} onClick={() => setTab(item)} className="rounded-lg px-3 py-1.5 text-footnote font-medium text-muted-foreground transition-colors hover:text-foreground aria-selected:bg-accent aria-selected:text-foreground">
               {item === "motion" ? "motion" : item === "css" ? "CSS" : "Tailwind"}
@@ -247,7 +247,7 @@ function Example({ title, token, text, children }: { title: string; token: Token
 function PressDemo() {
   return (
     <motion.button type="button" whileTap={{ scale: 0.97 }} transition={spring.micro} className="rounded-xl bg-primary px-5 py-2.5 text-body-sm font-medium text-primary-foreground shadow-sm">
-      Tienimi premuto
+      Press and hold
     </motion.button>
   );
 }
@@ -255,7 +255,7 @@ function PressDemo() {
 function SwitchDemo() {
   const [on, setOn] = useState(true);
   return (
-    <button type="button" role="switch" aria-checked={on} aria-label="Interruttore di prova" onClick={() => setOn((value) => !value)} className="flex h-9 w-16 items-center rounded-full p-1 transition-colors duration-[var(--fenix-duration-micro)]" style={{ background: on ? "var(--primary)" : "var(--fenix-gray-7)" }}>
+    <button type="button" role="switch" aria-checked={on} aria-label="Demo switch" onClick={() => setOn((value) => !value)} className="flex h-9 w-16 items-center rounded-full p-1 transition-colors duration-[var(--fenix-duration-micro)]" style={{ background: on ? "var(--primary)" : "var(--fenix-gray-7)" }}>
       <motion.span className="size-7 rounded-full bg-white shadow" animate={{ x: on ? 28 : 0 }} transition={spring.micro} />
     </button>
   );
@@ -266,10 +266,10 @@ function MenuDemo() {
   return (
     <div className="relative">
       <button type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)} className="rounded-xl border border-border bg-card px-4 py-2 text-body-sm font-medium shadow-xs">
-        Azioni
+        Actions
       </button>
       <motion.ul initial={false} animate={open ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.95, y: -4 }} transition={open ? spring.snappy : { ...spring.snappy, visualDuration: (spring.snappy.visualDuration ?? 0.2) * 0.8 }} style={{ transformOrigin: "top center", pointerEvents: open ? "auto" : "none" }} className="absolute left-1/2 top-full mt-2 w-36 -translate-x-1/2 rounded-xl border border-border bg-card p-1 shadow-lg">
-        {["Duplica", "Rinomina", "Archivia"].map((item) => (
+        {["Duplicate", "Rename", "Archive"].map((item) => (
           <li key={item} className="rounded-lg px-3 py-1.5 text-footnote hover:bg-accent">
             {item}
           </li>
@@ -284,12 +284,12 @@ function DialogDemo() {
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} className="rounded-xl bg-primary px-4 py-2 text-body-sm font-medium text-primary-foreground">
-        Apri
+        Open
       </button>
       <motion.div initial={false} animate={{ opacity: open ? 1 : 0 }} transition={spring.effect} style={{ pointerEvents: open ? "auto" : "none" }} className="absolute inset-0 flex items-center justify-center bg-scrim" onClick={() => setOpen(false)}>
         <motion.div initial={false} animate={open ? { scale: 1, opacity: 1 } : { scale: 0.96, opacity: 0 }} transition={spring.smooth} className="w-44 rounded-2xl bg-card p-3 text-center shadow-xl">
-          <p className="text-footnote font-medium">Eliminare il file?</p>
-          <p className="text-caption text-muted-foreground">Tocca fuori per chiudere</p>
+          <p className="text-footnote font-medium">Delete the file?</p>
+          <p className="text-caption text-muted-foreground">Tap outside to close</p>
         </motion.div>
       </motion.div>
     </>
@@ -301,7 +301,7 @@ function SheetDemo() {
   return (
     <>
       <button type="button" onClick={() => setOpen((value) => !value)} className="rounded-xl border border-border bg-card px-4 py-2 text-body-sm font-medium shadow-xs">
-        {open ? "Chiudi" : "Apri il cassetto"}
+        {open ? "Close" : "Open the drawer"}
       </button>
       <motion.div initial={false} animate={{ x: open ? 0 : "105%" }} transition={spring.sheet} className="absolute inset-y-2 right-2 flex w-28 flex-col gap-2 rounded-xl bg-card p-3 shadow-xl">
         <span className="h-2 w-12 rounded-full bg-fenix-gray-6" />
@@ -313,7 +313,7 @@ function SheetDemo() {
 }
 
 function ListDemo() {
-  const [items, setItems] = useState(["Bozza", "In revisione", "Pubblicato"]);
+  const [items, setItems] = useState(["Draft", "In review", "Published"]);
   return (
     <div className="flex w-48 flex-col gap-1">
       {items.map((item) => (
@@ -322,7 +322,7 @@ function ListDemo() {
         </motion.div>
       ))}
       <button type="button" onClick={() => setItems((current) => [...current.slice(1), current[0] ?? ""])} className="mt-1 text-caption font-medium text-primary">
-        Sposta il primo in fondo
+        Move the first to the end
       </button>
     </div>
   );
@@ -333,7 +333,7 @@ function DragDemo() {
   return (
     <div ref={area} className="absolute inset-3 flex items-center justify-center">
       <motion.div drag dragConstraints={area} dragElastic={0.2} dragSnapToOrigin dragTransition={{ bounceStiffness: toPhysics(springSpecs.release).stiffness, bounceDamping: toPhysics(springSpecs.release).damping }} whileDrag={{ scale: 1.08 }} className="flex size-14 cursor-grab touch-none items-center justify-center rounded-2xl bg-primary text-caption font-medium text-primary-foreground shadow-lg active:cursor-grabbing">
-        Lancia
+        Throw
       </motion.div>
     </div>
   );
@@ -348,7 +348,7 @@ function SuccessDemo() {
           <path d="M5 12l5 5L20 7" />
         </svg>
       </motion.span>
-      <span className="text-caption text-muted-foreground">Tocca per ripetere</span>
+      <span className="text-caption text-muted-foreground">Tap to replay</span>
     </button>
   );
 }
@@ -356,28 +356,28 @@ function SuccessDemo() {
 function Examples() {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <Example title="Pulsante" token="micro" text="La pressione scala a 0,97 e torna subito.">
+      <Example title="Button" token="micro" text="Press scales to 0.97 and comes right back.">
         <PressDemo />
       </Example>
-      <Example title="Interruttore" token="micro" text="La manopola segue il dito, senza rimbalzo.">
+      <Example title="Switch" token="micro" text="The thumb follows your finger, with no bounce.">
         <SwitchDemo />
       </Example>
-      <Example title="Menu" token="snappy" text="Cresce dal punto da cui nasce, esce più in fretta.">
+      <Example title="Menu" token="snappy" text="Grows from where it starts and exits faster.">
         <MenuDemo />
       </Example>
-      <Example title="Finestra modale" token="smooth" text="Scala da 0,96 e sfondo in dissolvenza con effect.">
+      <Example title="Modal" token="smooth" text="Scales from 0.96 with a backdrop that fades with effect.">
         <DialogDemo />
       </Example>
-      <Example title="Cassetto" token="sheet" text="Spazi grandi chiedono una molla più lenta.">
+      <Example title="Drawer" token="sheet" text="Large surfaces call for a slower spring.">
         <SheetDemo />
       </Example>
-      <Example title="Riordino" token="smooth" text="Le voci scivolano al nuovo posto con layout.">
+      <Example title="Reorder" token="smooth" text="Items slide into their new place with layout.">
         <ListDemo />
       </Example>
-      <Example title="Trascina e rilascia" token="release" text="Al rilascio conserva la velocità e torna al suo posto.">
+      <Example title="Drag and release" token="release" text="On release it keeps its velocity and returns to its place.">
         <DragDemo />
       </Example>
-      <Example title="Successo" token="delight" text="Un rimbalzo vero, solo nei momenti rari.">
+      <Example title="Success" token="delight" text="A real bounce, only for rare moments.">
         <SuccessDemo />
       </Example>
     </div>
@@ -430,18 +430,18 @@ function Lab() {
     <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
       <div className="flex flex-col gap-5">
         <div className="grid grid-cols-[6rem_1fr_3.5rem] items-center gap-3 text-footnote">
-          <span className="text-muted-foreground">Durata</span>
-          <Slider value={duration} min={0.1} max={1.2} step={0.01} onValueChange={(value) => setDuration(single(value))} aria-label="Durata percepita" />
+          <span className="text-muted-foreground">Duration</span>
+          <Slider value={duration} min={0.1} max={1.2} step={0.01} onValueChange={(value) => setDuration(single(value))} aria-label="Perceived duration" />
           <span className="text-right font-mono tabular-nums">{Math.round(duration * 1000)} ms</span>
-          <span className="text-muted-foreground">Rimbalzo</span>
-          <Slider value={bounce} min={0} max={0.6} step={0.01} onValueChange={(value) => setBounce(single(value))} aria-label="Rimbalzo" />
+          <span className="text-muted-foreground">Bounce</span>
+          <Slider value={bounce} min={0} max={0.6} step={0.01} onValueChange={(value) => setBounce(single(value))} aria-label="Bounce" />
           <span className="text-right font-mono tabular-nums">{format(bounce, 2)}</span>
         </div>
         <dl className="grid grid-cols-3 gap-2 text-caption">
           {[
-            ["Rigidità", format(result.stiffness, 0)],
-            ["Smorzamento", format(result.damping, 1)],
-            ["Si ferma in", `${Math.round(result.total * 1000)} ms`],
+            ["Stiffness", format(result.stiffness, 0)],
+            ["Damping", format(result.damping, 1)],
+            ["Settles in", `${Math.round(result.total * 1000)} ms`],
           ].map(([label, value]) => (
             <div key={label} className="rounded-xl bg-muted/60 p-2.5">
               <dt className="text-muted-foreground">{label}</dt>
@@ -455,11 +455,11 @@ function Lab() {
           </div>
         </div>
         <button type="button" onClick={() => setOn((value) => !value)} className="w-fit rounded-full bg-primary px-4 py-2 text-footnote font-medium text-primary-foreground">
-          Riproduci
+          Play
         </button>
       </div>
       <div className="flex min-w-0 flex-col gap-3">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="h-44 w-full rounded-2xl border border-border bg-card" role="img" aria-label={`Curva della molla: ${bounce > 0 ? `supera l'arrivo del ${Math.round((result.peak - 1) * 100)}%` : "arriva senza superare"}`}>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="h-44 w-full rounded-2xl border border-border bg-card" role="img" aria-label={`Spring curve: ${bounce > 0 ? `overshoots the target by ${Math.round((result.peak - 1) * 100)}%` : "arrives without overshooting"}`}>
           <line x1="0" x2="100" y1={line} y2={line} stroke="var(--border)" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />
           <path d={path} fill="none" stroke="var(--primary)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
         </svg>
@@ -470,12 +470,12 @@ function Lab() {
 }
 
 const rules = [
-  { title: "Le uscite sono più veloci", text: "Chi chiude vuole tornare a quello che faceva: le uscite durano l'80% dell'entrata." },
-  { title: "Sfasamento di 40 ms", text: "Negli elenchi ogni elemento parte 40 ms dopo il precedente, mai di più." },
-  { title: "Niente animazioni da tastiera", text: "⌘K, scorciatoie e cambio tema sono istantanei: chi usa la tastiera ha fretta." },
-  { title: "Solo transform e opacità", text: "Si animano posizione, scala e opacità. Larghezza, altezza e colori restano rari." },
-  { title: "Si possono interrompere", text: "Le molle partono dalla velocità attuale: un tocco a metà inverte il movimento senza scatti." },
-  { title: "Movimento ridotto", text: "Con la preferenza attiva gli spostamenti diventano dissolvenze brevi e i rimbalzi spariscono." },
+  { title: "Exits are faster", text: "Whoever closes something wants to get back to what they were doing: exits last 80% of the entrance." },
+  { title: "40 ms stagger", text: "In lists each item starts 40 ms after the previous one, never more." },
+  { title: "No keyboard animations", text: "⌘K, shortcuts and theme switches are instant: keyboard users are in a hurry." },
+  { title: "Only transform and opacity", text: "Animate position, scale and opacity. Width, height and color stay rare." },
+  { title: "Always interruptible", text: "Springs start from the current velocity: a tap halfway reverses the motion without a jump." },
+  { title: "Reduced motion", text: "With the preference on, movement becomes short fades and bounces disappear." },
 ];
 
 export function Motion() {
@@ -483,22 +483,22 @@ export function Motion() {
     <div className="flex flex-col gap-14">
       <TokenRows />
       <div className="flex flex-col gap-4">
-        <h3 className="text-title-sm">Come si usano</h3>
+        <h3 className="text-title-sm">How to use them</h3>
         <Usage />
       </div>
       <div className="flex flex-col gap-4">
-        <h3 className="text-title-sm">Esempi dal vivo</h3>
+        <h3 className="text-title-sm">Live examples</h3>
         <Examples />
       </div>
       <div className="flex flex-col gap-4">
         <div>
-          <h3 className="text-title-sm">Laboratorio</h3>
-          <p className="text-body-sm text-muted-foreground">Prova durata e rimbalzo: vedi la curva, i valori fisici e il codice pronto per motion e CSS.</p>
+          <h3 className="text-title-sm">Lab</h3>
+          <p className="text-body-sm text-muted-foreground">Try duration and bounce: see the curve, the physical values and code ready for motion and CSS.</p>
         </div>
         <Lab />
       </div>
       <div className="flex flex-col gap-4">
-        <h3 className="text-title-sm">Regole</h3>
+        <h3 className="text-title-sm">Rules</h3>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {rules.map((rule) => (
             <li key={rule.title} className="rounded-2xl border border-border bg-card p-4">

@@ -53,12 +53,12 @@ function StoreBar() {
   return (
     <div data-material="frosted-regular" className="sticky top-14 z-[var(--fenix-z-sticky)] rounded-none border-x-0 shadow-none">
       <div className="mx-auto flex max-w-content items-center gap-3 px-[var(--fenix-gutter)] py-2">
-        <span className="text-body-sm font-medium">Negozio demo</span>
-        <span className="hidden text-footnote text-muted-foreground sm:inline">Il carrello è condiviso da tutti i blocchi di questa sezione.</span>
+        <span className="text-body-sm font-medium">Demo store</span>
+        <span className="hidden text-footnote text-muted-foreground sm:inline">The cart is shared by every block in this section.</span>
         <div className="ml-auto flex items-center gap-2">
           {cart.count > 0 && (
             <Button variant="ghost" size="sm" onClick={cart.clear}>
-              Svuota
+              Clear
             </Button>
           )}
           <MiniCart checkoutHref="#checkout" />
@@ -73,7 +73,7 @@ function CardsDemo() {
   const [quick, setQuick] = useState<Product | null>(null);
   return (
     <>
-      <BlockFrame name="product-card" title="Scheda prodotto">
+      <BlockFrame name="product-card" title="Product card">
         <Pad>
           <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">
             {products.slice(0, 4).map((product) => (
@@ -84,7 +84,7 @@ function CardsDemo() {
           </ul>
         </Pad>
       </BlockFrame>
-      <BlockFrame name="quick-view" title="Vista rapida">
+      <BlockFrame name="quick-view" title="Quick view">
         <Pad>
           <div className="flex flex-wrap items-center gap-3">
             {products.slice(0, 3).map((product) => (
@@ -102,7 +102,7 @@ function CardsDemo() {
 }
 
 function OptionsDemo() {
-  const [color, setColor] = useState("Oliva");
+  const [color, setColor] = useState("Olive");
   const [size, setSize] = useState<string | null>("M");
   const [subtotal, setSubtotal] = useState(52);
   const [purchase, setPurchase] = useState<Purchase>({ mode: "subscribe", every: "4" });
@@ -110,61 +110,61 @@ function OptionsDemo() {
   const product = products[0] as Product;
   return (
     <>
-      <BlockFrame name="color-swatches" title="Colori">
+      <BlockFrame name="color-swatches" title="Colors">
         <Pad>
           <div className="flex flex-wrap items-center gap-8">
             <ProductArt icon={product.icon} hue={product.hue} tint={product.colors.find((item) => item.name === color)?.hex} className="size-28 rounded-2xl" />
-            <ColorSwatches colors={product.colors} value={color} onValueChange={setColor} unavailable={["Sabbia"]} />
+            <ColorSwatches colors={product.colors} value={color} onValueChange={setColor} unavailable={["Sand"]} />
           </div>
         </Pad>
       </BlockFrame>
-      <BlockFrame name="size-guide" title="Taglie e guida alle taglie">
+      <BlockFrame name="size-guide" title="Sizes and size guide">
         <Pad narrow>
           <div className="flex flex-col gap-3">
             <div className="flex items-baseline justify-between">
-              <span className="text-body-sm">Taglia: {size ?? "scegli"}</span>
+              <span className="text-body-sm">Size: {size ?? "choose"}</span>
               <SizeGuide />
             </div>
             <SizeSelector sizes={["XS", "S", "M", "L", "XL"]} value={size} onValueChange={setSize} unavailable={["XS"]} lowStock={["L"]} />
           </div>
         </Pad>
       </BlockFrame>
-      <BlockFrame name="wishlist-button" title="Preferiti">
+      <BlockFrame name="wishlist-button" title="Wishlist">
         <Pad>
           <div className="flex items-center gap-4">
-            <WishlistButton label="Giacca cerata" />
+            <WishlistButton label="Waxed jacket" />
             <WishlistButton label="Sneaker" defaultSaved size="sm" />
-            <span className="text-footnote text-muted-foreground">Tocca il cuore.</span>
+            <span className="text-footnote text-muted-foreground">Tap the heart.</span>
           </div>
         </Pad>
       </BlockFrame>
-      <BlockFrame name="subscription-selector" title="Abbonamento o acquisto singolo">
+      <BlockFrame name="subscription-selector" title="Subscription or one-time purchase">
         <Pad narrow>
           <SubscriptionSelector basePrice={24} value={purchase} onValueChange={setPurchase} />
         </Pad>
       </BlockFrame>
-      <BlockFrame name="free-shipping-bar" title="Barra spedizione gratuita">
+      <BlockFrame name="free-shipping-bar" title="Free shipping bar">
         <Pad narrow>
           <div className="flex flex-col gap-6">
             <FreeShippingBar subtotal={subtotal} />
-            <Slider value={subtotal} min={0} max={120} step={1} aria-label="Subtotale di prova" onValueChange={(value) => setSubtotal(Array.isArray(value) ? (value[0] ?? 0) : value)} />
+            <Slider value={subtotal} min={0} max={120} step={1} aria-label="Demo subtotal" onValueChange={(value) => setSubtotal(Array.isArray(value) ? (value[0] ?? 0) : value)} />
           </div>
         </Pad>
       </BlockFrame>
-      <BlockFrame name="discount-code" title="Codice sconto">
+      <BlockFrame name="discount-code" title="Discount code">
         <Pad narrow>
           <div className="flex flex-col gap-3">
             <DiscountCode value={discount} onChange={setDiscount} />
-            <p className="text-caption text-muted-foreground">Prova BENVENUTO15 o SPEDIZIONE.</p>
+            <p className="text-caption text-muted-foreground">Try WELCOME15 or FREESHIP.</p>
           </div>
         </Pad>
       </BlockFrame>
-      <BlockFrame name="order-summary" title="Riepilogo ordine">
+      <BlockFrame name="order-summary" title="Order summary">
         <Pad narrow>
           <OrderSummary
             lines={[
-              { key: "a", productId: "p1", quantity: 1, color: "Oliva", size: "M" },
-              { key: "b", productId: "p7", quantity: 2, color: "Sabbia" },
+              { key: "a", productId: "p1", quantity: 1, color: "Olive", size: "M" },
+              { key: "b", productId: "p7", quantity: 2, color: "Sand" },
             ]}
             discount={discount}
           >
@@ -182,66 +182,66 @@ function SectorCommerceInner() {
     <div>
       <StoreBar />
       <CardsDemo />
-      <BlockFrame name="mini-cart" title="Mini carrello">
+      <BlockFrame name="mini-cart" title="Mini cart">
         <Pad>
           <div className="flex flex-wrap items-center gap-3 text-body-sm text-muted-foreground">
             <MiniCart checkoutHref="#checkout" />
-            Il pulsante del carrello apre il cassetto laterale con quantità, spedizione gratuita e subtotale.
+            The cart button opens a side drawer with quantities, free shipping and the subtotal.
           </div>
         </Pad>
       </BlockFrame>
       <OptionsDemo />
-      <BlockFrame name="reviews-summary" title="Recensioni">
+      <BlockFrame name="reviews-summary" title="Reviews">
         <Pad>
           <ReviewsSummary />
         </Pad>
       </BlockFrame>
-      <Resettable name="product-compare" title="Confronto prodotti" render={(key) => <Pad><ProductCompare key={key} /></Pad>} />
-      <Resettable name="recently-viewed" title="Visti di recente" render={(key) => <Pad><RecentlyViewed key={key} /></Pad>} />
-      <BlockFrame name="order-tracking" title="Tracciamento spedizione">
+      <Resettable name="product-compare" title="Product comparison" render={(key) => <Pad><ProductCompare key={key} /></Pad>} />
+      <Resettable name="recently-viewed" title="Recently viewed" render={(key) => <Pad><RecentlyViewed key={key} /></Pad>} />
+      <BlockFrame name="order-tracking" title="Shipment tracking">
         <Pad>
           <OrderTracking />
         </Pad>
       </BlockFrame>
-      <BlockFrame name="category-preview" title="Anteprima categorie">
+      <BlockFrame name="category-preview" title="Category preview">
         <CategoryPreview />
       </BlockFrame>
-      <BlockFrame name="promo-section" title="Promozione e kit">
+      <BlockFrame name="promo-section" title="Promotion and bundle">
         <PromoSection />
       </BlockFrame>
-      <BlockFrame name="purchase-benefits" title="Vantaggi d'acquisto">
+      <BlockFrame name="purchase-benefits" title="Purchase benefits">
         <PurchaseBenefits />
         <PurchaseBenefits variant="cards" className="pt-0" />
       </BlockFrame>
       <BlockFrame name="shop-the-look" title="Shop the look">
         <ShopTheLook />
       </BlockFrame>
-      <BlockFrame name="recent-purchases" title="Acquisti recenti" onReset={() => setPurchasesKey((value) => value + 1)}>
+      <BlockFrame name="recent-purchases" title="Recent purchases" onReset={() => setPurchasesKey((value) => value + 1)}>
         <Pad>
           <div className="flex min-h-28 items-center">
             <RecentPurchases key={purchasesKey} placement="inline" interval={6000} visibleFor={4500} />
           </div>
         </Pad>
       </BlockFrame>
-      <BlockFrame name="product-page" title="Pagina prodotto">
+      <BlockFrame name="product-page" title="Product page">
         <ProductPage />
       </BlockFrame>
-      <BlockFrame name="category-page" title="Pagina categoria">
+      <BlockFrame name="category-page" title="Category page">
         <CategoryPage />
       </BlockFrame>
       <div id="checkout" className="scroll-mt-28">
         <Resettable name="checkout" title="Checkout" render={(key) => <Checkout key={key} />} />
       </div>
-      <BlockFrame name="order-history" title="Storico ordini">
+      <BlockFrame name="order-history" title="Order history">
         <Pad>
           <OrderHistory />
         </Pad>
       </BlockFrame>
-      <BlockFrame name="customer-account" title="Area cliente">
+      <BlockFrame name="customer-account" title="Customer account">
         <CustomerAccount />
       </BlockFrame>
-      <Resettable name="returns" title="Reso guidato" render={(key) => <Pad><Returns key={key} /></Pad>} />
-      <BlockFrame name="store-locator" title="Trova negozio">
+      <Resettable name="returns" title="Guided return" render={(key) => <Pad><Returns key={key} /></Pad>} />
+      <BlockFrame name="store-locator" title="Store locator">
         <Pad>
           <StoreLocator />
         </Pad>
@@ -252,7 +252,7 @@ function SectorCommerceInner() {
 
 export function SectorCommerce() {
   return (
-    <CartProvider initial={[{ key: "p2|Bianco|42", productId: "p2", quantity: 1, color: "Bianco", size: "42" }]}>
+    <CartProvider initial={[{ key: "p2|White|9", productId: "p2", quantity: 1, color: "White", size: "9" }]}>
       <SectorCommerceInner />
     </CartProvider>
   );

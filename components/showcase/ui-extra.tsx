@@ -11,11 +11,11 @@ import { Stepper } from "@/registry/fenix-ui/ui/stepper";
 import { Timeline, TimelineItem } from "@/registry/fenix-ui/ui/timeline";
 
 const slides = [
-  { title: "Vetro che piega la luce", text: "Rifrazione, dispersione e riflessi calcolati da noi.", hue: 262 },
-  { title: "Tema in un clic", text: "Scegli il colore del brand e tutto il sistema si adegua.", hue: 330 },
-  { title: "Tabelle senza limiti", text: "Dalla tabella semplice a quella da 28 colonne.", hue: 190 },
-  { title: "Molle ovunque", text: "Ogni movimento usa la stessa fisica.", hue: 75 },
-  { title: "Pronto per l'AI", text: "Chat, agenti, voce e strumenti, già fatti.", hue: 150 },
+  { title: "Glass that bends light", text: "Refraction, dispersion and highlights computed in house.", hue: 262 },
+  { title: "A theme in one click", text: "Pick your brand color and the whole system adapts.", hue: 330 },
+  { title: "Tables without limits", text: "From a simple table to one with 28 columns.", hue: 190 },
+  { title: "Springs everywhere", text: "Every movement uses the same physics.", hue: 75 },
+  { title: "Ready for AI", text: "Chat, agents, voice and tools, already built.", hue: 150 },
 ];
 
 function Label({ children }: { children: string }) {
@@ -26,8 +26,8 @@ export function UiMedia() {
   return (
     <div className="grid gap-10 lg:grid-cols-2">
       <div className="flex min-w-0 flex-col gap-3">
-        <Label>carousel · autoplay e frecce</Label>
-        <Carousel autoplay={4000} loop label="Novità di Fenix">
+        <Label>carousel · autoplay and arrows</Label>
+        <Carousel autoplay={4000} loop label="What's new in Fenix">
           <CarouselContent>
             {slides.map((slide) => (
               <CarouselItem key={slide.title}>
@@ -49,14 +49,14 @@ export function UiMedia() {
             </div>
           </div>
         </Carousel>
-        <Label>carousel · più card per volta</Label>
-        <Carousel label="Prodotti">
+        <Label>carousel · several cards at once</Label>
+        <Carousel label="Products">
           <CarouselContent>
             {Array.from({ length: 8 }, (_, index) => (
               <CarouselItem key={index} className="basis-[46%] sm:basis-1/3">
                 <div className="flex aspect-square flex-col justify-between rounded-2xl border border-border bg-card p-4">
                   <span className="size-10 rounded-xl" style={{ background: `oklch(0.75 0.14 ${index * 45})` }} />
-                  <span className="text-body-sm font-medium">Prodotto {index + 1}</span>
+                  <span className="text-body-sm font-medium">Product {index + 1}</span>
                 </div>
               </CarouselItem>
             ))}
@@ -68,18 +68,18 @@ export function UiMedia() {
         </Carousel>
       </div>
       <div className="flex min-w-0 flex-col gap-3">
-        <Label>file upload · immagini e PDF fino a 5 MB</Label>
-        <FileUpload accept={["image/*", ".pdf"]} maxSize={5 * 1024 * 1024} maxFiles={6} hint="PNG, JPG o PDF, fino a 5 MB. Un file con «errore» nel nome simula un rifiuto del server." />
+        <Label>file upload · images and PDFs up to 5 MB</Label>
+        <FileUpload accept={["image/*", ".pdf"]} maxSize={5 * 1024 * 1024} maxFiles={6} hint="PNG, JPG or PDF, up to 5 MB. A file with “error” in its name simulates a server rejection." />
       </div>
     </div>
   );
 }
 
 const steps = [
-  { title: "Account", description: "Email e password" },
-  { title: "Azienda", description: "Nome e settore" },
-  { title: "Piano", description: "Scegli come pagare" },
-  { title: "Fatto", description: "Inizia a lavorare" },
+  { title: "Account", description: "Email and password" },
+  { title: "Company", description: "Name and industry" },
+  { title: "Plan", description: "Choose how to pay" },
+  { title: "Done", description: "Start working" },
 ];
 
 const tree: Array<FileTreeNode> = [
@@ -89,7 +89,7 @@ const tree: Array<FileTreeNode> = [
     children: [
       { id: "layout", name: "layout.tsx" },
       { id: "page", name: "page.tsx" },
-      { id: "vetro", name: "vetro", children: [{ id: "vetro-page", name: "page.tsx" }] },
+      { id: "liquid-glass", name: "liquid-glass", children: [{ id: "liquid-glass-page", name: "page.tsx" }] },
     ],
   },
   {
@@ -115,15 +115,15 @@ export function UiGuides() {
         <div className="flex flex-col gap-4">
           <Label>rating</Label>
           <div className="flex flex-wrap items-center gap-4">
-            <Rating value={rating} onValueChange={setRating} allowHalf size="lg" label="Il tuo voto" />
-            <span className="text-body-sm tabular-nums text-muted-foreground">{rating.toLocaleString("it-IT")} su 5</span>
+            <Rating value={rating} onValueChange={setRating} allowHalf size="lg" label="Your rating" />
+            <span className="text-body-sm tabular-nums text-muted-foreground">{rating.toLocaleString("en-US")} out of 5</span>
           </div>
           <div className="flex flex-wrap items-center gap-6">
-            <Rating defaultValue={4} size="sm" label="Voto rapido" />
+            <Rating defaultValue={4} size="sm" label="Quick rating" />
             <span className="flex items-center gap-2 text-body-sm">
-              <Rating value={4.7} readOnly allowHalf size="sm" label="Media dei clienti" />
-              <span className="font-medium">4,7</span>
-              <span className="text-muted-foreground">· 1.284 recensioni</span>
+              <Rating value={4.7} readOnly allowHalf size="sm" label="Customer average" />
+              <span className="font-medium">4.7</span>
+              <span className="text-muted-foreground">· 1,284 reviews</span>
             </span>
           </div>
         </div>
@@ -132,37 +132,37 @@ export function UiGuides() {
           <Stepper steps={steps} current={step} onStepClick={setStep} />
           <div className="flex gap-2">
             <Button variant="outline" size="sm" onClick={() => setStep((current) => Math.max(0, current - 1))} disabled={step === 0}>
-              Indietro
+              Back
             </Button>
             <Button size="sm" onClick={() => setStep((current) => Math.min(steps.length, current + 1))} disabled={step === steps.length}>
-              Avanti
+              Next
             </Button>
           </div>
         </div>
       </div>
       <div className="grid gap-10 lg:grid-cols-3">
         <div className="flex flex-col gap-4">
-          <Label>stepper · verticale con errore</Label>
+          <Label>stepper · vertical with error</Label>
           <Stepper steps={steps} current={2} status="error" orientation="vertical" />
         </div>
         <div className="flex flex-col gap-4">
           <Label>timeline</Label>
           <Timeline>
-            <TimelineItem title="Versione 2.4 rilasciata" time="oggi, 10:12" tone="success" icon={<Rocket />}>
-              Vetro, tabelle complete e configuratore.
+            <TimelineItem title="Version 2.4 released" time="today, 10:12 AM" tone="success" icon={<Rocket />}>
+              Liquid glass, complete tables and the configurator.
             </TimelineItem>
-            <TimelineItem title="Unito il ramo del dock" time="ieri" tone="primary" icon={<GitMerge />} />
-            <TimelineItem title="Corretto il calcolo IVA" time="28 nov" tone="danger" icon={<Bug />}>
-              L&apos;IVA veniva arrotondata due volte.
+            <TimelineItem title="Merged the dock branch" time="yesterday" tone="primary" icon={<GitMerge />} />
+            <TimelineItem title="Fixed the tax calculation" time="Nov 28" tone="danger" icon={<Bug />}>
+              Tax was being rounded twice.
             </TimelineItem>
-            <TimelineItem title="Nuove varianti dei badge" time="26 nov" icon={<Sparkles />} />
-            <TimelineItem title="Primo cliente in Svizzera" time="20 nov" tone="warning" icon={<Star />} />
+            <TimelineItem title="New badge variants" time="Nov 26" icon={<Sparkles />} />
+            <TimelineItem title="First customer in Canada" time="Nov 20" tone="warning" icon={<Star />} />
           </Timeline>
         </div>
         <div className="flex flex-col gap-4">
-          <Label>file tree · frecce, Invio e Spazio</Label>
+          <Label>file tree · arrows, Enter and Space</Label>
           <div className="rounded-2xl border border-border bg-card p-2">
-            <FileTree items={tree} defaultExpanded={["app", "components", "ui"]} selected={file} onSelect={(node) => setFile(node.id)} label="File del progetto" />
+            <FileTree items={tree} defaultExpanded={["app", "components", "ui"]} selected={file} onSelect={(node) => setFile(node.id)} label="Project files" />
           </div>
         </div>
       </div>

@@ -19,8 +19,8 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 
 export function UiActions() {
   const [loading, setLoading] = useState(false);
-  const [period, setPeriod] = useState("mese");
-  const [view, setView] = useState("griglia");
+  const [period, setPeriod] = useState("month");
+  const [view, setView] = useState("grid");
 
   const fakeSave = () => {
     setLoading(true);
@@ -29,73 +29,73 @@ export function UiActions() {
 
   return (
     <div className="flex flex-col gap-8">
-      <Row label="button · varianti">
-        <Button>Salva</Button>
-        <Button variant="secondary">Annulla</Button>
-        <Button variant="outline">Esporta</Button>
-        <Button variant="ghost">Dettagli</Button>
+      <Row label="button · variants">
+        <Button>Save</Button>
+        <Button variant="secondary">Cancel</Button>
+        <Button variant="outline">Export</Button>
+        <Button variant="ghost">Details</Button>
         <Button variant="destructive">
           <Trash2 />
-          Elimina
+          Delete
         </Button>
-        <Button variant="destructive-soft">Rimuovi</Button>
-        <Button variant="link">Scopri di più</Button>
+        <Button variant="destructive-soft">Remove</Button>
+        <Button variant="link">Learn more</Button>
       </Row>
-      <Row label="button · misure">
+      <Row label="button · sizes">
         <Button size="xs">Extra small</Button>
         <Button size="sm">Small</Button>
         <Button size="md">Medium</Button>
         <Button size="lg">Large</Button>
-        <Button size="icon-sm" variant="outline" aria-label="Impostazioni">
+        <Button size="icon-sm" variant="outline" aria-label="Settings">
           <Settings />
         </Button>
-        <Button size="icon" aria-label="Aggiungi">
+        <Button size="icon" aria-label="Add">
           <Plus />
         </Button>
       </Row>
-      <Row label="button · stati">
+      <Row label="button · states">
         <Button loading={loading} onClick={fakeSave}>
-          Salva modifiche
+          Save changes
         </Button>
-        <Button disabled>Disabilitato</Button>
+        <Button disabled>Disabled</Button>
       </Row>
       <Row label="toggle">
-        <Toggle aria-label="Grassetto" variant="outline">
+        <Toggle aria-label="Bold" variant="outline">
           <Bold />
         </Toggle>
-        <ToggleGroup aria-label="Formattazione" multiple>
-          <ToggleGroupItem value="bold" aria-label="Grassetto">
+        <ToggleGroup aria-label="Formatting" multiple>
+          <ToggleGroupItem value="bold" aria-label="Bold">
             <Bold />
           </ToggleGroupItem>
-          <ToggleGroupItem value="italic" aria-label="Corsivo">
+          <ToggleGroupItem value="italic" aria-label="Italic">
             <Italic />
           </ToggleGroupItem>
-          <ToggleGroupItem value="underline" aria-label="Sottolineato">
+          <ToggleGroupItem value="underline" aria-label="Underline">
             <Underline />
           </ToggleGroupItem>
         </ToggleGroup>
       </Row>
       <Row label="segmented control">
-        <SegmentedControl aria-label="Periodo" value={period} onValueChange={setPeriod}>
-          <SegmentedControlItem value="giorno">Giorno</SegmentedControlItem>
-          <SegmentedControlItem value="settimana">Settimana</SegmentedControlItem>
-          <SegmentedControlItem value="mese">Mese</SegmentedControlItem>
-          <SegmentedControlItem value="anno">Anno</SegmentedControlItem>
+        <SegmentedControl aria-label="Period" value={period} onValueChange={setPeriod}>
+          <SegmentedControlItem value="day">Day</SegmentedControlItem>
+          <SegmentedControlItem value="week">Week</SegmentedControlItem>
+          <SegmentedControlItem value="month">Month</SegmentedControlItem>
+          <SegmentedControlItem value="year">Year</SegmentedControlItem>
         </SegmentedControl>
       </Row>
       <Scene>
         <div className="flex flex-wrap items-center gap-4">
           <Button variant="glass" size="lg">
-            Bottone in vetro
+            Glass button
           </Button>
-          <SegmentedControl aria-label="Vista" value={view} onValueChange={setView} material="liquid" size="lg">
-            <SegmentedControlItem value="griglia">
+          <SegmentedControl aria-label="View" value={view} onValueChange={setView} material="liquid" size="lg">
+            <SegmentedControlItem value="grid">
               <LayoutGrid />
-              Griglia
+              Grid
             </SegmentedControlItem>
-            <SegmentedControlItem value="lista">
+            <SegmentedControlItem value="list">
               <List />
-              Lista
+              List
             </SegmentedControlItem>
           </SegmentedControl>
         </div>

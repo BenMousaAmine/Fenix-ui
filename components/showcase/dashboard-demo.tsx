@@ -22,7 +22,7 @@ import {
   Sun,
   Users,
 } from "lucide-react";
-import { customersByChannel, customersByPlan, formatEuro, generateTransactions, revenueByMonth } from "@/components/showcase/demo-data";
+import { customersByChannel, customersByPlan, formatCurrency, generateTransactions, revenueByMonth } from "@/components/showcase/demo-data";
 import { TransactionsTable } from "@/components/showcase/transactions-table";
 import { ThemeToggle } from "@/registry/fenix-ui/components/theme-toggle";
 import { Avatar, AvatarFallback } from "@/registry/fenix-ui/ui/avatar";
@@ -59,33 +59,33 @@ import {
 import { Toaster, toast } from "@/registry/fenix-ui/ui/toast";
 
 const navMain = [
-  { label: "Panoramica", icon: LayoutDashboard, active: true },
-  { label: "Clienti", icon: Users, badge: "1.133" },
-  { label: "Transazioni", icon: ArrowLeftRight, badge: "240" },
-  { label: "Report", icon: BarChart3 },
-  { label: "Fatture", icon: FileText },
+  { label: "Overview", icon: LayoutDashboard, active: true },
+  { label: "Customers", icon: Users, badge: "1,133" },
+  { label: "Transactions", icon: ArrowLeftRight, badge: "240" },
+  { label: "Reports", icon: BarChart3 },
+  { label: "Invoices", icon: FileText },
 ];
 
-const projects = ["Lancio autunno", "Rebrand", "App mobile"];
+const projects = ["Fall launch", "Rebrand", "Mobile app"];
 
 const kpis = [
-  { title: "Ricavi del mese", value: formatEuro(38900), trend: "+9,3%", positive: true, note: "rispetto a ottobre" },
-  { title: "Clienti attivi", value: "1.133", trend: "+4,1%", positive: true, note: "62 nuovi questa settimana" },
-  { title: "Conversione", value: "3,8%", trend: "+0,4 pt", positive: true, note: "dalla prova al piano a pagamento" },
-  { title: "Abbandono", value: "1,9%", trend: "+0,2 pt", positive: false, note: "da tenere d'occhio" },
+  { title: "Monthly revenue", value: formatCurrency(38900), trend: "+9.3%", positive: true, note: "compared to October" },
+  { title: "Active customers", value: "1,133", trend: "+4.1%", positive: true, note: "62 new this week" },
+  { title: "Conversion", value: "3.8%", trend: "+0.4 pt", positive: true, note: "from trial to paid plan" },
+  { title: "Churn", value: "1.9%", trend: "+0.2 pt", positive: false, note: "worth keeping an eye on" },
 ];
 
 const revenueConfig = {
-  ricavi: { label: "Ricavi", color: "var(--chart-1)" },
-  costi: { label: "Costi", color: "var(--chart-2)" },
+  revenue: { label: "Revenue", color: "var(--chart-1)" },
+  costs: { label: "Costs", color: "var(--chart-2)" },
 } satisfies ChartConfig;
 
 const channelConfig = {
-  clienti: { label: "Nuovi clienti", color: "var(--chart-1)" },
+  customers: { label: "New customers", color: "var(--chart-1)" },
 } satisfies ChartConfig;
 
 const planConfig = {
-  clienti: { label: "Clienti" },
+  customers: { label: "Customers" },
   free: { label: "Free", color: "var(--chart-2)" },
   pro: { label: "Pro", color: "var(--chart-1)" },
   business: { label: "Business", color: "var(--chart-4)" },
@@ -103,7 +103,7 @@ function AppSidebar() {
               </span>
               <span className="flex min-w-0 flex-col">
                 <span className="truncate font-semibold">Fenix Studio</span>
-                <span className="truncate text-caption text-sidebar-foreground/60">Piano Business</span>
+                <span className="truncate text-caption text-sidebar-foreground/60">Business plan</span>
               </span>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -111,7 +111,7 @@ function AppSidebar() {
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Generale</SidebarGroupLabel>
+          <SidebarGroupLabel>General</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {navMain.map((item) => (
@@ -127,13 +127,13 @@ function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
         <SidebarGroup>
-          <SidebarGroupLabel>Lavoro</SidebarGroupLabel>
+          <SidebarGroupLabel>Work</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               <Collapsible defaultOpen render={<SidebarMenuItem />}>
                 <CollapsibleTrigger render={<SidebarMenuButton />} className="group/collapsible">
                   <FolderKanban />
-                  <span>Progetti</span>
+                  <span>Projects</span>
                   <ChevronRight className="ml-auto transition-transform duration-[var(--fenix-duration-snappy)] ease-spring group-data-panel-open/collapsible:rotate-90" />
                 </CollapsibleTrigger>
                 <CollapsibleContent>
@@ -149,9 +149,9 @@ function AppSidebar() {
                 </CollapsibleContent>
               </Collapsible>
               <SidebarMenuItem>
-                <SidebarMenuButton tooltip="Impostazioni">
+                <SidebarMenuButton tooltip="Settings">
                   <Settings />
-                  <span>Impostazioni</span>
+                  <span>Settings</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
@@ -162,15 +162,15 @@ function AppSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton tooltip="Fondamenta" render={<Link href="/" />}>
+                <SidebarMenuButton tooltip="Foundations" render={<Link href="/" />}>
                   <Palette />
-                  <span>Fondamenta</span>
+                  <span>Foundations</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton tooltip="Componenti" render={<Link href="/componenti" />}>
+                <SidebarMenuButton tooltip="Components" render={<Link href="/components" />}>
                   <CreditCard />
-                  <span>Componenti</span>
+                  <span>Components</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
@@ -179,34 +179,34 @@ function AppSidebar() {
       </SidebarContent>
       <SidebarFooter>
         <div className="px-1 pb-1 group-data-[collapsible=icon]:hidden">
-          <Meter label="Spazio usato" value={78} />
+          <Meter label="Storage used" value={78} />
         </div>
         <SidebarMenu>
           <SidebarMenuItem>
             <DropdownMenu>
               <DropdownMenuTrigger render={<SidebarMenuButton size="lg" />}>
                 <Avatar size="sm">
-                  <AvatarFallback>GR</AvatarFallback>
+                  <AvatarFallback>JR</AvatarFallback>
                 </Avatar>
                 <span className="flex min-w-0 flex-col">
-                  <span className="truncate font-medium">Giulia Rossi</span>
-                  <span className="truncate text-caption text-sidebar-foreground/60">giulia@fenix.studio</span>
+                  <span className="truncate font-medium">Julia Ross</span>
+                  <span className="truncate text-caption text-sidebar-foreground/60">julia@fenix.studio</span>
                 </span>
               </DropdownMenuTrigger>
               <DropdownMenuContent side="top" align="start" className="min-w-56">
                 <DropdownMenuLabel>Account</DropdownMenuLabel>
                 <DropdownMenuItem>
                   <Users />
-                  Profilo
+                  Profile
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <Settings />
-                  Impostazioni
+                  Settings
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem variant="destructive">
                   <LogOut />
-                  Esci
+                  Sign out
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -227,36 +227,36 @@ function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (
   };
   return (
     <CommandDialog open={open} onOpenChange={(next) => onOpenChange(next)}>
-      <CommandInput placeholder="Cerca pagine, clienti o azioni…" />
+      <CommandInput placeholder="Search pages, customers or actions…" />
       <CommandList>
-        <CommandEmpty>Nessun risultato.</CommandEmpty>
-        <CommandGroup heading="Vai a">
+        <CommandEmpty>No results.</CommandEmpty>
+        <CommandGroup heading="Go to">
           {navMain.map((item) => (
-            <CommandItem key={item.label} onSelect={() => run(`Apro ${item.label}`)}>
+            <CommandItem key={item.label} onSelect={() => run(`Opening ${item.label}`)}>
               <item.icon />
               {item.label}
             </CommandItem>
           ))}
         </CommandGroup>
         <CommandSeparator />
-        <CommandGroup heading="Azioni">
-          <CommandItem onSelect={() => run("Nuovo cliente creato")}>
+        <CommandGroup heading="Actions">
+          <CommandItem onSelect={() => run("New customer created")}>
             <Plus />
-            Nuovo cliente
+            New customer
             <CommandShortcut>⌘N</CommandShortcut>
           </CommandItem>
-          <CommandItem onSelect={() => run("Report esportato")}>
+          <CommandItem onSelect={() => run("Report exported")}>
             <FileText />
-            Esporta report
+            Export report
             <CommandShortcut>⌘E</CommandShortcut>
           </CommandItem>
-          <CommandItem onSelect={() => run("Tema chiaro", () => setTheme("light"))}>
+          <CommandItem onSelect={() => run("Light theme", () => setTheme("light"))}>
             <Sun />
-            Tema chiaro
+            Light theme
           </CommandItem>
-          <CommandItem onSelect={() => run("Tema scuro", () => setTheme("dark"))}>
+          <CommandItem onSelect={() => run("Dark theme", () => setTheme("dark"))}>
             <Moon />
-            Tema scuro
+            Dark theme
           </CommandItem>
         </CommandGroup>
       </CommandList>
@@ -266,7 +266,7 @@ function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (
 
 export function DashboardDemo() {
   const transactions = useMemo(() => generateTransactions(240), []);
-  const totalCustomers = customersByPlan.reduce((sum, item) => sum + item.clienti, 0);
+  const totalCustomers = customersByPlan.reduce((sum, item) => sum + item.customers, 0);
   const [commandOpen, setCommandOpen] = useState(false);
 
   useEffect(() => {
@@ -293,14 +293,14 @@ export function DashboardDemo() {
               </BreadcrumbItem>
               <BreadcrumbSeparator />
               <BreadcrumbItem>
-                <BreadcrumbPage>Panoramica</BreadcrumbPage>
+                <BreadcrumbPage>Overview</BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
           <div className="ml-auto flex items-center gap-2">
             <Button variant="outline" size="sm" className="w-56 justify-start text-muted-foreground max-sm:w-auto" onClick={() => setCommandOpen(true)}>
               <Search />
-              <span className="max-sm:hidden">Cerca…</span>
+              <span className="max-sm:hidden">Search…</span>
               <KbdGroup className="ml-auto max-sm:hidden">
                 <Kbd>⌘</Kbd>
                 <Kbd>K</Kbd>
@@ -313,12 +313,12 @@ export function DashboardDemo() {
         <div className="flex flex-col gap-6 p-4 md:p-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h1 className="text-title-lg">Panoramica</h1>
-              <p className="text-body-sm text-muted-foreground">Novembre 2026 · aggiornato 2 minuti fa</p>
+              <h1 className="text-title-lg">Overview</h1>
+              <p className="text-body-sm text-muted-foreground">November 2026 · updated 2 minutes ago</p>
             </div>
-            <Button onClick={() => toast.success("Report pronto", { description: "Lo trovi in Report → Novembre" })}>
+            <Button onClick={() => toast.success("Report ready", { description: "Find it in Reports → November" })}>
               <FileText />
-              Esporta report
+              Export report
             </Button>
           </div>
 
@@ -344,28 +344,28 @@ export function DashboardDemo() {
           <div className="grid gap-4 lg:grid-cols-3">
             <Card className="lg:col-span-2">
               <CardHeader>
-                <CardTitle>Ricavi e costi</CardTitle>
-                <CardDescription>Ultimi 12 mesi</CardDescription>
+                <CardTitle>Revenue and costs</CardTitle>
+                <CardDescription>Last 12 months</CardDescription>
               </CardHeader>
               <CardContent>
                 <ChartContainer config={revenueConfig} className="aspect-auto h-72 w-full">
                   <AreaChart data={revenueByMonth} margin={{ left: 4, right: 12, top: 8 }}>
                     <defs>
-                      <linearGradient id="fill-ricavi" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="var(--color-ricavi)" stopOpacity={0.35} />
-                        <stop offset="95%" stopColor="var(--color-ricavi)" stopOpacity={0} />
+                      <linearGradient id="fill-revenue" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="var(--color-revenue)" stopOpacity={0.35} />
+                        <stop offset="95%" stopColor="var(--color-revenue)" stopOpacity={0} />
                       </linearGradient>
-                      <linearGradient id="fill-costi" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="var(--color-costi)" stopOpacity={0.25} />
-                        <stop offset="95%" stopColor="var(--color-costi)" stopOpacity={0} />
+                      <linearGradient id="fill-costs" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="var(--color-costs)" stopOpacity={0.25} />
+                        <stop offset="95%" stopColor="var(--color-costs)" stopOpacity={0} />
                       </linearGradient>
                     </defs>
                     <CartesianGrid vertical={false} />
-                    <XAxis dataKey="mese" tickLine={false} axisLine={false} tickMargin={8} />
+                    <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />
                     <YAxis tickLine={false} axisLine={false} width={48} tickFormatter={(value: number) => `${Math.round(value / 1000)}k`} />
-                    <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" valueFormatter={formatEuro} />} />
-                    <Area dataKey="costi" type="natural" fill="url(#fill-costi)" stroke="var(--color-costi)" strokeWidth={2} />
-                    <Area dataKey="ricavi" type="natural" fill="url(#fill-ricavi)" stroke="var(--color-ricavi)" strokeWidth={2} />
+                    <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" valueFormatter={formatCurrency} />} />
+                    <Area dataKey="costs" type="natural" fill="url(#fill-costs)" stroke="var(--color-costs)" strokeWidth={2} />
+                    <Area dataKey="revenue" type="natural" fill="url(#fill-revenue)" stroke="var(--color-revenue)" strokeWidth={2} />
                     <ChartLegend content={<ChartLegendContent />} />
                   </AreaChart>
                 </ChartContainer>
@@ -373,15 +373,15 @@ export function DashboardDemo() {
             </Card>
             <Card>
               <CardHeader>
-                <CardTitle>Clienti per piano</CardTitle>
-                <CardDescription className="font-mono tabular-nums">{totalCustomers.toLocaleString("it-IT")} in totale</CardDescription>
+                <CardTitle>Customers by plan</CardTitle>
+                <CardDescription className="font-mono tabular-nums">{totalCustomers.toLocaleString("en-US")} in total</CardDescription>
               </CardHeader>
               <CardContent>
                 <ChartContainer config={planConfig} className="mx-auto aspect-square h-60">
                   <PieChart>
-                    <ChartTooltip content={<ChartTooltipContent nameKey="piano" hideLabel />} />
-                    <Pie data={customersByPlan} dataKey="clienti" nameKey="piano" innerRadius={62} outerRadius={92} paddingAngle={3} cornerRadius={6} strokeWidth={0} />
-                    <ChartLegend content={<ChartLegendContent nameKey="piano" />} />
+                    <ChartTooltip content={<ChartTooltipContent nameKey="plan" hideLabel />} />
+                    <Pie data={customersByPlan} dataKey="customers" nameKey="plan" innerRadius={62} outerRadius={92} paddingAngle={3} cornerRadius={6} strokeWidth={0} />
+                    <ChartLegend content={<ChartLegendContent nameKey="plan" />} />
                   </PieChart>
                 </ChartContainer>
               </CardContent>
@@ -390,17 +390,17 @@ export function DashboardDemo() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Nuovi clienti per canale</CardTitle>
-              <CardDescription>Novembre</CardDescription>
+              <CardTitle>New customers by channel</CardTitle>
+              <CardDescription>November</CardDescription>
             </CardHeader>
             <CardContent>
               <ChartContainer config={channelConfig} className="aspect-auto h-56 w-full">
                 <BarChart data={customersByChannel} margin={{ left: 4, right: 12, top: 8 }}>
                   <CartesianGrid vertical={false} />
-                  <XAxis dataKey="canale" tickLine={false} axisLine={false} tickMargin={8} />
+                  <XAxis dataKey="channel" tickLine={false} axisLine={false} tickMargin={8} />
                   <YAxis tickLine={false} axisLine={false} width={40} />
                   <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel={false} indicator="line" />} />
-                  <Bar dataKey="clienti" fill="var(--color-clienti)" radius={[8, 8, 4, 4]} maxBarSize={56} />
+                  <Bar dataKey="customers" fill="var(--color-customers)" radius={[8, 8, 4, 4]} maxBarSize={56} />
                 </BarChart>
               </ChartContainer>
             </CardContent>
@@ -408,8 +408,8 @@ export function DashboardDemo() {
 
           <section className="flex flex-col gap-3">
             <div>
-              <h2 className="text-title-sm">Transazioni</h2>
-              <p className="text-body-sm text-muted-foreground">Ordina, filtra, seleziona più righe per le azioni di massa.</p>
+              <h2 className="text-title-sm">Transactions</h2>
+              <p className="text-body-sm text-muted-foreground">Sort, filter and select multiple rows for bulk actions.</p>
             </div>
             <TransactionsTable data={transactions} />
           </section>

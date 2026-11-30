@@ -12,10 +12,10 @@ import { Switch } from "@/registry/fenix-ui/ui/switch";
 import { Textarea } from "@/registry/fenix-ui/ui/textarea";
 
 const currencies = [
+  { value: "usd", label: "US dollar · USD" },
   { value: "eur", label: "Euro · EUR" },
-  { value: "usd", label: "Dollaro · USD" },
-  { value: "gbp", label: "Sterlina · GBP" },
-  { value: "chf", label: "Franco svizzero · CHF" },
+  { value: "gbp", label: "British pound · GBP" },
+  { value: "chf", label: "Swiss franc · CHF" },
 ];
 
 export function UiForms() {
@@ -25,29 +25,29 @@ export function UiForms() {
     <div className="grid gap-10 lg:grid-cols-2">
       <div className="flex flex-col gap-6">
         <Field>
-          <FieldLabel>Nome del workspace</FieldLabel>
+          <FieldLabel>Workspace name</FieldLabel>
           <Input placeholder="Fenix Studio" />
-          <FieldDescription>Lo vedono tutti i membri del team.</FieldDescription>
+          <FieldDescription>Every team member can see it.</FieldDescription>
         </Field>
         <Field>
           <FieldLabel>Email</FieldLabel>
-          <Input type="email" required placeholder="nome@azienda.it" defaultValue="nome@" />
-          <FieldError match="typeMismatch">Inserisci un indirizzo email completo.</FieldError>
-          <FieldDescription>Scrivi un indirizzo incompleto ed esci dal campo per vedere l&apos;errore.</FieldDescription>
+          <Input type="email" required placeholder="name@company.com" defaultValue="name@" />
+          <FieldError match="typeMismatch">Enter a complete email address.</FieldError>
+          <FieldDescription>Type an incomplete address and leave the field to see the error.</FieldDescription>
         </Field>
         <Field>
-          <FieldLabel>Note</FieldLabel>
-          <Textarea placeholder="Il campo si allunga mentre scrivi." />
+          <FieldLabel>Notes</FieldLabel>
+          <Textarea placeholder="The field grows as you type." />
         </Field>
         <Field>
-          <FieldLabel>Valuta</FieldLabel>
-          <Select items={currencies} defaultValue="eur">
+          <FieldLabel>Currency</FieldLabel>
+          <Select items={currencies} defaultValue="usd">
             <SelectTrigger>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
-                <SelectLabel>Valute</SelectLabel>
+                <SelectLabel>Currencies</SelectLabel>
                 {currencies.map((currency) => (
                   <SelectItem key={currency.value} value={currency.value}>
                     {currency.label}
@@ -64,27 +64,27 @@ export function UiForms() {
           <span className="font-mono text-caption text-muted-foreground">checkbox</span>
           <Label>
             <Checkbox defaultChecked />
-            Ricevi il riepilogo settimanale
+            Get the weekly digest
           </Label>
           <Label>
             <Checkbox indeterminate />
-            Seleziona tutte le fatture
+            Select all invoices
           </Label>
           <Label>
             <Checkbox disabled />
-            Opzione non disponibile
+            Option unavailable
           </Label>
         </div>
         <div className="flex flex-col gap-3">
           <span className="font-mono text-caption text-muted-foreground">radio group</span>
-          <RadioGroup defaultValue="mensile" aria-label="Fatturazione">
+          <RadioGroup defaultValue="monthly" aria-label="Billing">
             <Label>
-              <RadioGroupItem value="mensile" />
-              Fatturazione mensile
+              <RadioGroupItem value="monthly" />
+              Monthly billing
             </Label>
             <Label>
-              <RadioGroupItem value="annuale" />
-              Fatturazione annuale, 2 mesi gratis
+              <RadioGroupItem value="yearly" />
+              Yearly billing, 2 months free
             </Label>
           </RadioGroup>
         </div>
@@ -92,24 +92,24 @@ export function UiForms() {
           <span className="font-mono text-caption text-muted-foreground">switch</span>
           <Label>
             <Switch defaultChecked />
-            Notifiche push
+            Push notifications
           </Label>
           <Label>
             <Switch size="sm" />
-            Modalità compatta
+            Compact mode
           </Label>
         </div>
         <div className="flex flex-col gap-3">
           <span className="font-mono text-caption text-muted-foreground">slider</span>
           <div className="flex items-center justify-between text-body-sm">
-            <span>Budget mensile</span>
+            <span>Monthly budget</span>
             <span className="font-mono tabular-nums text-muted-foreground">
-              € {(Array.isArray(budget) ? budget[0] : budget) ?? 0}k
+              ${(Array.isArray(budget) ? budget[0] : budget) ?? 0}k
             </span>
           </div>
-          <Slider value={budget} onValueChange={(next) => setBudget(next)} aria-label="Budget mensile" />
-          <span className="mt-2 text-body-sm">Fascia di prezzo</span>
-          <Slider defaultValue={[20, 70]} aria-label="Fascia di prezzo" />
+          <Slider value={budget} onValueChange={(next) => setBudget(next)} aria-label="Monthly budget" />
+          <span className="mt-2 text-body-sm">Price range</span>
+          <Slider defaultValue={[20, 70]} aria-label="Price range" />
         </div>
       </div>
     </div>

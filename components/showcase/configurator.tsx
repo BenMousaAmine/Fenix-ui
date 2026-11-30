@@ -17,9 +17,9 @@ import { Switch } from "@/registry/fenix-ui/ui/switch";
 type Stage = "page" | "grid" | "scene";
 
 const stages: Array<{ value: Stage; label: string }> = [
-  { value: "page", label: "Pagina" },
-  { value: "grid", label: "Griglia" },
-  { value: "scene", label: "Scena" },
+  { value: "page", label: "Page" },
+  { value: "grid", label: "Grid" },
+  { value: "scene", label: "Scene" },
 ];
 
 const firstSpec = specs[0] as Spec;
@@ -120,7 +120,7 @@ function CodeBlock({ code }: { code: string }) {
           className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-caption text-white/70 outline-none transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-white/40"
         >
           {copied ? <Check className="size-3.5" aria-hidden="true" /> : <Copy className="size-3.5" aria-hidden="true" />}
-          {copied ? "Copiato" : "Copia il codice"}
+          {copied ? "Copied" : "Copy code"}
         </button>
       </div>
       <pre className="max-h-96 overflow-auto p-4 font-mono text-footnote leading-relaxed">
@@ -148,7 +148,7 @@ export function Configurator() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[12rem_minmax(0,1fr)_17rem] lg:grid-rows-[auto_1fr]">
-      <nav aria-label="Componenti" className="-mx-[var(--fenix-gutter)] overflow-x-auto px-[var(--fenix-gutter)] lg:row-span-2 lg:mx-0 lg:overflow-visible lg:px-0">
+      <nav aria-label="Components" className="-mx-[var(--fenix-gutter)] overflow-x-auto px-[var(--fenix-gutter)] lg:row-span-2 lg:mx-0 lg:overflow-visible lg:px-0">
         <ul className="flex gap-1 lg:sticky lg:top-20 lg:flex-col">
           {specs.map((item) => (
             <li key={item.id} className="shrink-0">
@@ -175,7 +175,7 @@ export function Configurator() {
             <p className="max-w-prose text-body-sm text-muted-foreground">{spec.description}</p>
           </div>
           <div className="flex items-center gap-2">
-            <SegmentedControl aria-label="Sfondo dell'anteprima" size="sm" value={activeStage} onValueChange={setStage}>
+            <SegmentedControl aria-label="Preview background" size="sm" value={activeStage} onValueChange={setStage}>
               {stages.map((item) => (
                 <SegmentedControlItem key={item.value} value={item.value}>
                   {item.label}
@@ -199,20 +199,20 @@ export function Configurator() {
         )}
       </div>
 
-      <aside aria-label="Opzioni" className="flex flex-col gap-4 lg:sticky lg:top-20 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:self-start">
+      <aside aria-label="Options" className="flex flex-col gap-4 lg:sticky lg:top-20 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:self-start">
         <div className="flex flex-col gap-4 rounded-3xl border border-border bg-card p-4">
           <div className="flex items-center justify-between">
-            <p className="text-body-sm font-medium">Opzioni</p>
+            <p className="text-body-sm font-medium">Options</p>
             <Button variant="ghost" size="xs" onClick={() => setValues(initialValues(spec))} disabled={!changed}>
               <RotateCcw />
-              Ripristina
+              Reset
             </Button>
           </div>
           {spec.controls.map((control) => (
             <ControlField key={`${spec.id}-${control.name}`} control={control} value={values[control.name]} onChange={(value) => update(control.name, value)} />
           ))}
         </div>
-        <p className="px-1 text-footnote text-muted-foreground">Il codice mostra solo le proprietà diverse dal default. Cambia il tema dal pulsante con il pallino: l&apos;anteprima lo segue.</p>
+        <p className="px-1 text-footnote text-muted-foreground">The code only shows props that differ from the default. Change the theme from the button with the dot: the preview follows it.</p>
       </aside>
 
       <div className="flex min-w-0 flex-col gap-4 lg:col-start-2 lg:row-start-2">

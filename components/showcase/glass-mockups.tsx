@@ -12,8 +12,8 @@ import { SegmentedControl, SegmentedControlItem } from "@/registry/fenix-ui/ui/s
 
 const choices = [
   { value: "startup", label: "Startup" },
-  { value: "banca", label: "Banca" },
-  { value: "negozio", label: "Negozio" },
+  { value: "bank", label: "Bank" },
+  { value: "store", label: "Store" },
 ] as const;
 
 type Choice = (typeof choices)[number]["value"];
@@ -23,15 +23,15 @@ function TemplateScreen({ slug }: { slug: Choice }) {
   const View = views[slug]["/"];
   if (!View) return null;
   return (
-    <Shell base={`/modelli/${slug}`}>
+    <Shell base={`/templates/${slug}`}>
       <View />
     </Shell>
   );
 }
 
 const notices = [
-  { icon: <MessageCircle className="size-4" aria-hidden="true" />, app: "Messaggi", title: "Giulia", text: "Ho visto il nuovo dock, è bellissimo", when: "ora", color: "bg-fenix-green-9" },
-  { icon: <Bell className="size-4" aria-hidden="true" />, app: "Calendario", title: "Revisione del design", text: "Tra 10 minuti · sala Vetro", when: "5 min", color: "bg-fenix-red-9" },
+  { icon: <MessageCircle className="size-4" aria-hidden="true" />, app: "Messages", title: "Emma", text: "Just saw the new dock, it looks amazing", when: "now", color: "bg-fenix-green-9" },
+  { icon: <Bell className="size-4" aria-hidden="true" />, app: "Calendar", title: "Design review", text: "In 10 minutes · Glass room", when: "5 min", color: "bg-fenix-red-9" },
 ];
 
 function LockScreen() {
@@ -39,7 +39,7 @@ function LockScreen() {
     <div className="relative flex h-full flex-col items-center gap-5 px-5 pb-8 pt-16 text-white">
       <WallpaperCanvas kind="aurora" className="absolute inset-0 -z-10 size-full" />
       <div className="flex flex-col items-center">
-        <span className="text-body font-medium text-white/85">lunedì 30 novembre</span>
+        <span className="text-body font-medium text-white/85">Monday, November 30</span>
         <span className="text-[5.5rem] font-semibold leading-none tracking-tight tabular-nums">9:41</span>
       </div>
       <div className="mt-6 flex w-full flex-col gap-2.5">
@@ -74,18 +74,18 @@ export function GlassMockups() {
   return (
     <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
       <div className="flex flex-col gap-4">
-        <SegmentedControl aria-label="Modello nel laptop" size="sm" value={slug} onValueChange={setSlug} className="self-start">
+        <SegmentedControl aria-label="Template in the laptop" size="sm" value={slug} onValueChange={setSlug} className="self-start">
           {choices.map((choice) => (
             <SegmentedControlItem key={choice.value} value={choice.value}>
               {choice.label}
             </SegmentedControlItem>
           ))}
         </SegmentedControl>
-        <LaptopMockup label={`Il modello ${slug} su un laptop`}>
+        <LaptopMockup label={`The ${slug} template on a laptop`}>
           <TemplateScreen key={slug} slug={slug} />
         </LaptopMockup>
       </div>
-      <PhoneMockup label="Schermata di blocco in vetro su un telefono">
+      <PhoneMockup label="Glass lock screen on a phone">
         <LockScreen />
       </PhoneMockup>
     </div>

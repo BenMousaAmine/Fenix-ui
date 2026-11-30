@@ -20,41 +20,41 @@ export function BlocksOpening() {
 
   return (
     <div>
-      <BlockFrame name="announcement-bar" title="Barra annunci" onReset={() => setAnnouncement((value) => value + 1)}>
+      <BlockFrame name="announcement-bar" title="Announcement bar" onReset={() => setAnnouncement((value) => value + 1)}>
         <AnnouncementBar key={announcement} storageKey={null} />
       </BlockFrame>
-      <BlockFrame name="landing-navbar" title="Navbar landing">
+      <BlockFrame name="landing-navbar" title="Landing navbar">
         <div className="relative bg-[radial-gradient(60%_120%_at_50%_0%,color-mix(in_oklch,var(--fenix-blue-9)_18%,transparent),transparent)] pb-24">
           <LandingNavbar position="relative" />
-          <p className="mx-auto mt-10 max-w-content px-[var(--fenix-gutter)] text-footnote text-muted-foreground">Passa sopra Prodotto e Risorse per il mega menu. Su telefono il menu si apre dal basso.</p>
+          <p className="mx-auto mt-10 max-w-content px-[var(--fenix-gutter)] text-footnote text-muted-foreground">Hover Product and Resources for the mega menu. On phones the menu opens from the bottom.</p>
         </div>
       </BlockFrame>
-      <BlockFrame name="hero-centered" title="Hero centrato">
+      <BlockFrame name="hero-centered" title="Centered hero">
         <HeroCentered />
       </BlockFrame>
-      <BlockFrame name="hero-split" title="Hero diviso">
+      <BlockFrame name="hero-split" title="Split hero">
         <HeroSplit />
       </BlockFrame>
-      <BlockFrame name="hero-video" title="Hero con video">
+      <BlockFrame name="hero-video" title="Hero with video">
         <HeroVideo />
       </BlockFrame>
-      <BlockFrame name="hero-shader" title="Hero con shader">
+      <BlockFrame name="hero-shader" title="Hero with shader">
         <HeroShader />
       </BlockFrame>
-      <BlockFrame name="hero-waitlist" title="Hero con waitlist" onReset={() => setWaitlist((value) => value + 1)}>
+      <BlockFrame name="hero-waitlist" title="Hero with waitlist" onReset={() => setWaitlist((value) => value + 1)}>
         <HeroWaitlist key={waitlist} />
       </BlockFrame>
-      <BlockFrame name="hero-product" title="Hero con prodotto 3D">
+      <BlockFrame name="hero-product" title="Hero with 3D product">
         <HeroProduct />
       </BlockFrame>
-      <BlockFrame name="logo-cloud" title="Logo cloud · marquee e griglia">
+      <BlockFrame name="logo-cloud" title="Logo cloud · marquee and grid">
         <LogoCloud />
-        <LogoCloud variant="grid" title="Oppure in griglia" className="pt-0" />
+        <LogoCloud variant="grid" title="Or as a grid" className="pt-0" />
       </BlockFrame>
-      <BlockFrame name="page-header" title="Intestazione di pagina interna">
+      <BlockFrame name="page-header" title="Inner page header">
         <PageHeader />
       </BlockFrame>
-      <BlockFrame name="trust-strip" title="Striscia di fiducia">
+      <BlockFrame name="trust-strip" title="Trust strip">
         <TrustStrip />
       </BlockFrame>
     </div>

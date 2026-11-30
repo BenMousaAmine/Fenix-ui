@@ -33,7 +33,7 @@ function GooeyMenu() {
             <motion.button
               key={index}
               type="button"
-              aria-label={`Voce ${index + 1}`}
+              aria-label={`Item ${index + 1}`}
               className="absolute flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground"
               animate={open ? { x: Math.cos(angle) * 80, y: Math.sin(angle) * 80 } : { x: 0, y: 0 }}
               transition={{ ...spring.release, delay: open ? index * 0.04 : 0 }}
@@ -44,7 +44,7 @@ function GooeyMenu() {
         })}
         <motion.button
           type="button"
-          aria-label={open ? "Chiudi il menu" : "Apri il menu"}
+          aria-label={open ? "Close the menu" : "Open the menu"}
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
           className="relative z-10 flex size-16 items-center justify-center rounded-full bg-primary text-primary-foreground"
@@ -71,11 +71,11 @@ function BlurDemo() {
             style={{ x }}
             className="absolute left-1/2 top-1/2 flex h-16 w-40 -translate-x-1/2 -translate-y-1/2 cursor-grab items-center justify-center rounded-xl bg-primary text-body-sm font-medium text-primary-foreground active:cursor-grabbing"
           >
-            Lancia di lato
+            Throw it sideways
           </motion.div>
         </div>
       </MotionBlur>
-      <span className="text-footnote text-muted-foreground">Più è veloce, più si sfoca in orizzontale.</span>
+      <span className="text-footnote text-muted-foreground">The faster it moves, the more it blurs horizontally.</span>
     </div>
   );
 }
@@ -87,19 +87,19 @@ export function EffectsFilters() {
         <Dither className="absolute inset-0" />
         <span className="relative text-title-sm text-white">Dithering</span>
       </Frame>
-      <Frame label="ascii-art · sfera illuminata">
+      <Frame label="ascii-art · lit sphere">
         <AsciiArt className="absolute inset-0" />
       </Frame>
-      <Frame label="pixelate-image · si compone a pixel">
-        <PixelateImage src="/showcase/landscape.svg" alt="Paesaggio al tramonto" className="absolute inset-0" />
+      <Frame label="pixelate-image · assembles pixel by pixel">
+        <PixelateImage src="/showcase/landscape.svg" alt="Landscape at sunset" className="absolute inset-0" />
       </Frame>
-      <Frame label="fluted-glass · vetro a coste">
+      <Frame label="fluted-glass · ribbed glass">
         <FlutedGlass image="/showcase/landscape.svg" className="absolute inset-0" />
       </Frame>
-      <Frame label="gooey · menu che si fonde">
+      <Frame label="gooey · a menu that melts together">
         <GooeyMenu />
       </Frame>
-      <Frame label="motion-blur · trascina e lascia">
+      <Frame label="motion-blur · drag and let go">
         <BlurDemo />
       </Frame>
     </div>

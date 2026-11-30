@@ -21,21 +21,21 @@ type Notice = { icon: ComponentType<{ className?: string }>; title: string; text
 type StreamItem = Notice & { id: string; when: string };
 
 const notices: Array<Notice> = [
-  { icon: ShoppingBag, title: "Nuovo ordine", text: "Giulia ha comprato una giacca · 149 €", tone: "bg-fenix-green-9" },
-  { icon: UserPlus, title: "Nuovo iscritto", text: "Marco si è registrato al piano Pro", tone: "bg-fenix-blue-9" },
-  { icon: Mail, title: "Messaggio", text: "Sara: ci sentiamo dopo la demo?", tone: "bg-fenix-purple-9" },
-  { icon: CreditCard, title: "Pagamento ricevuto", text: "Fattura 2026-118 saldata · 1.250 €", tone: "bg-fenix-amber-9" },
+  { icon: ShoppingBag, title: "New order", text: "Emma bought a jacket · $149", tone: "bg-fenix-green-9" },
+  { icon: UserPlus, title: "New signup", text: "Mark signed up for the Pro plan", tone: "bg-fenix-blue-9" },
+  { icon: Mail, title: "Message", text: "Sarah: talk after the demo?", tone: "bg-fenix-purple-9" },
+  { icon: CreditCard, title: "Payment received", text: "Invoice 2026-118 paid · $1,250", tone: "bg-fenix-amber-9" },
 ];
 
 function NotificationStream() {
-  const [items, setItems] = useState<Array<StreamItem>>(() => (notices[0] ? [{ ...notices[0], id: "0", when: "ora" }] : []));
+  const [items, setItems] = useState<Array<StreamItem>>(() => (notices[0] ? [{ ...notices[0], id: "0", when: "now" }] : []));
   useEffect(() => {
     const timer = window.setInterval(() => {
       setItems((current) => {
         const count = Number(current[0]?.id ?? 0) + 1;
         const notice = notices[count % notices.length];
         if (!notice) return current;
-        return [{ ...notice, id: String(count), when: "ora" }, ...current.map((item) => ({ ...item, when: item.when === "ora" ? "1 min" : item.when }))].slice(0, 6);
+        return [{ ...notice, id: String(count), when: "now" }, ...current.map((item) => ({ ...item, when: item.when === "now" ? "1 min" : item.when }))].slice(0, 6);
       });
     }, 2200);
     return () => window.clearInterval(timer);
@@ -44,7 +44,7 @@ function NotificationStream() {
     <AnimatedList
       items={items}
       max={4}
-      label="Notifiche in arrivo"
+      label="Incoming notifications"
       className="mx-auto w-full max-w-sm"
       render={(item) => {
         const Icon = item.icon;
@@ -83,23 +83,23 @@ function Landscape({ graded }: { graded: boolean }) {
   );
 }
 
-const loaderSteps = ["Controllo i file", "Ottimizzo le immagini", "Genero le pagine", "Pubblico sulla rete", "Svuoto la cache"];
+const loaderSteps = ["Checking files", "Optimizing images", "Generating pages", "Publishing to the network", "Clearing the cache"];
 
 function LoaderDemo() {
   const [run, setRun] = useState(0);
   const [overlay, setOverlay] = useState(false);
   return (
     <div className="flex flex-col items-center gap-4">
-      <MultiStepLoader key={run} steps={loaderSteps} title="Pubblico il sito" />
+      <MultiStepLoader key={run} steps={loaderSteps} title="Publishing the site" />
       <div className="flex gap-2">
         <Button variant="outline" size="sm" onClick={() => setRun((current) => current + 1)}>
-          Ricomincia
+          Restart
         </Button>
         <Button size="sm" onClick={() => setOverlay(true)}>
-          A tutto schermo
+          Full screen
         </Button>
       </div>
-      {overlay && <MultiStepLoader steps={loaderSteps} overlay title="Pubblico il sito" onCancel={() => setOverlay(false)} onComplete={() => window.setTimeout(() => setOverlay(false), 900)} />}
+      {overlay && <MultiStepLoader steps={loaderSteps} overlay title="Publishing the site" onCancel={() => setOverlay(false)} onComplete={() => window.setTimeout(() => setOverlay(false), 900)} />}
     </div>
   );
 }
@@ -110,46 +110,46 @@ export function BlocksInteractive() {
     <>
       <BlockFrame name="kanban" title="Kanban" onReset={() => setKanbanKey((current) => current + 1)}>
         <Pad>
-          <p className="mb-4 max-w-prose text-footnote text-muted-foreground">Trascina le schede con il mouse o con la maniglia sul telefono. Da tastiera: Spazio per sollevare, frecce per spostare, Spazio per rilasciare, Esc per annullare.</p>
+          <p className="mb-4 max-w-prose text-footnote text-muted-foreground">Drag the cards with the mouse, or with the handle on a phone. From the keyboard: Space to lift, arrows to move, Space to drop, Esc to cancel.</p>
           <Kanban key={kanbanKey} />
         </Pad>
       </BlockFrame>
-      <BlockFrame name="calendar-view" title="Calendario">
+      <BlockFrame name="calendar-view" title="Calendar">
         <Pad>
           <CalendarView />
         </Pad>
       </BlockFrame>
-      <BlockFrame name="world-map" title="Mappa del mondo">
+      <BlockFrame name="world-map" title="World map">
         <Pad className="max-w-4xl">
           <WorldMap />
         </Pad>
       </BlockFrame>
-      <BlockFrame name="image-compare" title="Confronto prima e dopo">
+      <BlockFrame name="image-compare" title="Before and after comparison">
         <Pad className="max-w-3xl">
-          <ImageCompare before={<Landscape graded={false} />} after={<Landscape graded />} beforeLabel="Originale" afterLabel="Con il filtro" />
+          <ImageCompare before={<Landscape graded={false} />} after={<Landscape graded />} beforeLabel="Original" afterLabel="With filter" />
         </Pad>
       </BlockFrame>
       <div className="grid border-t border-border lg:grid-cols-2">
-        <BlockFrame name="terminal" title="Terminale">
+        <BlockFrame name="terminal" title="Terminal">
           <Pad>
             <Terminal />
           </Pad>
         </BlockFrame>
-        <BlockFrame name="animated-list" title="Lista animata">
+        <BlockFrame name="animated-list" title="Animated list">
           <Pad>
             <NotificationStream />
           </Pad>
         </BlockFrame>
       </div>
       <div className="grid lg:grid-cols-2">
-        <BlockFrame name="multi-step-loader" title="Caricamento a più passi">
+        <BlockFrame name="multi-step-loader" title="Multi-step loader">
           <Pad>
             <LoaderDemo />
           </Pad>
         </BlockFrame>
-        <BlockFrame name="browser-mockup" title="Mockup del browser">
+        <BlockFrame name="browser-mockup" title="Browser mockup">
           <Pad>
-            <BrowserMockup url="negozio.example/prodotti">
+            <BrowserMockup url="store.example/products">
               <div className="grid grid-cols-3 gap-3 p-4">
                 {Array.from({ length: 6 }, (_, index) => (
                   <div key={index} className="flex flex-col gap-2">

@@ -12,28 +12,28 @@ import { Switch } from "@/registry/fenix-ui/ui/switch";
 const steps = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
 
 const scales = [
-  { name: "blue", label: "Principale", note: "fenix-blue · segue il colore scelto nel tema" },
-  { name: "gray", label: "Grigi", note: "fenix-gray · segue i grigi scelti nel tema" },
-  { name: "green", label: "Verde", note: "fenix-green · successo" },
-  { name: "amber", label: "Ambra", note: "fenix-amber · avviso" },
-  { name: "red", label: "Rosso", note: "fenix-red · errore" },
-  { name: "purple", label: "Viola", note: "fenix-purple" },
-  { name: "indigo", label: "Indaco", note: "fenix-indigo" },
-  { name: "pink", label: "Rosa", note: "fenix-pink" },
-  { name: "orange", label: "Arancio", note: "fenix-orange" },
+  { name: "blue", label: "Primary", note: "fenix-blue · follows the color picked in the theme" },
+  { name: "gray", label: "Grays", note: "fenix-gray · follows the grays picked in the theme" },
+  { name: "green", label: "Green", note: "fenix-green · success" },
+  { name: "amber", label: "Amber", note: "fenix-amber · warning" },
+  { name: "red", label: "Red", note: "fenix-red · error" },
+  { name: "purple", label: "Purple", note: "fenix-purple" },
+  { name: "indigo", label: "Indigo", note: "fenix-indigo" },
+  { name: "pink", label: "Pink", note: "fenix-pink" },
+  { name: "orange", label: "Orange", note: "fenix-orange" },
   { name: "lime", label: "Lime", note: "fenix-lime" },
-  { name: "teal", label: "Verde acqua", note: "fenix-teal" },
-  { name: "cyan", label: "Ciano", note: "fenix-cyan" },
-  { name: "sand", label: "Sabbia", note: "fenix-sand · grigio caldo" },
-  { name: "stone", label: "Pietra", note: "fenix-stone · grigio neutro" },
+  { name: "teal", label: "Teal", note: "fenix-teal" },
+  { name: "cyan", label: "Cyan", note: "fenix-cyan" },
+  { name: "sand", label: "Sand", note: "fenix-sand · warm gray" },
+  { name: "stone", label: "Stone", note: "fenix-stone · neutral gray" },
 ] as const;
 
 const usage = [
-  { steps: "1–2", text: "Sfondi della pagina e delle card" },
-  { steps: "3–5", text: "Sfondi tenui, hover e selezione" },
-  { steps: "6–8", text: "Bordi, separatori e focus" },
-  { steps: "9–10", text: "Colore pieno: pulsanti, badge, indicatori" },
-  { steps: "11–12", text: "Testo colorato e testo ad alto contrasto" },
+  { steps: "1–2", text: "Page and card backgrounds" },
+  { steps: "3–5", text: "Subtle backgrounds, hover and selection" },
+  { steps: "6–8", text: "Borders, separators and focus" },
+  { steps: "9–10", text: "Solid color: buttons, badges, indicators" },
+  { steps: "11–12", text: "Colored text and high-contrast text" },
 ];
 
 const semantic = [
@@ -50,25 +50,25 @@ const semantic = [
 ] as const;
 
 const statuses = [
-  { soft: "success-soft", text: "success-text", label: "Pagamento riuscito" },
-  { soft: "warning-soft", text: "warning-text", label: "In revisione" },
-  { soft: "danger-soft", text: "danger-text", label: "Carta rifiutata" },
-  { soft: "info-soft", text: "info-text", label: "Nuova versione" },
+  { soft: "success-soft", text: "success-text", label: "Payment succeeded" },
+  { soft: "warning-soft", text: "warning-text", label: "In review" },
+  { soft: "danger-soft", text: "danger-text", label: "Card declined" },
+  { soft: "info-soft", text: "info-text", label: "New version" },
 ] as const;
 
 const charts = [1, 2, 3, 4, 5] as const;
 
 function Preview() {
   return (
-    <div className="flex flex-col gap-4 rounded-3xl border border-border bg-background p-5" aria-label="Anteprima del tema">
+    <div className="flex flex-col gap-4 rounded-3xl border border-border bg-background p-5" aria-label="Theme preview">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-caption text-muted-foreground">Anteprima</p>
-          <p className="text-title-sm">Il tuo sistema</p>
+          <p className="text-caption text-muted-foreground">Preview</p>
+          <p className="text-title-sm">Your system</p>
         </div>
         <div className="relative w-full max-w-56">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-          <Input placeholder="Cerca" aria-label="Cerca nell'anteprima" className="pl-9" />
+          <Input placeholder="Search" aria-label="Search the preview" className="pl-9" />
         </div>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -76,25 +76,25 @@ function Preview() {
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-2 text-body-sm font-medium">
               <CreditCard className="size-4 text-primary" aria-hidden="true" />
-              Piano Pro
+              Pro plan
             </span>
-            <Badge variant="soft">Attivo</Badge>
+            <Badge variant="soft">Active</Badge>
           </div>
-          <p className="text-display-sm tabular-nums tracking-tight">24 €</p>
-          <Progress value={68} aria-label="Consumo del piano" />
+          <p className="text-display-sm tabular-nums tracking-tight">$24</p>
+          <Progress value={68} aria-label="Plan usage" />
           <div className="flex gap-2">
-            <Button size="sm">Passa ad annuale</Button>
+            <Button size="sm">Switch to yearly</Button>
             <Button size="sm" variant="outline">
-              Dettagli
+              Details
             </Button>
           </div>
         </div>
         <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4">
           <span className="flex items-center gap-2 text-body-sm font-medium">
             <Bell className="size-4 text-primary" aria-hidden="true" />
-            Notifiche
+            Notifications
           </span>
-          {["Nuovi ordini", "Messaggi del team", "Report settimanale"].map((label, index) => (
+          {["New orders", "Team messages", "Weekly report"].map((label, index) => (
             <label key={label} className="flex items-center justify-between gap-3 text-body-sm">
               {label}
               <Switch defaultChecked={index !== 2} />
@@ -102,7 +102,7 @@ function Preview() {
           ))}
           <label className="flex items-center gap-2 text-footnote text-muted-foreground">
             <Checkbox defaultChecked />
-            Avvisami anche via email
+            Also notify me by email
           </label>
         </div>
       </div>
@@ -115,7 +115,7 @@ function Preview() {
       </div>
       <div className="flex items-center gap-3 rounded-2xl bg-info-soft p-3 text-body-sm text-info-text">
         <Check className="size-4 shrink-0" aria-hidden="true" />
-        Il tema si applica a componenti, blocchi, schermate e modelli.
+        The theme applies to components, blocks, screens and templates.
       </div>
     </div>
   );
@@ -133,7 +133,7 @@ export function Colors() {
 
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-3">
-          <h3 className="text-title-sm">Scale da 12 passi</h3>
+          <h3 className="text-title-sm">12-step scales</h3>
           <ul className="grid gap-2 text-footnote sm:grid-cols-5">
             {usage.map((item) => (
               <li key={item.steps} className="rounded-xl bg-muted/60 p-3">
@@ -162,7 +162,7 @@ export function Colors() {
       </div>
 
       <div>
-        <h3 className="text-title-sm">Ruoli semantici</h3>
+        <h3 className="text-title-sm">Semantic roles</h3>
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {semantic.map((role) => (
             <div key={role.bg} className="flex h-24 flex-col justify-between rounded-lg border border-border p-3" style={{ background: `var(--${role.bg})`, color: `var(--${role.fg})` }}>
@@ -174,7 +174,7 @@ export function Colors() {
       </div>
 
       <div>
-        <h3 className="text-title-sm">Grafici</h3>
+        <h3 className="text-title-sm">Charts</h3>
         <div className="mt-4 flex items-end gap-2">
           {charts.map((chart, index) => (
             <div key={chart} className="flex flex-col items-center gap-1.5">

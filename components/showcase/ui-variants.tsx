@@ -39,17 +39,17 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
 }
 
 export function ActionVariants() {
-  const [period, setPeriod] = useState("mese");
+  const [period, setPeriod] = useState("month");
   return (
-    <Block title="Tutte le varianti">
+    <Block title="Every variant">
       <Row label="button · variant">
-        <Button>Primario</Button>
-        <Button variant="soft">Tenue</Button>
-        <Button variant="secondary">Secondario</Button>
-        <Button variant="outline">Contorno</Button>
-        <Button variant="ghost">Fantasma</Button>
-        <Button variant="destructive">Distruttivo</Button>
-        <Button variant="destructive-soft">Distruttivo tenue</Button>
+        <Button>Primary</Button>
+        <Button variant="soft">Soft</Button>
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="outline">Outline</Button>
+        <Button variant="ghost">Ghost</Button>
+        <Button variant="destructive">Destructive</Button>
+        <Button variant="destructive-soft">Destructive soft</Button>
         <Button variant="link">Link</Button>
       </Row>
       <Row label="button · size">
@@ -60,58 +60,58 @@ export function ActionVariants() {
         <Button size="xl">xl</Button>
       </Row>
       <Row label="button · shape">
-        <Button shape="pill">Inizia ora</Button>
+        <Button shape="pill">Get started</Button>
         <Button shape="pill" variant="soft">
           <Sparkles />
-          Prova l&apos;AI
+          Try the AI
         </Button>
         <Button shape="pill" variant="outline">
-          Scopri di più
+          Learn more
           <ArrowRight />
         </Button>
-        <Button shape="pill" size="icon" aria-label="Aggiungi">
+        <Button shape="pill" size="icon" aria-label="Add">
           <Plus />
         </Button>
       </Row>
-      <Row label="button · icone">
+      <Row label="button · icons">
         <Button>
           <Download />
-          Scarica
+          Download
         </Button>
         <Button variant="outline">
-          Continua
+          Continue
           <ArrowRight />
         </Button>
         <Button variant="destructive-soft">
           <Trash2 />
-          Elimina
+          Delete
         </Button>
-        <Button size="icon-xs" variant="outline" aria-label="Copia">
+        <Button size="icon-xs" variant="outline" aria-label="Copy">
           <Copy />
         </Button>
-        <Button size="icon-sm" variant="soft" aria-label="Invia">
+        <Button size="icon-sm" variant="soft" aria-label="Send">
           <Mail />
         </Button>
-        <Button size="icon-lg" aria-label="Lancia">
+        <Button size="icon-lg" aria-label="Launch">
           <Rocket />
         </Button>
       </Row>
       <Row label="button · block" className="flex max-w-sm flex-col gap-2">
         <Button block size="lg">
-          Crea l&apos;account
+          Create account
         </Button>
-        <Separator label="oppure" />
+        <Separator label="or" />
         <Button block size="lg" variant="outline">
           <Globe />
-          Continua con il browser
+          Continue in the browser
         </Button>
       </Row>
       <Row label="segmented · size">
         {(["sm", "md", "lg"] as const).map((size) => (
-          <SegmentedControl key={size} aria-label={`Periodo ${size}`} size={size} value={period} onValueChange={setPeriod}>
-            <SegmentedControlItem value="giorno">Giorno</SegmentedControlItem>
-            <SegmentedControlItem value="mese">Mese</SegmentedControlItem>
-            <SegmentedControlItem value="anno">Anno</SegmentedControlItem>
+          <SegmentedControl key={size} aria-label={`Period ${size}`} size={size} value={period} onValueChange={setPeriod}>
+            <SegmentedControlItem value="day">Day</SegmentedControlItem>
+            <SegmentedControlItem value="month">Month</SegmentedControlItem>
+            <SegmentedControlItem value="year">Year</SegmentedControlItem>
           </SegmentedControl>
         ))}
       </Row>
@@ -125,7 +125,7 @@ function PasswordField() {
     <InputGroup className="max-w-xs">
       <InputGroupInput type={visible ? "text" : "password"} defaultValue="fenix-2026" aria-label="Password" />
       <InputGroupAddon align="end">
-        <InputGroupButton aria-label={visible ? "Nascondi la password" : "Mostra la password"} aria-pressed={visible} onClick={() => setVisible((current) => !current)}>
+        <InputGroupButton aria-label={visible ? "Hide password" : "Show password"} aria-pressed={visible} onClick={() => setVisible((current) => !current)}>
           {visible ? <EyeOff /> : <Eye />}
         </InputGroupButton>
       </InputGroupAddon>
@@ -137,7 +137,7 @@ function CopyField() {
   const [copied, setCopied] = useState(false);
   return (
     <InputGroup className="max-w-xs">
-      <InputGroupInput readOnly defaultValue="fx_live_3f9a…c21" aria-label="Chiave API" className="font-mono text-footnote" />
+      <InputGroupInput readOnly defaultValue="fx_live_3f9a…c21" aria-label="API key" className="font-mono text-footnote" />
       <InputGroupAddon align="end">
         <InputGroupButton
           size="xs"
@@ -148,7 +148,7 @@ function CopyField() {
           }}
         >
           {copied ? <Check /> : <Copy />}
-          {copied ? "Copiata" : "Copia"}
+          {copied ? "Copied" : "Copy"}
         </InputGroupButton>
       </InputGroupAddon>
     </InputGroup>
@@ -156,74 +156,74 @@ function CopyField() {
 }
 
 const plans = [
-  { value: "base", label: "Base", description: "Per chi inizia, fino a 3 progetti", aside: "0 €", icon: <Zap /> },
-  { value: "pro", label: "Pro", description: "Progetti illimitati e analisi", aside: "19 €", icon: <Rocket /> },
-  { value: "team", label: "Team", description: "Ruoli, SSO e fatturazione unica", aside: "49 €", icon: <Users /> },
+  { value: "base", label: "Base", description: "For getting started, up to 3 projects", aside: "$0", icon: <Zap /> },
+  { value: "pro", label: "Pro", description: "Unlimited projects and analytics", aside: "$19", icon: <Rocket /> },
+  { value: "team", label: "Team", description: "Roles, SSO and consolidated billing", aside: "$49", icon: <Users /> },
 ];
 
 export function FormVariants() {
   const [plan, setPlan] = useState("pro");
   return (
-    <Block title="Tutte le varianti">
+    <Block title="Every variant">
       <Row label="input · size" className="grid max-w-md gap-2">
-        <Input size="sm" placeholder="Piccolo · sm" aria-label="Campo piccolo" />
-        <Input placeholder="Medio · md" aria-label="Campo medio" />
-        <Input size="lg" placeholder="Grande · lg" aria-label="Campo grande" />
+        <Input size="sm" placeholder="Small · sm" aria-label="Small field" />
+        <Input placeholder="Medium · md" aria-label="Medium field" />
+        <Input size="lg" placeholder="Large · lg" aria-label="Large field" />
       </Row>
-      <Row label="input · stato" className="grid max-w-md gap-2">
-        <Input appearance="filled" placeholder="Riempito" aria-label="Campo riempito" />
-        <Input disabled placeholder="Disabilitato" aria-label="Campo disabilitato" />
-        <Input aria-invalid defaultValue="nome@" aria-label="Campo con errore" />
+      <Row label="input · state" className="grid max-w-md gap-2">
+        <Input appearance="filled" placeholder="Filled" aria-label="Filled field" />
+        <Input disabled placeholder="Disabled" aria-label="Disabled field" />
+        <Input aria-invalid defaultValue="name@" aria-label="Field with error" />
       </Row>
       <Row label="input group" className="grid gap-2 sm:grid-cols-2">
         <InputGroup>
           <InputGroupAddon>
             <Search />
           </InputGroupAddon>
-          <InputGroupInput placeholder="Cerca nel workspace" aria-label="Cerca nel workspace" />
+          <InputGroupInput placeholder="Search the workspace" aria-label="Search the workspace" />
           <InputGroupAddon align="end" className="pr-2">
             <Kbd>⌘K</Kbd>
           </InputGroupAddon>
         </InputGroup>
         <InputGroup>
           <InputGroupAddon variant="text">https://</InputGroupAddon>
-          <InputGroupInput placeholder="il-tuo-negozio" aria-label="Indirizzo del negozio" />
+          <InputGroupInput placeholder="your-store" aria-label="Store address" />
           <InputGroupAddon variant="text" align="end">
             .fenix.shop
           </InputGroupAddon>
         </InputGroup>
         <InputGroup>
-          <InputGroupAddon>€</InputGroupAddon>
-          <InputGroupInput inputMode="decimal" defaultValue="1.250,00" aria-label="Importo" className="tabular-nums" />
+          <InputGroupAddon>$</InputGroupAddon>
+          <InputGroupInput inputMode="decimal" defaultValue="1,250.00" aria-label="Amount" className="tabular-nums" />
           <InputGroupAddon variant="text" align="end">
-            EUR
+            USD
           </InputGroupAddon>
         </InputGroup>
         <InputGroup appearance="filled">
           <InputGroupAddon>
             <Mail />
           </InputGroupAddon>
-          <InputGroupInput type="email" placeholder="nome@azienda.it" aria-label="Email" />
+          <InputGroupInput type="email" placeholder="name@company.com" aria-label="Email" />
           <InputGroupAddon align="end">
-            <Spinner className="text-muted-foreground" label="Verifica in corso" />
+            <Spinner className="text-muted-foreground" label="Verifying" />
           </InputGroupAddon>
         </InputGroup>
         <PasswordField />
         <CopyField />
       </Row>
       <Row label="choice card · radio">
-        <RadioCardGroup aria-label="Piano" value={plan} onValueChange={(value) => setPlan(String(value))} className="w-full sm:grid-cols-3">
+        <RadioCardGroup aria-label="Plan" value={plan} onValueChange={(value) => setPlan(String(value))} className="w-full sm:grid-cols-3">
           {plans.map((item) => (
             <RadioCard key={item.value} value={item.value} label={item.label} description={item.description} aside={item.aside} icon={item.icon} indicator="none" />
           ))}
         </RadioCardGroup>
       </Row>
       <Row label="choice card · checkbox" className="grid w-full gap-3 sm:grid-cols-2">
-        <CheckboxCard defaultChecked indicator="start" label="Spedizione assicurata" description="Rimborso completo se il pacco si perde" aside="+4 €" />
-        <CheckboxCard indicator="start" label="Confezione regalo" description="Carta riciclata e biglietto scritto a mano" aside="+3 €" />
-        <RadioCardGroup aria-label="Consegna" defaultValue="standard" className="sm:col-span-2 sm:grid-cols-2">
-          <RadioCard value="standard" icon={<Package />} label="Standard" description="3–5 giorni lavorativi" aside="Gratis" />
-          <RadioCard value="express" icon={<Truck />} label="Express" description="Domani entro le 13" aside="9,90 €" />
+        <CheckboxCard defaultChecked indicator="start" label="Insured shipping" description="Full refund if the package is lost" aside="+$4" />
+        <CheckboxCard indicator="start" label="Gift wrap" description="Recycled paper and a handwritten note" aside="+$3" />
+        <RadioCardGroup aria-label="Delivery" defaultValue="standard" className="sm:col-span-2 sm:grid-cols-2">
+          <RadioCard value="standard" icon={<Package />} label="Standard" description="3–5 business days" aside="Free" />
+          <RadioCard value="express" icon={<Truck />} label="Express" description="Tomorrow by 1 PM" aside="$9.90" />
         </RadioCardGroup>
       </Row>
       <Row label="switch · size">
@@ -235,8 +235,8 @@ export function FormVariants() {
         ))}
       </Row>
       <Row label="separator · label" className="flex max-w-sm flex-col gap-3">
-        <Separator label="oppure" />
-        <Separator label="Ieri" />
+        <Separator label="or" />
+        <Separator label="Yesterday" />
       </Row>
     </Block>
   );
@@ -244,9 +244,9 @@ export function FormVariants() {
 
 const badgeTones = [
   { variant: "info", label: "Info" },
-  { variant: "success", label: "Successo" },
-  { variant: "warning", label: "Avviso" },
-  { variant: "danger", label: "Errore" },
+  { variant: "success", label: "Success" },
+  { variant: "warning", label: "Warning" },
+  { variant: "danger", label: "Error" },
 ] as const;
 
 const avatarSizes: Array<AvatarSize> = ["xs", "sm", "md", "lg", "xl", "2xl"];
@@ -254,7 +254,7 @@ const team = ["GR", "ML", "AB", "SC", "LT", "FD", "EP", "MC", "RB"];
 
 export function DataVariants() {
   return (
-    <Block title="Tutte le varianti">
+    <Block title="Every variant">
       <Row label="badge · appearance" className="flex flex-col gap-2">
         {(["soft", "solid", "outline"] as const).map((appearance) => (
           <div key={appearance} className="flex flex-wrap items-center gap-2">
@@ -272,14 +272,14 @@ export function DataVariants() {
         <Badge>md</Badge>
         <Badge size="lg">lg</Badge>
         <Badge shape="square" variant="primary">
-          Nuovo
+          New
         </Badge>
         <Badge shape="square" variant="secondary">
           v2.4.0
         </Badge>
         <Badge size="lg" variant="success" appearance="solid">
           <Check />
-          Verificato
+          Verified
         </Badge>
       </Row>
       <Row label="avatar · size">
@@ -306,10 +306,10 @@ export function DataVariants() {
       <Row label="card · variant" className="grid w-full gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {(
           [
-            { variant: "default", title: "Predefinita", text: "Bordo e ombra leggera" },
-            { variant: "outline", title: "Contorno", text: "Solo bordo, per le liste" },
-            { variant: "elevated", title: "Rialzata", text: "Ombra ampia, senza bordo" },
-            { variant: "dashed", title: "Tratteggiata", text: "Per aree vuote o da riempire" },
+            { variant: "default", title: "Default", text: "Border and a light shadow" },
+            { variant: "outline", title: "Outline", text: "Border only, for lists" },
+            { variant: "elevated", title: "Elevated", text: "Wide shadow, no border" },
+            { variant: "dashed", title: "Dashed", text: "For empty areas or drop zones" },
           ] as const
         ).map((item) => (
           <Card key={item.variant} variant={item.variant} className="gap-2 py-4">
@@ -325,22 +325,22 @@ export function DataVariants() {
       </Row>
       <Row label="tabs · variant" className="flex flex-col items-start gap-4">
         {(["segment", "line", "pill"] as const).map((variant) => (
-          <Tabs key={variant} defaultValue="panoramica">
-            <TabsList variant={variant} aria-label={`Schede ${variant}`}>
-              <TabsTrigger value="panoramica">Panoramica</TabsTrigger>
-              <TabsTrigger value="attivita">Attività</TabsTrigger>
-              <TabsTrigger value="impostazioni">Impostazioni</TabsTrigger>
+          <Tabs key={variant} defaultValue="overview">
+            <TabsList variant={variant} aria-label={`Tabs ${variant}`}>
+              <TabsTrigger value="overview">Overview</TabsTrigger>
+              <TabsTrigger value="activity">Activity</TabsTrigger>
+              <TabsTrigger value="settings">Settings</TabsTrigger>
             </TabsList>
           </Tabs>
         ))}
       </Row>
       <Row label="tabs · size" className="flex flex-col items-start gap-4">
         {(["sm", "lg"] as const).map((size) => (
-          <Tabs key={size} defaultValue="giorno">
-            <TabsList size={size} aria-label={`Schede ${size}`}>
-              <TabsTrigger value="giorno">Giorno</TabsTrigger>
-              <TabsTrigger value="settimana">Settimana</TabsTrigger>
-              <TabsTrigger value="mese">Mese</TabsTrigger>
+          <Tabs key={size} defaultValue="day">
+            <TabsList size={size} aria-label={`Tabs ${size}`}>
+              <TabsTrigger value="day">Day</TabsTrigger>
+              <TabsTrigger value="week">Week</TabsTrigger>
+              <TabsTrigger value="month">Month</TabsTrigger>
             </TabsList>
           </Tabs>
         ))}
@@ -350,17 +350,17 @@ export function DataVariants() {
 }
 
 const alertCopy: Record<AlertTone, { title: string; text: string }> = {
-  neutral: { title: "Manutenzione programmata", text: "Domenica dalle 2 alle 4 il servizio sarà più lento." },
-  info: { title: "Nuova versione disponibile", text: "Aggiorna per avere l'esportazione in PDF." },
-  success: { title: "Pagamento ricevuto", text: "La fattura è nella tua email." },
-  warning: { title: "Spazio quasi esaurito", text: "Hai usato il 92% dei 50 GB del piano." },
-  danger: { title: "Carta rifiutata", text: "Aggiorna il metodo di pagamento entro 3 giorni." },
+  neutral: { title: "Scheduled maintenance", text: "On Sunday from 2 to 4 AM the service will be slower." },
+  info: { title: "New version available", text: "Update to get PDF export." },
+  success: { title: "Payment received", text: "The invoice is in your inbox." },
+  warning: { title: "Storage almost full", text: "You have used 92% of your plan's 50 GB." },
+  danger: { title: "Card declined", text: "Update your payment method within 3 days." },
 };
 
 export function FeedbackVariants() {
   const [closed, setClosed] = useState(false);
   return (
-    <Block title="Tutte le varianti">
+    <Block title="Every variant">
       <Row label="alert · tone" className="grid w-full items-start gap-2 lg:grid-cols-2">
         {(Object.keys(alertCopy) as Array<AlertTone>).map((tone) => (
           <Alert key={tone} tone={tone}>
@@ -371,50 +371,50 @@ export function FeedbackVariants() {
       </Row>
       <Row label="alert · appearance" className="grid w-full items-start gap-2 lg:grid-cols-2">
         <Alert tone="info" appearance="outline">
-          <AlertTitle>Contorno</AlertTitle>
-          <AlertDescription>Per avvisi dentro card e pannelli.</AlertDescription>
+          <AlertTitle>Outline</AlertTitle>
+          <AlertDescription>For notices inside cards and panels.</AlertDescription>
         </Alert>
         <Alert tone="danger" appearance="solid">
-          <AlertTitle>Pieno</AlertTitle>
-          <AlertDescription>Per ciò che blocca il lavoro.</AlertDescription>
+          <AlertTitle>Solid</AlertTitle>
+          <AlertDescription>For anything that blocks work.</AlertDescription>
         </Alert>
         <Alert tone="warning" appearance="outline">
-          <AlertTitle>Il piano scade tra 5 giorni</AlertTitle>
-          <AlertDescription>Rinnova per non perdere i progetti condivisi.</AlertDescription>
+          <AlertTitle>Your plan expires in 5 days</AlertTitle>
+          <AlertDescription>Renew to keep your shared projects.</AlertDescription>
           <AlertActions>
-            <Button size="sm" onClick={() => toast.success("Piano rinnovato")}>
-              Rinnova
+            <Button size="sm" onClick={() => toast.success("Plan renewed")}>
+              Renew
             </Button>
             <Button size="sm" variant="ghost">
-              Più tardi
+              Later
             </Button>
           </AlertActions>
         </Alert>
         {closed ? (
           <Button variant="outline" className="self-center justify-self-start" onClick={() => setClosed(false)}>
-            Mostra di nuovo l&apos;avviso
+            Show the alert again
           </Button>
         ) : (
           <Alert tone="success" appearance="solid" onClose={() => setClosed(true)}>
-            <AlertTitle>Si può chiudere</AlertTitle>
-            <AlertDescription>Con onClose compare la X.</AlertDescription>
+            <AlertTitle>Closable</AlertTitle>
+            <AlertDescription>With onClose the X appears.</AlertDescription>
           </Alert>
         )}
       </Row>
       <Row label="progress · size · tone" className="grid w-full max-w-md gap-4">
-        <Progress value={32} size="sm" aria-label="Avanzamento piccolo">
+        <Progress value={32} size="sm" aria-label="Small progress">
           <ProgressLabel>sm</ProgressLabel>
           <ProgressValue />
         </Progress>
-        <Progress value={58} tone="success" aria-label="Avanzamento medio">
+        <Progress value={58} tone="success" aria-label="Medium progress">
           <ProgressLabel>md · success</ProgressLabel>
           <ProgressValue />
         </Progress>
-        <Progress value={81} size="lg" tone="warning" aria-label="Avanzamento grande">
+        <Progress value={81} size="lg" tone="warning" aria-label="Large progress">
           <ProgressLabel>lg · warning</ProgressLabel>
           <ProgressValue />
         </Progress>
-        <Progress value={96} tone="danger" aria-label="Spazio usato">
+        <Progress value={96} tone="danger" aria-label="Storage used">
           <ProgressLabel>danger</ProgressLabel>
           <ProgressValue />
         </Progress>
@@ -422,19 +422,19 @@ export function FeedbackVariants() {
       <Row label="spinner · variant" className="flex flex-wrap items-center gap-6 text-primary">
         {(["ring", "dots", "bars", "orbit", "pulse"] as const).map((variant) => (
           <span key={variant} className="flex flex-col items-center gap-2">
-            <Spinner variant={variant} className="size-6" label={`Caricamento ${variant}`} />
+            <Spinner variant={variant} className="size-6" label={`Loading ${variant}`} />
             <span className="font-mono text-caption text-muted-foreground">{variant}</span>
           </span>
         ))}
       </Row>
       <Row label="progress ring">
-        <ProgressRing value={24} size={48} thickness={5} label="Profilo completato" />
-        <ProgressRing value={62} tone="success" label="Obiettivo mensile" />
-        <ProgressRing value={88} tone="warning" size={80} thickness={8} label="Spazio usato" />
-        <ProgressRing value={7} max={10} size={96} thickness={9} label="Lezioni completate">
+        <ProgressRing value={24} size={48} thickness={5} label="Profile completed" />
+        <ProgressRing value={62} tone="success" label="Monthly goal" />
+        <ProgressRing value={88} tone="warning" size={80} thickness={8} label="Storage used" />
+        <ProgressRing value={7} max={10} size={96} thickness={9} label="Lessons completed">
           <span className="flex flex-col items-center leading-tight">
             <span className="text-title-sm">7/10</span>
-            <span className="font-sans text-caption font-normal text-muted-foreground">lezioni</span>
+            <span className="font-sans text-caption font-normal text-muted-foreground">lessons</span>
           </span>
         </ProgressRing>
       </Row>

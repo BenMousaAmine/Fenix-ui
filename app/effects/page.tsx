@@ -1,0 +1,88 @@
+import type { Metadata } from "next";
+import { EffectsBackgrounds } from "@/components/showcase/effects-backgrounds";
+import { EffectsBackgroundsMore } from "@/components/showcase/effects-backgrounds-more";
+import { EffectsButtons } from "@/components/showcase/effects-buttons";
+import { EffectsCards } from "@/components/showcase/effects-cards";
+import { EffectsCardsMore } from "@/components/showcase/effects-cards-more";
+import { EffectsFilters } from "@/components/showcase/effects-filters";
+import { EffectsMicro } from "@/components/showcase/effects-micro";
+import { EffectsMotion } from "@/components/showcase/effects-motion";
+import { EffectsScroll } from "@/components/showcase/effects-scroll";
+import { EffectsScrollMore } from "@/components/showcase/effects-scroll-more";
+import { EffectsText } from "@/components/showcase/effects-text";
+import { EffectsTextMore } from "@/components/showcase/effects-text-more";
+import { Section } from "@/components/showcase/section";
+import { SiteHeader } from "@/components/showcase/site-header";
+import { Toaster } from "@/registry/fenix-ui/ui/toast";
+
+export const metadata: Metadata = {
+  title: "Effects · Fenix UI",
+};
+
+const sections = [
+  { id: "pointer", label: "Pointer" },
+  { id: "motion", label: "Motion" },
+  { id: "backgrounds", label: "Backgrounds" },
+  { id: "text", label: "Text" },
+  { id: "scroll", label: "Cursor and scroll" },
+  { id: "filters", label: "Filters" },
+  { id: "micro", label: "Micro-interactions" },
+  { id: "buttons", label: "Buttons" },
+] as const;
+
+export default function EffectsPage() {
+  return (
+    <>
+      <SiteHeader current="effects" sections={sections} />
+      <main>
+        <div className="mx-auto max-w-content px-[var(--fenix-gutter)] pb-12 pt-20">
+          <p className="font-mono text-caption uppercase tracking-widest text-primary">Fenix UI · 84 effects</p>
+          <h1 className="mt-4 max-w-[18ch] text-display text-balance">Cards that respond, backgrounds that live.</h1>
+          <p className="mt-6 max-w-prose text-body-lg text-muted-foreground">
+            Every effect uses Fenix springs, stops when motion is reduced and pauses when it leaves the screen.
+          </p>
+        </div>
+        <Section id="pointer" eyebrow="01 · Pointer" title="Cards that follow the cursor" description="Light, borders, tilt and reflections. On phones they react to touch.">
+          <EffectsCards />
+        </Section>
+        <Section id="motion" eyebrow="02 · Motion" title="Cards that flip, stack and drag" description="Gestures with real velocity, stacks with depth, endless scrolling and entrances on scroll.">
+          <div className="flex flex-col gap-12">
+            <EffectsMotion />
+            <EffectsCardsMore />
+          </div>
+        </Section>
+        <Section id="backgrounds" eyebrow="03 · Backgrounds" title="Gradients, shaders, particles and light" description="From pure CSS to WebGL. Shaders show a static gradient until they are ready.">
+          <div className="flex flex-col gap-12">
+            <EffectsBackgrounds />
+            <EffectsBackgroundsMore />
+          </div>
+        </Section>
+        <Section id="text" eyebrow="04 · Text" title="Text that enters, morphs and reacts" description="Every effect keeps the full, readable text for screen readers, even when it is split into letters.">
+          <div className="flex flex-col gap-12">
+            <EffectsText />
+            <EffectsTextMore />
+          </div>
+        </Section>
+        <Section id="scroll" eyebrow="05 · Cursor and scroll" title="Cursor, scroll and page transitions" description="Cursor effects turn off on touch. Smooth scroll and loaders only run where you mount them.">
+          <div className="flex flex-col gap-12">
+            <EffectsScroll />
+            <EffectsScrollMore />
+          </div>
+        </Section>
+        <Section id="filters" eyebrow="06 · Filters" title="Dithering, ASCII, pixels, fluted glass, gooey and motion blur" description="SVG filters and shaders that stop when off screen.">
+          <EffectsFilters />
+        </Section>
+        <Section id="micro" eyebrow="07 · Micro-interactions" title="Small gestures that make the difference" description="Rolling numbers, buttons with states, slide to confirm, islands that change shape and popovers that grow from their button. All usable from the keyboard.">
+          <EffectsMicro />
+        </Section>
+        <Section id="buttons" eyebrow="08 · Buttons and blur" title="Special buttons and progressive blur" description="Five buttons for the most important calls to action and a blur that slowly rises toward the edge.">
+          <EffectsButtons />
+        </Section>
+      </main>
+      <footer className="border-t border-border">
+        <div className="mx-auto max-w-content px-[var(--fenix-gutter)] py-10 text-footnote text-muted-foreground">Fenix UI v0.1 · effects</div>
+      </footer>
+      <Toaster position="bottom-right" />
+    </>
+  );
+}

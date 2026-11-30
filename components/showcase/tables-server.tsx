@@ -12,7 +12,7 @@ function toRequest(query: DataTableQuery): string {
   const sort = query.sorting[0];
   if (sort) params.set("sort", `${sort.desc ? "-" : ""}${sort.id}`);
   if (query.search) params.set("q", query.search);
-  return `GET /api/ordini?${params.toString()}`;
+  return `GET /api/orders?${params.toString()}`;
 }
 
 function runQuery(all: ReadonlyArray<Order>, query: DataTableQuery): { rows: Array<Order>; count: number } {
@@ -24,7 +24,7 @@ function runQuery(all: ReadonlyArray<Order>, query: DataTableQuery): { rows: Arr
     filtered.sort((a, b) => {
       const left = a[key];
       const right = b[key];
-      const result = typeof left === "number" && typeof right === "number" ? left - right : String(left).localeCompare(String(right), "it");
+      const result = typeof left === "number" && typeof right === "number" ? left - right : String(left).localeCompare(String(right), "en");
       return sort.desc ? -result : result;
     });
   }
@@ -34,7 +34,7 @@ function runQuery(all: ReadonlyArray<Order>, query: DataTableQuery): { rows: Arr
 
 export function TablesServer() {
   const all = useMemo(() => generateOrders(1_284, 5), []);
-  const [result, setResult] = useState<Result>({ rows: [], count: all.length, loading: true, request: "GET /api/ordini?page=1&size=10", time: null });
+  const [result, setResult] = useState<Result>({ rows: [], count: all.length, loading: true, request: "GET /api/orders?page=1&size=10", time: null });
   const timer = useRef<number | undefined>(undefined);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -60,12 +60,12 @@ export function TablesServer() {
         data={result.rows}
         getRowId={(row) => row.id}
         pagination="numbers"
-        searchPlaceholder="Cerca sul server…"
+        searchPlaceholder="Search on the server…"
         server={{ rowCount: result.count, loading: result.loading, onQueryChange }}
       />
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl bg-fenix-gray-12 px-3 py-2 font-mono text-caption text-fenix-gray-1 dark:bg-black dark:text-fenix-gray-12" aria-live="polite">
         <span className="truncate">{result.request}</span>
-        <span className="ml-auto shrink-0 text-white/60">{result.loading ? "in attesa…" : `200 · ${result.time} ms · ${result.count} risultati`}</span>
+        <span className="ml-auto shrink-0 text-white/60">{result.loading ? "waiting…" : `200 · ${result.time} ms · ${result.count} results`}</span>
       </div>
     </div>
   );

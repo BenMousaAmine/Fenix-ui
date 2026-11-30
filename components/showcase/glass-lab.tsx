@@ -11,35 +11,35 @@ import { Slider } from "@/registry/fenix-ui/ui/slider";
 import { Switch } from "@/registry/fenix-ui/ui/switch";
 
 const startShapes: Array<GlassShape> = [
-  { id: "goccia", x: 0.3, y: 0.42, width: 170, height: 170, label: "Goccia" },
-  { id: "tessera", x: 0.64, y: 0.38, width: 230, height: 140, radius: 44, label: "Tessera" },
-  { id: "perla", x: 0.5, y: 0.72, width: 120, height: 120, label: "Perla" },
+  { id: "drop", x: 0.3, y: 0.42, width: 170, height: 170, label: "Drop" },
+  { id: "tile", x: 0.64, y: 0.38, width: 230, height: 140, radius: 44, label: "Tile" },
+  { id: "pearl", x: 0.5, y: 0.72, width: 120, height: 120, label: "Pearl" },
 ];
 
 const startOptics: SceneOptics = { ...defaultOptics, merge: 36 };
 
 const controls: Array<{ key: keyof SceneOptics; label: string; unit?: string }> = [
-  { key: "refraction", label: "Indice di rifrazione" },
-  { key: "thickness", label: "Spessore", unit: "px" },
-  { key: "bevel", label: "Bordo", unit: "px" },
-  { key: "dispersion", label: "Dispersione" },
-  { key: "frost", label: "Smerigliatura", unit: "px" },
-  { key: "merge", label: "Fusione", unit: "px" },
-  { key: "specular", label: "Riflesso" },
-  { key: "tint", label: "Tinta" },
-  { key: "saturation", label: "Saturazione" },
-  { key: "zoom", label: "Ingrandimento" },
+  { key: "refraction", label: "Refractive index" },
+  { key: "thickness", label: "Thickness", unit: "px" },
+  { key: "bevel", label: "Bevel", unit: "px" },
+  { key: "dispersion", label: "Dispersion" },
+  { key: "frost", label: "Frost", unit: "px" },
+  { key: "merge", label: "Merge", unit: "px" },
+  { key: "specular", label: "Highlight" },
+  { key: "tint", label: "Tint" },
+  { key: "saturation", label: "Saturation" },
+  { key: "zoom", label: "Magnification" },
 ];
 
 const limits: Record<keyof SceneOptics, { min: number; max: number; step: number }> = { ...opticsLimits, merge: { min: 0, max: 90, step: 1 } };
 
-const presetLabels: Record<OpticsPreset, string> = { acqua: "Acqua", cristallo: "Cristallo", ghiaccio: "Ghiaccio", prisma: "Prisma" };
+const presetLabels: Record<OpticsPreset, string> = { water: "Water", crystal: "Crystal", ice: "Ice", prism: "Prism" };
 
 const wallpapers: Array<{ value: GlassWallpaper; label: string }> = [
   { value: "aurora", label: "Aurora" },
-  { value: "lines", label: "Righe" },
-  { value: "type", label: "Parole" },
-  { value: "dusk", label: "Tramonto" },
+  { value: "lines", label: "Lines" },
+  { value: "type", label: "Words" },
+  { value: "dusk", label: "Dusk" },
 ];
 
 function format(value: number, step: number): string {
@@ -91,11 +91,11 @@ export function GlassLab() {
           wallpaper={wallpaper}
           debug={debug}
           interactive
-          label="Laboratorio del vetro: trascina le gocce"
+          label="Glass lab: drag the drops"
           className="h-[26rem] rounded-3xl sm:h-[34rem]"
         />
         <div className="flex flex-wrap items-center gap-2">
-          <SegmentedControl aria-label="Sfondo" size="sm" value={wallpaper} onValueChange={setWallpaper}>
+          <SegmentedControl aria-label="Background" size="sm" value={wallpaper} onValueChange={setWallpaper}>
             {wallpapers.map((item) => (
               <SegmentedControlItem key={item.value} value={item.value}>
                 {item.label}
@@ -111,18 +111,18 @@ export function GlassLab() {
             }}
           >
             <Shuffle />
-            Sparpaglia
+            Scatter
           </Button>
           <label className="ml-auto flex items-center gap-2 text-footnote text-muted-foreground">
             <Switch size="sm" checked={debug} onCheckedChange={(checked) => setDebug(checked)} />
-            Mostra la mappa
+            Show the map
           </label>
         </div>
       </div>
 
       <div className="flex flex-col gap-4 rounded-3xl border border-border bg-card p-4">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-body-sm font-medium">Il tuo vetro</p>
+          <p className="text-body-sm font-medium">Your glass</p>
           <Button
             variant="ghost"
             size="xs"
@@ -133,11 +133,11 @@ export function GlassLab() {
             }}
           >
             <RotateCcw />
-            Ripristina
+            Reset
           </Button>
         </div>
         <Select
-          items={[{ value: "custom", label: "Personalizzato" }, ...(Object.keys(presetLabels) as Array<OpticsPreset>).map((key) => ({ value: key, label: presetLabels[key] }))]}
+          items={[{ value: "custom", label: "Custom" }, ...(Object.keys(presetLabels) as Array<OpticsPreset>).map((key) => ({ value: key, label: presetLabels[key] }))]}
           value={preset}
           onValueChange={(value) => choosePreset(String(value) as OpticsPreset | "custom")}
         >
@@ -145,7 +145,7 @@ export function GlassLab() {
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="custom">Personalizzato</SelectItem>
+            <SelectItem value="custom">Custom</SelectItem>
             {(Object.keys(presetLabels) as Array<OpticsPreset>).map((key) => (
               <SelectItem key={key} value={key}>
                 {presetLabels[key]}
@@ -186,7 +186,7 @@ export function GlassLab() {
             className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-md px-2 py-1 text-caption text-white/70 outline-none hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-white/40"
           >
             {copied ? <Check className="size-3.5" aria-hidden="true" /> : <Copy className="size-3.5" aria-hidden="true" />}
-            {copied ? "Copiato" : "Copia"}
+            {copied ? "Copied" : "Copy"}
           </button>
           <pre className="overflow-x-auto p-3 pt-9 font-mono text-caption leading-relaxed">
             <code>{code}</code>

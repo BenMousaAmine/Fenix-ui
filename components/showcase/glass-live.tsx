@@ -10,13 +10,13 @@ import { Badge } from "@/registry/fenix-ui/ui/badge";
 import { Button } from "@/registry/fenix-ui/ui/button";
 
 const tiles = [
-  { title: "Rifrazione", text: "La luce si piega sul bordo e il contenuto sotto si deforma.", color: "bg-fenix-blue-9" },
-  { title: "Dispersione", text: "Rosso e blu si separano appena: è il bordo arcobaleno.", color: "bg-fenix-pink-9" },
-  { title: "Riflesso", text: "Una luce dall'alto a sinistra accende il bordo.", color: "bg-fenix-orange-9" },
-  { title: "Ingrandimento", text: "Al centro la lente avvicina quello che c'è sotto.", color: "bg-fenix-teal-9" },
+  { title: "Refraction", text: "Light bends at the edge and the content below warps.", color: "bg-fenix-blue-9" },
+  { title: "Dispersion", text: "Red and blue split slightly: that is the rainbow edge.", color: "bg-fenix-pink-9" },
+  { title: "Highlight", text: "A light from the top left catches the edge.", color: "bg-fenix-orange-9" },
+  { title: "Magnification", text: "At the center the lens brings what is below closer.", color: "bg-fenix-teal-9" },
 ];
 
-const sceneLens: Array<GlassShape> = [{ id: "lente", x: 0.5, y: 0.5, width: 180, height: 180, label: "Lente" }];
+const sceneLens: Array<GlassShape> = [{ id: "lens", x: 0.5, y: 0.5, width: 180, height: 180, label: "Lens" }];
 
 export function GlassLenses() {
   const supported = useRefractionSupport();
@@ -25,9 +25,9 @@ export function GlassLenses() {
     <div className="grid gap-5 lg:grid-cols-2">
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-body-sm font-medium">Sui contenuti dal vivo</p>
+          <p className="text-body-sm font-medium">On live content</p>
           <Badge variant={supported ? "success" : "warning"} dot>
-            {supported ? "Rifrazione attiva" : "Solo smerigliato in questo browser"}
+            {supported ? "Refraction on" : "Frosted only in this browser"}
           </Badge>
         </div>
         <div className="relative h-80 overflow-hidden rounded-3xl border border-border bg-background p-5">
@@ -41,20 +41,20 @@ export function GlassLenses() {
           </div>
           <GlassLens initial={{ x: 0.36, y: 0.44 }} size={150} />
         </div>
-        <p className="text-footnote text-muted-foreground">Funziona sopra qualunque contenuto, ma la rifrazione vera c&apos;è solo nei browser Chromium. Altrove la lente resta di vetro smerigliato.</p>
+        <p className="text-footnote text-muted-foreground">It works over any content, but real refraction only happens in Chromium browsers. Elsewhere the lens stays frosted glass.</p>
       </div>
       <div className="flex flex-col gap-3">
-        <p className="text-body-sm font-medium">Dentro una scena, in tutti i browser</p>
+        <p className="text-body-sm font-medium">Inside a scene, in every browser</p>
         <GlassScene
           shapes={shapes}
           onShapesChange={setShapes}
           wallpaper="type"
           interactive
           optics={{ refraction: 1.7, thickness: 60, bevel: 76, dispersion: 0.35, frost: 0, specular: 0.7, tint: 0.02, saturation: 1.3, zoom: 0.4 }}
-          label="Lente nella scena"
+          label="Lens in the scene"
           className="h-80 rounded-3xl"
         />
-        <p className="text-footnote text-muted-foreground">La scena disegna lei lo sfondo con WebGL2, quindi la rifrazione è uguale in Chrome, Safari e Firefox.</p>
+        <p className="text-footnote text-muted-foreground">The scene draws the background itself with WebGL2, so refraction looks the same in Chrome, Safari and Firefox.</p>
       </div>
     </div>
   );
@@ -70,7 +70,7 @@ export function GlassRevealDemo() {
       </LiquidReveal>
       <Button variant="glass" onClick={() => setReplay((current) => current + 1)}>
         <RotateCcw />
-        Rivedi
+        Replay
       </Button>
     </div>
   );

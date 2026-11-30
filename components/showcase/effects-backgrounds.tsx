@@ -102,13 +102,13 @@ export function EffectsBackgrounds() {
           <RetroGrid />
           <span className="relative -mt-16 text-title-sm">Retro grid</span>
         </Frame>
-        <Frame label="particles · attratte dal cursore" className="bg-fenix-gray-1">
+        <Frame label="particles · drawn to the cursor" className="bg-fenix-gray-1">
           <Particles />
-          <span className="relative text-title-sm">Particelle</span>
+          <span className="relative text-title-sm">Particles</span>
         </Frame>
         <Frame label="meteors" className="bg-fenix-gray-1">
           <Meteors />
-          <span className="relative text-title-sm">Meteore</span>
+          <span className="relative text-title-sm">Meteors</span>
         </Frame>
         <Frame label="ripple">
           <Ripple />
@@ -116,12 +116,12 @@ export function EffectsBackgrounds() {
             <Zap className="size-6" />
           </span>
         </Frame>
-        <Frame label="grain · su un gradiente" className="border-transparent" dark>
+        <Frame label="grain · over a gradient" className="border-transparent" dark>
           <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, oklch(0.55 0.23 262), oklch(0.6 0.22 340))" }} />
           <Grain opacity={0.35} />
-          <span className="relative z-20 text-title-sm">Grana</span>
+          <span className="relative z-20 text-title-sm">Grain</span>
         </Frame>
-        <Frame label="animated-beam · integrazioni" wide>
+        <Frame label="animated-beam · integrations" wide>
           <BeamDemo />
         </Frame>
       </div>
@@ -129,11 +129,11 @@ export function EffectsBackgrounds() {
         <div className="flex flex-col gap-2">
           <span className="font-mono text-caption text-muted-foreground">lamp</span>
           <Lamp className="h-80 rounded-3xl">
-            <h3 className="text-center text-display-sm text-balance text-fenix-gray-12">Luce dall&apos;alto</h3>
+            <h3 className="text-center text-display-sm text-balance text-fenix-gray-12">Light from above</h3>
           </Lamp>
         </div>
         <div className="flex flex-col gap-2">
-          <span className="font-mono text-caption text-muted-foreground">globe · trascina per ruotare</span>
+          <span className="font-mono text-caption text-muted-foreground">globe · drag to rotate</span>
           <div className="flex h-80 items-center justify-center overflow-hidden rounded-3xl border border-border">
             <Globe className="max-w-80" />
           </div>

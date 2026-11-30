@@ -1,7 +1,7 @@
 "use client";
 
 import { MoreHorizontal } from "lucide-react";
-import { euro, shortDate, statusTone, type Order, type OrderStatus } from "@/components/showcase/tables-demo-data";
+import { currency, shortDate, statusTone, type Order, type OrderStatus } from "@/components/showcase/tables-demo-data";
 import { Badge } from "@/registry/fenix-ui/ui/badge";
 import { Button } from "@/registry/fenix-ui/ui/button";
 import { createDataTableColumns, DataTableColumnHeader, selectColumn, type DataTableColumnDef } from "@/registry/fenix-ui/ui/data-table";
@@ -9,16 +9,16 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSepara
 import { toast } from "@/registry/fenix-ui/ui/toast";
 
 const statusLabel: Record<OrderStatus, string> = {
-  consegnato: "Consegnato",
-  spedito: "Spedito",
-  "in preparazione": "In preparazione",
-  annullato: "Annullato",
-  reso: "Reso",
+  delivered: "Delivered",
+  shipped: "Shipped",
+  processing: "Processing",
+  canceled: "Canceled",
+  returned: "Returned",
 };
 
 export const orderStatusOptions = (Object.keys(statusLabel) as Array<OrderStatus>).map((value) => ({ value, label: statusLabel[value] }));
 
-export const orderChannelOptions = ["Sito", "App", "Negozio", "Marketplace"].map((value) => ({ value, label: value }));
+export const orderChannelOptions = ["Web", "App", "Store", "Marketplace"].map((value) => ({ value, label: value }));
 
 export function OrderStatusBadge({ status }: { status: OrderStatus }) {
   return (
@@ -31,15 +31,15 @@ export function OrderStatusBadge({ status }: { status: OrderStatus }) {
 function OrderActions({ order }: { order: Order }) {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label={`Azioni per l'ordine ${order.id}`} />}>
+      <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label={`Actions for order ${order.id}`} />}>
         <MoreHorizontal />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => toast(`Ordine ${order.id} aperto`)}>Apri l&apos;ordine</DropdownMenuItem>
-        <DropdownMenuItem onClick={() => toast(`Numero ${order.id} copiato`)}>Copia il numero</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => toast(`Order ${order.id} opened`)}>Open order</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => toast(`Number ${order.id} copied`)}>Copy number</DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem variant="destructive" onClick={() => toast.success(`Ordine ${order.id} rimborsato`)}>
-          Rimborsa
+        <DropdownMenuItem variant="destructive" onClick={() => toast.success(`Order ${order.id} refunded`)}>
+          Refund
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -49,8 +49,8 @@ function OrderActions({ order }: { order: Order }) {
 const helper = createDataTableColumns<Order>();
 
 export const customerColumn = helper.accessor("customer", {
-  header: ({ column }) => <DataTableColumnHeader column={column} title="Cliente" />,
-  meta: { label: "Cliente", card: "title" },
+  header: ({ column }) => <DataTableColumnHeader column={column} title="Customer" />,
+  meta: { label: "Customer", card: "title" },
   cell: ({ row }) => (
     <div className="flex min-w-0 flex-col">
       <span className="truncate font-medium">{row.original.customer}</span>
@@ -63,35 +63,35 @@ export const orderColumns: Array<DataTableColumnDef<Order>> = helper.columns([
   selectColumn<Order>(),
   customerColumn,
   helper.accessor("id", {
-    header: "Ordine",
-    meta: { label: "Ordine", priority: 2 },
+    header: "Order",
+    meta: { label: "Order", priority: 2 },
     cell: ({ getValue }) => <span className="font-mono text-footnote">{getValue()}</span>,
   }),
   helper.accessor("date", {
-    header: ({ column }) => <DataTableColumnHeader column={column} title="Data" />,
-    meta: { label: "Data" },
+    header: ({ column }) => <DataTableColumnHeader column={column} title="Date" />,
+    meta: { label: "Date" },
     cell: ({ getValue }) => <span className="text-muted-foreground">{shortDate.format(new Date(getValue()))}</span>,
   }),
   helper.accessor("status", {
-    header: "Stato",
-    meta: { label: "Stato" },
+    header: "Status",
+    meta: { label: "Status" },
     filterFn: "arrIncludesSome",
     cell: ({ getValue }) => <OrderStatusBadge status={getValue()} />,
   }),
-  helper.accessor("channel", { header: "Canale", meta: { label: "Canale", priority: 3 }, filterFn: "arrIncludesSome" }),
-  helper.accessor("payment", { header: "Pagamento", meta: { label: "Pagamento", priority: 3 } }),
+  helper.accessor("channel", { header: "Channel", meta: { label: "Channel", priority: 3 }, filterFn: "arrIncludesSome" }),
+  helper.accessor("payment", { header: "Payment", meta: { label: "Payment", priority: 3 } }),
   helper.accessor("items", {
-    header: ({ column }) => <DataTableColumnHeader column={column} title="Articoli" />,
-    meta: { label: "Articoli", priority: 2, align: "end" },
+    header: ({ column }) => <DataTableColumnHeader column={column} title="Items" />,
+    meta: { label: "Items", priority: 2, align: "end" },
   }),
   helper.accessor("total", {
-    header: ({ column }) => <DataTableColumnHeader column={column} title="Totale" />,
-    meta: { label: "Totale", align: "end" },
-    cell: ({ getValue }) => <span className="font-medium">{euro.format(getValue())}</span>,
+    header: ({ column }) => <DataTableColumnHeader column={column} title="Total" />,
+    meta: { label: "Total", align: "end" },
+    cell: ({ getValue }) => <span className="font-medium">{currency.format(getValue())}</span>,
   }),
   helper.display({
     id: "actions",
-    header: () => <span className="sr-only">Azioni</span>,
+    header: () => <span className="sr-only">Actions</span>,
     enableHiding: false,
     meta: { card: "actions" },
     cell: ({ row }) => <OrderActions order={row.original} />,

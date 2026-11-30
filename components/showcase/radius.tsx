@@ -24,12 +24,12 @@ export function Radius() {
       <div className="flex flex-wrap items-center gap-8">
         <div className="rounded-3xl border border-border bg-card p-3 shadow-sm">
           <div className="rounded-[calc(var(--radius-3xl)-0.75rem)] bg-primary px-6 py-4 text-body-sm text-primary-foreground">
-            Raggio concentrico
+            Concentric radius
           </div>
         </div>
         <p className="max-w-prose text-body-sm text-muted-foreground">
-          Tutta la scala deriva da <code className="font-mono">--radius</code>. Un elemento dentro un altro usa il
-          raggio del contenitore meno il padding, come fa Apple.
+          The whole scale derives from <code className="font-mono">--radius</code>. An element inside another uses the
+          container radius minus the padding, the way Apple does it.
         </p>
       </div>
     </div>

@@ -93,16 +93,16 @@ const buttonSpec: Spec = {
   id: "button",
   name: "Button",
   item: "button",
-  description: "Otto varianti, cinque misure, forma a pillola, icone, caricamento e larghezza piena.",
+  description: "Eight variants, five sizes, pill shape, icons, loading and full width.",
   controls: [
-    { type: "choice", name: "variant", label: "Variante", options: buttonVariants, initial: "primary" },
-    { type: "choice", name: "size", label: "Misura", options: buttonSizes, initial: "md" },
-    { type: "choice", name: "shape", label: "Forma", options: ["default", "pill"], labels: { default: "Standard", pill: "Pillola" }, initial: "default" },
-    { type: "choice", name: "icon", label: "Icona", options: buttonIcons, labels: { none: "Nessuna", start: "Prima", end: "Dopo", only: "Solo icona" }, initial: "none" },
-    { type: "text", name: "label", label: "Testo", initial: "Salva le modifiche" },
-    { type: "toggle", name: "loading", label: "In caricamento", initial: false },
-    { type: "toggle", name: "disabled", label: "Disabilitato", initial: false },
-    { type: "toggle", name: "block", label: "Larghezza piena", initial: false },
+    { type: "choice", name: "variant", label: "Variant", options: buttonVariants, initial: "primary" },
+    { type: "choice", name: "size", label: "Size", options: buttonSizes, initial: "md" },
+    { type: "choice", name: "shape", label: "Shape", options: ["default", "pill"], labels: { default: "Default", pill: "Pill" }, initial: "default" },
+    { type: "choice", name: "icon", label: "Icon", options: buttonIcons, labels: { none: "None", start: "Start", end: "End", only: "Icon only" }, initial: "none" },
+    { type: "text", name: "label", label: "Text", initial: "Save changes" },
+    { type: "toggle", name: "loading", label: "Loading", initial: false },
+    { type: "toggle", name: "disabled", label: "Disabled", initial: false },
+    { type: "toggle", name: "block", label: "Full width", initial: false },
   ],
   render: (values) => {
     const icon = oneOf(values.icon, buttonIcons);
@@ -152,14 +152,14 @@ const badgeSpec: Spec = {
   id: "badge",
   name: "Badge",
   item: "badge",
-  description: "Sette toni in versione tenue, piena, contorno o vetro, tre misure e due forme.",
+  description: "Seven tones in soft, solid, outline or glass, three sizes and two shapes.",
   controls: [
-    { type: "choice", name: "variant", label: "Tono", options: badgeVariants, initial: "info" },
-    { type: "choice", name: "appearance", label: "Aspetto", options: badgeAppearances, labels: { soft: "Tenue", solid: "Pieno", outline: "Contorno", glass: "Vetro" }, initial: "soft" },
-    { type: "choice", name: "size", label: "Misura", options: ["sm", "md", "lg"], initial: "md" },
-    { type: "choice", name: "shape", label: "Forma", options: ["pill", "square"], labels: { pill: "Pillola", square: "Quadrata" }, initial: "pill" },
-    { type: "toggle", name: "dot", label: "Pallino", initial: true },
-    { type: "text", name: "label", label: "Testo", initial: "Attivo" },
+    { type: "choice", name: "variant", label: "Tone", options: badgeVariants, initial: "info" },
+    { type: "choice", name: "appearance", label: "Appearance", options: badgeAppearances, labels: { soft: "Soft", solid: "Solid", outline: "Outline", glass: "Glass" }, initial: "soft" },
+    { type: "choice", name: "size", label: "Size", options: ["sm", "md", "lg"], initial: "md" },
+    { type: "choice", name: "shape", label: "Shape", options: ["pill", "square"], labels: { pill: "Pill", square: "Square" }, initial: "pill" },
+    { type: "toggle", name: "dot", label: "Dot", initial: true },
+    { type: "text", name: "label", label: "Text", initial: "Active" },
   ],
   scene: (values) => values.appearance === "glass",
   render: (values) => (
@@ -194,14 +194,14 @@ const inputSpec: Spec = {
   id: "input",
   name: "Input",
   item: "input",
-  description: "Tre misure, versione riempita o in vetro, errore e disabilitato. Con Field arrivano etichetta e aiuto collegati.",
+  description: "Three sizes, filled or glass, error and disabled states. With Field you get a linked label and hint.",
   controls: [
-    { type: "choice", name: "size", label: "Misura", options: ["sm", "md", "lg"], initial: "md" },
-    { type: "choice", name: "appearance", label: "Aspetto", options: ["default", "filled", "glass"], labels: { default: "Bordo", filled: "Riempito", glass: "Vetro" }, initial: "default" },
-    { type: "text", name: "placeholder", label: "Segnaposto", initial: "nome@azienda.it" },
-    { type: "toggle", name: "field", label: "Con etichetta e aiuto", initial: true },
-    { type: "toggle", name: "invalid", label: "Errore", initial: false },
-    { type: "toggle", name: "disabled", label: "Disabilitato", initial: false },
+    { type: "choice", name: "size", label: "Size", options: ["sm", "md", "lg"], initial: "md" },
+    { type: "choice", name: "appearance", label: "Appearance", options: ["default", "filled", "glass"], labels: { default: "Bordered", filled: "Filled", glass: "Glass" }, initial: "default" },
+    { type: "text", name: "placeholder", label: "Placeholder", initial: "name@company.com" },
+    { type: "toggle", name: "field", label: "With label and hint", initial: true },
+    { type: "toggle", name: "invalid", label: "Error", initial: false },
+    { type: "toggle", name: "disabled", label: "Disabled", initial: false },
   ],
   scene: (values) => values.appearance === "glass",
   render: (values) => {
@@ -218,9 +218,9 @@ const inputSpec: Spec = {
     if (!flag(values, "field")) return <div className="w-full max-w-sm">{input}</div>;
     return (
       <Field className="w-full max-w-sm">
-        <FieldLabel>Email di lavoro</FieldLabel>
+        <FieldLabel>Work email</FieldLabel>
         {input}
-        <FieldDescription>{flag(values, "invalid") ? "Controlla l'indirizzo: manca il dominio." : "La usiamo solo per le notifiche."}</FieldDescription>
+        <FieldDescription>{flag(values, "invalid") ? "Check the address: the domain is missing." : "We only use it for notifications."}</FieldDescription>
       </Field>
     );
   },
@@ -238,7 +238,7 @@ const inputSpec: Spec = {
     if (!flag(values, "field")) return file({ [ui("input")]: ["Input"] }, input);
     return file(
       { [ui("field")]: ["Field", "FieldDescription", "FieldLabel"], [ui("input")]: ["Input"] },
-      tag("Field", [], [tag("FieldLabel", [], ["Email di lavoro"]), input, tag("FieldDescription", [], ["La usiamo solo per le notifiche."])]),
+      tag("Field", [], [tag("FieldLabel", [], ["Work email"]), input, tag("FieldDescription", [], ["We only use it for notifications."])]),
     );
   },
 };
@@ -250,13 +250,13 @@ const inputGroupSpec: Spec = {
   id: "input-group",
   name: "InputGroup",
   item: "input-group",
-  description: "Icone, testo e pulsanti dentro il campo, con un solo bordo e un solo focus.",
+  description: "Icons, text and buttons inside the field, with one border and one focus ring.",
   controls: [
-    { type: "choice", name: "start", label: "Prima", options: groupStarts, labels: { none: "Niente", icon: "Icona", text: "Testo" }, initial: "icon" },
-    { type: "choice", name: "end", label: "Dopo", options: groupEnds, labels: { none: "Niente", text: "Testo", button: "Pulsante", kbd: "Tasto" }, initial: "kbd" },
-    { type: "choice", name: "size", label: "Misura", options: ["sm", "md", "lg"], initial: "md" },
-    { type: "choice", name: "appearance", label: "Aspetto", options: ["default", "filled", "glass"], labels: { default: "Bordo", filled: "Riempito", glass: "Vetro" }, initial: "default" },
-    { type: "text", name: "placeholder", label: "Segnaposto", initial: "Cerca nel workspace" },
+    { type: "choice", name: "start", label: "Start", options: groupStarts, labels: { none: "None", icon: "Icon", text: "Text" }, initial: "icon" },
+    { type: "choice", name: "end", label: "End", options: groupEnds, labels: { none: "None", text: "Text", button: "Button", kbd: "Key" }, initial: "kbd" },
+    { type: "choice", name: "size", label: "Size", options: ["sm", "md", "lg"], initial: "md" },
+    { type: "choice", name: "appearance", label: "Appearance", options: ["default", "filled", "glass"], labels: { default: "Bordered", filled: "Filled", glass: "Glass" }, initial: "default" },
+    { type: "text", name: "placeholder", label: "Placeholder", initial: "Search the workspace" },
   ],
   scene: (values) => values.appearance === "glass",
   render: (values) => {
@@ -270,16 +270,16 @@ const inputGroupSpec: Spec = {
           </InputGroupAddon>
         )}
         {start === "text" && <InputGroupAddon variant="text">https://</InputGroupAddon>}
-        <InputGroupInput placeholder={text(values, "placeholder")} aria-label={text(values, "placeholder") || "Campo"} />
+        <InputGroupInput placeholder={text(values, "placeholder")} aria-label={text(values, "placeholder") || "Field"} />
         {end === "text" && (
           <InputGroupAddon variant="text" align="end">
-            .it
+            .com
           </InputGroupAddon>
         )}
         {end === "button" && (
           <InputGroupAddon align="end">
             <InputGroupButton size="xs" variant="soft">
-              Vai
+              Go
             </InputGroupButton>
           </InputGroupAddon>
         )}
@@ -298,8 +298,8 @@ const inputGroupSpec: Spec = {
       ...(start === "icon" ? [tag("InputGroupAddon", [], ["<Search />"])] : []),
       ...(start === "text" ? [tag("InputGroupAddon", ['variant="text"'], ["https://"])] : []),
       tag("InputGroupInput", props([["placeholder", text(values, "placeholder"), ""]])),
-      ...(end === "text" ? [tag("InputGroupAddon", ['variant="text"', 'align="end"'], [".it"])] : []),
-      ...(end === "button" ? [tag("InputGroupAddon", ['align="end"'], [tag("InputGroupButton", ['size="xs"', 'variant="soft"'], ["Vai"])])] : []),
+      ...(end === "text" ? [tag("InputGroupAddon", ['variant="text"', 'align="end"'], [".com"])] : []),
+      ...(end === "button" ? [tag("InputGroupAddon", ['align="end"'], [tag("InputGroupButton", ['size="xs"', 'variant="soft"'], ["Go"])])] : []),
       ...(end === "kbd" ? [tag("InputGroupAddon", ['align="end"'], [tag("Kbd", values.appearance === "glass" ? ['material="glass"'] : [], ["⌘K"])])] : []),
     ];
     const names = ["InputGroup", "InputGroupInput", ...(start !== "none" || end !== "none" ? ["InputGroupAddon"] : []), ...(end === "button" ? ["InputGroupButton"] : [])];
@@ -318,26 +318,26 @@ const inputGroupSpec: Spec = {
 };
 
 const cities = [
-  { value: "milano", label: "Milano" },
-  { value: "roma", label: "Roma" },
-  { value: "torino", label: "Torino" },
-  { value: "napoli", label: "Napoli" },
+  { value: "new-york", label: "New York" },
+  { value: "san-francisco", label: "San Francisco" },
+  { value: "chicago", label: "Chicago" },
+  { value: "miami", label: "Miami" },
 ];
 
 const selectSpec: Spec = {
   id: "select",
   name: "Select",
   item: "select",
-  description: "Lista in vetro smerigliato che nasce dal campo, con ricerca da tastiera.",
+  description: "A frosted glass list that grows from the field, with keyboard search.",
   controls: [
-    { type: "choice", name: "size", label: "Misura", options: ["sm", "md"], initial: "md" },
-    { type: "toggle", name: "placeholder", label: "Senza valore iniziale", initial: false },
-    { type: "toggle", name: "disabled", label: "Disabilitato", initial: false },
+    { type: "choice", name: "size", label: "Size", options: ["sm", "md"], initial: "md" },
+    { type: "toggle", name: "placeholder", label: "No initial value", initial: false },
+    { type: "toggle", name: "disabled", label: "Disabled", initial: false },
   ],
   render: (values) => (
-    <Select key={String(flag(values, "placeholder"))} items={cities} defaultValue={flag(values, "placeholder") ? null : "milano"} disabled={flag(values, "disabled")}>
-      <SelectTrigger size={oneOf(values.size, ["sm", "md"] as const)} aria-label="Sede">
-        <SelectValue placeholder="Scegli la sede" />
+    <Select key={String(flag(values, "placeholder"))} items={cities} defaultValue={flag(values, "placeholder") ? null : "new-york"} disabled={flag(values, "disabled")}>
+      <SelectTrigger size={oneOf(values.size, ["sm", "md"] as const)} aria-label="Office">
+        <SelectValue placeholder="Choose an office" />
       </SelectTrigger>
       <SelectContent>
         {cities.map((city) => (
@@ -353,15 +353,15 @@ const selectSpec: Spec = {
       { [ui("select")]: ["Select", "SelectContent", "SelectItem", "SelectTrigger", "SelectValue"] },
       [
         "const cities = [",
-        '  { value: "milano", label: "Milano" },',
-        '  { value: "roma", label: "Roma" },',
+        '  { value: "new-york", label: "New York" },',
+        '  { value: "san-francisco", label: "San Francisco" },',
         "];",
         "",
         tag(
           "Select",
-          ["items={cities}", ...(flag(values, "placeholder") ? [] : ['defaultValue="milano"']), ...props([["disabled", flag(values, "disabled"), false]])],
+          ["items={cities}", ...(flag(values, "placeholder") ? [] : ['defaultValue="new-york"']), ...props([["disabled", flag(values, "disabled"), false]])],
           [
-            tag("SelectTrigger", props([["size", text(values, "size"), "md"]]), [tag("SelectValue", ['placeholder="Scegli la sede"'])]),
+            tag("SelectTrigger", props([["size", text(values, "size"), "md"]]), [tag("SelectValue", ['placeholder="Choose an office"'])]),
             tag("SelectContent", [], ["{cities.map((city) => (", indent(tag("SelectItem", ["key={city.value}", "value={city.value}"], ["{city.label}"])), "))}"]),
           ],
         ),
@@ -373,13 +373,13 @@ const switchSpec: Spec = {
   id: "switch",
   name: "Switch",
   item: "switch",
-  description: "Tre misure, pieno o in vetro, con il pallino che scivola sulla molla micro.",
+  description: "Three sizes, solid or glass, with the thumb sliding on the micro spring.",
   controls: [
-    { type: "choice", name: "size", label: "Misura", options: ["sm", "md", "lg"], initial: "md" },
-    { type: "choice", name: "material", label: "Materiale", options: ["solid", "glass"], labels: { solid: "Pieno", glass: "Vetro" }, initial: "solid" },
-    { type: "toggle", name: "checked", label: "Attivo all'inizio", initial: true },
-    { type: "toggle", name: "disabled", label: "Disabilitato", initial: false },
-    { type: "text", name: "label", label: "Etichetta", initial: "Notifiche push" },
+    { type: "choice", name: "size", label: "Size", options: ["sm", "md", "lg"], initial: "md" },
+    { type: "choice", name: "material", label: "Material", options: ["solid", "glass"], labels: { solid: "Solid", glass: "Glass" }, initial: "solid" },
+    { type: "toggle", name: "checked", label: "On by default", initial: true },
+    { type: "toggle", name: "disabled", label: "Disabled", initial: false },
+    { type: "text", name: "label", label: "Label", initial: "Push notifications" },
   ],
   scene: (values) => values.material === "glass",
   render: (values) => (
@@ -411,22 +411,22 @@ const switchSpec: Spec = {
 };
 
 const choiceItems = [
-  { value: "base", label: "Base", description: "Fino a 3 progetti", aside: "0 €" },
-  { value: "pro", label: "Pro", description: "Progetti illimitati", aside: "19 €" },
-  { value: "team", label: "Team", description: "Ruoli e SSO", aside: "49 €" },
+  { value: "base", label: "Base", description: "Up to 3 projects", aside: "$0" },
+  { value: "pro", label: "Pro", description: "Unlimited projects", aside: "$19" },
+  { value: "team", label: "Team", description: "Roles and SSO", aside: "$49" },
 ];
 
 const choiceSpec: Spec = {
   id: "choice-card",
   name: "ChoiceCard",
   item: "choice-card",
-  description: "Card selezionabili come radio o checkbox, per piani, spedizioni e opzioni.",
+  description: "Selectable cards that work like radios or checkboxes, for plans, shipping and options.",
   controls: [
-    { type: "choice", name: "kind", label: "Tipo", options: ["radio", "checkbox"], labels: { radio: "Una scelta", checkbox: "Più scelte" }, initial: "radio" },
-    { type: "choice", name: "indicator", label: "Indicatore", options: ["end", "start", "none"], labels: { end: "Dopo", start: "Prima", none: "Nessuno" }, initial: "end" },
-    { type: "choice", name: "columns", label: "Colonne", options: ["1", "2", "3"], initial: "3" },
-    { type: "toggle", name: "icon", label: "Icona", initial: true },
-    { type: "toggle", name: "aside", label: "Prezzo a lato", initial: true },
+    { type: "choice", name: "kind", label: "Type", options: ["radio", "checkbox"], labels: { radio: "Single choice", checkbox: "Multiple choice" }, initial: "radio" },
+    { type: "choice", name: "indicator", label: "Indicator", options: ["end", "start", "none"], labels: { end: "End", start: "Start", none: "None" }, initial: "end" },
+    { type: "choice", name: "columns", label: "Columns", options: ["1", "2", "3"], initial: "3" },
+    { type: "toggle", name: "icon", label: "Icon", initial: true },
+    { type: "toggle", name: "aside", label: "Price on the side", initial: true },
   ],
   render: (values) => {
     const indicator = oneOf(values.indicator, ["end", "start", "none"] as const);
@@ -448,7 +448,7 @@ const choiceSpec: Spec = {
       );
     }
     return (
-      <RadioCardGroup aria-label="Piano" defaultValue="pro" className={`w-full ${columns}`}>
+      <RadioCardGroup aria-label="Plan" defaultValue="pro" className={`w-full ${columns}`}>
         {choiceItems.map((item) => (
           <RadioCard key={item.value} value={item.value} {...common(item)} />
         ))}
@@ -461,13 +461,13 @@ const choiceSpec: Spec = {
     const card = tag(checkbox ? "CheckboxCard" : "RadioCard", [
       ...(checkbox ? [] : ['value="pro"']),
       'label="Pro"',
-      'description="Progetti illimitati"',
-      ...(flag(values, "aside") ? ['aside="19 €"'] : []),
+      'description="Unlimited projects"',
+      ...(flag(values, "aside") ? ['aside="$19"'] : []),
       ...(flag(values, "icon") ? ["icon={<Zap />}"] : []),
       ...props([["indicator", text(values, "indicator"), "end"]]),
     ]);
     const grid = cols === "1" ? "grid gap-3" : `grid gap-3 sm:grid-cols-${cols}`;
-    const body = checkbox ? tag("div", [`className="${grid}"`], [card]) : tag("RadioCardGroup", ['aria-label="Piano"', 'defaultValue="pro"', ...(cols === "1" ? [] : [`className="sm:grid-cols-${cols}"`])], [card]);
+    const body = checkbox ? tag("div", [`className="${grid}"`], [card]) : tag("RadioCardGroup", ['aria-label="Plan"', 'defaultValue="pro"', ...(cols === "1" ? [] : [`className="sm:grid-cols-${cols}"`])], [card]);
     return file({ "lucide-react": flag(values, "icon") ? ["Zap"] : [], [ui("choice-card")]: checkbox ? ["CheckboxCard"] : ["RadioCard", "RadioCardGroup"] }, body);
   },
 };
@@ -479,28 +479,28 @@ const cardSpec: Spec = {
   id: "card",
   name: "Card",
   item: "card",
-  description: "Quattro varianti e sette materiali, dal pieno al vetro liquido.",
+  description: "Four variants and seven materials, from solid to liquid glass.",
   controls: [
-    { type: "choice", name: "variant", label: "Variante", options: cardVariants, labels: { default: "Predefinita", outline: "Contorno", elevated: "Rialzata", dashed: "Tratteggiata" }, initial: "default" },
-    { type: "choice", name: "material", label: "Materiale", options: cardMaterials, initial: "solid" },
-    { type: "toggle", name: "interactive", label: "Si alza al passaggio", initial: false },
-    { type: "toggle", name: "footer", label: "Con azioni", initial: true },
+    { type: "choice", name: "variant", label: "Variant", options: cardVariants, labels: { default: "Default", outline: "Outline", elevated: "Elevated", dashed: "Dashed" }, initial: "default" },
+    { type: "choice", name: "material", label: "Material", options: cardMaterials, initial: "solid" },
+    { type: "toggle", name: "interactive", label: "Lifts on hover", initial: false },
+    { type: "toggle", name: "footer", label: "With actions", initial: true },
   ],
   scene: (values) => values.material !== "solid",
   render: (values) => (
     <Card variant={oneOf(values.variant, cardVariants)} material={oneOf(values.material, cardMaterials)} interactive={flag(values, "interactive")} className="w-full max-w-sm">
       <CardHeader>
-        <CardTitle>Piano Pro</CardTitle>
-        <CardDescription>Progetti illimitati e analisi avanzate.</CardDescription>
+        <CardTitle>Pro plan</CardTitle>
+        <CardDescription>Unlimited projects and advanced analytics.</CardDescription>
       </CardHeader>
       <CardContent>
-        <p className="text-display-sm tabular-nums tracking-tight">19 €</p>
+        <p className="text-display-sm tabular-nums tracking-tight">$19</p>
       </CardContent>
       {flag(values, "footer") && (
         <CardFooter>
-          <Button size="sm">Scegli Pro</Button>
+          <Button size="sm">Choose Pro</Button>
           <Button size="sm" variant="ghost">
-            Dettagli
+            Details
           </Button>
         </CardFooter>
       )}
@@ -518,9 +518,9 @@ const cardSpec: Spec = {
           ["interactive", flag(values, "interactive"), false],
         ]),
         [
-          tag("CardHeader", [], [tag("CardTitle", [], ["Piano Pro"]), tag("CardDescription", [], ["Progetti illimitati e analisi avanzate."])]),
-          tag("CardContent", [], ["19 €"]),
-          ...(flag(values, "footer") ? [tag("CardFooter", [], [tag("Button", ['size="sm"'], ["Scegli Pro"]), tag("Button", ['size="sm"', 'variant="ghost"'], ["Dettagli"])])] : []),
+          tag("CardHeader", [], [tag("CardTitle", [], ["Pro plan"]), tag("CardDescription", [], ["Unlimited projects and advanced analytics."])]),
+          tag("CardContent", [], ["$19"]),
+          ...(flag(values, "footer") ? [tag("CardFooter", [], [tag("Button", ['size="sm"'], ["Choose Pro"]), tag("Button", ['size="sm"', 'variant="ghost"'], ["Details"])])] : []),
         ],
       ),
     );
@@ -533,40 +533,40 @@ const tabsSpec: Spec = {
   id: "tabs",
   name: "Tabs",
   item: "tabs",
-  description: "Segmento, linea, pillola o vetro, tre misure, orizzontali o verticali. L'indicatore scorre tra le voci.",
+  description: "Segment, line, pill or glass, three sizes, horizontal or vertical. The indicator slides between items.",
   controls: [
-    { type: "choice", name: "variant", label: "Variante", options: tabsVariants, labels: { segment: "Segmento", line: "Linea", pill: "Pillola", glass: "Vetro" }, initial: "segment" },
-    { type: "choice", name: "size", label: "Misura", options: ["sm", "md", "lg"], initial: "md" },
-    { type: "choice", name: "orientation", label: "Direzione", options: ["horizontal", "vertical"], labels: { horizontal: "Orizzontale", vertical: "Verticale" }, initial: "horizontal" },
-    { type: "toggle", name: "icons", label: "Icone", initial: false },
+    { type: "choice", name: "variant", label: "Variant", options: tabsVariants, labels: { segment: "Segment", line: "Line", pill: "Pill", glass: "Glass" }, initial: "segment" },
+    { type: "choice", name: "size", label: "Size", options: ["sm", "md", "lg"], initial: "md" },
+    { type: "choice", name: "orientation", label: "Orientation", options: ["horizontal", "vertical"], labels: { horizontal: "Horizontal", vertical: "Vertical" }, initial: "horizontal" },
+    { type: "toggle", name: "icons", label: "Icons", initial: false },
   ],
   scene: (values) => values.variant === "glass",
   render: (values) => {
     const icons = flag(values, "icons");
     return (
-      <Tabs key={text(values, "orientation")} defaultValue="panoramica" orientation={oneOf(values.orientation, ["horizontal", "vertical"] as const)}>
-        <TabsList variant={oneOf(values.variant, tabsVariants)} size={oneOf(values.size, ["sm", "md", "lg"] as const)} aria-label="Sezioni">
-          <TabsTrigger value="panoramica">
+      <Tabs key={text(values, "orientation")} defaultValue="overview" orientation={oneOf(values.orientation, ["horizontal", "vertical"] as const)}>
+        <TabsList variant={oneOf(values.variant, tabsVariants)} size={oneOf(values.size, ["sm", "md", "lg"] as const)} aria-label="Sections">
+          <TabsTrigger value="overview">
             {icons && <LayoutGrid />}
-            Panoramica
+            Overview
           </TabsTrigger>
-          <TabsTrigger value="attivita">
+          <TabsTrigger value="activity">
             {icons && <Bell />}
-            Attività
+            Activity
           </TabsTrigger>
-          <TabsTrigger value="impostazioni">
+          <TabsTrigger value="settings">
             {icons && <Settings />}
-            Impostazioni
+            Settings
           </TabsTrigger>
         </TabsList>
-        <TabsContent value="panoramica" className="px-1 text-muted-foreground">
-          I numeri della settimana.
+        <TabsContent value="overview" className="px-1 text-muted-foreground">
+          This week's numbers.
         </TabsContent>
-        <TabsContent value="attivita" className="px-1 text-muted-foreground">
-          Le ultime modifiche del team.
+        <TabsContent value="activity" className="px-1 text-muted-foreground">
+          The team's latest changes.
         </TabsContent>
-        <TabsContent value="impostazioni" className="px-1 text-muted-foreground">
-          Notifiche, accessi e fatturazione.
+        <TabsContent value="settings" className="px-1 text-muted-foreground">
+          Notifications, access and billing.
         </TabsContent>
       </Tabs>
     );
@@ -578,7 +578,7 @@ const tabsSpec: Spec = {
       { "lucide-react": icons ? ["Bell", "LayoutGrid", "Settings"] : [], [ui("tabs")]: ["Tabs", "TabsContent", "TabsList", "TabsTrigger"] },
       tag(
         "Tabs",
-        ['defaultValue="panoramica"', ...props([["orientation", text(values, "orientation"), "horizontal"]])],
+        ['defaultValue="overview"', ...props([["orientation", text(values, "orientation"), "horizontal"]])],
         [
           tag(
             "TabsList",
@@ -586,9 +586,9 @@ const tabsSpec: Spec = {
               ["variant", text(values, "variant"), "segment"],
               ["size", text(values, "size"), "md"],
             ]),
-            [trigger("panoramica", "Panoramica", "LayoutGrid"), trigger("attivita", "Attività", "Bell"), trigger("impostazioni", "Impostazioni", "Settings")],
+            [trigger("overview", "Overview", "LayoutGrid"), trigger("activity", "Activity", "Bell"), trigger("settings", "Settings", "Settings")],
           ),
-          tag("TabsContent", ['value="panoramica"'], ["I numeri della settimana."]),
+          tag("TabsContent", ['value="overview"'], ["This week's numbers."]),
         ],
       ),
     );
@@ -599,11 +599,11 @@ const segmentedSpec: Spec = {
   id: "segmented-control",
   name: "SegmentedControl",
   item: "segmented-control",
-  description: "Scelta tra poche opzioni, con il fondo che segue la voce attiva. Anche in vetro liquido.",
+  description: "A choice between a few options, with a background that follows the active item. Also in liquid glass.",
   controls: [
-    { type: "choice", name: "size", label: "Misura", options: ["sm", "md", "lg"], initial: "md" },
-    { type: "choice", name: "material", label: "Materiale", options: ["solid", "liquid"], labels: { solid: "Pieno", liquid: "Vetro" }, initial: "solid" },
-    { type: "toggle", name: "icons", label: "Icone", initial: true },
+    { type: "choice", name: "size", label: "Size", options: ["sm", "md", "lg"], initial: "md" },
+    { type: "choice", name: "material", label: "Material", options: ["solid", "liquid"], labels: { solid: "Solid", liquid: "Glass" }, initial: "solid" },
+    { type: "toggle", name: "icons", label: "Icons", initial: true },
   ],
   scene: (values) => values.material === "liquid",
   render: (values) => <SegmentedPreview values={values} />,
@@ -612,12 +612,12 @@ const segmentedSpec: Spec = {
     return file(
       { "lucide-react": icons ? ["LayoutGrid", "List"] : [], react: ["useState"], [ui("segmented-control")]: ["SegmentedControl", "SegmentedControlItem"] },
       [
-        'const [view, setView] = useState("griglia");',
+        'const [view, setView] = useState("grid");',
         "",
         tag(
           "SegmentedControl",
           [
-            'aria-label="Vista"',
+            'aria-label="View"',
             "value={view}",
             "onValueChange={setView}",
             ...props([
@@ -625,7 +625,7 @@ const segmentedSpec: Spec = {
               ["material", text(values, "material"), "solid"],
             ]),
           ],
-          [tag("SegmentedControlItem", ['value="griglia"'], icons ? ["<LayoutGrid />", "Griglia"] : ["Griglia"]), tag("SegmentedControlItem", ['value="lista"'], icons ? ["<List />", "Lista"] : ["Lista"])],
+          [tag("SegmentedControlItem", ['value="grid"'], icons ? ["<LayoutGrid />", "Grid"] : ["Grid"]), tag("SegmentedControlItem", ['value="list"'], icons ? ["<List />", "List"] : ["List"])],
         ),
       ].join("\n"),
     );
@@ -633,17 +633,17 @@ const segmentedSpec: Spec = {
 };
 
 function SegmentedPreview({ values }: { values: Values }) {
-  const [view, setView] = useState("griglia");
+  const [view, setView] = useState("grid");
   const icons = flag(values, "icons");
   return (
-    <SegmentedControl aria-label="Vista" value={view} onValueChange={setView} size={oneOf(values.size, ["sm", "md", "lg"] as const)} material={oneOf(values.material, ["solid", "liquid"] as const)}>
-      <SegmentedControlItem value="griglia">
+    <SegmentedControl aria-label="View" value={view} onValueChange={setView} size={oneOf(values.size, ["sm", "md", "lg"] as const)} material={oneOf(values.material, ["solid", "liquid"] as const)}>
+      <SegmentedControlItem value="grid">
         {icons && <LayoutGrid />}
-        Griglia
+        Grid
       </SegmentedControlItem>
-      <SegmentedControlItem value="lista">
+      <SegmentedControlItem value="list">
         {icons && <List />}
-        Lista
+        List
       </SegmentedControlItem>
     </SegmentedControl>
   );
@@ -656,13 +656,13 @@ const avatarSpec: Spec = {
   id: "avatar",
   name: "Avatar",
   item: "avatar",
-  description: "Sei misure, tondo o quadrato, stato di presenza e gruppi con il conteggio di chi resta fuori.",
+  description: "Six sizes, circle or square, presence status and groups with a count of who is left out.",
   controls: [
-    { type: "choice", name: "size", label: "Misura", options: avatarSizes, initial: "lg" },
-    { type: "choice", name: "shape", label: "Forma", options: ["circle", "square"], labels: { circle: "Tondo", square: "Quadrato" }, initial: "circle" },
-    { type: "choice", name: "status", label: "Stato", options: avatarStatuses, labels: { none: "Nessuno", online: "Online", busy: "Occupato", away: "Assente" }, initial: "online" },
-    { type: "toggle", name: "group", label: "Gruppo", initial: false },
-    { type: "range", name: "max", label: "Massimo visibili", min: 2, max: 6, initial: 3 },
+    { type: "choice", name: "size", label: "Size", options: avatarSizes, initial: "lg" },
+    { type: "choice", name: "shape", label: "Shape", options: ["circle", "square"], labels: { circle: "Circle", square: "Square" }, initial: "circle" },
+    { type: "choice", name: "status", label: "Status", options: avatarStatuses, labels: { none: "None", online: "Online", busy: "Busy", away: "Away" }, initial: "online" },
+    { type: "toggle", name: "group", label: "Group", initial: false },
+    { type: "range", name: "max", label: "Max visible", min: 2, max: 6, initial: 3 },
   ],
   render: (values) => {
     const size = oneOf(values.size, avatarSizes);
@@ -711,14 +711,14 @@ const progressSpec: Spec = {
   id: "progress",
   name: "Progress",
   item: "progress",
-  description: "Barra in tre misure e quattro colori, anche in vetro, oppure anello con il valore al centro.",
+  description: "A bar in three sizes and four colors, also in glass, or a ring with the value in the middle.",
   controls: [
-    { type: "choice", name: "kind", label: "Forma", options: ["bar", "ring"], labels: { bar: "Barra", ring: "Anello" }, initial: "bar" },
-    { type: "range", name: "value", label: "Valore", min: 0, max: 100, initial: 64 },
-    { type: "choice", name: "size", label: "Misura", options: ["sm", "md", "lg"], initial: "md" },
-    { type: "choice", name: "tone", label: "Colore", options: tones, initial: "primary" },
-    { type: "choice", name: "material", label: "Materiale", options: ["solid", "glass"], labels: { solid: "Pieno", glass: "Vetro" }, initial: "solid" },
-    { type: "toggle", name: "label", label: "Etichetta e valore", initial: true },
+    { type: "choice", name: "kind", label: "Shape", options: ["bar", "ring"], labels: { bar: "Bar", ring: "Ring" }, initial: "bar" },
+    { type: "range", name: "value", label: "Value", min: 0, max: 100, initial: 64 },
+    { type: "choice", name: "size", label: "Size", options: ["sm", "md", "lg"], initial: "md" },
+    { type: "choice", name: "tone", label: "Color", options: tones, initial: "primary" },
+    { type: "choice", name: "material", label: "Material", options: ["solid", "glass"], labels: { solid: "Solid", glass: "Glass" }, initial: "solid" },
+    { type: "toggle", name: "label", label: "Label and value", initial: true },
   ],
   scene: (values) => values.material === "glass" && values.kind !== "ring",
   render: (values) => {
@@ -726,13 +726,13 @@ const progressSpec: Spec = {
     const size = oneOf(values.size, ["sm", "md", "lg"] as const);
     if (values.kind === "ring") {
       const pixels = { sm: 48, md: 72, lg: 104 }[size];
-      return <ProgressRing value={count(values, "value")} tone={tone} size={pixels} thickness={Math.round(pixels / 11)} label="Obiettivo mensile" />;
+      return <ProgressRing value={count(values, "value")} tone={tone} size={pixels} thickness={Math.round(pixels / 11)} label="Monthly goal" />;
     }
     return (
-      <Progress value={count(values, "value")} size={size} tone={tone} material={oneOf(values.material, ["solid", "glass"] as const)} aria-label="Spazio usato" className="max-w-sm">
+      <Progress value={count(values, "value")} size={size} tone={tone} material={oneOf(values.material, ["solid", "glass"] as const)} aria-label="Storage used" className="max-w-sm">
         {flag(values, "label") && (
           <>
-            <ProgressLabel>Spazio usato</ProgressLabel>
+            <ProgressLabel>Storage used</ProgressLabel>
             <ProgressValue />
           </>
         )}
@@ -745,7 +745,7 @@ const progressSpec: Spec = {
       const pixels = { sm: 48, md: 72, lg: 104 }[size];
       return file(
         { [ui("progress")]: ["ProgressRing"] },
-        tag("ProgressRing", [`value={${count(values, "value")}}`, ...props([["tone", text(values, "tone"), "primary"]]), `size={${pixels}}`, `thickness={${Math.round(pixels / 11)}}`, 'label="Obiettivo mensile"']),
+        tag("ProgressRing", [`value={${count(values, "value")}}`, ...props([["tone", text(values, "tone"), "primary"]]), `size={${pixels}}`, `thickness={${Math.round(pixels / 11)}}`, 'label="Monthly goal"']),
       );
     }
     const label = flag(values, "label");
@@ -760,9 +760,9 @@ const progressSpec: Spec = {
             ["tone", text(values, "tone"), "primary"],
             ["material", text(values, "material"), "solid"],
           ]),
-          ...(label ? [] : ['aria-label="Spazio usato"']),
+          ...(label ? [] : ['aria-label="Storage used"']),
         ],
-        label ? [tag("ProgressLabel", [], ["Spazio usato"]), "<ProgressValue />"] : [],
+        label ? [tag("ProgressLabel", [], ["Storage used"]), "<ProgressValue />"] : [],
       ),
     );
   },
@@ -775,15 +775,15 @@ const alertSpec: Spec = {
   id: "alert",
   name: "Alert",
   item: "alert",
-  description: "Cinque toni in versione tenue, contorno o piena, con titolo, azioni e chiusura.",
+  description: "Five tones in soft, outline or solid, with a title, actions and a close button.",
   controls: [
-    { type: "choice", name: "tone", label: "Tono", options: alertTones, initial: "info" },
-    { type: "choice", name: "appearance", label: "Aspetto", options: alertAppearances, labels: { soft: "Tenue", outline: "Contorno", solid: "Pieno" }, initial: "soft" },
-    { type: "text", name: "title", label: "Titolo", initial: "Nuova versione disponibile" },
-    { type: "text", name: "description", label: "Testo", initial: "Aggiorna per avere l'esportazione in PDF." },
-    { type: "toggle", name: "icon", label: "Icona", initial: true },
-    { type: "toggle", name: "actions", label: "Azioni", initial: false },
-    { type: "toggle", name: "closable", label: "Si può chiudere", initial: false },
+    { type: "choice", name: "tone", label: "Tone", options: alertTones, initial: "info" },
+    { type: "choice", name: "appearance", label: "Appearance", options: alertAppearances, labels: { soft: "Soft", outline: "Outline", solid: "Solid" }, initial: "soft" },
+    { type: "text", name: "title", label: "Title", initial: "New version available" },
+    { type: "text", name: "description", label: "Text", initial: "Update to get PDF export." },
+    { type: "toggle", name: "icon", label: "Icon", initial: true },
+    { type: "toggle", name: "actions", label: "Actions", initial: false },
+    { type: "toggle", name: "closable", label: "Closable", initial: false },
   ],
   render: (values) => (
     <Alert
@@ -799,10 +799,10 @@ const alertSpec: Spec = {
         <AlertActions>
           <Button size="sm">
             <Download />
-            Aggiorna
+            Update
           </Button>
           <Button size="sm" variant="ghost">
-            Più tardi
+            Later
           </Button>
         </AlertActions>
       )}
@@ -825,7 +825,7 @@ const alertSpec: Spec = {
         [
           tag("AlertTitle", [], [text(values, "title")]),
           tag("AlertDescription", [], [text(values, "description")]),
-          ...(actions ? [tag("AlertActions", [], [tag("Button", ['size="sm"'], ["<Download />", "Aggiorna"]), tag("Button", ['size="sm"', 'variant="ghost"'], ["Più tardi"])])] : []),
+          ...(actions ? [tag("AlertActions", [], [tag("Button", ['size="sm"'], ["<Download />", "Update"]), tag("Button", ['size="sm"', 'variant="ghost"'], ["Later"])])] : []),
         ],
       ),
     );
@@ -838,12 +838,12 @@ const tooltipSpec: Spec = {
   id: "tooltip",
   name: "Tooltip",
   item: "tooltip",
-  description: "Etichetta breve che nasce dal bottone, sui quattro lati, piena o in vetro.",
+  description: "A short label that grows from the button, on all four sides, solid or glass.",
   controls: [
-    { type: "choice", name: "side", label: "Lato", options: sides, labels: { top: "Sopra", right: "Destra", bottom: "Sotto", left: "Sinistra" }, initial: "top" },
-    { type: "text", name: "label", label: "Testo", initial: "Scarica il report" },
-    { type: "choice", name: "material", label: "Materiale", options: ["solid", "glass"], labels: { solid: "Pieno", glass: "Vetro" }, initial: "solid" },
-    { type: "toggle", name: "open", label: "Sempre visibile", initial: true },
+    { type: "choice", name: "side", label: "Side", options: sides, labels: { top: "Top", right: "Right", bottom: "Bottom", left: "Left" }, initial: "top" },
+    { type: "text", name: "label", label: "Text", initial: "Download report" },
+    { type: "choice", name: "material", label: "Material", options: ["solid", "glass"], labels: { solid: "Solid", glass: "Glass" }, initial: "solid" },
+    { type: "toggle", name: "open", label: "Always visible", initial: true },
   ],
   scene: (values) => values.material === "glass",
   render: (values) => (

@@ -1,7 +1,7 @@
 "use client";
 
 import { CircleCheck, CircleDashed, CircleX, MoreHorizontal, RotateCcw } from "lucide-react";
-import { formatEuro, formatShortDate, type Transaction, type TransactionStatus } from "@/components/showcase/demo-data";
+import { formatCurrency, formatShortDate, type Transaction, type TransactionStatus } from "@/components/showcase/demo-data";
 import { Badge } from "@/registry/fenix-ui/ui/badge";
 import { Button } from "@/registry/fenix-ui/ui/button";
 import { createDataTableColumns, DataTable, DataTableColumnHeader, DataTableFacetFilter, selectColumn } from "@/registry/fenix-ui/ui/data-table";
@@ -9,22 +9,22 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSepara
 import { toast } from "@/registry/fenix-ui/ui/toast";
 
 const statusStyle: Record<TransactionStatus, { variant: "success" | "warning" | "secondary" | "danger"; label: string }> = {
-  pagato: { variant: "success", label: "Pagato" },
-  "in attesa": { variant: "warning", label: "In attesa" },
-  rimborsato: { variant: "secondary", label: "Rimborsato" },
-  fallito: { variant: "danger", label: "Fallito" },
+  paid: { variant: "success", label: "Paid" },
+  pending: { variant: "warning", label: "Pending" },
+  refunded: { variant: "secondary", label: "Refunded" },
+  failed: { variant: "danger", label: "Failed" },
 };
 
 const statusOptions = [
-  { value: "pagato", label: "Pagato", icon: CircleCheck },
-  { value: "in attesa", label: "In attesa", icon: CircleDashed },
-  { value: "rimborsato", label: "Rimborsato", icon: RotateCcw },
-  { value: "fallito", label: "Fallito", icon: CircleX },
+  { value: "paid", label: "Paid", icon: CircleCheck },
+  { value: "pending", label: "Pending", icon: CircleDashed },
+  { value: "refunded", label: "Refunded", icon: RotateCcw },
+  { value: "failed", label: "Failed", icon: CircleX },
 ];
 
 const methodOptions = [
-  { value: "Carta", label: "Carta" },
-  { value: "Bonifico", label: "Bonifico" },
+  { value: "Card", label: "Card" },
+  { value: "Transfer", label: "Transfer" },
   { value: "PayPal", label: "PayPal" },
 ];
 
@@ -32,17 +32,17 @@ const helper = createDataTableColumns<Transaction>();
 
 const columns = helper.columns([
   selectColumn<Transaction>(),
-  helper.accessor("cliente", {
-    header: ({ column }) => <DataTableColumnHeader column={column} title="Cliente" />,
+  helper.accessor("customer", {
+    header: ({ column }) => <DataTableColumnHeader column={column} title="Customer" />,
     cell: ({ row }) => (
       <div className="flex flex-col">
-        <span className="font-medium">{row.original.cliente}</span>
+        <span className="font-medium">{row.original.customer}</span>
         <span className="text-caption text-muted-foreground">{row.original.email}</span>
       </div>
     ),
   }),
-  helper.accessor("stato", {
-    header: "Stato",
+  helper.accessor("status", {
+    header: "Status",
     filterFn: "arrIncludesSome",
     cell: ({ getValue }) => {
       const style = statusStyle[getValue()];
@@ -53,30 +53,30 @@ const columns = helper.columns([
       );
     },
   }),
-  helper.accessor("metodo", { header: "Metodo", filterFn: "arrIncludesSome" }),
-  helper.accessor("data", {
-    header: ({ column }) => <DataTableColumnHeader column={column} title="Data" />,
+  helper.accessor("method", { header: "Method", filterFn: "arrIncludesSome" }),
+  helper.accessor("date", {
+    header: ({ column }) => <DataTableColumnHeader column={column} title="Date" />,
     cell: ({ getValue }) => <span className="text-muted-foreground">{formatShortDate(getValue())}</span>,
   }),
-  helper.accessor("importo", {
-    header: ({ column }) => <DataTableColumnHeader column={column} title="Importo" />,
-    cell: ({ getValue }) => <span className="font-mono">{formatEuro(getValue())}</span>,
+  helper.accessor("amount", {
+    header: ({ column }) => <DataTableColumnHeader column={column} title="Amount" />,
+    cell: ({ getValue }) => <span className="font-mono">{formatCurrency(getValue())}</span>,
   }),
   helper.display({
-    id: "azioni",
-    header: () => <span className="sr-only">Azioni</span>,
+    id: "actions",
+    header: () => <span className="sr-only">Actions</span>,
     enableHiding: false,
     cell: ({ row }) => (
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label={`Azioni per ${row.original.id}`} />}>
+        <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label={`Actions for ${row.original.id}`} />}>
           <MoreHorizontal />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuItem onClick={() => toast(`Ricevuta di ${row.original.id} inviata`)}>Invia ricevuta</DropdownMenuItem>
-          <DropdownMenuItem onClick={() => toast(`ID ${row.original.id} copiato`)}>Copia ID</DropdownMenuItem>
+          <DropdownMenuItem onClick={() => toast(`Receipt for ${row.original.id} sent`)}>Send receipt</DropdownMenuItem>
+          <DropdownMenuItem onClick={() => toast(`ID ${row.original.id} copied`)}>Copy ID</DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive" onClick={() => toast.success(`${row.original.id} rimborsato`)}>
-            Rimborsa
+          <DropdownMenuItem variant="destructive" onClick={() => toast.success(`${row.original.id} refunded`)}>
+            Refund
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -95,13 +95,13 @@ export function TransactionsTable({ data, virtual }: TransactionsTableProps) {
       columns={columns}
       data={data}
       getRowId={(row) => row.id}
-      searchPlaceholder="Cerca cliente, email o ID…"
-      emptyMessage="Nessuna transazione con questi filtri."
+      searchPlaceholder="Search customer, email or ID…"
+      emptyMessage="No transactions match these filters."
       virtual={virtual}
       toolbar={(table) => (
         <>
-          <DataTableFacetFilter column={table.getColumn("stato")} title="Stato" options={statusOptions} />
-          <DataTableFacetFilter column={table.getColumn("metodo")} title="Metodo" options={methodOptions} />
+          <DataTableFacetFilter column={table.getColumn("status")} title="Status" options={statusOptions} />
+          <DataTableFacetFilter column={table.getColumn("method")} title="Method" options={methodOptions} />
         </>
       )}
       bulkActions={(rows, clear) => (
@@ -110,21 +110,21 @@ export function TransactionsTable({ data, virtual }: TransactionsTableProps) {
             variant="ghost"
             size="sm"
             onClick={() => {
-              toast.success(`${rows.length} transazioni esportate in CSV`);
+              toast.success(`${rows.length} transactions exported to CSV`);
               clear();
             }}
           >
-            Esporta
+            Export
           </Button>
           <Button
             variant="ghost"
             size="sm"
             onClick={() => {
-              toast(`${rows.length} ricevute inviate`);
+              toast(`${rows.length} receipts sent`);
               clear();
             }}
           >
-            Invia ricevute
+            Send receipts
           </Button>
         </>
       )}
