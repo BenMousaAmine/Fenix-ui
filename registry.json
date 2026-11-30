@@ -83,7 +83,7 @@
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
-      "description": "Indicatore di caricamento accessibile.",
+      "description": "Indicatore di caricamento ad anello, punti, barre, orbita o impulso.",
       "dependencies": [
         "lucide-react"
       ],
@@ -7082,6 +7082,477 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/phone-mockup.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Carosello a scatti con frecce, punti, tastiera, swipe, loop e autoplay che si ferma al passaggio.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File Upload",
+      "description": "Caricamento con trascinamento, controllo di formato e peso, anteprime, avanzamento, errori e nuovo tentativo.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/file-upload.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Valutazione a stelle, anche a metà, da mouse e tastiera, o in sola lettura.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Passi orizzontali o verticali con stato, errore e ritorno ai passi completati.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/stepper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Cronologia verticale con icone, toni e orari.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/timeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-tree",
+      "type": "registry:ui",
+      "title": "File Tree",
+      "description": "Albero di cartelle e file navigabile da tastiera, con apertura animata e selezione.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/file-tree.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-ticker",
+      "type": "registry:component",
+      "title": "Number Ticker",
+      "description": "Numero con le cifre che scorrono come un contachilometri, in qualunque formato.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/number-ticker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stateful-button",
+      "type": "registry:component",
+      "title": "Stateful Button",
+      "description": "Pulsante che passa da caricamento a successo o errore e torna com'era.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/button",
+        "@fenix-ui/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/stateful-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "slide-to-confirm",
+      "type": "registry:component",
+      "title": "Slide To Confirm",
+      "description": "Conferma a scorrimento con molla, anche da tastiera.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/slide-to-confirm.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "swipe-row",
+      "type": "registry:component",
+      "title": "Swipe Row",
+      "description": "Riga che scorrendo mostra le azioni, con pulsante per tastiera e screen reader.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/swipe-row.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "click-spark",
+      "type": "registry:component",
+      "title": "Click Spark",
+      "description": "Scintille che partono dal punto del clic.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/click-spark.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "theme-transition",
+      "type": "registry:component",
+      "title": "Theme Transition",
+      "description": "Cambio tema con cerchio che si apre dal pulsante, con le View Transition.",
+      "dependencies": [
+        "next-themes",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/theme-transition.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dynamic-island",
+      "type": "registry:component",
+      "title": "Dynamic Island",
+      "description": "Pillola che cambia forma e contenuto con una molla tra uno stato e l'altro.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/dynamic-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "morphing-popover",
+      "type": "registry:component",
+      "title": "Morphing Popover",
+      "description": "Popover che nasce dal pulsante e ne prende la forma, con focus gestito.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/morphing-popover.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "expandable-toolbar",
+      "type": "registry:component",
+      "title": "Expandable Toolbar",
+      "description": "Toolbar che si allarga in un pannello per lo strumento scelto.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/expandable-toolbar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "vanish-input",
+      "type": "registry:component",
+      "title": "Vanish Input",
+      "description": "Campo con suggerimenti che cambiano e testo che svanisce in particelle all'invio.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/vanish-input.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "kanban",
+      "type": "registry:block",
+      "title": "Kanban",
+      "description": "Bacheca con colonne e schede da trascinare con mouse, touch e tastiera, e aggiunta rapida.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/avatar",
+        "@fenix-ui/badge",
+        "@fenix-ui/button",
+        "@fenix-ui/input"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/kanban.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "calendar-view",
+      "type": "registry:block",
+      "title": "Calendar View",
+      "description": "Calendario con vista mese e settimana, eventi colorati e dettagli.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/button",
+        "@fenix-ui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/calendar-view.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "browser-mockup",
+      "type": "registry:block",
+      "title": "Browser Mockup",
+      "description": "Finestra del browser con barra degli indirizzi attorno a qualunque contenuto.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/browser-mockup.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "terminal",
+      "type": "registry:block",
+      "title": "Terminal",
+      "description": "Terminale che scrive comandi e risultati quando entra in vista.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/terminal.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "multi-step-loader",
+      "type": "registry:block",
+      "title": "Multi Step Loader",
+      "description": "Caricamento a più passi, in linea o a tutto schermo.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/multi-step-loader.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "animated-list",
+      "type": "registry:block",
+      "title": "Animated List",
+      "description": "Lista dove i nuovi elementi entrano in cima e spingono gli altri.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/animated-list.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "image-compare",
+      "type": "registry:block",
+      "title": "Image Compare",
+      "description": "Confronto prima e dopo con divisore trascinabile e da tastiera.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/image-compare.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "world-map",
+      "type": "registry:block",
+      "title": "World Map",
+      "description": "Mappa del mondo a punti con archi animati tra le sedi.",
+      "dependencies": [
+        "dotted-map@2.2.3",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/world-map.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "error-page",
+      "type": "registry:block",
+      "title": "Error Page",
+      "description": "Pagine di errore 404, 500, offline e manutenzione con le azioni giuste.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/error-page.tsx",
           "type": "registry:block"
         }
       ]
