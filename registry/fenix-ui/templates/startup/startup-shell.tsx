@@ -10,32 +10,32 @@ import { TemplateBase, useTemplateHref, useTemplatePath } from "@/registry/fenix
 function Frame({ children }: { children: ReactNode }) {
   const to = useTemplateHref();
   const path = useTemplatePath();
-  if (path === "/accesso") return <main id="contenuto">{children}</main>;
+  if (path === "/login") return <main id="content">{children}</main>;
   return (
     <>
-      <AnnouncementBar badge="Novità" message="Arrivano le automazioni con l'AI: leggi cosa cambia" href={to("/changelog")} linkLabel="Changelog" storageKey={null} />
+      <AnnouncementBar badge="New" message="AI automations are here: see what changes" href={to("/changelog")} linkLabel="Changelog" storageKey={null} />
       <LandingNavbar
-        brand="Orbita"
+        brand="Orbit"
         links={[
-          { label: "Prodotto", href: to("/") },
-          { label: "Prezzi", href: to("/prezzi") },
+          { label: "Product", href: to("/") },
+          { label: "Pricing", href: to("/pricing") },
           { label: "Changelog", href: to("/changelog") },
           { label: "Blog", href: to("/blog") },
-          { label: "Contatti", href: to("/contatti") },
+          { label: "Contact", href: to("/contact") },
         ]}
-        signIn={{ label: "Accedi", href: to("/accesso") }}
-        cta={{ label: "Prova gratis", href: to("/accesso") }}
+        signIn={{ label: "Sign in", href: to("/login") }}
+        cta={{ label: "Try for free", href: to("/login") }}
       />
-      <main id="contenuto">{children}</main>
+      <main id="content">{children}</main>
       <Footer
-        brand="Orbita"
-        tagline="Il gestionale per team che vendono online. Fatto in Italia."
+        brand="Orbit"
+        tagline="The operations platform for teams that sell online. Made in the USA."
         columns={[
-          { title: "Prodotto", links: [{ label: "Funzioni", href: to("/") }, { label: "Prezzi", href: to("/prezzi") }, { label: "Changelog", href: to("/changelog"), badge: "Nuovo" }] },
-          { title: "Risorse", links: [{ label: "Blog", href: to("/blog") }, { label: "Guide", href: to("/blog/articolo") }, { label: "Stato dei servizi", href: "#" }] },
-          { title: "Azienda", links: [{ label: "Contatti", href: to("/contatti") }, { label: "Lavora con noi", href: "#" }, { label: "Privacy", href: "#" }] },
+          { title: "Product", links: [{ label: "Features", href: to("/") }, { label: "Pricing", href: to("/pricing") }, { label: "Changelog", href: to("/changelog"), badge: "New" }] },
+          { title: "Resources", links: [{ label: "Blog", href: to("/blog") }, { label: "Guides", href: to("/blog/article") }, { label: "Status", href: "#" }] },
+          { title: "Company", links: [{ label: "Contact", href: to("/contact") }, { label: "Careers", href: "#" }, { label: "Privacy", href: "#" }] },
         ]}
-        legal="Orbita Srl · Via di Esempio 1, Milano"
+        legal="Orbit Inc. · 123 Market Street, New York, NY 10001"
         bigWordmark
       />
     </>

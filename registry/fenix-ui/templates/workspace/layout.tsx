@@ -4,7 +4,7 @@ import { WorkspaceShell } from "@/registry/fenix-ui/templates/workspace/workspac
 
 export const metadata: Metadata = {
   title: { default: "Fenix Studio", template: "%s · Fenix Studio" },
-  description: "Area di lavoro del team.",
+  description: "Your team's workspace.",
 };
 
 export default function WorkspaceLayout({ children }: { children: ReactNode }) {

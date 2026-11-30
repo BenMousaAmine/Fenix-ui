@@ -7,7 +7,7 @@ export default function StartupChangelog() {
   return (
     <>
       <Changelog />
-      <Newsletter title="Le novità, una volta al mese" description="Ti scriviamo quando esce qualcosa che vale la pena provare." />
+      <Newsletter title="What's new, once a month" description="We write when we ship something worth trying." />
     </>
   );
 }

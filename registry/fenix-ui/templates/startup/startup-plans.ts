@@ -1,8 +1,8 @@
 function plansFor(signupHref: string, salesHref: string) {
   return [
-    { id: "starter", name: "Starter", description: "Per chi inizia e vuole ordine subito.", monthly: 0, yearly: 0, cta: { label: "Inizia gratis", href: signupHref }, features: ["Fino a 3 persone", "1.000 ordini al mese", "Report di base", "Supporto via email"] },
-    { id: "pro", name: "Pro", description: "Per team che crescono e automatizzano.", monthly: 24, yearly: 19, cta: { label: "Prova Pro per 14 giorni", href: signupHref }, features: ["Persone illimitate", "Ordini illimitati", "Automazioni avanzate", "Integrazioni premium", "Supporto in chat in italiano"], featured: true },
-    { id: "enterprise", name: "Enterprise", description: "Per aziende con requisiti specifici.", monthly: null, yearly: null, priceLabel: "Su misura", cta: { label: "Parla con le vendite", href: salesHref }, features: ["SSO e SCIM", "Contratto e SLA dedicati", "Dati in regione a scelta", "Account manager"] },
+    { id: "starter", name: "Starter", description: "For teams getting started that want order from day one.", monthly: 0, yearly: 0, cta: { label: "Get started for free", href: signupHref }, features: ["Up to 3 people", "1,000 orders per month", "Basic reports", "Email support"] },
+    { id: "pro", name: "Pro", description: "For growing teams that automate.", monthly: 24, yearly: 19, cta: { label: "Try Pro for 14 days", href: signupHref }, features: ["Unlimited people", "Unlimited orders", "Advanced automations", "Premium integrations", "Live chat support"], featured: true },
+    { id: "enterprise", name: "Enterprise", description: "For companies with specific requirements.", monthly: null, yearly: null, priceLabel: "Custom", cta: { label: "Talk to sales", href: salesHref }, features: ["SSO and SCIM", "Dedicated contract and SLA", "Data in the region of your choice", "Account manager"] },
   ];
 }
 

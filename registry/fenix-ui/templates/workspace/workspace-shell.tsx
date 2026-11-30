@@ -9,12 +9,12 @@ import { Toaster, toast } from "@/registry/fenix-ui/ui/toast";
 import { TemplateBase, useTemplateHref, useTemplatePath } from "@/registry/fenix-ui/templates/template-link";
 
 const titles: Record<string, string> = {
-  "/": "Panoramica",
-  "/clienti": "Clienti",
-  "/clienti/scheda": "Scheda cliente",
-  "/integrazioni": "Integrazioni",
-  "/fatturazione": "Fatturazione",
-  "/impostazioni": "Impostazioni",
+  "/": "Overview",
+  "/customers": "Customers",
+  "/customers/detail": "Customer details",
+  "/integrations": "Integrations",
+  "/billing": "Billing",
+  "/settings": "Settings",
 };
 
 function Frame({ children }: { children: ReactNode }) {
@@ -23,23 +23,23 @@ function Frame({ children }: { children: ReactNode }) {
   const router = useRouter();
   const nav: ReadonlyArray<NavSection> = [
     {
-      label: "Generale",
+      label: "General",
       items: [
-        { label: "Panoramica", href: to("/"), icon: LayoutDashboard },
-        { label: "Clienti", href: to("/clienti"), icon: Users, badge: "64" },
+        { label: "Overview", href: to("/"), icon: LayoutDashboard },
+        { label: "Customers", href: to("/customers"), icon: Users, badge: "64" },
       ],
     },
     {
       label: "Workspace",
       items: [
-        { label: "Integrazioni", href: to("/integrazioni"), icon: Plug },
-        { label: "Fatturazione", href: to("/fatturazione"), icon: CreditCard },
-        { label: "Impostazioni", href: to("/impostazioni"), icon: Settings },
+        { label: "Integrations", href: to("/integrations"), icon: Plug },
+        { label: "Billing", href: to("/billing"), icon: CreditCard },
+        { label: "Settings", href: to("/settings"), icon: Settings },
       ],
     },
   ];
-  const active = path.startsWith("/clienti") ? to("/clienti") : to(path);
-  const crumbs = path === "/clienti/scheda" ? [{ label: "Fenix Studio", href: to("/") }, { label: "Clienti", href: to("/clienti") }, { label: "Lumen Srl" }] : [{ label: "Fenix Studio", href: to("/") }, { label: titles[path] ?? "Pagina" }];
+  const active = path.startsWith("/customers") ? to("/customers") : to(path);
+  const crumbs = path === "/customers/detail" ? [{ label: "Fenix Studio", href: to("/") }, { label: "Customers", href: to("/customers") }, { label: "Lumen Inc." }] : [{ label: "Fenix Studio", href: to("/") }, { label: titles[path] ?? "Page" }];
   return (
     <AppShell
       nav={nav}
@@ -48,9 +48,9 @@ function Frame({ children }: { children: ReactNode }) {
       renderLink={(target) => <Link href={target} />}
       onNavigate={(target) => router.push(target)}
       commands={[
-        { label: "Nuovo cliente", icon: Plus, shortcut: "⌘N", onSelect: () => toast.success("Nuovo cliente creato") },
-        { label: "Importa da CSV", icon: Upload, onSelect: () => router.push(to("/clienti")) },
-        { label: "Apri la fatturazione", icon: CreditCard, onSelect: () => router.push(to("/fatturazione")) },
+        { label: "New customer", icon: Plus, shortcut: "⌘N", onSelect: () => toast.success("New customer created") },
+        { label: "Import from CSV", icon: Upload, onSelect: () => router.push(to("/customers")) },
+        { label: "Open billing", icon: CreditCard, onSelect: () => router.push(to("/billing")) },
       ]}
     >
       {children}

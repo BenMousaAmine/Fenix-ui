@@ -8,7 +8,7 @@ export default function StartupBlog() {
   const to = useTemplateHref();
   return (
     <>
-      <Blog postHref={() => to("/blog/articolo")} allHref={to("/blog")} />
+      <Blog postHref={() => to("/blog/article")} allHref={to("/blog")} />
       <Newsletter />
     </>
   );

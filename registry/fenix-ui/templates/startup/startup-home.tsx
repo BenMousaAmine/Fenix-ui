@@ -19,10 +19,10 @@ export default function StartupHome() {
   return (
     <>
       <HeroProduct
-        title="Ordini, clienti e magazzino in un posto solo"
-        description="Orbita collega negozio, corrieri e contabilità. Il team lavora più veloce, i clienti aspettano meno."
-        primary={{ label: "Prova gratis per 14 giorni", href: to("/accesso") }}
-        secondary={{ label: "Vedi i prezzi", href: to("/prezzi") }}
+        title="Orders, customers and inventory in one place"
+        description="Orbit connects your store, carriers and accounting. Your team works faster and customers wait less."
+        primary={{ label: "Try free for 14 days", href: to("/login") }}
+        secondary={{ label: "See pricing", href: to("/pricing") }}
       />
       <LogoCloud />
       <FeatureGrid />
@@ -31,9 +31,9 @@ export default function StartupHome() {
       <Stats />
       <IntegrationsOrbit />
       <TestimonialsWall />
-      <Pricing plans={plansFor(to("/accesso"), to("/contatti"))} />
-      <Faq contact={{ label: "Scrivici", href: to("/contatti") }} />
-      <Cta primary={{ label: "Inizia gratis", href: to("/accesso") }} secondary={{ label: "Parla con noi", href: to("/contatti") }} />
+      <Pricing plans={plansFor(to("/login"), to("/contact"))} />
+      <Faq contact={{ label: "Message us", href: to("/contact") }} />
+      <Cta primary={{ label: "Get started for free", href: to("/login") }} secondary={{ label: "Talk to us", href: to("/contact") }} />
     </>
   );
 }

@@ -4,7 +4,7 @@ import { CreatorShell } from "@/registry/fenix-ui/templates/creator/creator-shel
 
 export const metadata: Metadata = {
   title: { default: "Fenix", template: "%s · Fenix" },
-  description: "Foto, storie, podcast e video dalle persone che segui.",
+  description: "Photos, stories, podcasts and videos from the people you follow.",
 };
 
 export default function CreatorLayout({ children }: { children: ReactNode }) {

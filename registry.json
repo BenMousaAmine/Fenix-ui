@@ -8,7 +8,7 @@
       "type": "registry:style",
       "extends": "none",
       "title": "Fenix UI base",
-      "description": "Token di colore, tipografia, spazi, raggi, ombre, materiali e molle di Fenix UI.",
+      "description": "Fenix UI tokens for color, typography, spacing, radius, shadows, materials and springs.",
       "dependencies": [
         "motion",
         "next-themes",
@@ -77,13 +77,13 @@
           "type": "registry:component"
         }
       ],
-      "docs": "Importa i token in globals.css subito dopo @import \"tailwindcss\": @import \"../styles/fenix/index.css\". Carica Geist e Geist Mono con next/font/google usando le variabili --font-geist-sans e --font-geist-mono. Monta <LensFilter /> una volta nel layout per attivare il vetro liquid."
+      "docs": "Import the tokens in globals.css right after @import \"tailwindcss\": @import \"../styles/fenix/index.css\". Load Geist and Geist Mono with next/font/google using the --font-geist-sans and --font-geist-mono variables. Mount <LensFilter /> once in the layout to enable liquid glass."
     },
     {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
-      "description": "Indicatore di caricamento ad anello, punti, barre, orbita o impulso.",
+      "description": "Loading indicator as a ring, dots, bars, orbit or pulse.",
       "dependencies": [
         "lucide-react"
       ],
@@ -101,7 +101,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Bottone con 9 varianti, 6 misure, forma a pillola, larghezza piena, stato loading e variante in vetro liquid.",
+      "description": "Button with 9 variants, 6 sizes, pill shape, full width, loading state and a liquid glass variant.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority"
@@ -121,7 +121,7 @@
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
-      "description": "Bottone acceso o spento.",
+      "description": "Button that turns on or off.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority"
@@ -140,7 +140,7 @@
       "name": "toggle-group",
       "type": "registry:ui",
       "title": "Toggle Group",
-      "description": "Gruppo di toggle a scelta singola o multipla.",
+      "description": "Group of toggles with single or multiple selection.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority"
@@ -160,7 +160,7 @@
       "name": "segmented-control",
       "type": "registry:ui",
       "title": "Segmented Control",
-      "description": "Scelta tra poche opzioni con indicatore che scorre, anche in vetro liquid.",
+      "description": "Choice between a few options with a sliding indicator, also in liquid glass.",
       "dependencies": [
         "@base-ui/react",
         "motion"
@@ -179,7 +179,7 @@
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
-      "description": "Etichetta per controlli di form.",
+      "description": "Label for form controls.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -194,7 +194,7 @@
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
-      "description": "Campo di testo con 3 misure, versione riempita e in vetro, collegato a Field.",
+      "description": "Text field in 3 sizes, with filled and glass versions, connected to Field.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -212,7 +212,7 @@
       "name": "input-group",
       "type": "registry:ui",
       "title": "Input Group",
-      "description": "Campo con icone, testo e pulsanti prima e dopo, un solo bordo e un solo focus, anche in vetro.",
+      "description": "Field with icons, text and buttons before and after, a single border and a single focus ring, also in glass.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -231,7 +231,7 @@
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
-      "description": "Area di testo che si allunga con il contenuto.",
+      "description": "Text area that grows with its content.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -246,7 +246,7 @@
       "name": "field",
       "type": "registry:ui",
       "title": "Field",
-      "description": "Etichetta, descrizione ed errore collegati al controllo.",
+      "description": "Label, description and error connected to the control.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -264,7 +264,7 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "Casella con stato indeterminato e spunta animata.",
+      "description": "Checkbox with an indeterminate state and an animated check.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
@@ -283,7 +283,7 @@
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio Group",
-      "description": "Scelta singola tra opzioni.",
+      "description": "Single choice between options.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -301,7 +301,7 @@
       "name": "choice-card",
       "type": "registry:ui",
       "title": "Choice Card",
-      "description": "Card selezionabili come radio o checkbox, con icona, descrizione e prezzo.",
+      "description": "Selectable cards that work like radios or checkboxes, with icon, description and price.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
@@ -320,7 +320,7 @@
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
-      "description": "Interruttore in 3 misure, pieno o in vetro.",
+      "description": "Switch in 3 sizes, solid or glass.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -338,7 +338,7 @@
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
-      "description": "Selezione da elenco in vetro smerigliato.",
+      "description": "Pick from a list in frosted glass.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
@@ -357,7 +357,7 @@
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
-      "description": "Cursore singolo o a intervallo, pieno o in vetro.",
+      "description": "Single or range slider, solid or glass.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -375,7 +375,7 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "Finestra modale in vetro smerigliato con molla smooth.",
+      "description": "Modal window in frosted glass with a smooth spring.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
@@ -395,7 +395,7 @@
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "Alert Dialog",
-      "description": "Conferma per azioni distruttive.",
+      "description": "Confirmation for destructive actions.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -413,7 +413,7 @@
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
-      "description": "Pannello da trascinare dal basso o dai lati, con snap point.",
+      "description": "Panel you drag from the bottom or the sides, with snap points.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -431,7 +431,7 @@
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
-      "description": "Pannello ancorato che nasce dal bottone che lo apre.",
+      "description": "Anchored panel that grows out of the button that opens it.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -449,7 +449,7 @@
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
-      "description": "Suggerimento con ritardo solo sul primo, pieno o in vetro.",
+      "description": "Hint with a delay only on the first one, solid or glass.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -467,7 +467,7 @@
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "Dropdown Menu",
-      "description": "Menu con gruppi, scorciatoie, checkbox e sottomenu.",
+      "description": "Menu with groups, shortcuts, checkboxes and submenus.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
@@ -486,7 +486,7 @@
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
-      "description": "Notifiche in vetro con swipe, azioni e promesse.",
+      "description": "Glass notifications with swipe, actions and promises.",
       "dependencies": [
         "sonner",
         "next-themes",
@@ -507,7 +507,7 @@
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
-      "description": "Barra di avanzamento in 3 misure e 4 colori, anche in vetro e indeterminata, e anello circolare.",
+      "description": "Progress bar in 3 sizes and 4 colors, also in glass and indeterminate, plus a circular ring.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -525,7 +525,7 @@
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
-      "description": "Segnaposto con shimmer durante il caricamento.",
+      "description": "Shimmering placeholder while content loads.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -540,7 +540,7 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "Etichetta con 8 toni, aspetto tenue, pieno, contorno o vetro, 3 misure, 2 forme e pallino.",
+      "description": "Label with 8 tones, soft, solid, outline or glass look, 3 sizes, 2 shapes and a dot.",
       "dependencies": [
         "class-variance-authority"
       ],
@@ -558,7 +558,7 @@
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
-      "description": "Avviso in 5 toni, tenue, contorno o pieno, con titolo, azioni e chiusura.",
+      "description": "Alert in 5 tones, soft, outline or solid, with title, actions and dismiss.",
       "dependencies": [
         "lucide-react"
       ],
@@ -576,7 +576,7 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "Immagine profilo in 6 misure, tonda o quadrata, con stato e gruppo con +N.",
+      "description": "Profile picture in 6 sizes, round or square, with status and a group with +N.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -594,7 +594,7 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "Card con 4 varianti e 7 materiali, anche interattiva.",
+      "description": "Card with 4 variants and 7 materials, also interactive.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -609,7 +609,7 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Schede a segmento, linea, pillola o vetro, 3 misure, orizzontali o verticali.",
+      "description": "Segment, line, pill or glass tabs, 3 sizes, horizontal or vertical.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority"
@@ -628,7 +628,7 @@
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
-      "description": "Sezioni espandibili con altezza animata.",
+      "description": "Expandable sections with animated height.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
@@ -647,7 +647,7 @@
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
-      "description": "Linea di separazione orizzontale o verticale, anche con etichetta.",
+      "description": "Horizontal or vertical divider, also with a label.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -665,7 +665,7 @@
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
-      "description": "Tasti delle scorciatoie, pieni o in vetro.",
+      "description": "Shortcut keys, solid or glass.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -680,7 +680,7 @@
       "name": "use-mobile",
       "type": "registry:hook",
       "title": "Use Mobile",
-      "description": "Hook che dice se lo schermo è sotto i 768 px.",
+      "description": "Hook that tells whether the screen is narrower than 768 px.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -695,7 +695,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
-      "description": "Tabella con 4 stili (righe, alterne, griglia, senza bordi) e 3 densità.",
+      "description": "Table with 4 styles (lines, striped, grid, borderless) and 3 densities.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -713,7 +713,7 @@
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",
-      "description": "Paginazione a link o a pulsanti: numeri con puntini, semplice e compatta con salto alla pagina.",
+      "description": "Link or button pagination: numbers with ellipsis, simple, and compact with jump to page.",
       "dependencies": [
         "lucide-react"
       ],
@@ -732,7 +732,7 @@
       "name": "breadcrumb",
       "type": "registry:ui",
       "title": "Breadcrumb",
-      "description": "Percorso della pagina con troncamento.",
+      "description": "Page path with truncation.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
@@ -751,7 +751,7 @@
       "name": "empty",
       "type": "registry:ui",
       "title": "Empty",
-      "description": "Stato vuoto con icona, testo e azioni.",
+      "description": "Empty state with icon, text and actions.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -766,7 +766,7 @@
       "name": "meter",
       "type": "registry:ui",
       "title": "Meter",
-      "description": "Indicatore di utilizzo con soglie di avviso.",
+      "description": "Usage indicator with warning thresholds.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -784,7 +784,7 @@
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Collapsible",
-      "description": "Sezione che si apre e chiude con altezza animata.",
+      "description": "Section that opens and closes with animated height.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -802,7 +802,7 @@
       "name": "scroll-area",
       "type": "registry:ui",
       "title": "Scroll Area",
-      "description": "Area scorrevole con barre discrete.",
+      "description": "Scrollable area with subtle scrollbars.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -820,7 +820,7 @@
       "name": "hover-card",
       "type": "registry:ui",
       "title": "Hover Card",
-      "description": "Anteprima in vetro al passaggio del mouse.",
+      "description": "Glass preview on hover.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -838,7 +838,7 @@
       "name": "context-menu",
       "type": "registry:ui",
       "title": "Context Menu",
-      "description": "Menu con il tasto destro o la pressione lunga.",
+      "description": "Menu on right click or long press.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
@@ -858,7 +858,7 @@
       "name": "menubar",
       "type": "registry:ui",
       "title": "Menubar",
-      "description": "Barra dei menu stile app desktop.",
+      "description": "Desktop app style menu bar.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -877,7 +877,7 @@
       "name": "toolbar",
       "type": "registry:ui",
       "title": "Toolbar",
-      "description": "Barra di comandi solida, in vetro smerigliato o liquid.",
+      "description": "Command bar, solid, frosted glass or liquid.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -895,7 +895,7 @@
       "name": "number-input",
       "type": "registry:ui",
       "title": "Number Input",
-      "description": "Campo numerico con bottoni più e meno.",
+      "description": "Numeric field with plus and minus buttons.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
@@ -914,7 +914,7 @@
       "name": "otp-input",
       "type": "registry:ui",
       "title": "OTP Input",
-      "description": "Codice a caselle con incolla automatico.",
+      "description": "Code in separate boxes with automatic paste.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -932,7 +932,7 @@
       "name": "chart",
       "type": "registry:ui",
       "title": "Chart",
-      "description": "Contenitore, tooltip e legenda per Recharts con i colori Fenix.",
+      "description": "Container, tooltip and legend for Recharts with Fenix colors.",
       "dependencies": [
         "recharts"
       ],
@@ -950,7 +950,7 @@
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "Calendario con selezione singola o a intervallo, localizzabile.",
+      "description": "Calendar with single or range selection, localizable.",
       "dependencies": [
         "react-day-picker",
         "date-fns",
@@ -971,7 +971,7 @@
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date Picker",
-      "description": "Scelta di una data o di un periodo in un popover.",
+      "description": "Pick a date or a range in a popover.",
       "dependencies": [
         "react-day-picker",
         "lucide-react"
@@ -992,7 +992,7 @@
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
-      "description": "Selezione con ricerca, singola o multipla con chip.",
+      "description": "Searchable select, single or multiple with chips.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
@@ -1012,7 +1012,7 @@
       "name": "command",
       "type": "registry:ui",
       "title": "Command",
-      "description": "Command palette con ricerca, gruppi e scorciatoie.",
+      "description": "Command palette with search, groups and shortcuts.",
       "dependencies": [
         "cmdk",
         "lucide-react"
@@ -1032,7 +1032,7 @@
       "name": "data-table",
       "type": "registry:ui",
       "title": "Data Table",
-      "description": "Tabella completa: ordinamento, filtri, selezione, paginazione (4 stili), lato server, colonne fisse e ridimensionabili, righe espandibili, totali, card su mobile e virtualizzazione.",
+      "description": "Full-featured table: sorting, filters, selection, pagination (4 styles), server side, pinned and resizable columns, expandable rows, totals, cards on mobile and virtualization.",
       "dependencies": [
         "@tanstack/react-table",
         "@tanstack/react-virtual",
@@ -1064,7 +1064,7 @@
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
-      "description": "Barra laterale che si riduce a icone e diventa drawer su mobile.",
+      "description": "Sidebar that collapses to icons and becomes a drawer on mobile.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -1090,7 +1090,7 @@
       "name": "navigation-menu",
       "type": "registry:ui",
       "title": "Navigation Menu",
-      "description": "Mega menu che si sposta e cambia misura tra le voci.",
+      "description": "Mega menu that moves and resizes between items.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -1110,7 +1110,7 @@
       "name": "navbar",
       "type": "registry:ui",
       "title": "Navbar",
-      "description": "Barra di navigazione che diventa vetro allo scroll e si nasconde scendendo.",
+      "description": "Navigation bar that turns to glass on scroll and hides when scrolling down.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
@@ -1131,7 +1131,7 @@
       "name": "use-pointer-vars",
       "type": "registry:hook",
       "title": "Use Pointer Vars",
-      "description": "Scrive la posizione del puntatore in variabili CSS.",
+      "description": "Writes the pointer position to CSS variables.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -1146,7 +1146,7 @@
       "name": "spotlight-card",
       "type": "registry:component",
       "title": "Spotlight Card",
-      "description": "Card con una luce che segue il cursore.",
+      "description": "Card with a light that follows the cursor.",
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/use-pointer-vars"
@@ -1162,7 +1162,7 @@
       "name": "tilt-card",
       "type": "registry:component",
       "title": "Tilt Card",
-      "description": "Card che si inclina in 3D con riflesso, anche col giroscopio.",
+      "description": "Card that tilts in 3D with a glare, also with the gyroscope.",
       "dependencies": [
         "motion"
       ],
@@ -1180,7 +1180,7 @@
       "name": "gradient-border",
       "type": "registry:component",
       "title": "Gradient Border",
-      "description": "Bordo con gradiente conico che ruota.",
+      "description": "Border with a rotating conic gradient.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -1195,7 +1195,7 @@
       "name": "border-beam",
       "type": "registry:component",
       "title": "Border Beam",
-      "description": "Raggio di luce che percorre il bordo.",
+      "description": "Beam of light that travels along the border.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -1210,7 +1210,7 @@
       "name": "glow-card",
       "type": "registry:component",
       "title": "Glow Card",
-      "description": "Card con alone colorato all'hover.",
+      "description": "Card with a colored glow on hover.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -1225,7 +1225,7 @@
       "name": "magic-card",
       "type": "registry:component",
       "title": "Magic Card",
-      "description": "Bordo che si illumina vicino al cursore.",
+      "description": "Border that lights up near the cursor.",
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/use-pointer-vars"
@@ -1241,7 +1241,7 @@
       "name": "shine-card",
       "type": "registry:component",
       "title": "Shine Card",
-      "description": "Riflesso che attraversa la card.",
+      "description": "Glare that sweeps across the card.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -1256,7 +1256,7 @@
       "name": "holo-card",
       "type": "registry:component",
       "title": "Holo Card",
-      "description": "Card olografica con foil che cambia con l'angolo.",
+      "description": "Holographic card with foil that changes with the angle.",
       "dependencies": [
         "motion"
       ],
@@ -1274,7 +1274,7 @@
       "name": "flip-card",
       "type": "registry:component",
       "title": "Flip Card",
-      "description": "Card che si gira in 3D.",
+      "description": "Card that flips in 3D.",
       "dependencies": [
         "motion"
       ],
@@ -1292,7 +1292,7 @@
       "name": "expandable-card",
       "type": "registry:component",
       "title": "Expandable Card",
-      "description": "Card che si espande in un dialog con elemento condiviso.",
+      "description": "Card that expands into a dialog with a shared element.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -1311,7 +1311,7 @@
       "name": "swipe-deck",
       "type": "registry:component",
       "title": "Swipe Deck",
-      "description": "Pila di card da scorrere con la fisica del gesto.",
+      "description": "Stack of cards to swipe with gesture physics.",
       "dependencies": [
         "motion"
       ],
@@ -1329,7 +1329,7 @@
       "name": "depth-stack",
       "type": "registry:component",
       "title": "Depth Stack",
-      "description": "Card in profondità da scorrere con rotella o frecce.",
+      "description": "Cards in depth to scroll through with the wheel or arrow keys.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -1348,7 +1348,7 @@
       "name": "cover-flow",
       "type": "registry:component",
       "title": "Cover Flow",
-      "description": "Carousel 3D di copertine.",
+      "description": "3D carousel of covers.",
       "dependencies": [
         "motion"
       ],
@@ -1366,7 +1366,7 @@
       "name": "sticky-stack",
       "type": "registry:component",
       "title": "Sticky Stack",
-      "description": "Card che si impilano mentre scorri.",
+      "description": "Cards that stack up as you scroll.",
       "dependencies": [
         "motion"
       ],
@@ -1384,7 +1384,7 @@
       "name": "marquee",
       "type": "registry:component",
       "title": "Marquee",
-      "description": "Scorrimento continuo orizzontale o verticale.",
+      "description": "Continuous horizontal or vertical scrolling.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -1399,7 +1399,7 @@
       "name": "focus-cards",
       "type": "registry:component",
       "title": "Focus Cards",
-      "description": "Griglia in cui le altre card si sfocano.",
+      "description": "Grid where the other cards blur.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -1414,7 +1414,7 @@
       "name": "direction-aware-card",
       "type": "registry:component",
       "title": "Direction Aware Card",
-      "description": "Overlay che entra dal lato del cursore.",
+      "description": "Overlay that enters from the side of the cursor.",
       "dependencies": [
         "motion"
       ],
@@ -1432,7 +1432,7 @@
       "name": "video-preview-card",
       "type": "registry:component",
       "title": "Video Preview Card",
-      "description": "Video che parte all'hover.",
+      "description": "Video that plays on hover.",
       "dependencies": [
         "motion"
       ],
@@ -1450,7 +1450,7 @@
       "name": "wobble-card",
       "type": "registry:component",
       "title": "Wobble Card",
-      "description": "Card elastica che segue il puntatore.",
+      "description": "Elastic card that follows the pointer.",
       "dependencies": [
         "motion"
       ],
@@ -1468,7 +1468,7 @@
       "name": "scramble-text",
       "type": "registry:component",
       "title": "Scramble Text",
-      "description": "Testo che si mescola e si ricompone.",
+      "description": "Text that scrambles and reassembles.",
       "dependencies": [
         "motion"
       ],
@@ -1486,7 +1486,7 @@
       "name": "encrypted-card",
       "type": "registry:component",
       "title": "Encrypted Card",
-      "description": "Caratteri casuali sotto il cursore.",
+      "description": "Random characters under the cursor.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -1501,7 +1501,7 @@
       "name": "reveal",
       "type": "registry:component",
       "title": "Reveal",
-      "description": "Entrate allo scroll, singole o a cascata.",
+      "description": "Scroll entrances, single or staggered.",
       "dependencies": [
         "motion"
       ],
@@ -1519,7 +1519,7 @@
       "name": "draggable-card",
       "type": "registry:component",
       "title": "Draggable Card",
-      "description": "Card trascinabile con rimbalzo ai bordi.",
+      "description": "Draggable card that bounces off the edges.",
       "dependencies": [
         "motion"
       ],
@@ -1537,7 +1537,7 @@
       "name": "peel-sticker",
       "type": "registry:component",
       "title": "Peel Sticker",
-      "description": "Adesivo con l'angolo che si stacca.",
+      "description": "Sticker with a corner that peels off.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -1552,7 +1552,7 @@
       "name": "folder-reveal",
       "type": "registry:component",
       "title": "Folder Reveal",
-      "description": "Cartella che si apre e mostra i file.",
+      "description": "Folder that opens and shows its files.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -1567,7 +1567,7 @@
       "name": "mesh-gradient",
       "type": "registry:component",
       "title": "Mesh Gradient",
-      "description": "Gradiente mesh animato in CSS.",
+      "description": "Animated mesh gradient in CSS.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -1582,7 +1582,7 @@
       "name": "aurora",
       "type": "registry:component",
       "title": "Aurora",
-      "description": "Bande di luce in movimento.",
+      "description": "Moving bands of light.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -1597,7 +1597,7 @@
       "name": "grain",
       "type": "registry:component",
       "title": "Grain",
-      "description": "Texture di grana sopra qualsiasi sfondo.",
+      "description": "Grain texture over any background.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -1612,7 +1612,7 @@
       "name": "pattern",
       "type": "registry:component",
       "title": "Pattern",
-      "description": "Punti, griglia, linee, croci e griglia retro.",
+      "description": "Dots, grid, lines, crosses and retro grid.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -1627,7 +1627,7 @@
       "name": "shader-background",
       "type": "registry:component",
       "title": "Shader Background",
-      "description": "Sfondo WebGL con Paper Shaders in 14 stili, in pausa fuori schermo.",
+      "description": "WebGL background with Paper Shaders in 14 styles, paused offscreen.",
       "dependencies": [
         "@paper-design/shaders-react@0.0.82",
         "motion"
@@ -1646,7 +1646,7 @@
       "name": "particles",
       "type": "registry:component",
       "title": "Particles",
-      "description": "Particelle su canvas attratte dal cursore.",
+      "description": "Canvas particles attracted to the cursor.",
       "dependencies": [
         "motion"
       ],
@@ -1664,7 +1664,7 @@
       "name": "meteors",
       "type": "registry:component",
       "title": "Meteors",
-      "description": "Meteore che attraversano lo sfondo.",
+      "description": "Meteors crossing the background.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -1679,7 +1679,7 @@
       "name": "lamp",
       "type": "registry:component",
       "title": "Lamp",
-      "description": "Cono di luce dall'alto.",
+      "description": "Cone of light from above.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -1694,7 +1694,7 @@
       "name": "ripple",
       "type": "registry:component",
       "title": "Ripple",
-      "description": "Cerchi concentrici che pulsano.",
+      "description": "Pulsing concentric circles.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -1709,7 +1709,7 @@
       "name": "globe",
       "type": "registry:component",
       "title": "Globe",
-      "description": "Globo 3D trascinabile con le sedi.",
+      "description": "Draggable 3D globe with office locations.",
       "dependencies": [
         "cobe@2.0.1",
         "next-themes",
@@ -1729,7 +1729,7 @@
       "name": "animated-beam",
       "type": "registry:component",
       "title": "Animated Beam",
-      "description": "Linea animata che collega due elementi.",
+      "description": "Animated line that connects two elements.",
       "dependencies": [
         "motion"
       ],
@@ -1747,7 +1747,7 @@
       "name": "typewriter",
       "type": "registry:component",
       "title": "Typewriter",
-      "description": "Testo scritto a macchina che alterna più parole.",
+      "description": "Typewriter text that cycles through several words.",
       "dependencies": [
         "motion"
       ],
@@ -1765,7 +1765,7 @@
       "name": "split-text",
       "type": "registry:component",
       "title": "Split Text",
-      "description": "Testo spezzato in parole o lettere che entrano a turno.",
+      "description": "Text split into words or letters that enter one by one.",
       "dependencies": [
         "motion"
       ],
@@ -1783,7 +1783,7 @@
       "name": "gradient-text",
       "type": "registry:component",
       "title": "Gradient Text",
-      "description": "Testo con gradiente animato.",
+      "description": "Text with an animated gradient.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -1798,7 +1798,7 @@
       "name": "shimmer-text",
       "type": "registry:component",
       "title": "Shimmer Text",
-      "description": "Riflesso che scorre sul testo, per gli stati di attesa.",
+      "description": "Shine that sweeps across text, for loading states.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -1813,7 +1813,7 @@
       "name": "rotating-words",
       "type": "registry:component",
       "title": "Rotating Words",
-      "description": "Parola che cambia a rotazione con la larghezza animata.",
+      "description": "Word that rotates with animated width.",
       "dependencies": [
         "motion"
       ],
@@ -1831,7 +1831,7 @@
       "name": "highlighter",
       "type": "registry:component",
       "title": "Highlighter",
-      "description": "Evidenziatore, sottolineatura, cerchio o riquadro disegnati a mano.",
+      "description": "Hand-drawn highlight, underline, circle or box.",
       "dependencies": [
         "motion"
       ],
@@ -1849,7 +1849,7 @@
       "name": "scroll-color-text",
       "type": "registry:component",
       "title": "Scroll Color Text",
-      "description": "Parole che si accendono mentre scorri.",
+      "description": "Words that light up as you scroll.",
       "dependencies": [
         "motion"
       ],
@@ -1867,7 +1867,7 @@
       "name": "variable-weight-text",
       "type": "registry:component",
       "title": "Variable Weight Text",
-      "description": "Peso del font che cresce vicino al cursore.",
+      "description": "Font weight that increases near the cursor.",
       "dependencies": [
         "motion"
       ],
@@ -1885,7 +1885,7 @@
       "name": "morphing-text",
       "type": "registry:component",
       "title": "Morphing Text",
-      "description": "Parole che si fondono l'una nell'altra.",
+      "description": "Words that morph into each other.",
       "dependencies": [
         "motion"
       ],
@@ -1903,7 +1903,7 @@
       "name": "circular-text",
       "type": "registry:component",
       "title": "Circular Text",
-      "description": "Testo disposto in cerchio che ruota.",
+      "description": "Text laid out in a rotating circle.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -1918,7 +1918,7 @@
       "name": "box-reveal",
       "type": "registry:component",
       "title": "Box Reveal",
-      "description": "Un blocco colorato scopre il contenuto.",
+      "description": "A colored block uncovers the content.",
       "dependencies": [
         "motion"
       ],
@@ -1936,7 +1936,7 @@
       "name": "masked-text",
       "type": "registry:component",
       "title": "Masked Text",
-      "description": "Immagine, gradiente o video dentro le lettere.",
+      "description": "Image, gradient or video inside the letters.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -1951,7 +1951,7 @@
       "name": "sparkles-text",
       "type": "registry:component",
       "title": "Sparkles Text",
-      "description": "Testo con stelline che brillano intorno.",
+      "description": "Text with twinkling sparkles around it.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -1966,7 +1966,7 @@
       "name": "roll-text",
       "type": "registry:component",
       "title": "Roll Text",
-      "description": "Lettere che rotolano all'hover.",
+      "description": "Letters that roll on hover.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -1981,7 +1981,7 @@
       "name": "outline-text",
       "type": "registry:component",
       "title": "Outline Text",
-      "description": "Testo a contorno che si riempie sotto il cursore.",
+      "description": "Outline text that fills in under the cursor.",
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/use-pointer-vars"
@@ -1997,7 +1997,7 @@
       "name": "split-flap",
       "type": "registry:component",
       "title": "Split Flap",
-      "description": "Tabellone a palette che gira fino al testo.",
+      "description": "Split-flap board that flips until it shows the text.",
       "dependencies": [
         "motion"
       ],
@@ -2015,7 +2015,7 @@
       "name": "glitch-text",
       "type": "registry:component",
       "title": "Glitch Text",
-      "description": "Testo con disturbo RGB.",
+      "description": "Text with RGB glitch.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -2030,7 +2030,7 @@
       "name": "particle-text",
       "type": "registry:component",
       "title": "Particle Text",
-      "description": "Testo fatto di particelle che scappano dal cursore.",
+      "description": "Text made of particles that flee from the cursor.",
       "dependencies": [
         "motion"
       ],
@@ -2048,7 +2048,7 @@
       "name": "pixel-text",
       "type": "registry:component",
       "title": "Pixel Text",
-      "description": "Testo a pixel o a LED su canvas.",
+      "description": "Pixel or LED text on canvas.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -2063,7 +2063,7 @@
       "name": "text-3d",
       "type": "registry:component",
       "title": "Text 3D",
-      "description": "Testo estruso che si inclina col cursore.",
+      "description": "Extruded text that tilts with the cursor.",
       "dependencies": [
         "motion"
       ],
@@ -2081,7 +2081,7 @@
       "name": "physics-letters",
       "type": "registry:component",
       "title": "Physics Letters",
-      "description": "Lettere che cadono e si trascinano con la gravità.",
+      "description": "Letters that fall and can be dragged around with gravity.",
       "dependencies": [
         "motion"
       ],
@@ -2099,7 +2099,7 @@
       "name": "text-on-path",
       "type": "registry:component",
       "title": "Text On Path",
-      "description": "Testo che scorre lungo una curva SVG, in loop o allo scroll.",
+      "description": "Text that runs along an SVG curve, looping or on scroll.",
       "dependencies": [
         "motion"
       ],
@@ -2117,7 +2117,7 @@
       "name": "focus-words",
       "type": "registry:component",
       "title": "Focus Words",
-      "description": "Una parola nitida alla volta con cornice che si sposta.",
+      "description": "One sharp word at a time with a moving frame.",
       "dependencies": [
         "motion"
       ],
@@ -2135,7 +2135,7 @@
       "name": "kinetic-text",
       "type": "registry:component",
       "title": "Kinetic Text",
-      "description": "Testo grande che si muove e si inclina con lo scroll.",
+      "description": "Large text that moves and skews with the scroll.",
       "dependencies": [
         "motion"
       ],
@@ -2153,7 +2153,7 @@
       "name": "wavy-text",
       "type": "registry:component",
       "title": "Wavy Text",
-      "description": "Lettere che si alzano a onda sotto il cursore.",
+      "description": "Letters that rise in a wave under the cursor.",
       "dependencies": [
         "motion"
       ],
@@ -2171,7 +2171,7 @@
       "name": "line-shadow-text",
       "type": "registry:component",
       "title": "Line Shadow Text",
-      "description": "Testo con ombra a righe animata.",
+      "description": "Text with an animated striped shadow.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -2186,7 +2186,7 @@
       "name": "custom-cursor",
       "type": "registry:component",
       "title": "Custom Cursor",
-      "description": "Cursore personalizzato che cresce sui link e mostra un'etichetta.",
+      "description": "Custom cursor that grows over links and shows a label.",
       "dependencies": [
         "motion"
       ],
@@ -2204,7 +2204,7 @@
       "name": "magnetic",
       "type": "registry:component",
       "title": "Magnetic",
-      "description": "Elemento attratto dal cursore.",
+      "description": "Element attracted to the cursor.",
       "dependencies": [
         "motion"
       ],
@@ -2222,7 +2222,7 @@
       "name": "cursor-trail",
       "type": "registry:component",
       "title": "Cursor Trail",
-      "description": "Scia o scintille dietro il cursore.",
+      "description": "Trail or sparks behind the cursor.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -2237,7 +2237,7 @@
       "name": "cursor-reveal",
       "type": "registry:component",
       "title": "Cursor Reveal",
-      "description": "Cerchio sotto il cursore che scopre un secondo livello.",
+      "description": "Circle under the cursor that uncovers a second layer.",
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/use-pointer-vars"
@@ -2253,7 +2253,7 @@
       "name": "parallax",
       "type": "registry:component",
       "title": "Parallax",
-      "description": "Parallax per blocchi e immagini.",
+      "description": "Parallax for blocks and images.",
       "dependencies": [
         "motion"
       ],
@@ -2271,7 +2271,7 @@
       "name": "smooth-scroll",
       "type": "registry:component",
       "title": "Smooth Scroll",
-      "description": "Scroll morbido con Lenis, spento col movimento ridotto.",
+      "description": "Smooth scrolling with Lenis, turned off with reduced motion.",
       "dependencies": [
         "lenis@1.3.29"
       ],
@@ -2289,7 +2289,7 @@
       "name": "scroll-story",
       "type": "registry:component",
       "title": "Scroll Story",
-      "description": "Testo che scorre accanto a un'immagine fissa che cambia.",
+      "description": "Text that scrolls next to a sticky image that changes.",
       "dependencies": [
         "motion"
       ],
@@ -2307,7 +2307,7 @@
       "name": "horizontal-scroll",
       "type": "registry:component",
       "title": "Horizontal Scroll",
-      "description": "Sezione che scorre di lato mentre scendi.",
+      "description": "Section that scrolls sideways as you scroll down.",
       "dependencies": [
         "motion"
       ],
@@ -2325,7 +2325,7 @@
       "name": "scroll-line",
       "type": "registry:component",
       "title": "Scroll Line",
-      "description": "Linea SVG che si disegna con lo scroll.",
+      "description": "SVG line that draws itself with the scroll.",
       "dependencies": [
         "motion"
       ],
@@ -2343,7 +2343,7 @@
       "name": "scroll-expand",
       "type": "registry:component",
       "title": "Scroll Expand",
-      "description": "Blocco che cresce fino a tutta larghezza.",
+      "description": "Block that grows to full width.",
       "dependencies": [
         "motion"
       ],
@@ -2361,7 +2361,7 @@
       "name": "scroll-tilt",
       "type": "registry:component",
       "title": "Scroll Tilt",
-      "description": "Elemento inclinato che si raddrizza allo scroll.",
+      "description": "Tilted element that straightens on scroll.",
       "dependencies": [
         "motion"
       ],
@@ -2379,7 +2379,7 @@
       "name": "mask-reveal",
       "type": "registry:component",
       "title": "Mask Reveal",
-      "description": "Contenuto scoperto da un cerchio o riquadro che si allarga.",
+      "description": "Content uncovered by a growing circle or box.",
       "dependencies": [
         "motion"
       ],
@@ -2397,7 +2397,7 @@
       "name": "velocity-skew",
       "type": "registry:component",
       "title": "Velocity Skew",
-      "description": "Inclinazione che segue la velocità dello scroll.",
+      "description": "Skew that follows the scroll velocity.",
       "dependencies": [
         "motion"
       ],
@@ -2415,7 +2415,7 @@
       "name": "page-transition",
       "type": "registry:component",
       "title": "Page Transition",
-      "description": "Transizione di pagina con la View Transition di React.",
+      "description": "Page transition with React View Transition.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -2430,7 +2430,7 @@
       "name": "intro-loader",
       "type": "registry:component",
       "title": "Intro Loader",
-      "description": "Loader iniziale a tutto schermo con percentuale.",
+      "description": "Full-screen intro loader with a percentage.",
       "dependencies": [
         "motion"
       ],
@@ -2448,7 +2448,7 @@
       "name": "confetti",
       "type": "registry:component",
       "title": "Confetti",
-      "description": "Coriandoli da un bottone o da codice.",
+      "description": "Confetti from a button or from code.",
       "dependencies": [
         "canvas-confetti@1.9.4",
         "@base-ui/react"
@@ -2467,7 +2467,7 @@
       "name": "dither",
       "type": "registry:component",
       "title": "Dither",
-      "description": "Sfondo in dithering con Paper Shaders.",
+      "description": "Dithered background with Paper Shaders.",
       "dependencies": [
         "@paper-design/shaders-react@0.0.82",
         "motion"
@@ -2486,7 +2486,7 @@
       "name": "ascii-art",
       "type": "registry:component",
       "title": "ASCII Art",
-      "description": "Immagine o scena animata resa in caratteri ASCII.",
+      "description": "Image or animated scene rendered in ASCII characters.",
       "dependencies": [
         "motion"
       ],
@@ -2504,7 +2504,7 @@
       "name": "pixelate-image",
       "type": "registry:component",
       "title": "Pixelate Image",
-      "description": "Immagine che si compone da pixel grossi a nitida.",
+      "description": "Image that resolves from large pixels to sharp.",
       "dependencies": [
         "motion"
       ],
@@ -2522,7 +2522,7 @@
       "name": "fluted-glass",
       "type": "registry:component",
       "title": "Fluted Glass",
-      "description": "Immagine dietro un vetro a coste, con Paper Shaders.",
+      "description": "Image behind fluted glass, with Paper Shaders.",
       "dependencies": [
         "@paper-design/shaders-react@0.0.82",
         "motion"
@@ -2541,7 +2541,7 @@
       "name": "gooey",
       "type": "registry:component",
       "title": "Gooey",
-      "description": "Filtro SVG che fonde gli elementi vicini.",
+      "description": "SVG filter that merges nearby elements.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -2556,7 +2556,7 @@
       "name": "motion-blur",
       "type": "registry:component",
       "title": "Motion Blur",
-      "description": "Sfocatura orizzontale proporzionale alla velocità.",
+      "description": "Horizontal blur proportional to velocity.",
       "dependencies": [
         "motion"
       ],
@@ -2574,7 +2574,7 @@
       "name": "section-heading",
       "type": "registry:component",
       "title": "Section Heading",
-      "description": "Occhiello, titolo e descrizione comuni a tutti i blocchi, più il contenitore.",
+      "description": "Eyebrow, title and description shared by all blocks, plus the container.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -2589,7 +2589,7 @@
       "name": "demo-logos",
       "type": "registry:component",
       "title": "Demo Logos",
-      "description": "Dieci marchi inventati da usare come segnaposto nei blocchi.",
+      "description": "Ten made-up brands to use as placeholders in blocks.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -2604,7 +2604,7 @@
       "name": "product-mock",
       "type": "registry:component",
       "title": "Product Mock",
-      "description": "Finta schermata di prodotto: dashboard, tabella o editor.",
+      "description": "Fake product screen: dashboard, table or editor.",
       "dependencies": [
         "lucide-react"
       ],
@@ -2622,7 +2622,7 @@
       "name": "testimonial-card",
       "type": "registry:component",
       "title": "Testimonial Card",
-      "description": "Card di testimonianza con stelle, citazione e autore, più dati di esempio.",
+      "description": "Testimonial card with stars, quote and author, plus sample data.",
       "dependencies": [
         "lucide-react"
       ],
@@ -2640,7 +2640,7 @@
       "name": "announcement-bar",
       "type": "registry:block",
       "title": "Announcement Bar",
-      "description": "Barra annunci chiudibile che si ricorda della scelta.",
+      "description": "Dismissible announcement bar that remembers the choice.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -2659,7 +2659,7 @@
       "name": "landing-navbar",
       "type": "registry:block",
       "title": "Landing Navbar",
-      "description": "Navbar trasparente che diventa vetro allo scroll, con mega menu e menu mobile.",
+      "description": "Transparent navbar that turns to glass on scroll, with mega menu and mobile menu.",
       "dependencies": [
         "lucide-react"
       ],
@@ -2680,7 +2680,7 @@
       "name": "hero-centered",
       "type": "registry:block",
       "title": "Hero Centered",
-      "description": "Hero centrato con annuncio, titolo a gradiente, due CTA e prova sociale.",
+      "description": "Centered hero with announcement, gradient title, two CTAs and social proof.",
       "dependencies": [
         "lucide-react"
       ],
@@ -2704,7 +2704,7 @@
       "name": "hero-split",
       "type": "registry:block",
       "title": "Hero Split",
-      "description": "Hero diviso con punti chiave e schermata di prodotto con raggio sul bordo.",
+      "description": "Split hero with key points and a product screen with a border beam.",
       "dependencies": [
         "lucide-react"
       ],
@@ -2727,7 +2727,7 @@
       "name": "hero-video",
       "type": "registry:block",
       "title": "Hero Video",
-      "description": "Hero con video di sfondo, ripiego animato e video completo in un dialog.",
+      "description": "Hero with background video, animated fallback and the full video in a dialog.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -2752,7 +2752,7 @@
       "name": "hero-shader",
       "type": "registry:block",
       "title": "Hero Shader",
-      "description": "Hero su shader WebGL con bottoni e statistiche in liquid glass.",
+      "description": "Hero on a WebGL shader with liquid glass buttons and stats.",
       "dependencies": [
         "lucide-react"
       ],
@@ -2774,7 +2774,7 @@
       "name": "hero-waitlist",
       "type": "registry:block",
       "title": "Hero Waitlist",
-      "description": "Hero con iscrizione alla lista e conferma animata.",
+      "description": "Hero with waitlist sign-up and animated confirmation.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -2799,7 +2799,7 @@
       "name": "hero-product",
       "type": "registry:block",
       "title": "Hero Product",
-      "description": "Hero con prodotto in 3D che si raddrizza allo scroll.",
+      "description": "Hero with a 3D product that straightens on scroll.",
       "dependencies": [
         "lucide-react"
       ],
@@ -2822,7 +2822,7 @@
       "name": "logo-cloud",
       "type": "registry:block",
       "title": "Logo Cloud",
-      "description": "Loghi dei clienti in marquee o in griglia.",
+      "description": "Customer logos in a marquee or a grid.",
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/demo-logos",
@@ -2840,7 +2840,7 @@
       "name": "page-header",
       "type": "registry:block",
       "title": "Page Header",
-      "description": "Intestazione per pagine interne con breadcrumb.",
+      "description": "Header for inner pages with breadcrumb.",
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/section-heading",
@@ -2858,7 +2858,7 @@
       "name": "trust-strip",
       "type": "registry:block",
       "title": "Trust Strip",
-      "description": "Valutazioni e certificazioni sotto la CTA.",
+      "description": "Ratings and certifications below the CTA.",
       "dependencies": [
         "lucide-react"
       ],
@@ -2877,7 +2877,7 @@
       "name": "feature-grid",
       "type": "registry:block",
       "title": "Feature Grid",
-      "description": "Griglia di funzioni con icone.",
+      "description": "Feature grid with icons.",
       "dependencies": [
         "lucide-react"
       ],
@@ -2897,7 +2897,7 @@
       "name": "bento-grid",
       "type": "registry:block",
       "title": "Bento Grid",
-      "description": "Bento con anteprime animate in ogni cella.",
+      "description": "Bento with animated previews in every cell.",
       "dependencies": [
         "lucide-react"
       ],
@@ -2923,7 +2923,7 @@
       "name": "feature-tabs",
       "type": "registry:block",
       "title": "Feature Tabs",
-      "description": "Tab di funzioni con anteprima che cambia.",
+      "description": "Feature tabs with a changing preview.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -2944,7 +2944,7 @@
       "name": "scroll-features",
       "type": "registry:block",
       "title": "Scroll Features",
-      "description": "Funzioni raccontate allo scroll con immagine fissa.",
+      "description": "Features told on scroll with a sticky image.",
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/product-mock",
@@ -2962,7 +2962,7 @@
       "name": "stats",
       "type": "registry:block",
       "title": "Stats",
-      "description": "Numeri grandi che contano fino al valore.",
+      "description": "Large numbers that count up to their value.",
       "dependencies": [
         "motion"
       ],
@@ -2981,7 +2981,7 @@
       "name": "how-it-works",
       "type": "registry:block",
       "title": "How It Works",
-      "description": "Passi numerati collegati da una linea.",
+      "description": "Numbered steps connected by a line.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3001,7 +3001,7 @@
       "name": "integrations-orbit",
       "type": "registry:block",
       "title": "Integrations Orbit",
-      "description": "Loghi in orbita intorno al prodotto.",
+      "description": "Logos orbiting around the product.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3022,7 +3022,7 @@
       "name": "comparison",
       "type": "registry:block",
       "title": "Comparison",
-      "description": "Tabella noi contro le alternative.",
+      "description": "Us versus the alternatives table.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3041,7 +3041,7 @@
       "name": "install-command",
       "type": "registry:block",
       "title": "Install Command",
-      "description": "Comando di installazione con tab e copia.",
+      "description": "Install command with tabs and copy.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -3061,7 +3061,7 @@
       "name": "pricing-calculator",
       "type": "registry:block",
       "title": "Pricing Calculator",
-      "description": "Cursori che aggiornano il prezzo in tempo reale.",
+      "description": "Sliders that update the price in real time.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -3084,7 +3084,7 @@
       "name": "roadmap",
       "type": "registry:block",
       "title": "Roadmap",
-      "description": "Roadmap pubblica a colonne con voti.",
+      "description": "Public roadmap in columns with votes.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -3105,7 +3105,7 @@
       "name": "press",
       "type": "registry:block",
       "title": "Press",
-      "description": "Citazioni della stampa e premi.",
+      "description": "Press quotes and awards.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3124,7 +3124,7 @@
       "name": "content-section",
       "type": "registry:block",
       "title": "Content Section",
-      "description": "Testo lungo con immagine, elenco e citazione.",
+      "description": "Long-form text with image, list and quote.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3143,7 +3143,7 @@
       "name": "about",
       "type": "registry:block",
       "title": "About",
-      "description": "Chi siamo: missione, numeri, foto, valori e investitori.",
+      "description": "About: mission, numbers, photos, values and investors.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3164,7 +3164,7 @@
       "name": "case-studies",
       "type": "registry:block",
       "title": "Case Studies",
-      "description": "Casi studio con risultato e citazione.",
+      "description": "Case studies with results and quotes.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3185,7 +3185,7 @@
       "name": "services",
       "type": "registry:block",
       "title": "Services",
-      "description": "Pacchetti di servizi con prezzo, tempi e consegne.",
+      "description": "Service packages with price, timeline and deliverables.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3205,7 +3205,7 @@
       "name": "use-cases",
       "type": "registry:block",
       "title": "Use Cases",
-      "description": "Casi d'uso filtrati per settore.",
+      "description": "Use cases filtered by industry.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -3225,7 +3225,7 @@
       "name": "code-section",
       "type": "registry:block",
       "title": "Code Section",
-      "description": "Esempi di codice con tab per linguaggio, evidenziazione e copia.",
+      "description": "Code samples with language tabs, highlighting and copy.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3244,7 +3244,7 @@
       "name": "community",
       "type": "registry:block",
       "title": "Community",
-      "description": "Numeri della community e muro di volti.",
+      "description": "Community numbers and a wall of faces.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3264,7 +3264,7 @@
       "name": "security",
       "type": "registry:block",
       "title": "Security",
-      "description": "Certificazioni e funzioni di sicurezza.",
+      "description": "Certifications and security features.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3285,7 +3285,7 @@
       "name": "resources",
       "type": "registry:block",
       "title": "Resources",
-      "description": "Libreria di guide, ebook e webinar con filtri.",
+      "description": "Library of guides, ebooks and webinars with filters.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -3305,7 +3305,7 @@
       "name": "experience",
       "type": "registry:block",
       "title": "Experience",
-      "description": "Timeline del curriculum e competenze.",
+      "description": "Resume timeline and skills.",
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/section-heading",
@@ -3323,7 +3323,7 @@
       "name": "event-schedule",
       "type": "registry:block",
       "title": "Event Schedule",
-      "description": "Programma di un evento diviso per giorni.",
+      "description": "Event schedule split by day.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -3346,7 +3346,7 @@
       "name": "testimonials-wall",
       "type": "registry:block",
       "title": "Testimonials Wall",
-      "description": "Muro di testimonianze a colonne che si espande.",
+      "description": "Expandable wall of testimonials in columns.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3367,7 +3367,7 @@
       "name": "testimonials-carousel",
       "type": "registry:block",
       "title": "Testimonials Carousel",
-      "description": "Carousel di citazioni con avanzamento automatico.",
+      "description": "Carousel of quotes that advances automatically.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -3389,7 +3389,7 @@
       "name": "testimonials-marquee",
       "type": "registry:block",
       "title": "Testimonials Marquee",
-      "description": "Due file di testimonianze in movimento.",
+      "description": "Two moving rows of testimonials.",
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/section-heading",
@@ -3407,7 +3407,7 @@
       "name": "pricing",
       "type": "registry:block",
       "title": "Pricing",
-      "description": "Piani con prezzo mensile o annuale animato.",
+      "description": "Plans with an animated monthly or yearly price.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -3431,7 +3431,7 @@
       "name": "pricing-table",
       "type": "registry:block",
       "title": "Pricing Table",
-      "description": "Tabella di confronto completa dei piani.",
+      "description": "Full plan comparison table.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3451,7 +3451,7 @@
       "name": "faq",
       "type": "registry:block",
       "title": "FAQ",
-      "description": "Domande frequenti in accordion.",
+      "description": "Frequently asked questions in an accordion.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3472,7 +3472,7 @@
       "name": "cta",
       "type": "registry:block",
       "title": "CTA",
-      "description": "Banda finale con l'azione principale.",
+      "description": "Closing band with the main action.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3494,7 +3494,7 @@
       "name": "newsletter",
       "type": "registry:block",
       "title": "Newsletter",
-      "description": "Iscrizione alla newsletter con conferma.",
+      "description": "Newsletter sign-up with confirmation.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -3516,7 +3516,7 @@
       "name": "book-demo",
       "type": "registry:block",
       "title": "Book Demo",
-      "description": "Prenotazione di una demo con calendario e orari.",
+      "description": "Demo booking with calendar and time slots.",
       "dependencies": [
         "motion",
         "date-fns",
@@ -3541,7 +3541,7 @@
       "name": "team",
       "type": "registry:block",
       "title": "Team",
-      "description": "Persone del team con ruolo e contatti.",
+      "description": "Team members with role and contacts.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3561,7 +3561,7 @@
       "name": "careers",
       "type": "registry:block",
       "title": "Careers",
-      "description": "Posizioni aperte filtrabili e benefit.",
+      "description": "Filterable open positions and benefits.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -3582,7 +3582,7 @@
       "name": "blog",
       "type": "registry:block",
       "title": "Blog",
-      "description": "Articolo in evidenza e ultimi articoli.",
+      "description": "Featured article and latest articles.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3603,7 +3603,7 @@
       "name": "changelog",
       "type": "registry:block",
       "title": "Changelog",
-      "description": "Versioni con data, anteprima e modifiche.",
+      "description": "Releases with date, preview and changes.",
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/section-heading",
@@ -3620,7 +3620,7 @@
       "name": "contact",
       "type": "registry:block",
       "title": "Contact",
-      "description": "Form di contatto, canali e mappa.",
+      "description": "Contact form, channels and map.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -3645,7 +3645,7 @@
       "name": "app-download",
       "type": "registry:block",
       "title": "App Download",
-      "description": "Telefono con l'app, pulsanti degli store e QR.",
+      "description": "Phone with the app, store buttons and QR code.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3665,7 +3665,7 @@
       "name": "footer",
       "type": "registry:block",
       "title": "Footer",
-      "description": "Footer grande con colonne, newsletter e marchio.",
+      "description": "Large footer with columns, newsletter and brand.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3685,7 +3685,7 @@
       "name": "cookie-banner",
       "type": "registry:block",
       "title": "Cookie Banner",
-      "description": "Consenso ai cookie con preferenze per categoria.",
+      "description": "Cookie consent with preferences by category.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -3707,7 +3707,7 @@
       "name": "promo-popup",
       "type": "registry:block",
       "title": "Promo Popup",
-      "description": "Popup di sconto all'uscita con conto alla rovescia.",
+      "description": "Exit-intent discount popup with countdown.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -3729,7 +3729,7 @@
       "name": "article-page",
       "type": "registry:block",
       "title": "Article Page",
-      "description": "Pagina articolo con indice, avanzamento e correlati.",
+      "description": "Article page with table of contents, progress and related articles.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -3752,7 +3752,7 @@
       "name": "help-center",
       "type": "registry:block",
       "title": "Help Center",
-      "description": "Centro assistenza con ricerca istantanea e categorie.",
+      "description": "Help center with instant search and categories.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -3775,7 +3775,7 @@
       "name": "integrations-directory",
       "type": "registry:block",
       "title": "Integrations Directory",
-      "description": "Directory delle integrazioni con filtri e scheda.",
+      "description": "Integrations directory with filters and details.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -3799,7 +3799,7 @@
       "name": "legal-page",
       "type": "registry:block",
       "title": "Legal Page",
-      "description": "Pagina legale con riassunto e indice numerato.",
+      "description": "Legal page with summary and numbered table of contents.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3819,7 +3819,7 @@
       "name": "coming-soon",
       "type": "registry:block",
       "title": "Coming Soon",
-      "description": "Pagina di lancio con conto alla rovescia e lista.",
+      "description": "Launch page with countdown and waitlist.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -3840,7 +3840,7 @@
       "name": "resizable",
       "type": "registry:ui",
       "title": "Resizable",
-      "description": "Pannelli ridimensionabili trascinando o da tastiera.",
+      "description": "Panels resizable by dragging or from the keyboard.",
       "dependencies": [
         "lucide-react",
         "react-resizable-panels"
@@ -3859,7 +3859,7 @@
       "name": "app-demo-data",
       "type": "registry:component",
       "title": "App Demo Data",
-      "description": "Dati di esempio condivisi dalle schermate: team, clienti, attività e notifiche.",
+      "description": "Sample data shared by the screens: team, customers, activity and notifications.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -3874,7 +3874,7 @@
       "name": "app-page-header",
       "type": "registry:component",
       "title": "App Page Header",
-      "description": "Intestazione di pagina per app con azioni, metadati e tab.",
+      "description": "App page header with actions, metadata and tabs.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -3889,7 +3889,7 @@
       "name": "action-panel",
       "type": "registry:component",
       "title": "Action Panel",
-      "description": "Riquadro con un'impostazione e la sua azione, anche in versione pericolosa.",
+      "description": "Panel with a setting and its action, also in a danger version.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -3904,7 +3904,7 @@
       "name": "notifications-panel",
       "type": "registry:component",
       "title": "Notifications Panel",
-      "description": "Centro notifiche in popover con tab e segna come lette.",
+      "description": "Notification center in a popover with tabs and mark as read.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -3927,7 +3927,7 @@
       "name": "settings-layout",
       "type": "registry:component",
       "title": "Settings Layout",
-      "description": "Layout delle impostazioni con navigazione, sezioni e barra di salvataggio.",
+      "description": "Settings layout with navigation, sections and save bar.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -3947,7 +3947,7 @@
       "name": "auth-layout",
       "type": "registry:component",
       "title": "Auth Layout",
-      "description": "Layout diviso per le pagine di accesso, con pannello del marchio su shader.",
+      "description": "Split layout for sign-in pages, with a brand panel on a shader.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3966,7 +3966,7 @@
       "name": "app-shell",
       "type": "registry:block",
       "title": "App Shell",
-      "description": "Sidebar che si comprime, breadcrumb, ricerca ⌘K, notifiche e menu utente.",
+      "description": "Collapsible sidebar, breadcrumb, ⌘K search, notifications and user menu.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3995,7 +3995,7 @@
       "name": "dashboard-overview",
       "type": "registry:block",
       "title": "Dashboard Overview",
-      "description": "KPI con andamento, grafici, clienti principali e attività recente.",
+      "description": "KPIs with trends, charts, top customers and recent activity.",
       "dependencies": [
         "recharts",
         "lucide-react"
@@ -4021,7 +4021,7 @@
       "name": "resource-list",
       "type": "registry:block",
       "title": "Resource List",
-      "description": "Pagina lista con viste salvate, filtri e azioni di massa.",
+      "description": "List page with saved views, filters and bulk actions.",
       "dependencies": [
         "lucide-react"
       ],
@@ -4046,7 +4046,7 @@
       "name": "resource-detail",
       "type": "registry:block",
       "title": "Resource Detail",
-      "description": "Pagina dettaglio con tab, cronologia e pannello laterale.",
+      "description": "Detail page with tabs, history and side panel.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4074,7 +4074,7 @@
       "name": "search-results",
       "type": "registry:block",
       "title": "Search Results",
-      "description": "Risultati di ricerca con filtri, ordinamento ed evidenziazione.",
+      "description": "Search results with filters, sorting and highlighting.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4097,7 +4097,7 @@
       "name": "crud-admin",
       "type": "registry:block",
       "title": "CRUD Admin",
-      "description": "Crea, modifica ed elimina con form in drawer e annulla.",
+      "description": "Create, edit and delete with a drawer form and undo.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4128,7 +4128,7 @@
       "name": "settings-profile",
       "type": "registry:block",
       "title": "Settings Profile",
-      "description": "Profilo con foto, dati personali e preferenze.",
+      "description": "Profile with photo, personal details and preferences.",
       "dependencies": [
         "lucide-react"
       ],
@@ -4153,7 +4153,7 @@
       "name": "settings-account",
       "type": "registry:block",
       "title": "Settings Account",
-      "description": "Email, password, verifica in due passaggi, sessioni e zona pericolosa.",
+      "description": "Email, password, two-step verification, sessions and danger zone.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4182,7 +4182,7 @@
       "name": "settings-team",
       "type": "registry:block",
       "title": "Settings Team",
-      "description": "Inviti, membri e ruoli con posti disponibili.",
+      "description": "Invites, members and roles with available seats.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4209,7 +4209,7 @@
       "name": "settings-billing",
       "type": "registry:block",
       "title": "Settings Billing",
-      "description": "Piano, consumi, metodi di pagamento e fatture.",
+      "description": "Plan, usage, payment methods and invoices.",
       "dependencies": [
         "lucide-react"
       ],
@@ -4237,7 +4237,7 @@
       "name": "settings-notifications",
       "type": "registry:block",
       "title": "Settings Notifications",
-      "description": "Matrice eventi e canali, frequenza e non disturbare.",
+      "description": "Events and channels matrix, frequency and do not disturb.",
       "dependencies": [
         "lucide-react"
       ],
@@ -4261,7 +4261,7 @@
       "name": "settings-api-keys",
       "type": "registry:block",
       "title": "Settings API Keys",
-      "description": "Creazione, copia una sola volta e revoca delle chiavi API.",
+      "description": "Create, copy once and revoke API keys.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4289,7 +4289,7 @@
       "name": "login-form",
       "type": "registry:block",
       "title": "Login Form",
-      "description": "Accesso con password, link via email, passkey e SSO.",
+      "description": "Sign in with password, email link, passkey and SSO.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4312,7 +4312,7 @@
       "name": "signup-form",
       "type": "registry:block",
       "title": "Signup Form",
-      "description": "Registrazione con requisiti della password in tempo reale.",
+      "description": "Sign up with real-time password requirements.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4335,7 +4335,7 @@
       "name": "forgot-password",
       "type": "registry:block",
       "title": "Forgot Password",
-      "description": "Recupero password con nuovo invio dopo un'attesa.",
+      "description": "Password reset with resend after a wait.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4357,7 +4357,7 @@
       "name": "verify-code",
       "type": "registry:block",
       "title": "Verify Code",
-      "description": "Verifica con codice a 6 cifre e invio di un nuovo codice.",
+      "description": "Verification with a 6-digit code and resend.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4380,7 +4380,7 @@
       "name": "onboarding-wizard",
       "type": "registry:block",
       "title": "Onboarding Wizard",
-      "description": "Onboarding a passi con avanzamento e inviti.",
+      "description": "Step-by-step onboarding with progress and invites.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4403,7 +4403,7 @@
       "name": "onboarding-checklist",
       "type": "registry:block",
       "title": "Onboarding Checklist",
-      "description": "Checklist dei primi passi con anello di avanzamento.",
+      "description": "Getting started checklist with a progress ring.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4424,7 +4424,7 @@
       "name": "inbox",
       "type": "registry:block",
       "title": "Inbox",
-      "description": "Lista e lettura ridimensionabili, navigabili da tastiera.",
+      "description": "Resizable list and reading pane, keyboard navigable.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4452,7 +4452,7 @@
       "name": "chat",
       "type": "registry:block",
       "title": "Chat",
-      "description": "Chat del team con canali, reazioni, allegati e sta scrivendo.",
+      "description": "Team chat with channels, reactions, attachments and typing indicator.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4474,7 +4474,7 @@
       "name": "file-manager",
       "type": "registry:block",
       "title": "File Manager",
-      "description": "Cartelle, griglia o lista, caricamento trascinando e anteprima.",
+      "description": "Folders, grid or list, drag-and-drop upload and preview.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4500,7 +4500,7 @@
       "name": "document-editor",
       "type": "registry:block",
       "title": "Document Editor",
-      "description": "Editor di testo ricco su Tiptap con salvataggio automatico.",
+      "description": "Rich text editor on Tiptap with autosave.",
       "dependencies": [
         "@tiptap/react",
         "@tiptap/pm",
@@ -4525,7 +4525,7 @@
       "name": "roles-permissions",
       "type": "registry:block",
       "title": "Roles and Permissions",
-      "description": "Matrice dei permessi per ruolo con gruppi.",
+      "description": "Permissions matrix by role with groups.",
       "dependencies": [
         "lucide-react"
       ],
@@ -4550,7 +4550,7 @@
       "name": "data-import",
       "type": "registry:block",
       "title": "Data Import",
-      "description": "Importazione CSV con mappatura colonne, errori e avanzamento.",
+      "description": "CSV import with column mapping, errors and progress.",
       "dependencies": [
         "motion",
         "papaparse",
@@ -4578,7 +4578,7 @@
       "name": "task-list",
       "type": "registry:block",
       "title": "Task List",
-      "description": "Attività per scadenza con aggiunta rapida e riordino trascinando.",
+      "description": "Tasks by due date with quick add and drag to reorder.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4601,7 +4601,7 @@
       "name": "commerce-demo-data",
       "type": "registry:component",
       "title": "Commerce Demo Data",
-      "description": "Catalogo, ordini e formattazione dei prezzi per i blocchi e-commerce.",
+      "description": "Catalog, orders and price formatting for the e-commerce blocks.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -4616,7 +4616,7 @@
       "name": "product-art",
       "type": "registry:component",
       "title": "Product Art",
-      "description": "Immagine prodotto segnaposto con gradiente e icona, tinta dal colore scelto.",
+      "description": "Placeholder product image with gradient and icon, tinted by the selected color.",
       "dependencies": [
         "lucide-react"
       ],
@@ -4635,7 +4635,7 @@
       "name": "cart",
       "type": "registry:component",
       "title": "Cart",
-      "description": "Provider del carrello con righe per variante, quantità e subtotale.",
+      "description": "Cart provider with lines per variant, quantity and subtotal.",
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/commerce-demo-data"
@@ -4651,7 +4651,7 @@
       "name": "wishlist-button",
       "type": "registry:component",
       "title": "Wishlist Button",
-      "description": "Cuore dei preferiti con esplosione di particelle.",
+      "description": "Wishlist heart with a particle burst.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4670,7 +4670,7 @@
       "name": "product-card",
       "type": "registry:component",
       "title": "Product Card",
-      "description": "Scheda prodotto con colori, badge, preferiti, vista rapida e aggiunta al carrello.",
+      "description": "Product card with colors, badges, wishlist, quick view and add to cart.",
       "dependencies": [
         "lucide-react"
       ],
@@ -4693,7 +4693,7 @@
       "name": "color-swatches",
       "type": "registry:component",
       "title": "Color Swatches",
-      "description": "Selettore di colori con anello animato e varianti esaurite.",
+      "description": "Color picker with an animated ring and sold out variants.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4713,7 +4713,7 @@
       "name": "size-guide",
       "type": "registry:component",
       "title": "Size Guide",
-      "description": "Selettore taglie e guida alle taglie in cm o pollici.",
+      "description": "Size picker and size guide in cm or inches.",
       "dependencies": [
         "lucide-react"
       ],
@@ -4733,7 +4733,7 @@
       "name": "free-shipping-bar",
       "type": "registry:component",
       "title": "Free Shipping Bar",
-      "description": "Barra che mostra quanto manca alla spedizione gratuita.",
+      "description": "Bar that shows how much is left for free shipping.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4753,7 +4753,7 @@
       "name": "discount-code",
       "type": "registry:component",
       "title": "Discount Code",
-      "description": "Campo codice sconto con verifica, errore e codice applicato.",
+      "description": "Discount code field with validation, error and applied code.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4774,7 +4774,7 @@
       "name": "order-summary",
       "type": "registry:component",
       "title": "Order Summary",
-      "description": "Riepilogo ordine con sconto, spedizione, IVA e versione mobile a scomparsa.",
+      "description": "Order summary with discount, shipping, tax and a collapsible mobile version.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4797,7 +4797,7 @@
       "name": "subscription-selector",
       "type": "registry:component",
       "title": "Subscription Selector",
-      "description": "Acquisto singolo o abbonamento con sconto e frequenza.",
+      "description": "One-time purchase or subscription with discount and frequency.",
       "dependencies": [
         "lucide-react"
       ],
@@ -4817,7 +4817,7 @@
       "name": "quick-view",
       "type": "registry:block",
       "title": "Quick View",
-      "description": "Vista rapida del prodotto in dialog con colori, taglie e quantità.",
+      "description": "Product quick view in a dialog with colors, sizes and quantity.",
       "dependencies": [
         "lucide-react"
       ],
@@ -4842,7 +4842,7 @@
       "name": "mini-cart",
       "type": "registry:block",
       "title": "Mini Cart",
-      "description": "Carrello laterale con quantità, spedizione gratuita e subtotale.",
+      "description": "Side cart with quantity, free shipping and subtotal.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4867,7 +4867,7 @@
       "name": "reviews-summary",
       "type": "registry:block",
       "title": "Reviews Summary",
-      "description": "Media, distribuzione delle stelle filtrabile e recensioni utili.",
+      "description": "Average, filterable star distribution and helpful reviews.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4887,7 +4887,7 @@
       "name": "order-tracking",
       "type": "registry:block",
       "title": "Order Tracking",
-      "description": "Stato della spedizione a passi con aggiornamenti del corriere.",
+      "description": "Step-by-step shipping status with carrier updates.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4907,7 +4907,7 @@
       "name": "product-compare",
       "type": "registry:block",
       "title": "Product Compare",
-      "description": "Tabella di confronto con aggiunta, rimozione e solo differenze.",
+      "description": "Comparison table with add, remove and differences only.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4931,7 +4931,7 @@
       "name": "recently-viewed",
       "type": "registry:block",
       "title": "Recently Viewed",
-      "description": "Carosello dei prodotti visti di recente.",
+      "description": "Carousel of recently viewed products.",
       "dependencies": [
         "lucide-react"
       ],
@@ -4954,7 +4954,7 @@
       "name": "product-page",
       "type": "registry:block",
       "title": "Product Page",
-      "description": "Pagina prodotto con galleria e zoom, varianti, quantità e dettagli.",
+      "description": "Product page with gallery and zoom, variants, quantity and details.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -4984,7 +4984,7 @@
       "name": "category-page",
       "type": "registry:block",
       "title": "Category Page",
-      "description": "Catalogo con filtri, ordinamento, filtri attivi e vista rapida.",
+      "description": "Catalog with filters, sorting, active filters and quick view.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5012,7 +5012,7 @@
       "name": "category-preview",
       "type": "registry:block",
       "title": "Category Preview",
-      "description": "Griglia di categorie a mosaico.",
+      "description": "Mosaic grid of categories.",
       "dependencies": [
         "lucide-react"
       ],
@@ -5033,7 +5033,7 @@
       "name": "promo-section",
       "type": "registry:block",
       "title": "Promo Section",
-      "description": "Offerta a tempo con conto alla rovescia e kit di prodotti.",
+      "description": "Limited-time offer with countdown and product bundle.",
       "dependencies": [
         "lucide-react"
       ],
@@ -5057,7 +5057,7 @@
       "name": "purchase-benefits",
       "type": "registry:block",
       "title": "Purchase Benefits",
-      "description": "Spedizione, resi, pagamenti e assistenza in riga o in card.",
+      "description": "Shipping, returns, payments and support in a row or in cards.",
       "dependencies": [
         "lucide-react"
       ],
@@ -5076,7 +5076,7 @@
       "name": "shop-the-look",
       "type": "registry:block",
       "title": "Shop the Look",
-      "description": "Immagine con punti cliccabili e lista dei capi del look.",
+      "description": "Image with clickable hotspots and a list of the items in the look.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5102,7 +5102,7 @@
       "name": "recent-purchases",
       "type": "registry:block",
       "title": "Recent Purchases",
-      "description": "Notifiche discrete degli acquisti recenti.",
+      "description": "Subtle notifications of recent purchases.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5123,7 +5123,7 @@
       "name": "order-history",
       "type": "registry:block",
       "title": "Order History",
-      "description": "Ordini con stato, tracking, riordino e fattura.",
+      "description": "Orders with status, tracking, reorder and invoice.",
       "dependencies": [
         "lucide-react"
       ],
@@ -5148,7 +5148,7 @@
       "name": "customer-account",
       "type": "registry:block",
       "title": "Customer Account",
-      "description": "Area cliente con punti fedeltà, ordini, preferiti e indirizzi.",
+      "description": "Customer area with loyalty points, orders, wishlist and addresses.",
       "dependencies": [
         "lucide-react"
       ],
@@ -5172,7 +5172,7 @@
       "name": "returns",
       "type": "registry:block",
       "title": "Returns",
-      "description": "Reso guidato: prodotti, motivo, rimborso e etichetta.",
+      "description": "Guided return: products, reason, refund and label.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5198,7 +5198,7 @@
       "name": "store-locator",
       "type": "registry:block",
       "title": "Store Locator",
-      "description": "Ricerca negozi con lista, mappa e scheda del negozio.",
+      "description": "Store search with list, map and store details.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5219,7 +5219,7 @@
       "name": "checkout",
       "type": "registry:block",
       "title": "Checkout",
-      "description": "Checkout in tre passi con validazione, spedizione, pagamento e conferma.",
+      "description": "Three-step checkout with validation, shipping, payment and confirmation.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5245,7 +5245,7 @@
       "name": "fintech-demo-data",
       "type": "registry:component",
       "title": "Fintech Demo Data",
-      "description": "Conti, movimenti, contatti, titoli, tassi e formattazione degli importi.",
+      "description": "Accounts, transactions, contacts, securities, rates and amount formatting.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -5260,7 +5260,7 @@
       "name": "animated-amount",
       "type": "registry:component",
       "title": "Animated Amount",
-      "description": "Importo che scorre al nuovo valore e si può nascondere.",
+      "description": "Amount that rolls to the new value and can be hidden.",
       "dependencies": [
         "motion"
       ],
@@ -5279,7 +5279,7 @@
       "name": "transaction-list",
       "type": "registry:block",
       "title": "Transaction List",
-      "description": "Movimenti per giorno con ricerca, filtri e dettaglio in drawer.",
+      "description": "Transactions by day with search, filters and details in a drawer.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5303,7 +5303,7 @@
       "name": "account-switcher",
       "type": "registry:block",
       "title": "Account Switcher",
-      "description": "Menu per passare da un conto all'altro con i saldi.",
+      "description": "Menu to switch between accounts with their balances.",
       "dependencies": [
         "lucide-react"
       ],
@@ -5323,7 +5323,7 @@
       "name": "balance-card",
       "type": "registry:block",
       "title": "Balance Card",
-      "description": "Saldo con andamento a 30 giorni, privacy e azioni rapide.",
+      "description": "Balance with 30-day trend, privacy and quick actions.",
       "dependencies": [
         "lucide-react",
         "recharts"
@@ -5345,7 +5345,7 @@
       "name": "spending-categories",
       "type": "registry:block",
       "title": "Spending Categories",
-      "description": "Ciambella delle spese per categoria con confronto sul mese prima.",
+      "description": "Spending donut by category compared with the previous month.",
       "dependencies": [
         "motion",
         "lucide-react",
@@ -5369,7 +5369,7 @@
       "name": "budget",
       "type": "registry:block",
       "title": "Budget",
-      "description": "Budget per categoria con ritmo di spesa e limiti modificabili.",
+      "description": "Budget by category with spending pace and editable limits.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5392,7 +5392,7 @@
       "name": "card-controls",
       "type": "registry:block",
       "title": "Card Controls",
-      "description": "Carta con inclinazione 3D, blocco, dati nascosti, limiti e permessi.",
+      "description": "Card with 3D tilt, freeze, hidden details, limits and permissions.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5416,7 +5416,7 @@
       "name": "send-money",
       "type": "registry:block",
       "title": "Send Money",
-      "description": "Bonifico in tre passi con tastierino e conferma tenendo premuto.",
+      "description": "Three-step bank transfer with keypad and press-and-hold confirmation.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5439,7 +5439,7 @@
       "name": "currency-converter",
       "type": "registry:block",
       "title": "Currency Converter",
-      "description": "Cambio valuta con inversione, commissione e andamento del tasso.",
+      "description": "Currency exchange with swap, fee and rate trend.",
       "dependencies": [
         "motion",
         "lucide-react",
@@ -5463,7 +5463,7 @@
       "name": "ticker",
       "type": "registry:block",
       "title": "Ticker",
-      "description": "Striscia di quotazioni che lampeggia a ogni variazione.",
+      "description": "Quote ticker that flashes on every change.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5483,7 +5483,7 @@
       "name": "portfolio",
       "type": "registry:block",
       "title": "Portfolio",
-      "description": "Valore, grafico per periodo, allocazione e titoli ordinabili.",
+      "description": "Value, chart by period, allocation and sortable holdings.",
       "dependencies": [
         "motion",
         "lucide-react",
@@ -5507,7 +5507,7 @@
       "name": "invoice-editor",
       "type": "registry:block",
       "title": "Invoice Editor",
-      "description": "Fattura con righe riordinabili, IVA per aliquota e ritenuta d'acconto.",
+      "description": "Invoice with reorderable lines, tax by rate and withholding tax.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5533,7 +5533,7 @@
       "name": "use-text-stream",
       "type": "registry:hook",
       "title": "Use Text Stream",
-      "description": "Hook che fa comparire un testo parola per parola, con stop e rispetto delle animazioni ridotte.",
+      "description": "Hook that reveals text word by word, with stop and respect for reduced motion.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -5548,7 +5548,7 @@
       "name": "ai-demo-data",
       "type": "registry:component",
       "title": "AI Demo Data",
-      "description": "Modelli, conversazioni, risposte, fonti, strumenti e passi dell'agente per i blocchi AI.",
+      "description": "Models, conversations, replies, sources, tools and agent steps for the AI blocks.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -5563,7 +5563,7 @@
       "name": "message-content",
       "type": "registry:component",
       "title": "Message Content",
-      "description": "Testo formattato delle risposte: titoli, elenchi, codice copiabile e citazioni.",
+      "description": "Formatted reply text: headings, lists, copyable code and quotes.",
       "dependencies": [
         "lucide-react"
       ],
@@ -5583,7 +5583,7 @@
       "name": "model-picker",
       "type": "registry:component",
       "title": "Model Picker",
-      "description": "Scelta del modello con intelligenza, velocità e contesto.",
+      "description": "Model picker with intelligence, speed and context.",
       "dependencies": [
         "lucide-react"
       ],
@@ -5603,7 +5603,7 @@
       "name": "reasoning-panel",
       "type": "registry:component",
       "title": "Reasoning Panel",
-      "description": "Ragionamento a scomparsa con tempo e passi che compaiono mentre pensa.",
+      "description": "Collapsible reasoning with time and steps that appear while it thinks.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5623,7 +5623,7 @@
       "name": "tool-call-card",
       "type": "registry:component",
       "title": "Tool Call Card",
-      "description": "Strumento chiamato dall'AI con stato, input e risultato.",
+      "description": "Tool called by the AI with status, input and result.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5644,7 +5644,7 @@
       "name": "sources-list",
       "type": "registry:component",
       "title": "Sources List",
-      "description": "Schede delle fonti citate nella risposta.",
+      "description": "Cards for the sources cited in the reply.",
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/ai-demo-data"
@@ -5660,7 +5660,7 @@
       "name": "chat-message",
       "type": "registry:component",
       "title": "Chat Message",
-      "description": "Messaggio utente o assistente con ragionamento, strumenti, fonti e azioni.",
+      "description": "User or assistant message with reasoning, tools, sources and actions.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5685,7 +5685,7 @@
       "name": "prompt-input",
       "type": "registry:block",
       "title": "Prompt Input",
-      "description": "Campo prompt che cresce, con allegati, comandi /, microfono e stop.",
+      "description": "Growing prompt field with attachments, / commands, microphone and stop.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5706,7 +5706,7 @@
       "name": "ai-chat",
       "type": "registry:block",
       "title": "AI Chat",
-      "description": "Chat AI completa con conversazioni, risposte in diretta, stop e rigenera.",
+      "description": "Full AI chat with conversations, live replies, stop and regenerate.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5731,7 +5731,7 @@
       "name": "voice-mode",
       "type": "registry:block",
       "title": "Voice Mode",
-      "description": "Modalità voce con sfera che reagisce al suono e trascrizione.",
+      "description": "Voice mode with a sphere that reacts to sound and a transcript.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5753,7 +5753,7 @@
       "name": "image-generator",
       "type": "registry:block",
       "title": "Image Generator",
-      "description": "Generatore di immagini con stili, formati, variazioni e anteprima.",
+      "description": "Image generator with styles, formats, variations and preview.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5778,7 +5778,7 @@
       "name": "agent-run",
       "type": "registry:block",
       "title": "Agent Run",
-      "description": "Agente al lavoro con passi, registro, pausa, stop e risultato.",
+      "description": "Agent at work with steps, log, pause, stop and result.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5802,7 +5802,7 @@
       "name": "artifact-workspace",
       "type": "registry:block",
       "title": "Artifact Workspace",
-      "description": "Chat affiancata a un'anteprima ridimensionabile con versioni e codice.",
+      "description": "Chat side by side with a resizable preview with versions and code.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5828,7 +5828,7 @@
       "name": "social-demo-data",
       "type": "registry:component",
       "title": "Social Demo Data",
-      "description": "Utenti, post, commenti, storie, galleria, podcast e sottotitoli.",
+      "description": "Users, posts, comments, stories, gallery, podcasts and captions.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -5843,7 +5843,7 @@
       "name": "media-placeholder",
       "type": "registry:component",
       "title": "Media Placeholder",
-      "description": "Paesaggio generato da un seme, al posto delle foto vere.",
+      "description": "Landscape generated from a seed, in place of real photos.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -5858,7 +5858,7 @@
       "name": "social-avatar",
       "type": "registry:component",
       "title": "Social Avatar",
-      "description": "Avatar con anello delle storie e nome con spunta verificata.",
+      "description": "Avatar with story ring and name with a verified check.",
       "dependencies": [
         "lucide-react"
       ],
@@ -5877,7 +5877,7 @@
       "name": "feed-post",
       "type": "registry:block",
       "title": "Feed Post",
-      "description": "Post con griglia di foto, like con esplosione, doppio tocco e condivisione.",
+      "description": "Post with photo grid, like with a burst, double tap and share.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5901,7 +5901,7 @@
       "name": "post-composer",
       "type": "registry:block",
       "title": "Post Composer",
-      "description": "Nuovo post con contatore ad anello, foto, pubblico e programmazione.",
+      "description": "New post with ring counter, photos, audience and scheduling.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5925,7 +5925,7 @@
       "name": "social-feed",
       "type": "registry:block",
       "title": "Social Feed",
-      "description": "Feed con tab, nuovi post in arrivo e caricamento continuo.",
+      "description": "Feed with tabs, incoming new posts and infinite loading.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5950,7 +5950,7 @@
       "name": "profile-header",
       "type": "registry:block",
       "title": "Profile Header",
-      "description": "Testata del profilo con copertina, segui, notifiche e tab.",
+      "description": "Profile header with cover, follow, notifications and tabs.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5975,7 +5975,7 @@
       "name": "comments-thread",
       "type": "registry:block",
       "title": "Comments Thread",
-      "description": "Commenti con risposte annidate, mi piace e ordinamento.",
+      "description": "Comments with nested replies, likes and sorting.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -5998,7 +5998,7 @@
       "name": "stories",
       "type": "registry:block",
       "title": "Stories",
-      "description": "Storie con anelli, visore a tutto schermo, barre di avanzamento e pausa.",
+      "description": "Stories with rings, full-screen viewer, progress bars and pause.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -6021,7 +6021,7 @@
       "name": "media-gallery",
       "type": "registry:block",
       "title": "Media Gallery",
-      "description": "Galleria a mosaico con lightbox, scorrimento e zoom.",
+      "description": "Mosaic gallery with lightbox, swiping and zoom.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -6043,7 +6043,7 @@
       "name": "podcast-player",
       "type": "registry:block",
       "title": "Podcast Player",
-      "description": "Lettore podcast con forma d'onda, capitoli, salti e velocità.",
+      "description": "Podcast player with waveform, chapters, skips and speed.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -6064,7 +6064,7 @@
       "name": "video-player",
       "type": "registry:block",
       "title": "Video Player",
-      "description": "Lettore video con controlli completi, sottotitoli, scorciatoie e schermo intero.",
+      "description": "Video player with full controls, captions, shortcuts and full screen.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -6084,7 +6084,7 @@
       "name": "creator-stats",
       "type": "registry:block",
       "title": "Creator Stats",
-      "description": "Statistiche per creator: KPI, post migliori e pubblico.",
+      "description": "Creator stats: KPIs, top posts and audience.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -6106,7 +6106,7 @@
       "name": "saas-demo-data",
       "type": "registry:component",
       "title": "SaaS Demo Data",
-      "description": "Workspace, piani, consumi, webhook, eventi, attività, flag, integrazioni e stato.",
+      "description": "Workspaces, plans, usage, webhooks, events, activity, flags, integrations and status.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -6121,7 +6121,7 @@
       "name": "workspace-switcher",
       "type": "registry:block",
       "title": "Workspace Switcher",
-      "description": "Cambio workspace con piano, ruolo e scorciatoie.",
+      "description": "Workspace switcher with plan, role and shortcuts.",
       "dependencies": [
         "lucide-react"
       ],
@@ -6141,7 +6141,7 @@
       "name": "upgrade-dialog",
       "type": "registry:block",
       "title": "Upgrade Dialog",
-      "description": "Passaggio al piano superiore con fatturazione, conferma e coriandoli.",
+      "description": "Upgrade to a higher plan with billing, confirmation and confetti.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -6165,7 +6165,7 @@
       "name": "plan-usage",
       "type": "registry:block",
       "title": "Plan Usage",
-      "description": "Piano attuale e consumi con soglie e avviso sui limiti.",
+      "description": "Current plan and usage with thresholds and a limit warning.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -6187,7 +6187,7 @@
       "name": "trial-banner",
       "type": "registry:block",
       "title": "Trial Banner",
-      "description": "Avviso della prova gratuita in barra o in card con giorni rimasti.",
+      "description": "Free trial notice as a bar or a card with days left.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -6208,7 +6208,7 @@
       "name": "webhooks",
       "type": "registry:block",
       "title": "Webhooks",
-      "description": "Endpoint, eventi, segreto di firma, consegne e nuovo tentativo.",
+      "description": "Endpoints, events, signing secret, deliveries and retry.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -6235,7 +6235,7 @@
       "name": "event-log",
       "type": "registry:block",
       "title": "Event Log",
-      "description": "Log in diretta con filtri per livello e servizio e dettaglio JSON.",
+      "description": "Live log with level and service filters and JSON details.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -6256,7 +6256,7 @@
       "name": "audit-log",
       "type": "registry:block",
       "title": "Audit Log",
-      "description": "Registro delle attività per giorno con categorie e ricerca.",
+      "description": "Audit log by day with categories and search.",
       "dependencies": [
         "lucide-react"
       ],
@@ -6277,7 +6277,7 @@
       "name": "feature-flags",
       "type": "registry:block",
       "title": "Feature Flags",
-      "description": "Flag per ambiente con conferma in produzione e rilascio graduale.",
+      "description": "Flags per environment with production confirmation and gradual rollout.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -6302,7 +6302,7 @@
       "name": "connected-integrations",
       "type": "registry:block",
       "title": "Connected Integrations",
-      "description": "Integrazioni collegate con autorizzazione e scollegamento.",
+      "description": "Connected integrations with authorization and disconnect.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -6328,7 +6328,7 @@
       "name": "status-page",
       "type": "registry:block",
       "title": "Status Page",
-      "description": "Stato dei servizi con disponibilità a 90 giorni e incidenti.",
+      "description": "Service status with 90-day uptime and incidents.",
       "dependencies": [
         "lucide-react"
       ],
@@ -6350,7 +6350,7 @@
       "name": "template-link",
       "type": "registry:component",
       "title": "Template Link",
-      "description": "Base comune dei template: indirizzo di partenza, link interni e navigazione senza ricaricare.",
+      "description": "Shared base for templates: base path, internal links and navigation without reloads.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -6366,7 +6366,7 @@
       "name": "template-startup",
       "type": "registry:block",
       "title": "Template Startup",
-      "description": "Sito marketing SaaS: home, prezzi, changelog, blog con articolo, contatti e accesso.",
+      "description": "SaaS marketing site: home, pricing, changelog, blog with article, contact and sign in.",
       "dependencies": [
         "lucide-react"
       ],
@@ -6422,9 +6422,9 @@
           "target": "app/startup/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/startup/startup-prezzi.tsx",
+          "path": "registry/fenix-ui/templates/startup/startup-pricing.tsx",
           "type": "registry:page",
-          "target": "app/startup/prezzi/page.tsx"
+          "target": "app/startup/pricing/page.tsx"
         },
         {
           "path": "registry/fenix-ui/templates/startup/startup-changelog.tsx",
@@ -6437,19 +6437,19 @@
           "target": "app/startup/blog/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/startup/startup-articolo.tsx",
+          "path": "registry/fenix-ui/templates/startup/startup-article.tsx",
           "type": "registry:page",
-          "target": "app/startup/blog/articolo/page.tsx"
+          "target": "app/startup/blog/article/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/startup/startup-contatti.tsx",
+          "path": "registry/fenix-ui/templates/startup/startup-contact.tsx",
           "type": "registry:page",
-          "target": "app/startup/contatti/page.tsx"
+          "target": "app/startup/contact/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/startup/startup-accesso.tsx",
+          "path": "registry/fenix-ui/templates/startup/startup-login.tsx",
           "type": "registry:page",
-          "target": "app/startup/accesso/page.tsx"
+          "target": "app/startup/login/page.tsx"
         }
       ]
     },
@@ -6457,7 +6457,7 @@
       "name": "template-workspace",
       "type": "registry:block",
       "title": "Template Workspace",
-      "description": "App SaaS: panoramica, clienti con scheda, integrazioni e webhook, fatturazione e impostazioni.",
+      "description": "SaaS app: overview, customers with details, integrations and webhooks, billing and settings.",
       "dependencies": [
         "lucide-react"
       ],
@@ -6497,42 +6497,42 @@
           "target": "app/workspace/layout.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/workspace/workspace-panoramica.tsx",
+          "path": "registry/fenix-ui/templates/workspace/workspace-overview.tsx",
           "type": "registry:page",
           "target": "app/workspace/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/workspace/workspace-clienti.tsx",
+          "path": "registry/fenix-ui/templates/workspace/workspace-customers.tsx",
           "type": "registry:page",
-          "target": "app/workspace/clienti/page.tsx"
+          "target": "app/workspace/customers/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/workspace/workspace-scheda.tsx",
+          "path": "registry/fenix-ui/templates/workspace/workspace-customer-detail.tsx",
           "type": "registry:page",
-          "target": "app/workspace/clienti/scheda/page.tsx"
+          "target": "app/workspace/customers/detail/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/workspace/workspace-integrazioni.tsx",
+          "path": "registry/fenix-ui/templates/workspace/workspace-integrations.tsx",
           "type": "registry:page",
-          "target": "app/workspace/integrazioni/page.tsx"
+          "target": "app/workspace/integrations/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/workspace/workspace-fatturazione.tsx",
+          "path": "registry/fenix-ui/templates/workspace/workspace-billing.tsx",
           "type": "registry:page",
-          "target": "app/workspace/fatturazione/page.tsx"
+          "target": "app/workspace/billing/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/workspace/workspace-impostazioni.tsx",
+          "path": "registry/fenix-ui/templates/workspace/workspace-settings.tsx",
           "type": "registry:page",
-          "target": "app/workspace/impostazioni/page.tsx"
+          "target": "app/workspace/settings/page.tsx"
         }
       ]
     },
     {
-      "name": "template-negozio",
+      "name": "template-store",
       "type": "registry:block",
-      "title": "Template Negozio",
-      "description": "E-commerce: home, categoria, prodotto, checkout, area cliente e resi con carrello condiviso.",
+      "title": "Template Store",
+      "description": "E-commerce: home, category, product, checkout, customer area and returns with a shared cart.",
       "dependencies": [
         "lucide-react"
       ],
@@ -6567,52 +6567,52 @@
       ],
       "files": [
         {
-          "path": "registry/fenix-ui/templates/negozio/negozio-shell.tsx",
+          "path": "registry/fenix-ui/templates/store/store-shell.tsx",
           "type": "registry:component",
-          "target": "components/templates/negozio/negozio-shell.tsx"
+          "target": "components/templates/store/store-shell.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/negozio/layout.tsx",
+          "path": "registry/fenix-ui/templates/store/layout.tsx",
           "type": "registry:page",
-          "target": "app/negozio/layout.tsx"
+          "target": "app/store/layout.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/negozio/negozio-home.tsx",
+          "path": "registry/fenix-ui/templates/store/store-home.tsx",
           "type": "registry:page",
-          "target": "app/negozio/page.tsx"
+          "target": "app/store/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/negozio/negozio-categoria.tsx",
+          "path": "registry/fenix-ui/templates/store/store-category.tsx",
           "type": "registry:page",
-          "target": "app/negozio/categoria/page.tsx"
+          "target": "app/store/category/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/negozio/negozio-prodotto.tsx",
+          "path": "registry/fenix-ui/templates/store/store-product.tsx",
           "type": "registry:page",
-          "target": "app/negozio/prodotto/page.tsx"
+          "target": "app/store/product/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/negozio/negozio-checkout.tsx",
+          "path": "registry/fenix-ui/templates/store/store-checkout.tsx",
           "type": "registry:page",
-          "target": "app/negozio/checkout/page.tsx"
+          "target": "app/store/checkout/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/negozio/negozio-account.tsx",
+          "path": "registry/fenix-ui/templates/store/store-account.tsx",
           "type": "registry:page",
-          "target": "app/negozio/account/page.tsx"
+          "target": "app/store/account/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/negozio/negozio-resi.tsx",
+          "path": "registry/fenix-ui/templates/store/store-returns.tsx",
           "type": "registry:page",
-          "target": "app/negozio/resi/page.tsx"
+          "target": "app/store/returns/page.tsx"
         }
       ]
     },
     {
-      "name": "template-banca",
+      "name": "template-bank",
       "type": "registry:block",
-      "title": "Template Banca",
-      "description": "App fintech: conto, carte, pagamenti e cambio, investimenti e fatture, con schede in basso su mobile.",
+      "title": "Template Bank",
+      "description": "Fintech app: account, cards, payments and exchange, investments and invoices, with bottom tabs on mobile.",
       "dependencies": [
         "lucide-react"
       ],
@@ -6635,47 +6635,47 @@
       ],
       "files": [
         {
-          "path": "registry/fenix-ui/templates/banca/banca-shell.tsx",
+          "path": "registry/fenix-ui/templates/bank/bank-shell.tsx",
           "type": "registry:component",
-          "target": "components/templates/banca/banca-shell.tsx"
+          "target": "components/templates/bank/bank-shell.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/banca/layout.tsx",
+          "path": "registry/fenix-ui/templates/bank/layout.tsx",
           "type": "registry:page",
-          "target": "app/banca/layout.tsx"
+          "target": "app/bank/layout.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/banca/banca-conto.tsx",
+          "path": "registry/fenix-ui/templates/bank/bank-account.tsx",
           "type": "registry:page",
-          "target": "app/banca/page.tsx"
+          "target": "app/bank/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/banca/banca-carte.tsx",
+          "path": "registry/fenix-ui/templates/bank/bank-cards.tsx",
           "type": "registry:page",
-          "target": "app/banca/carte/page.tsx"
+          "target": "app/bank/cards/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/banca/banca-pagamenti.tsx",
+          "path": "registry/fenix-ui/templates/bank/bank-payments.tsx",
           "type": "registry:page",
-          "target": "app/banca/pagamenti/page.tsx"
+          "target": "app/bank/payments/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/banca/banca-investimenti.tsx",
+          "path": "registry/fenix-ui/templates/bank/bank-investments.tsx",
           "type": "registry:page",
-          "target": "app/banca/investimenti/page.tsx"
+          "target": "app/bank/investments/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/banca/banca-fatture.tsx",
+          "path": "registry/fenix-ui/templates/bank/bank-invoices.tsx",
           "type": "registry:page",
-          "target": "app/banca/fatture/page.tsx"
+          "target": "app/bank/invoices/page.tsx"
         }
       ]
     },
     {
-      "name": "template-assistente",
+      "name": "template-assistant",
       "type": "registry:block",
-      "title": "Template Assistente",
-      "description": "App AI: chat a tutta pagina, immagini, agenti, voce e consumi con barra laterale stretta.",
+      "title": "Template Assistant",
+      "description": "AI app: full-page chat, images, agents, voice and usage with a narrow sidebar.",
       "dependencies": [
         "lucide-react",
         "motion"
@@ -6696,39 +6696,39 @@
       ],
       "files": [
         {
-          "path": "registry/fenix-ui/templates/assistente/assistente-shell.tsx",
+          "path": "registry/fenix-ui/templates/assistant/assistant-shell.tsx",
           "type": "registry:component",
-          "target": "components/templates/assistente/assistente-shell.tsx"
+          "target": "components/templates/assistant/assistant-shell.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/assistente/layout.tsx",
+          "path": "registry/fenix-ui/templates/assistant/layout.tsx",
           "type": "registry:page",
-          "target": "app/assistente/layout.tsx"
+          "target": "app/assistant/layout.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/assistente/assistente-chat.tsx",
+          "path": "registry/fenix-ui/templates/assistant/assistant-chat.tsx",
           "type": "registry:page",
-          "target": "app/assistente/page.tsx"
+          "target": "app/assistant/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/assistente/assistente-immagini.tsx",
+          "path": "registry/fenix-ui/templates/assistant/assistant-images.tsx",
           "type": "registry:page",
-          "target": "app/assistente/immagini/page.tsx"
+          "target": "app/assistant/images/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/assistente/assistente-agenti.tsx",
+          "path": "registry/fenix-ui/templates/assistant/assistant-agents.tsx",
           "type": "registry:page",
-          "target": "app/assistente/agenti/page.tsx"
+          "target": "app/assistant/agents/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/assistente/assistente-voce.tsx",
+          "path": "registry/fenix-ui/templates/assistant/assistant-voice.tsx",
           "type": "registry:page",
-          "target": "app/assistente/voce/page.tsx"
+          "target": "app/assistant/voice/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/assistente/assistente-uso.tsx",
+          "path": "registry/fenix-ui/templates/assistant/assistant-usage.tsx",
           "type": "registry:page",
-          "target": "app/assistente/uso/page.tsx"
+          "target": "app/assistant/usage/page.tsx"
         }
       ]
     },
@@ -6736,7 +6736,7 @@
       "name": "template-creator",
       "type": "registry:block",
       "title": "Template Creator",
-      "description": "Social e media: feed con storie, profilo, esplora, podcast e video, statistiche.",
+      "description": "Social and media: feed with stories, profile, explore, podcasts and videos, stats.",
       "dependencies": [
         "lucide-react"
       ],
@@ -6776,14 +6776,14 @@
           "target": "app/creator/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/creator/creator-profilo.tsx",
+          "path": "registry/fenix-ui/templates/creator/creator-profile.tsx",
           "type": "registry:page",
-          "target": "app/creator/profilo/page.tsx"
+          "target": "app/creator/profile/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/creator/creator-esplora.tsx",
+          "path": "registry/fenix-ui/templates/creator/creator-explore.tsx",
           "type": "registry:page",
-          "target": "app/creator/esplora/page.tsx"
+          "target": "app/creator/explore/page.tsx"
         },
         {
           "path": "registry/fenix-ui/templates/creator/creator-media.tsx",
@@ -6791,9 +6791,9 @@
           "target": "app/creator/media/page.tsx"
         },
         {
-          "path": "registry/fenix-ui/templates/creator/creator-statistiche.tsx",
+          "path": "registry/fenix-ui/templates/creator/creator-analytics.tsx",
           "type": "registry:page",
-          "target": "app/creator/statistiche/page.tsx"
+          "target": "app/creator/analytics/page.tsx"
         }
       ]
     },
@@ -6801,7 +6801,7 @@
       "name": "palette",
       "type": "registry:lib",
       "title": "Palette",
-      "description": "Genera scale da 12 passi in OKLCH, controlla il contrasto e costruisce il CSS di un tema.",
+      "description": "Generates 12-step scales in OKLCH, checks contrast and builds the CSS for a theme.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -6816,7 +6816,7 @@
       "name": "theme-script",
       "type": "registry:component",
       "title": "Theme Script",
-      "description": "Applica il tema salvato prima del primo disegno della pagina, senza lampi di colore.",
+      "description": "Applies the saved theme before the page first paints, with no color flash.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -6831,7 +6831,7 @@
       "name": "theme-customizer",
       "type": "registry:component",
       "title": "Theme Customizer",
-      "description": "Pannello per scegliere colore principale, grigi, angoli e carattere, con anteprima dal vivo ed esportazione del CSS.",
+      "description": "Panel to pick primary color, grays, corners and font, with live preview and CSS export.",
       "dependencies": [
         "lucide-react"
       ],
@@ -6854,7 +6854,7 @@
       "name": "glass-optics",
       "type": "registry:lib",
       "title": "Glass Optics",
-      "description": "Modello del vetro: indice di rifrazione, spessore, bordo e dispersione, con le mappe di rifrazione per ogni misura e i preset.",
+      "description": "Glass model: refractive index, thickness, bevel and dispersion, with refraction maps for every size and presets.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -6869,7 +6869,7 @@
       "name": "use-glass-filter",
       "type": "registry:hook",
       "title": "Use Glass Filter",
-      "description": "Hook per supporto della rifrazione, trasparenza ridotta, tema scuro, misura dell'elemento e mappa del vetro.",
+      "description": "Hook for refraction support, reduced transparency, dark theme, element size and glass map.",
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/glass-optics"
@@ -6885,7 +6885,7 @@
       "name": "glass-surface",
       "type": "registry:component",
       "title": "Glass Surface",
-      "description": "Superficie in vetro con rifrazione, dispersione e riflesso in Chromium e sfocatura con bordo negli altri browser.",
+      "description": "Glass surface with refraction, dispersion and glare in Chromium, and blur with a rim in other browsers.",
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/use-glass-filter",
@@ -6902,7 +6902,7 @@
       "name": "glass-scene",
       "type": "registry:component",
       "title": "Glass Scene",
-      "description": "Scena WebGL2 con gocce di vetro trascinabili che rifrangono uno sfondo o un'immagine in tutti i browser, con ripiego senza WebGL.",
+      "description": "WebGL2 scene with draggable glass drops that refract a background or an image in every browser, with a fallback without WebGL.",
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/use-glass-filter",
@@ -6919,7 +6919,7 @@
       "name": "glass-lens",
       "type": "registry:component",
       "title": "Glass Lens",
-      "description": "Lente in vetro da trascinare sopra i contenuti, anche con le frecce.",
+      "description": "Glass lens to drag over content, also with the arrow keys.",
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/glass-surface",
@@ -6936,7 +6936,7 @@
       "name": "liquid-reveal",
       "type": "registry:component",
       "title": "Liquid Reveal",
-      "description": "Goccia di vetro che si gonfia, diventa una tessera e scopre un logo.",
+      "description": "Glass drop that swells, turns into a tile and reveals a logo.",
       "dependencies": [
         "motion"
       ],
@@ -6956,7 +6956,7 @@
       "name": "glass-dock",
       "type": "registry:block",
       "title": "Glass Dock",
-      "description": "Dock in vetro con ingrandimento a molla, etichette, app aperte, notifiche e navigazione con le frecce.",
+      "description": "Glass dock with spring magnification, labels, open apps, notifications and arrow key navigation.",
       "dependencies": [
         "motion"
       ],
@@ -6975,7 +6975,7 @@
       "name": "glass-now-playing",
       "type": "registry:block",
       "title": "Glass Now Playing",
-      "description": "Lettore musicale in vetro con copertina, posizione, comandi, preferiti e volume.",
+      "description": "Glass music player with artwork, position, controls, favorites and volume.",
       "dependencies": [
         "lucide-react"
       ],
@@ -6995,7 +6995,7 @@
       "name": "glass-control-center",
       "type": "registry:block",
       "title": "Glass Control Center",
-      "description": "Centro di controllo a tessere in vetro con interruttori, non disturbare, luminosità e volume.",
+      "description": "Control center with glass tiles, toggles, do not disturb, brightness and volume.",
       "dependencies": [
         "lucide-react"
       ],
@@ -7015,7 +7015,7 @@
       "name": "glass-menu-bar",
       "type": "registry:block",
       "title": "Glass Menu Bar",
-      "description": "Barra dei menu in vetro con nome dell'app, menu, stato e orologio.",
+      "description": "Glass menu bar with app name, menus, status and clock.",
       "dependencies": [
         "lucide-react"
       ],
@@ -7034,7 +7034,7 @@
       "name": "device-screen",
       "type": "registry:block",
       "title": "Device Screen",
-      "description": "Schermo che ridimensiona contenuto React vero e inclinazione che segue il puntatore, per i mockup.",
+      "description": "Screen that scales real React content and tilts with the pointer, for mockups.",
       "dependencies": [
         "motion"
       ],
@@ -7052,7 +7052,7 @@
       "name": "laptop-mockup",
       "type": "registry:block",
       "title": "Laptop Mockup",
-      "description": "Laptop in 3D CSS con contenuto React vero sullo schermo.",
+      "description": "CSS 3D laptop with real React content on the screen.",
       "dependencies": [
         "motion"
       ],
@@ -7071,7 +7071,7 @@
       "name": "phone-mockup",
       "type": "registry:block",
       "title": "Phone Mockup",
-      "description": "Telefono in 3D CSS con contenuto React vero sullo schermo.",
+      "description": "CSS 3D phone with real React content on the screen.",
       "dependencies": [
         "motion"
       ],
@@ -7090,7 +7090,7 @@
       "name": "carousel",
       "type": "registry:ui",
       "title": "Carousel",
-      "description": "Carosello a scatti con frecce, punti, tastiera, swipe, loop e autoplay che si ferma al passaggio.",
+      "description": "Snapping carousel with arrows, dots, keyboard, swipe, loop and autoplay that pauses on hover.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -7110,7 +7110,7 @@
       "name": "file-upload",
       "type": "registry:ui",
       "title": "File Upload",
-      "description": "Caricamento con trascinamento, controllo di formato e peso, anteprime, avanzamento, errori e nuovo tentativo.",
+      "description": "Upload with drag and drop, format and size checks, previews, progress, errors and retry.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -7130,7 +7130,7 @@
       "name": "rating",
       "type": "registry:ui",
       "title": "Rating",
-      "description": "Valutazione a stelle, anche a metà, da mouse e tastiera, o in sola lettura.",
+      "description": "Star rating, also with halves, by mouse and keyboard, or read only.",
       "dependencies": [
         "lucide-react"
       ],
@@ -7148,7 +7148,7 @@
       "name": "stepper",
       "type": "registry:ui",
       "title": "Stepper",
-      "description": "Passi orizzontali o verticali con stato, errore e ritorno ai passi completati.",
+      "description": "Horizontal or vertical steps with status, error and return to completed steps.",
       "dependencies": [
         "lucide-react"
       ],
@@ -7166,7 +7166,7 @@
       "name": "timeline",
       "type": "registry:ui",
       "title": "Timeline",
-      "description": "Cronologia verticale con icone, toni e orari.",
+      "description": "Vertical timeline with icons, tones and times.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -7181,7 +7181,7 @@
       "name": "file-tree",
       "type": "registry:ui",
       "title": "File Tree",
-      "description": "Albero di cartelle e file navigabile da tastiera, con apertura animata e selezione.",
+      "description": "Keyboard-navigable tree of folders and files, with animated expand and selection.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -7200,7 +7200,7 @@
       "name": "number-ticker",
       "type": "registry:component",
       "title": "Number Ticker",
-      "description": "Numero con le cifre che scorrono come un contachilometri, in qualunque formato.",
+      "description": "Number with digits that roll like an odometer, in any format.",
       "dependencies": [
         "motion"
       ],
@@ -7218,7 +7218,7 @@
       "name": "stateful-button",
       "type": "registry:component",
       "title": "Stateful Button",
-      "description": "Pulsante che passa da caricamento a successo o errore e torna com'era.",
+      "description": "Button that goes from loading to success or error and back.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -7239,7 +7239,7 @@
       "name": "slide-to-confirm",
       "type": "registry:component",
       "title": "Slide To Confirm",
-      "description": "Conferma a scorrimento con molla, anche da tastiera.",
+      "description": "Slide to confirm with a spring, also from the keyboard.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -7258,7 +7258,7 @@
       "name": "swipe-row",
       "type": "registry:component",
       "title": "Swipe Row",
-      "description": "Riga che scorrendo mostra le azioni, con pulsante per tastiera e screen reader.",
+      "description": "Row that reveals actions when swiped, with a button for keyboard and screen readers.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -7277,7 +7277,7 @@
       "name": "click-spark",
       "type": "registry:component",
       "title": "Click Spark",
-      "description": "Scintille che partono dal punto del clic.",
+      "description": "Sparks that burst from the click point.",
       "dependencies": [
         "motion"
       ],
@@ -7295,7 +7295,7 @@
       "name": "theme-transition",
       "type": "registry:component",
       "title": "Theme Transition",
-      "description": "Cambio tema con cerchio che si apre dal pulsante, con le View Transition.",
+      "description": "Theme switch with a circle that opens from the button, using View Transitions.",
       "dependencies": [
         "next-themes",
         "lucide-react"
@@ -7314,7 +7314,7 @@
       "name": "dynamic-island",
       "type": "registry:component",
       "title": "Dynamic Island",
-      "description": "Pillola che cambia forma e contenuto con una molla tra uno stato e l'altro.",
+      "description": "Pill that changes shape and content with a spring between states.",
       "dependencies": [
         "motion"
       ],
@@ -7332,7 +7332,7 @@
       "name": "morphing-popover",
       "type": "registry:component",
       "title": "Morphing Popover",
-      "description": "Popover che nasce dal pulsante e ne prende la forma, con focus gestito.",
+      "description": "Popover that grows out of the button and takes its shape, with managed focus.",
       "dependencies": [
         "motion"
       ],
@@ -7350,7 +7350,7 @@
       "name": "expandable-toolbar",
       "type": "registry:component",
       "title": "Expandable Toolbar",
-      "description": "Toolbar che si allarga in un pannello per lo strumento scelto.",
+      "description": "Toolbar that expands into a panel for the selected tool.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -7369,7 +7369,7 @@
       "name": "vanish-input",
       "type": "registry:component",
       "title": "Vanish Input",
-      "description": "Campo con suggerimenti che cambiano e testo che svanisce in particelle all'invio.",
+      "description": "Field with rotating suggestions and text that vanishes into particles on submit.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -7388,7 +7388,7 @@
       "name": "kanban",
       "type": "registry:block",
       "title": "Kanban",
-      "description": "Bacheca con colonne e schede da trascinare con mouse, touch e tastiera, e aggiunta rapida.",
+      "description": "Board with columns and cards to drag with mouse, touch and keyboard, plus quick add.",
       "dependencies": [
         "lucide-react"
       ],
@@ -7410,7 +7410,7 @@
       "name": "calendar-view",
       "type": "registry:block",
       "title": "Calendar View",
-      "description": "Calendario con vista mese e settimana, eventi colorati e dettagli.",
+      "description": "Calendar with month and week views, colored events and details.",
       "dependencies": [
         "lucide-react"
       ],
@@ -7430,7 +7430,7 @@
       "name": "browser-mockup",
       "type": "registry:block",
       "title": "Browser Mockup",
-      "description": "Finestra del browser con barra degli indirizzi attorno a qualunque contenuto.",
+      "description": "Browser window with an address bar around any content.",
       "dependencies": [
         "lucide-react"
       ],
@@ -7448,7 +7448,7 @@
       "name": "terminal",
       "type": "registry:block",
       "title": "Terminal",
-      "description": "Terminale che scrive comandi e risultati quando entra in vista.",
+      "description": "Terminal that types commands and output when it scrolls into view.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -7467,7 +7467,7 @@
       "name": "multi-step-loader",
       "type": "registry:block",
       "title": "Multi Step Loader",
-      "description": "Caricamento a più passi, in linea o a tutto schermo.",
+      "description": "Multi-step loader, inline or full screen.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -7487,7 +7487,7 @@
       "name": "animated-list",
       "type": "registry:block",
       "title": "Animated List",
-      "description": "Lista dove i nuovi elementi entrano in cima e spingono gli altri.",
+      "description": "List where new items enter at the top and push the others down.",
       "dependencies": [
         "motion"
       ],
@@ -7505,7 +7505,7 @@
       "name": "image-compare",
       "type": "registry:block",
       "title": "Image Compare",
-      "description": "Confronto prima e dopo con divisore trascinabile e da tastiera.",
+      "description": "Before and after comparison with a draggable, keyboard-friendly divider.",
       "dependencies": [
         "lucide-react"
       ],
@@ -7523,7 +7523,7 @@
       "name": "world-map",
       "type": "registry:block",
       "title": "World Map",
-      "description": "Mappa del mondo a punti con archi animati tra le sedi.",
+      "description": "Dotted world map with animated arcs between locations.",
       "dependencies": [
         "dotted-map@2.2.3",
         "motion"
@@ -7542,7 +7542,7 @@
       "name": "error-page",
       "type": "registry:block",
       "title": "Error Page",
-      "description": "Pagine di errore 404, 500, offline e manutenzione con le azioni giuste.",
+      "description": "404, 500, offline and maintenance error pages with the right actions.",
       "dependencies": [
         "lucide-react"
       ],
@@ -7561,7 +7561,7 @@
       "name": "use-canvas-loop",
       "type": "registry:hook",
       "title": "Use Canvas Loop",
-      "description": "Hook per i canvas animati: misura con densità fino a 2, pausa fuori schermo e con la scheda nascosta, un solo fotogramma con il movimento ridotto.",
+      "description": "Hook for animated canvases: sizing with density up to 2, paused offscreen and in hidden tabs, a single frame with reduced motion.",
       "dependencies": [
         "motion"
       ],
@@ -7579,7 +7579,7 @@
       "name": "background-beams",
       "type": "registry:component",
       "title": "Background Beams",
-      "description": "Fasci di luce che cadono ed esplodono quando toccano il fondo.",
+      "description": "Beams of light that fall and burst when they hit the bottom.",
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/use-canvas-loop"
@@ -7595,7 +7595,7 @@
       "name": "wavy-lines",
       "type": "registry:component",
       "title": "Wavy Lines",
-      "description": "Linee ondulate e sfocate che scorrono su canvas.",
+      "description": "Wavy, blurred lines that flow on canvas.",
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/use-canvas-loop"
@@ -7611,7 +7611,7 @@
       "name": "vortex",
       "type": "registry:component",
       "title": "Vortex",
-      "description": "Particelle che girano in un vortice e lasciano una scia.",
+      "description": "Particles that spin in a vortex and leave a trail.",
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/use-canvas-loop"
@@ -7627,7 +7627,7 @@
       "name": "starfield",
       "type": "registry:component",
       "title": "Starfield",
-      "description": "Cielo stellato che brilla, con stelle cadenti.",
+      "description": "Twinkling starry sky with shooting stars.",
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/use-canvas-loop"
@@ -7643,7 +7643,7 @@
       "name": "flickering-grid",
       "type": "registry:component",
       "title": "Flickering Grid",
-      "description": "Griglia di quadratini che lampeggiano piano.",
+      "description": "Grid of small squares that flicker gently.",
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/use-canvas-loop"
@@ -7659,7 +7659,7 @@
       "name": "interactive-grid",
       "type": "registry:component",
       "title": "Interactive Grid",
-      "description": "Griglia con celle che si accendono sotto il cursore e si spengono lentamente.",
+      "description": "Grid with cells that light up under the cursor and slowly fade.",
       "dependencies": [
         "motion"
       ],
@@ -7677,7 +7677,7 @@
       "name": "light-rays",
       "type": "registry:component",
       "title": "Light Rays",
-      "description": "Raggi di luce che oscillano dall'alto, in CSS.",
+      "description": "Rays of light that sway from above, in CSS.",
       "dependencies": [
         "motion"
       ],
@@ -7695,7 +7695,7 @@
       "name": "spotlight",
       "type": "registry:component",
       "title": "Spotlight",
-      "description": "Fascio di luce che entra su un lato dell'hero.",
+      "description": "Beam of light that enters from one side of the hero.",
       "dependencies": [
         "motion"
       ],
@@ -7713,7 +7713,7 @@
       "name": "warp-tunnel",
       "type": "registry:component",
       "title": "Warp Tunnel",
-      "description": "Tunnel di griglie in prospettiva che scorrono verso chi guarda.",
+      "description": "Tunnel of perspective grids that move toward the viewer.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -7728,7 +7728,7 @@
       "name": "dot-reveal",
       "type": "registry:component",
       "title": "Dot Reveal",
-      "description": "Puntini colorati che si espandono dal cursore al passaggio.",
+      "description": "Colored dots that expand from the cursor on hover.",
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/use-canvas-loop"
@@ -7744,7 +7744,7 @@
       "name": "card-stack",
       "type": "registry:component",
       "title": "Card Stack",
-      "description": "Pila di card che si alterna da sola e si ferma al passaggio.",
+      "description": "Stack of cards that cycles on its own and pauses on hover.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -7763,7 +7763,7 @@
       "name": "pixel-card",
       "type": "registry:component",
       "title": "Pixel Card",
-      "description": "Card che si riempie di pixel dal centro al passaggio.",
+      "description": "Card that fills with pixels from the center on hover.",
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/use-canvas-loop"
@@ -7779,7 +7779,7 @@
       "name": "electric-border",
       "type": "registry:component",
       "title": "Electric Border",
-      "description": "Bordo che crepita come una scarica elettrica, con filtro SVG.",
+      "description": "Border that crackles like an electric discharge, with an SVG filter.",
       "dependencies": [
         "motion"
       ],
@@ -7797,7 +7797,7 @@
       "name": "animated-tooltip",
       "type": "registry:component",
       "title": "Animated Tooltip",
-      "description": "Avatar con tooltip che segue il cursore e si inclina, anche da tastiera.",
+      "description": "Avatars with a tooltip that follows the cursor and tilts, also from the keyboard.",
       "dependencies": [
         "motion"
       ],
@@ -7815,7 +7815,7 @@
       "name": "link-preview",
       "type": "registry:component",
       "title": "Link Preview",
-      "description": "Link con anteprima a scheda: immagine, titolo e descrizione.",
+      "description": "Link with a card preview: image, title and description.",
       "dependencies": [
         "lucide-react"
       ],
@@ -7834,7 +7834,7 @@
       "name": "marquee-3d",
       "type": "registry:component",
       "title": "Marquee 3D",
-      "description": "Colonne di card inclinate in 3D che scorrono in direzioni opposte.",
+      "description": "Columns of cards tilted in 3D that scroll in opposite directions.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -7849,7 +7849,7 @@
       "name": "icon-cloud",
       "type": "registry:component",
       "title": "Icon Cloud",
-      "description": "Sfera di icone in 3D CSS che ruota e si trascina.",
+      "description": "CSS 3D sphere of icons that rotates and can be dragged.",
       "dependencies": [
         "motion"
       ],
@@ -7867,7 +7867,7 @@
       "name": "hero-parallax",
       "type": "registry:component",
       "title": "Hero Parallax",
-      "description": "Righe di card che si raddrizzano e scorrono con lo scroll.",
+      "description": "Rows of cards that straighten and slide with the scroll.",
       "dependencies": [
         "motion"
       ],
@@ -7885,7 +7885,7 @@
       "name": "parallax-columns",
       "type": "registry:component",
       "title": "Parallax Columns",
-      "description": "Colonne che scorrono a velocità e versi diversi.",
+      "description": "Columns that scroll at different speeds and directions.",
       "dependencies": [
         "motion"
       ],
@@ -7903,7 +7903,7 @@
       "name": "scroll-progress",
       "type": "registry:component",
       "title": "Scroll Progress",
-      "description": "Barra di lettura per la pagina o per un contenitore.",
+      "description": "Reading progress bar for the page or a container.",
       "dependencies": [
         "motion"
       ],
@@ -7921,7 +7921,7 @@
       "name": "laptop-scroll",
       "type": "registry:component",
       "title": "Laptop Scroll",
-      "description": "Laptop che si apre mentre scorri, con contenuto React vero.",
+      "description": "Laptop that opens as you scroll, with real React content.",
       "dependencies": [
         "motion"
       ],
@@ -7940,7 +7940,7 @@
       "name": "draw-text",
       "type": "registry:component",
       "title": "Draw Text",
-      "description": "Testo il cui contorno si disegna e poi si riempie.",
+      "description": "Text whose outline draws itself and then fills in.",
       "dependencies": [
         "motion"
       ],
@@ -7958,7 +7958,7 @@
       "name": "media-text",
       "type": "registry:component",
       "title": "Media Text",
-      "description": "Video o qualunque sfondo visibile dentro le lettere.",
+      "description": "Video or any background visible inside the letters.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -7973,7 +7973,7 @@
       "name": "flip-words",
       "type": "registry:component",
       "title": "Flip Words",
-      "description": "Parola che cambia lettera per lettera con il contenitore che si adatta.",
+      "description": "Word that changes letter by letter with a container that adapts.",
       "dependencies": [
         "motion"
       ],
@@ -7991,7 +7991,7 @@
       "name": "velocity-marquee",
       "type": "registry:component",
       "title": "Velocity Marquee",
-      "description": "Marquee che accelera e cambia verso con la velocità dello scroll.",
+      "description": "Marquee that speeds up and changes direction with the scroll velocity.",
       "dependencies": [
         "motion"
       ],
@@ -8009,7 +8009,7 @@
       "name": "progressive-blur",
       "type": "registry:component",
       "title": "Progressive Blur",
-      "description": "Sfocatura che cresce piano verso il bordo.",
+      "description": "Blur that gradually increases toward the edge.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -8024,7 +8024,7 @@
       "name": "special-buttons",
       "type": "registry:component",
       "title": "Special Buttons",
-      "description": "Cinque pulsanti per le call to action: shimmer, arcobaleno, bordo in movimento, impulso e bordo a gradiente.",
+      "description": "Five call to action buttons: shimmer, rainbow, moving border, pulse and gradient border.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
