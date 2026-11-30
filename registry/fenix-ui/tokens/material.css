@@ -84,12 +84,44 @@
   --m-shadow: inset 0 1px 0 oklch(1 0 0 / 0.55), inset 0 0 0 1px oklch(1 0 0 / 0.08), var(--fenix-shadow-md);
 }
 
+[data-material="glass"] {
+  --m-bg: color-mix(in oklch, var(--card) var(--glass-tint, 12%), transparent);
+  --m-fallback-bg: var(--fenix-material-fallback);
+  --m-blur: 12px;
+  --m-saturate: 1.5;
+  --m-rim: var(--fenix-material-rim);
+  --m-shadow: inset 0 1px 0 var(--fenix-material-highlight), inset 0 0 0 1px var(--fenix-material-edge), var(--fenix-shadow-lg);
+}
+
+[data-material="glass"] > [data-slot="glass-rim"] {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, oklch(1 0 0 / 0.9), oklch(1 0 0 / 0) 38%, oklch(1 0 0 / 0) 62%, oklch(1 0 0 / 0.45));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: var(--glass-specular, 0.55);
+}
+
+[data-material="glass"][data-glass="refract"] > [data-slot="glass-rim"] {
+  opacity: calc(var(--glass-specular, 0.55) * 0.5);
+}
+
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   [data-material^="frosted"],
-  [data-material^="liquid"] {
+  [data-material^="liquid"],
+  [data-material="glass"] {
     background: var(--m-grain), var(--m-bg);
     -webkit-backdrop-filter: blur(var(--m-blur)) saturate(var(--m-saturate));
     backdrop-filter: blur(var(--m-blur)) saturate(var(--m-saturate));
+  }
+
+  [data-material="glass"][data-glass="refract"] {
+    backdrop-filter: var(--glass-filter);
   }
 }
 
@@ -103,6 +135,7 @@
 
 @media (prefers-reduced-transparency: reduce) {
   [data-material] {
+    --m-bg: var(--m-fallback-bg);
     background: var(--m-fallback-bg);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -110,6 +143,7 @@
 }
 
 :root[data-transparency="reduced"] [data-material] {
+  --m-bg: var(--m-fallback-bg);
   background: var(--m-fallback-bg);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -117,6 +151,7 @@
 
 @media (prefers-contrast: more) {
   [data-material] {
+    --m-bg: var(--m-contrast-bg);
     background: var(--m-contrast-bg);
     border-color: currentColor;
     -webkit-backdrop-filter: none;
