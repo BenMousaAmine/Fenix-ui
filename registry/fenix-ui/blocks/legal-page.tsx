@@ -17,30 +17,30 @@ type LegalPageProps = {
 };
 
 const defaultSections: ReadonlyArray<LegalSection> = [
-  { id: "titolare", title: "Chi è il titolare del trattamento", body: <p>Il titolare è Fenix Srl, con sede in Via dell'Esempio 12, Milano. Puoi scriverci a privacy@fenix.example per qualsiasi domanda.</p> },
+  { id: "controller", title: "Who controls your data", body: <p>The data controller is Fenix Inc., located at 123 Market Street, New York, NY 10001. You can email us at privacy@fenix.example with any questions.</p> },
   {
-    id: "dati",
-    title: "Quali dati raccogliamo",
+    id: "data",
+    title: "What data we collect",
     body: (
       <>
-        <p>Raccogliamo solo i dati necessari a offrirti il servizio:</p>
+        <p>We only collect the data we need to provide the service:</p>
         <ul>
-          <li>dati dell'account, come nome, email e azienda;</li>
-          <li>dati che carichi nel servizio, come clienti e ordini;</li>
-          <li>dati tecnici, come indirizzo IP e tipo di dispositivo.</li>
+          <li>account data, such as name, email and company;</li>
+          <li>data you upload to the service, such as customers and orders;</li>
+          <li>technical data, such as IP address and device type.</li>
         </ul>
       </>
     ),
   },
-  { id: "finalita", title: "Perché li usiamo", body: <p>Usiamo i dati per fornire il servizio, assisterti, migliorare il prodotto e adempiere agli obblighi di legge. Non vendiamo i tuoi dati a terzi.</p> },
-  { id: "conservazione", title: "Per quanto tempo li conserviamo", body: <p>Conserviamo i dati per tutta la durata del contratto e per i 30 giorni successivi, salvo obblighi di legge che richiedano tempi più lunghi.</p> },
-  { id: "diritti", title: "I tuoi diritti", body: <p>Puoi chiedere in qualsiasi momento di accedere ai tuoi dati, correggerli, cancellarli o riceverne una copia. Hai anche il diritto di presentare reclamo al Garante per la protezione dei dati personali.</p> },
+  { id: "purpose", title: "Why we use it", body: <p>We use your data to provide the service, support you, improve the product and meet our legal obligations. We never sell your data to third parties.</p> },
+  { id: "retention", title: "How long we keep it", body: <p>We keep your data for the full length of the contract and for 30 days after, unless the law requires us to keep it longer.</p> },
+  { id: "rights", title: "Your rights", body: <p>You can ask at any time to access, correct or delete your data, or to receive a copy of it. You also have the right to file a complaint with your data protection authority.</p> },
 ];
 
 function LegalPage({
-  title = "Informativa sulla privacy",
-  updated = { label: "1 novembre 2026", value: "2026-11-01" },
-  summary = ["Raccogliamo solo i dati che servono al servizio.", "I dati restano su server in Europa.", "Non vendiamo i tuoi dati a nessuno.", "Puoi cancellare tutto quando vuoi."],
+  title = "Privacy policy",
+  updated = { label: "November 1, 2026", value: "2026-11-01" },
+  summary = ["We only collect the data the service needs.", "Your data stays on servers in the US.", "We never sell your data to anyone.", "You can delete everything whenever you want."],
   sections = defaultSections,
   className,
 }: LegalPageProps) {
@@ -51,16 +51,16 @@ function LegalPage({
           <div>
             <h1 className="text-display tracking-tight">{title}</h1>
             <p className="mt-3 text-body-sm text-muted-foreground">
-              Ultimo aggiornamento: <time dateTime={updated.value}>{updated.label}</time>
+              Last updated: <time dateTime={updated.value}>{updated.label}</time>
             </p>
           </div>
           <Button variant="outline" size="sm" onClick={() => window.print()} className="print:hidden">
             <Printer />
-            Stampa
+            Print
           </Button>
         </div>
         <div className="mt-10 grid gap-12 lg:grid-cols-[14rem_1fr]">
-          <nav aria-label="Indice" className="print:hidden">
+          <nav aria-label="Contents" className="print:hidden">
             <ol className="sticky top-24 flex flex-col gap-2 text-body-sm">
               {sections.map((section, index) => (
                 <li key={section.id}>
@@ -74,7 +74,7 @@ function LegalPage({
           </nav>
           <div className="flex max-w-prose flex-col gap-10">
             <aside className="rounded-3xl border border-border bg-muted/50 p-6">
-              <h2 className="text-body font-medium">In breve</h2>
+              <h2 className="text-body font-medium">In short</h2>
               <ul className="mt-3 flex list-disc flex-col gap-1.5 pl-5 text-body-sm text-muted-foreground marker:text-primary">
                 {summary.map((item) => (
                   <li key={item}>{item}</li>

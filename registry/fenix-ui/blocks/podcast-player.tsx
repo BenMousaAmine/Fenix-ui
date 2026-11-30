@@ -65,14 +65,14 @@ function PodcastPlayer({ episode = demo, className }: { episode?: Episode; class
     <section data-slot="podcast-player" aria-label={`Podcast: ${episode.title}`} className={cn("flex flex-col gap-5 rounded-[2rem] border border-border bg-card p-5", className)}>
       <div className="flex gap-4">
         <motion.div animate={{ scale: playing ? 1 : 0.96 }} transition={spring.smooth} className="size-24 shrink-0 overflow-hidden rounded-2xl shadow-lg sm:size-28">
-          <MediaPlaceholder seed={episode.seed} label={`Copertina di ${episode.show}`} />
+          <MediaPlaceholder seed={episode.seed} label={`${episode.show} cover art`} />
         </motion.div>
         <div className="flex min-w-0 flex-col justify-center gap-1">
           <p className="text-caption font-semibold uppercase tracking-wider text-primary">{episode.show}</p>
           <h2 className="text-body font-semibold text-balance">{episode.title}</h2>
           <p className="text-footnote text-muted-foreground">{episode.host}</p>
           <p className="text-footnote text-muted-foreground" aria-live="polite">
-            Capitolo: <span className="text-foreground">{episode.chapters[chapterIndex]?.title}</span>
+            Chapter: <span className="text-foreground">{episode.chapters[chapterIndex]?.title}</span>
           </p>
         </div>
       </div>
@@ -81,11 +81,11 @@ function PodcastPlayer({ episode = demo, className }: { episode?: Episode; class
           ref={wave}
           role="slider"
           tabIndex={0}
-          aria-label="Posizione nell'episodio"
+          aria-label="Episode position"
           aria-valuemin={0}
           aria-valuemax={Math.round(episode.duration)}
           aria-valuenow={Math.round(time)}
-          aria-valuetext={`${timecode(time)} di ${timecode(episode.duration)}`}
+          aria-valuetext={`${timecode(time)} of ${timecode(episode.duration)}`}
           onKeyDown={onKey}
           onPointerDown={(event: PointerEvent<HTMLDivElement>) => {
             dragging.current = true;
@@ -120,24 +120,24 @@ function PodcastPlayer({ episode = demo, className }: { episode?: Episode; class
         </div>
       </div>
       <div className="flex items-center justify-center gap-4">
-        <button type="button" onClick={() => setSpeed(speeds[(speeds.indexOf(speed) + 1) % speeds.length] ?? 1)} aria-label={`Velocità ${speed}x, cambia`} className="w-12 rounded-full py-1 text-footnote font-semibold tabular-nums text-muted-foreground hover:bg-accent hover:text-foreground">
+        <button type="button" onClick={() => setSpeed(speeds[(speeds.indexOf(speed) + 1) % speeds.length] ?? 1)} aria-label={`Speed ${speed}x, change`} className="w-12 rounded-full py-1 text-footnote font-semibold tabular-nums text-muted-foreground hover:bg-accent hover:text-foreground">
           {speed}×
         </button>
-        <button type="button" onClick={() => skip(-15)} aria-label="Indietro di 15 secondi" className="relative flex size-11 items-center justify-center rounded-full hover:bg-accent">
+        <button type="button" onClick={() => skip(-15)} aria-label="Back 15 seconds" className="relative flex size-11 items-center justify-center rounded-full hover:bg-accent">
           <RotateCcw className="size-6" />
           <span className="absolute text-[9px] font-bold">15</span>
         </button>
-        <motion.button type="button" whileTap={{ scale: 0.92 }} onClick={() => setPlaying((value) => !value)} aria-label={playing ? "Pausa" : "Riproduci"} className="flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+        <motion.button type="button" whileTap={{ scale: 0.92 }} onClick={() => setPlaying((value) => !value)} aria-label={playing ? "Pause" : "Play"} className="flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
           {playing ? <Pause className="size-6 fill-current" /> : <Play className="ml-0.5 size-6 fill-current" />}
         </motion.button>
-        <button type="button" onClick={() => skip(30)} aria-label="Avanti di 30 secondi" className="relative flex size-11 items-center justify-center rounded-full hover:bg-accent">
+        <button type="button" onClick={() => skip(30)} aria-label="Forward 30 seconds" className="relative flex size-11 items-center justify-center rounded-full hover:bg-accent">
           <RotateCw className="size-6" />
           <span className="absolute text-[9px] font-bold">30</span>
         </button>
         <span className="w-12" aria-hidden="true" />
       </div>
       <div className="flex flex-col gap-1 border-t border-border pt-4">
-        <h3 className="mb-1 text-footnote font-medium text-muted-foreground">Capitoli</h3>
+        <h3 className="mb-1 text-footnote font-medium text-muted-foreground">Chapters</h3>
         <ol className="flex flex-col">
           {episode.chapters.map((chapter, index) => (
             <li key={chapter.time}>
@@ -156,7 +156,7 @@ function PodcastPlayer({ episode = demo, className }: { episode?: Episode; class
           ))}
         </ol>
       </div>
-      <p className="text-caption text-muted-foreground">Audio dimostrativo: l&apos;avanzamento è simulato, più veloce del reale.</p>
+      <p className="text-caption text-muted-foreground">Demo audio: playback is simulated and runs faster than real time.</p>
     </section>
   );
 }

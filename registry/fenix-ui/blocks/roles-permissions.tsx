@@ -16,34 +16,34 @@ type Role = { id: string; name: string; members: number; locked?: boolean };
 type PermissionGroup = { group: string; items: ReadonlyArray<{ id: string; label: string; description: string }> };
 
 const defaultRoles: ReadonlyArray<Role> = [
-  { id: "owner", name: "Proprietario", members: 1, locked: true },
+  { id: "owner", name: "Owner", members: 1, locked: true },
   { id: "admin", name: "Admin", members: 2 },
-  { id: "member", name: "Membro", members: 9 },
-  { id: "guest", name: "Ospite", members: 3 },
+  { id: "member", name: "Member", members: 9 },
+  { id: "guest", name: "Guest", members: 3 },
 ];
 
 const groups: ReadonlyArray<PermissionGroup> = [
   {
-    group: "Clienti",
+    group: "Customers",
     items: [
-      { id: "customers.read", label: "Vedere i clienti", description: "Elenco, schede e storico" },
-      { id: "customers.write", label: "Creare e modificare", description: "Anche importare da CSV" },
-      { id: "customers.delete", label: "Eliminare", description: "Anche in blocco" },
+      { id: "customers.read", label: "View customers", description: "List, details and history" },
+      { id: "customers.write", label: "Create and edit", description: "Including CSV import" },
+      { id: "customers.delete", label: "Delete", description: "Including in bulk" },
     ],
   },
   {
-    group: "Fatturazione",
+    group: "Billing",
     items: [
-      { id: "billing.read", label: "Vedere fatture e piano", description: "" },
-      { id: "billing.write", label: "Cambiare piano e pagamenti", description: "" },
+      { id: "billing.read", label: "View invoices and plan", description: "" },
+      { id: "billing.write", label: "Change plan and payments", description: "" },
     ],
   },
   {
     group: "Workspace",
     items: [
-      { id: "team.invite", label: "Invitare persone", description: "" },
-      { id: "team.roles", label: "Gestire i ruoli", description: "Questa pagina" },
-      { id: "api.keys", label: "Creare chiavi API", description: "" },
+      { id: "team.invite", label: "Invite people", description: "" },
+      { id: "team.roles", label: "Manage roles", description: "This page" },
+      { id: "api.keys", label: "Create API keys", description: "" },
     ],
   },
 ];
@@ -96,29 +96,29 @@ function RolesPermissions({ roles: initialRoles = defaultRoles, className }: Rol
     await new Promise((resolve) => setTimeout(resolve, 500));
     setSaved(matrix);
     setSaving(false);
-    toast.success("Permessi aggiornati");
+    toast.success("Permissions updated");
   };
 
   return (
     <div data-slot="roles-permissions" className={cn("flex flex-col", className)}>
       <AppPageHeader
-        title="Ruoli e permessi"
-        description="Decidi cosa può fare ogni ruolo. Le modifiche valgono per tutti i membri con quel ruolo."
+        title="Roles and permissions"
+        description="Choose what each role can do. Changes apply to every member with that role."
         actions={
           <Popover>
             <PopoverTrigger render={<Button />}>
               <Plus />
-              Nuovo ruolo
+              New role
             </PopoverTrigger>
             <PopoverContent align="end" className="w-72">
               <form onSubmit={addRole} className="flex flex-col gap-3">
-                <PopoverTitle className="text-body-sm font-medium">Nuovo ruolo</PopoverTitle>
+                <PopoverTitle className="text-body-sm font-medium">New role</PopoverTitle>
                 <label htmlFor={`${id}-role`} className="sr-only">
-                  Nome del ruolo
+                  Role name
                 </label>
-                <Input id={`${id}-role`} value={newRole} onChange={(event) => setNewRole(event.target.value)} placeholder="Contabile" autoFocus />
+                <Input id={`${id}-role`} value={newRole} onChange={(event) => setNewRole(event.target.value)} placeholder="Accountant" autoFocus />
                 <Button type="submit" size="sm" disabled={newRole.trim().length < 2}>
-                  Aggiungi
+                  Add
                 </Button>
               </form>
             </PopoverContent>
@@ -128,20 +128,20 @@ function RolesPermissions({ roles: initialRoles = defaultRoles, className }: Rol
       <div className="p-4 md:p-6">
         <div className="relative overflow-x-auto rounded-2xl border border-border bg-card">
           <table className="w-full min-w-[40rem] border-separate border-spacing-0 text-left">
-            <caption className="sr-only">Permessi per ruolo</caption>
+            <caption className="sr-only">Permissions by role</caption>
             <thead>
               <tr>
                 <th scope="col" className="sticky left-0 z-10 border-b border-border bg-card px-4 py-3 text-footnote font-medium text-muted-foreground">
-                  Permesso
+                  Permission
                 </th>
                 {roles.map((role) => (
                   <th key={role.id} scope="col" className="min-w-28 border-b border-border px-3 py-3 text-center">
                     <span className="flex flex-col items-center gap-0.5">
                       <span className="flex items-center gap-1 text-body-sm font-medium">
-                        {role.locked && <Lock className="size-3 text-muted-foreground" aria-label="Non modificabile" />}
+                        {role.locked && <Lock className="size-3 text-muted-foreground" aria-label="Locked" />}
                         {role.name}
                       </span>
-                      <span className="text-caption font-normal text-muted-foreground">{role.members} {role.members === 1 ? "persona" : "persone"}</span>
+                      <span className="text-caption font-normal text-muted-foreground">{role.members} {role.members === 1 ? "person" : "people"}</span>
                     </span>
                   </th>
                 ))}
@@ -159,7 +159,7 @@ function RolesPermissions({ roles: initialRoles = defaultRoles, className }: Rol
                       return (
                         <td key={role.id} className="border-b border-border bg-muted px-3 py-2 text-center">
                           <Checkbox
-                            aria-label={`Tutti i permessi ${group.group} per ${role.name}`}
+                            aria-label={`All ${group.group} permissions for ${role.name}`}
                             checked={granted === group.items.length}
                             indeterminate={granted > 0 && granted < group.items.length}
                             disabled={role.locked}
@@ -177,7 +177,7 @@ function RolesPermissions({ roles: initialRoles = defaultRoles, className }: Rol
                       </th>
                       {roles.map((role) => (
                         <td key={role.id} className="border-b border-border px-3 py-3 text-center transition-colors group-hover/row:bg-accent/40">
-                          <Checkbox aria-label={`${item.label} per ${role.name}`} checked={matrix[role.id]?.includes(item.id) ?? false} disabled={role.locked} onCheckedChange={(checked) => toggle(role.id, item.id, checked === true)} />
+                          <Checkbox aria-label={`${item.label} for ${role.name}`} checked={matrix[role.id]?.includes(item.id) ?? false} disabled={role.locked} onCheckedChange={(checked) => toggle(role.id, item.id, checked === true)} />
                         </td>
                       ))}
                     </tr>

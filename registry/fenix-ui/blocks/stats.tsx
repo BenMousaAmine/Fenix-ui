@@ -20,7 +20,7 @@ function CountUp({ stat }: { stat: Stat }) {
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const reduce = useReducedMotion();
   const [display, setDisplay] = useState(0);
-  const format = (value: number) => value.toLocaleString("it-IT", { minimumFractionDigits: stat.decimals ?? 0, maximumFractionDigits: stat.decimals ?? 0, useGrouping: "always" });
+  const format = (value: number) => value.toLocaleString("en-US", { minimumFractionDigits: stat.decimals ?? 0, maximumFractionDigits: stat.decimals ?? 0, useGrouping: "always" });
 
   useEffect(() => {
     if (!inView) return;
@@ -49,14 +49,14 @@ function CountUp({ stat }: { stat: Stat }) {
 }
 
 function Stats({
-  eyebrow = "In numeri",
-  title = "Cresciamo insieme ai nostri clienti",
-  description = "Dati aggiornati all'ultimo trimestre.",
+  eyebrow = "By the numbers",
+  title = "We grow with our customers",
+  description = "Data as of last quarter.",
   stats = [
-    { value: 4200, label: "aziende attive", suffix: "+" },
-    { value: 1.8, label: "miliardi di euro gestiti", prefix: "€ ", suffix: " mld", decimals: 1 },
-    { value: 99.99, label: "uptime negli ultimi 12 mesi", suffix: "%", decimals: 2 },
-    { value: 38, label: "paesi serviti" },
+    { value: 4200, label: "active companies", suffix: "+" },
+    { value: 1.8, label: "managed on our platform", prefix: "$", suffix: "B", decimals: 1 },
+    { value: 99.99, label: "uptime over the last 12 months", suffix: "%", decimals: 2 },
+    { value: 38, label: "countries served" },
   ],
   className,
 }: StatsProps) {

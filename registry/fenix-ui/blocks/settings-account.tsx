@@ -19,9 +19,9 @@ import { toast } from "@/registry/fenix-ui/ui/toast";
 type Session = { id: string; device: string; place: string; time: string; kind: "laptop" | "phone" | "desktop"; current?: boolean };
 
 const initialSessions: ReadonlyArray<Session> = [
-  { id: "s1", device: "MacBook Pro · Chrome", place: "Milano, Italia", time: "Attiva ora", kind: "laptop", current: true },
-  { id: "s2", device: "iPhone 16 · Safari", place: "Milano, Italia", time: "2 ore fa", kind: "phone" },
-  { id: "s3", device: "Windows · Edge", place: "Lisbona, Portogallo", time: "3 giorni fa", kind: "desktop" },
+  { id: "s1", device: "MacBook Pro · Chrome", place: "New York, United States", time: "Active now", kind: "laptop", current: true },
+  { id: "s2", device: "iPhone 16 · Safari", place: "New York, United States", time: "2 hours ago", kind: "phone" },
+  { id: "s3", device: "Windows · Edge", place: "Lisbon, Portugal", time: "3 days ago", kind: "desktop" },
 ];
 
 const sessionIcon = { laptop: Laptop, phone: Smartphone, desktop: Monitor };
@@ -35,7 +35,7 @@ function strength(password: string): number {
   return score;
 }
 
-const strengthLabel = ["Troppo debole", "Debole", "Discreta", "Buona", "Ottima"];
+const strengthLabel = ["Too weak", "Weak", "Fair", "Good", "Strong"];
 const strengthColor = ["bg-fenix-red-9", "bg-fenix-red-9", "bg-fenix-amber-9", "bg-fenix-green-9", "bg-fenix-green-9"];
 
 function PasswordStrength({ password }: { password: string }) {
@@ -47,12 +47,12 @@ function PasswordStrength({ password }: { password: string }) {
           <span key={index} className={cn("h-1 rounded-full transition-colors duration-300", password && index < score ? strengthColor[score] : "bg-fenix-gray-5")} />
         ))}
       </div>
-      {password && <span className="text-caption text-muted-foreground">Sicurezza: {strengthLabel[score]}</span>}
+      {password && <span className="text-caption text-muted-foreground">Strength: {strengthLabel[score]}</span>}
     </div>
   );
 }
 
-function SettingsAccount({ email = "giulia@fenix.example", className }: { email?: string; className?: string }) {
+function SettingsAccount({ email = "emma@fenix.example", className }: { email?: string; className?: string }) {
   const id = useId();
   const [passwords, setPasswords] = useState({ current: "", next: "", confirm: "" });
   const [twoFactor, setTwoFactor] = useState(false);
@@ -67,7 +67,7 @@ function SettingsAccount({ email = "giulia@fenix.example", className }: { email?
     event.preventDefault();
     if (!passwordValid) return;
     setPasswords({ current: "", next: "", confirm: "" });
-    toast.success("Password aggiornata", { description: "Le altre sessioni restano attive." });
+    toast.success("Password updated", { description: "Your other sessions stay signed in." });
   };
 
   const verify = () => {
@@ -78,30 +78,30 @@ function SettingsAccount({ email = "giulia@fenix.example", className }: { email?
 
   return (
     <div data-slot="settings-account" className={cn("flex flex-col", className)}>
-      <SettingsSection title="Email" description="Per accedere e ricevere le notifiche importanti.">
+      <SettingsSection title="Email" description="Used to sign in and receive important notifications.">
         <ActionPanel
           title={
             <span className="flex items-center gap-2">
               {email}
               <Badge variant="success" size="sm">
-                Verificata
+                Verified
               </Badge>
             </span>
           }
-          description="Ti mandiamo un link di conferma al nuovo indirizzo."
+          description="We'll send a confirmation link to the new address."
           action={
-            <Button variant="outline" size="sm" onClick={() => toast("Link di conferma inviato")}>
-              Cambia email
+            <Button variant="outline" size="sm" onClick={() => toast("Confirmation link sent")}>
+              Change email
             </Button>
           }
         />
       </SettingsSection>
-      <SettingsSection title="Password" description="Almeno 12 caratteri, con maiuscole, numeri e simboli.">
+      <SettingsSection title="Password" description="At least 12 characters, with uppercase letters, numbers and symbols.">
         <form onSubmit={changePassword} className="grid max-w-md gap-4">
           {[
-            { key: "current" as const, label: "Password attuale", auto: "current-password" },
-            { key: "next" as const, label: "Nuova password", auto: "new-password" },
-            { key: "confirm" as const, label: "Ripeti la nuova password", auto: "new-password" },
+            { key: "current" as const, label: "Current password", auto: "current-password" },
+            { key: "next" as const, label: "New password", auto: "new-password" },
+            { key: "confirm" as const, label: "Confirm new password", auto: "new-password" },
           ].map((entry) => (
             <div key={entry.key} className="flex flex-col gap-1.5">
               <label htmlFor={`${id}-${entry.key}`} className="text-body-sm font-medium">
@@ -109,36 +109,36 @@ function SettingsAccount({ email = "giulia@fenix.example", className }: { email?
               </label>
               <Input id={`${id}-${entry.key}`} type="password" autoComplete={entry.auto} value={passwords[entry.key]} onChange={(event) => setPasswords({ ...passwords, [entry.key]: event.target.value })} aria-invalid={entry.key === "confirm" && passwords.confirm.length > 0 && passwords.confirm !== passwords.next ? true : undefined} />
               {entry.key === "next" && <PasswordStrength password={passwords.next} />}
-              {entry.key === "confirm" && passwords.confirm.length > 0 && passwords.confirm !== passwords.next && <span className="text-caption text-danger-text">Le password non coincidono.</span>}
+              {entry.key === "confirm" && passwords.confirm.length > 0 && passwords.confirm !== passwords.next && <span className="text-caption text-danger-text">Passwords don't match.</span>}
             </div>
           ))}
           <Button type="submit" disabled={!passwordValid} className="w-fit">
-            Aggiorna password
+            Update password
           </Button>
         </form>
       </SettingsSection>
-      <SettingsSection title="Verifica in due passaggi" description="Oltre alla password ti chiediamo un codice dall'app di autenticazione.">
+      <SettingsSection title="Two-factor authentication" description="On top of your password, we ask for a code from your authenticator app.">
         <ActionPanel
-          title={twoFactor ? "Attiva" : "Non attiva"}
-          description={twoFactor ? "Ti chiediamo il codice su ogni nuovo dispositivo." : "Consigliata per tutti gli account amministratore."}
+          title={twoFactor ? "On" : "Off"}
+          description={twoFactor ? "We ask for a code on every new device." : "Recommended for all admin accounts."}
           action={
             <Switch
               checked={twoFactor}
-              aria-label="Verifica in due passaggi"
+              aria-label="Two-factor authentication"
               onCheckedChange={(checked) => {
                 if (checked) {
                   setCodes(null);
                   setSetupOpen(true);
                 } else {
                   setTwoFactor(false);
-                  toast("Verifica in due passaggi disattivata");
+                  toast("Two-factor authentication turned off");
                 }
               }}
             />
           }
         />
       </SettingsSection>
-      <SettingsSection title="Sessioni attive" description="I dispositivi che hanno fatto accesso al tuo account.">
+      <SettingsSection title="Active sessions" description="Devices that have signed in to your account.">
         <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
           <AnimatePresence initial={false}>
             {sessions.map((session) => {
@@ -151,7 +151,7 @@ function SettingsAccount({ email = "giulia@fenix.example", className }: { email?
                       {session.device}
                       {session.current && (
                         <Badge variant="soft" size="sm">
-                          Questo dispositivo
+                          This device
                         </Badge>
                       )}
                     </span>
@@ -161,7 +161,7 @@ function SettingsAccount({ email = "giulia@fenix.example", className }: { email?
                   </span>
                   {!session.current && (
                     <Button variant="ghost" size="sm" onClick={() => setSessions((current) => current.filter((item) => item.id !== session.id))}>
-                      Disconnetti
+                      Sign out
                     </Button>
                   )}
                 </motion.li>
@@ -171,31 +171,31 @@ function SettingsAccount({ email = "giulia@fenix.example", className }: { email?
         </ul>
         {sessions.length > 1 && (
           <Button variant="outline" size="sm" className="w-fit" onClick={() => setSessions((current) => current.filter((item) => item.current))}>
-            Disconnetti tutte le altre
+            Sign out of all other sessions
           </Button>
         )}
       </SettingsSection>
-      <SettingsSection title="Zona pericolosa">
+      <SettingsSection title="Danger zone">
         <ActionPanelGroup>
           <ActionPanel
             tone="danger"
-            title="Elimina l'account"
-            description="Cancelliamo il profilo e i dati personali. I documenti del workspace restano al team."
+            title="Delete account"
+            description="We delete your profile and personal data. Workspace documents stay with the team."
             action={
               <AlertDialog onOpenChange={() => setConfirmText("")}>
-                <AlertDialogTrigger render={<Button variant="destructive" size="sm" />}>Elimina account</AlertDialogTrigger>
+                <AlertDialogTrigger render={<Button variant="destructive" size="sm" />}>Delete account</AlertDialogTrigger>
                 <AlertDialogContent>
                   <AlertDialogHeader>
-                    <AlertDialogTitle>Eliminare definitivamente l&apos;account?</AlertDialogTitle>
-                    <AlertDialogDescription>Non si può annullare. Scrivi ELIMINA per confermare.</AlertDialogDescription>
+                    <AlertDialogTitle>Permanently delete your account?</AlertDialogTitle>
+                    <AlertDialogDescription>This can&apos;t be undone. Type DELETE to confirm.</AlertDialogDescription>
                   </AlertDialogHeader>
                   <label htmlFor={`${id}-confirm-delete`} className="sr-only">
-                    Scrivi ELIMINA per confermare
+                    Type DELETE to confirm
                   </label>
-                  <Input id={`${id}-confirm-delete`} value={confirmText} onChange={(event) => setConfirmText(event.target.value)} placeholder="ELIMINA" autoComplete="off" />
+                  <Input id={`${id}-confirm-delete`} value={confirmText} onChange={(event) => setConfirmText(event.target.value)} placeholder="DELETE" autoComplete="off" />
                   <AlertDialogFooter>
-                    <AlertDialogClose render={<Button variant="outline" />}>Annulla</AlertDialogClose>
-                    <AlertDialogClose render={<Button variant="destructive" disabled={confirmText !== "ELIMINA"} onClick={() => toast("Richiesta di eliminazione registrata")} />}>Elimina per sempre</AlertDialogClose>
+                    <AlertDialogClose render={<Button variant="outline" />}>Cancel</AlertDialogClose>
+                    <AlertDialogClose render={<Button variant="destructive" disabled={confirmText !== "DELETE"} onClick={() => toast("Deletion request received")} />}>Delete forever</AlertDialogClose>
                   </AlertDialogFooter>
                 </AlertDialogContent>
               </AlertDialog>
@@ -206,8 +206,8 @@ function SettingsAccount({ email = "giulia@fenix.example", className }: { email?
       <Dialog open={setupOpen} onOpenChange={setSetupOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>{codes ? "Salva i codici di recupero" : "Attiva la verifica in due passaggi"}</DialogTitle>
-            <DialogDescription>{codes ? "Usali se perdi il telefono. Ognuno funziona una sola volta." : "Inquadra il codice con l'app di autenticazione e scrivi le 6 cifre che vedi."}</DialogDescription>
+            <DialogTitle>{codes ? "Save your recovery codes" : "Turn on two-factor authentication"}</DialogTitle>
+            <DialogDescription>{codes ? "Use them if you lose your phone. Each one works only once." : "Scan the code with your authenticator app and enter the 6 digits you see."}</DialogDescription>
           </DialogHeader>
           {codes ? (
             <div className="flex flex-col gap-3">
@@ -229,12 +229,12 @@ function SettingsAccount({ email = "giulia@fenix.example", className }: { email?
                 }}
               >
                 {copied ? <Check /> : <Copy />}
-                {copied ? "Copiati" : "Copia i codici"}
+                {copied ? "Copied" : "Copy codes"}
               </Button>
             </div>
           ) : (
             <div className="flex flex-col items-center gap-4">
-              <svg viewBox="0 0 21 21" role="img" aria-label="Codice QR di esempio" className="size-40 rounded-lg bg-white p-2 text-black" shapeRendering="crispEdges">
+              <svg viewBox="0 0 21 21" role="img" aria-label="Sample QR code" className="size-40 rounded-lg bg-white p-2 text-black" shapeRendering="crispEdges">
                 {Array.from({ length: 441 }, (_, index) => {
                   const x = index % 21;
                   const y = Math.floor(index / 21);
@@ -245,13 +245,13 @@ function SettingsAccount({ email = "giulia@fenix.example", className }: { email?
                   return on ? <rect key={index} x={x} y={y} width={1} height={1} fill="currentColor" /> : null;
                 })}
               </svg>
-              <p className="font-mono text-caption text-muted-foreground">Chiave manuale: JBSW Y3DP EHPK 3PXP</p>
-              <OtpInput aria-label="Codice a 6 cifre" onValueComplete={verify} />
+              <p className="font-mono text-caption text-muted-foreground">Setup key: JBSW Y3DP EHPK 3PXP</p>
+              <OtpInput aria-label="6-digit code" onValueComplete={verify} />
             </div>
           )}
           <DialogFooter>
             <Button variant={codes ? "primary" : "outline"} onClick={() => setSetupOpen(false)}>
-              {codes ? "Fatto" : "Annulla"}
+              {codes ? "Done" : "Cancel"}
             </Button>
           </DialogFooter>
         </DialogContent>

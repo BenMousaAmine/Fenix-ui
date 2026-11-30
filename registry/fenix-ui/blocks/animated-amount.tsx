@@ -13,7 +13,7 @@ type AnimatedAmountProps = {
   className?: string;
 };
 
-function AnimatedAmount({ value, currency = "EUR", hidden = false, sign = false, className }: AnimatedAmountProps) {
+function AnimatedAmount({ value, currency = "USD", hidden = false, sign = false, className }: AnimatedAmountProps) {
   const [display, setDisplay] = useState(value);
   const previous = useRef(value);
   const reduce = useReducedMotion();
@@ -31,7 +31,7 @@ function AnimatedAmount({ value, currency = "EUR", hidden = false, sign = false,
 
   return (
     <span data-slot="animated-amount" className={cn("tabular-nums", className)}>
-      {hidden ? <span aria-label="Importo nascosto">•••••</span> : money(display, currency, { sign })}
+      {hidden ? <span aria-label="Amount hidden">•••••</span> : money(display, currency, { sign })}
     </span>
   );
 }

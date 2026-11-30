@@ -16,27 +16,27 @@ type AboutProps = {
 };
 
 const photos = [
-  { label: "Ufficio di Milano", hue: 262, span: "row-span-2" },
-  { label: "Offsite in Portogallo", hue: 30, span: "" },
-  { label: "Hackathon di primavera", hue: 160, span: "" },
-  { label: "Team prodotto", hue: 320, span: "col-span-2" },
+  { label: "New York office", hue: 262, span: "row-span-2" },
+  { label: "Offsite in Portugal", hue: 30, span: "" },
+  { label: "Spring hackathon", hue: 160, span: "" },
+  { label: "Product team", hue: 320, span: "col-span-2" },
 ];
 
 function About({
-  mission = "Vogliamo che ogni piccola azienda abbia gli strumenti delle grandi, senza la loro complessità.",
+  mission = "We want every small business to have the tools of the big ones, without the complexity.",
   stats = [
-    { value: "2019", label: "anno di fondazione" },
-    { value: "48", label: "persone in 3 città" },
-    { value: "4.200", label: "aziende clienti" },
-    { value: "€ 18 mln", label: "raccolti" },
+    { value: "2019", label: "year founded" },
+    { value: "48", label: "people in 3 cities" },
+    { value: "4,200", label: "business customers" },
+    { value: "$18M", label: "raised" },
   ],
   values = [
-    { icon: Compass, title: "Chiarezza prima di tutto", text: "Se una schermata va spiegata, va ridisegnata." },
-    { icon: HeartHandshake, title: "Vicini ai clienti", text: "Ogni persona del team fa supporto almeno un giorno al mese." },
-    { icon: Sparkles, title: "Cura nei dettagli", text: "Le animazioni, i testi e i tempi di risposta contano." },
-    { icon: Leaf, title: "Crescita sostenibile", text: "Assumiamo con calma e lavoriamo quattro giorni su cinque d'estate." },
+    { icon: Compass, title: "Clarity first", text: "If a screen needs explaining, it needs redesigning." },
+    { icon: HeartHandshake, title: "Close to customers", text: "Everyone on the team does support at least one day a month." },
+    { icon: Sparkles, title: "Care in the details", text: "Animations, copy and response times all matter." },
+    { icon: Leaf, title: "Sustainable growth", text: "We hire carefully and work four-day weeks in the summer." },
   ],
-  investorsTitle = "Con il supporto di",
+  investorsTitle = "Backed by",
   className,
 }: AboutProps) {
   return (
@@ -66,7 +66,7 @@ function About({
             ))}
           </div>
           <div className="flex flex-col gap-6">
-            <h2 className="text-title-lg">I nostri valori</h2>
+            <h2 className="text-title-lg">Our values</h2>
             <RevealGroup className="grid gap-6 sm:grid-cols-2">
               {values.map((value) => (
                 <RevealItem key={value.title} className="flex flex-col gap-2">

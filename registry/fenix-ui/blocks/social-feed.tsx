@@ -13,8 +13,8 @@ import { Skeleton } from "@/registry/fenix-ui/ui/skeleton";
 import { Tabs, TabsList, TabsTrigger } from "@/registry/fenix-ui/ui/tabs";
 
 const incoming: ReadonlyArray<Post> = [
-  { id: "n1", authorId: "u5", time: "ora", text: "Qualcuno sa se il sentiero per il Resegone è già ghiacciato?", likes: 3, comments: 1, reposts: 0, views: 120 },
-  { id: "n2", authorId: "u7", time: "ora", text: "Stasera suoniamo al Circolo, porta di ingresso alle 21. Vi aspetto! #musica", likes: 18, comments: 4, reposts: 2, views: 640 },
+  { id: "n1", authorId: "u5", time: "now", text: "Does anyone know if the trail up Bear Mountain is icy yet?", likes: 3, comments: 1, reposts: 0, views: 120 },
+  { id: "n2", authorId: "u7", time: "now", text: "We're playing at the Social Club tonight, doors at 9 PM. See you there! #music", likes: 18, comments: 4, reposts: 2, views: 640 },
 ];
 
 function PostSkeleton() {
@@ -31,14 +31,14 @@ function PostSkeleton() {
 }
 
 function SocialFeed({ posts = demo, className }: { posts?: ReadonlyArray<Post>; className?: string }) {
-  const [tab, setTab] = useState("per-te");
+  const [tab, setTab] = useState("for-you");
   const [list, setList] = useState<Array<Post>>(() => [...posts]);
   const [waiting, setWaiting] = useState<Array<Post>>([]);
   const [loading, setLoading] = useState(false);
   const [pages, setPages] = useState(0);
   const top = useRef<HTMLDivElement>(null);
   const sentinel = useRef<HTMLDivElement>(null);
-  const visible = tab === "per-te" ? list : list.filter((post) => ["u1", "u3", "u4"].includes(post.authorId));
+  const visible = tab === "for-you" ? list : list.filter((post) => ["u1", "u3", "u4"].includes(post.authorId));
 
   useEffect(() => {
     const timer = window.setTimeout(() => setWaiting([...incoming]), 6000);
@@ -52,7 +52,7 @@ function SocialFeed({ posts = demo, className }: { posts?: ReadonlyArray<Post>; 
       if (entries[0]?.isIntersecting && !loading) {
         setLoading(true);
         window.setTimeout(() => {
-          setList((current) => [...current, ...posts.slice(0, 3).map((post) => ({ ...post, id: `${post.id}-p${pages + 1}`, time: `${pages + 2} g` }))]);
+          setList((current) => [...current, ...posts.slice(0, 3).map((post) => ({ ...post, id: `${post.id}-p${pages + 1}`, time: `${pages + 2} d` }))]);
           setPages((value) => value + 1);
           setLoading(false);
         }, 900);
@@ -74,11 +74,11 @@ function SocialFeed({ posts = demo, className }: { posts?: ReadonlyArray<Post>; 
       <div data-material="frosted-regular" className="sticky top-14 z-10 rounded-t-3xl border-x-0 border-t-0 shadow-none">
         <Tabs value={tab} onValueChange={(value) => setTab(String(value))}>
           <TabsList variant="line" className="w-full">
-            <TabsTrigger value="per-te" className="flex-1">
-              Per te
+            <TabsTrigger value="for-you" className="flex-1">
+              For you
             </TabsTrigger>
-            <TabsTrigger value="seguiti" className="flex-1">
-              Seguiti
+            <TabsTrigger value="following" className="flex-1">
+              Following
             </TabsTrigger>
           </TabsList>
         </Tabs>
@@ -91,12 +91,12 @@ function SocialFeed({ posts = demo, className }: { posts?: ReadonlyArray<Post>; 
                 ))}
               </span>
               <ArrowUp className="size-3.5" aria-hidden="true" />
-              {waiting.length} nuovi post
+              {waiting.length} new {waiting.length === 1 ? "post" : "posts"}
             </motion.button>
           )}
         </AnimatePresence>
       </div>
-      <PostComposer className="border-b border-border" onPublish={({ text, media }) => setList((current) => [{ id: `mine-${current.length}`, authorId: "u1", time: "ora", text, media, likes: 0, comments: 0, reposts: 0, views: 0 }, ...current])} />
+      <PostComposer className="border-b border-border" onPublish={({ text, media }) => setList((current) => [{ id: `mine-${current.length}`, authorId: "u1", time: "now", text, media, likes: 0, comments: 0, reposts: 0, views: 0 }, ...current])} />
       <ul className="divide-y divide-border">
         <AnimatePresence initial={false}>
           {visible.map((post) => (
@@ -113,7 +113,7 @@ function SocialFeed({ posts = demo, className }: { posts?: ReadonlyArray<Post>; 
         </div>
       )}
       <div ref={sentinel} className="h-px" />
-      {pages >= 2 && <p className="border-t border-border py-6 text-center text-footnote text-muted-foreground">Sei in pari. Torna più tardi per altri post.</p>}
+      {pages >= 2 && <p className="border-t border-border py-6 text-center text-footnote text-muted-foreground">You&apos;re all caught up. Check back later for more posts.</p>}
     </section>
   );
 }

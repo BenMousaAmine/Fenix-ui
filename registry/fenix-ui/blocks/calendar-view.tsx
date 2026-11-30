@@ -38,10 +38,10 @@ function parse(value: string): { day: number; minutes: number } {
   return { day: Date.UTC(year, month - 1, dayOfMonth), minutes: hours * 60 + minutes };
 }
 
-const monthTitle = new Intl.DateTimeFormat("it-IT", { month: "long", year: "numeric", timeZone: "UTC" });
-const weekday = new Intl.DateTimeFormat("it-IT", { weekday: "short", timeZone: "UTC" });
-const dayLabel = new Intl.DateTimeFormat("it-IT", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
-const shortDay = new Intl.DateTimeFormat("it-IT", { day: "numeric", month: "short", timeZone: "UTC" });
+const monthTitle = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+const weekday = new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "UTC" });
+const dayLabel = new Intl.DateTimeFormat("en-US", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+const shortDay = new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short", timeZone: "UTC" });
 
 function clock(minutes: number): string {
   return `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
@@ -60,24 +60,24 @@ function demoEvents(today: string): Array<CalendarEvent> {
   const base = parse(`${today}T00:00`).day;
   const at = (offset: number, start: string, end: string) => [`${isoDay(base + offset * DAY)}T${start}`, `${isoDay(base + offset * DAY)}T${end}`] as const;
   const list: Array<[string, number, string, string, Tone, string?]> = [
-    ["Stand-up del team", 0, "09:30", "09:45", "blue", "Sala Vetro"],
-    ["Revisione del design", 0, "11:00", "12:00", "purple", "Sala Vetro"],
-    ["Pranzo con Giulia", 0, "13:00", "14:00", "green", "Trattoria Da Rino"],
-    ["Demo al cliente", 0, "15:30", "16:30", "amber", "Online"],
-    ["Stand-up del team", 1, "09:30", "09:45", "blue"],
-    ["Colloquio frontend", 1, "10:00", "11:00", "teal"],
-    ["Pianificazione sprint", 2, "14:00", "15:30", "blue", "Sala Onda"],
-    ["Dentista", 2, "17:30", "18:30", "red"],
-    ["Stand-up del team", 3, "09:30", "09:45", "blue"],
-    ["Workshop accessibilità", 3, "10:00", "12:30", "purple", "Auditorium"],
-    ["Rilascio 2.4", 4, "16:00", "17:00", "green"],
-    ["Aperitivo di fine anno", 4, "18:30", "20:00", "amber", "Terrazza"],
-    ["Corsa al parco", 5, "08:30", "09:30", "teal"],
-    ["Revisione dei conti", -3, "10:00", "11:30", "red"],
-    ["Retrospettiva", -2, "15:00", "16:00", "blue"],
-    ["Fiera del design", -9, "09:00", "18:00", "purple", "Milano"],
-    ["Offsite del team", 9, "09:00", "17:00", "green", "Lago di Como"],
-    ["Consegna report", 14, "12:00", "13:00", "amber"],
+    ["Team stand-up", 0, "09:30", "09:45", "blue", "Glass room"],
+    ["Design review", 0, "11:00", "12:00", "purple", "Glass room"],
+    ["Lunch with Emma", 0, "13:00", "14:00", "green", "Corner Bistro"],
+    ["Customer demo", 0, "15:30", "16:30", "amber", "Online"],
+    ["Team stand-up", 1, "09:30", "09:45", "blue"],
+    ["Frontend interview", 1, "10:00", "11:00", "teal"],
+    ["Sprint planning", 2, "14:00", "15:30", "blue", "Wave room"],
+    ["Dentist", 2, "17:30", "18:30", "red"],
+    ["Team stand-up", 3, "09:30", "09:45", "blue"],
+    ["Accessibility workshop", 3, "10:00", "12:30", "purple", "Auditorium"],
+    ["Release 2.4", 4, "16:00", "17:00", "green"],
+    ["Year-end happy hour", 4, "18:30", "20:00", "amber", "Rooftop"],
+    ["Run in the park", 5, "08:30", "09:30", "teal"],
+    ["Budget review", -3, "10:00", "11:30", "red"],
+    ["Retrospective", -2, "15:00", "16:00", "blue"],
+    ["Design fair", -9, "09:00", "18:00", "purple", "New York"],
+    ["Team offsite", 9, "09:00", "17:00", "green", "Lake Tahoe"],
+    ["Report due", 14, "12:00", "13:00", "amber"],
   ];
   return list.map(([title, offset, start, end, tone, location], index) => {
     const [from, to] = at(offset, start, end);
@@ -144,19 +144,19 @@ function CalendarView({ events, today = "2026-11-30", defaultView = "month", cla
               setFocusDay(todayDay);
             }}
           >
-            Oggi
+            Today
           </Button>
           <div className="flex">
-            <Button variant="ghost" size="icon-sm" aria-label={view === "month" ? "Mese precedente" : "Settimana precedente"} onClick={() => shift(-1)}>
+            <Button variant="ghost" size="icon-sm" aria-label={view === "month" ? "Previous month" : "Previous week"} onClick={() => shift(-1)}>
               <ChevronLeft />
             </Button>
-            <Button variant="ghost" size="icon-sm" aria-label={view === "month" ? "Mese successivo" : "Settimana successiva"} onClick={() => shift(1)}>
+            <Button variant="ghost" size="icon-sm" aria-label={view === "month" ? "Next month" : "Next week"} onClick={() => shift(1)}>
               <ChevronRight />
             </Button>
           </div>
-          <SegmentedControl aria-label="Vista del calendario" size="sm" value={view} onValueChange={setView}>
-            <SegmentedControlItem value="month">Mese</SegmentedControlItem>
-            <SegmentedControlItem value="week">Settimana</SegmentedControlItem>
+          <SegmentedControl aria-label="Calendar view" size="sm" value={view} onValueChange={setView}>
+            <SegmentedControlItem value="month">Month</SegmentedControlItem>
+            <SegmentedControlItem value="week">Week</SegmentedControlItem>
           </SegmentedControl>
         </div>
       </div>
@@ -180,7 +180,7 @@ function CalendarView({ events, today = "2026-11-30", defaultView = "month", cla
                   const items = byDay.get(day) ?? [];
                   const isToday = day === todayDay;
                   return (
-                    <div key={day} role="cell" aria-label={`${dayLabel.format(date)}, ${items.length ? `${items.length} eventi` : "nessun evento"}`} className={cn("flex min-h-16 flex-col gap-1 border-r border-border p-1 last:border-r-0 sm:min-h-24 sm:p-1.5", !inMonth && "bg-muted/30")}>
+                    <div key={day} role="cell" aria-label={`${dayLabel.format(date)}, ${items.length ? `${items.length} ${items.length === 1 ? "event" : "events"}` : "no events"}`} className={cn("flex min-h-16 flex-col gap-1 border-r border-border p-1 last:border-r-0 sm:min-h-24 sm:p-1.5", !inMonth && "bg-muted/30")}>
                       <span className={cn("flex size-6 items-center justify-center self-end rounded-full text-caption tabular-nums sm:self-start", isToday ? "bg-primary font-semibold text-primary-foreground" : inMonth ? "text-foreground" : "text-muted-foreground/60")}>
                         {date.getUTCDate()}
                       </span>
@@ -195,10 +195,10 @@ function CalendarView({ events, today = "2026-11-30", defaultView = "month", cla
                             <span className="tabular-nums opacity-70">{clock(event.from)}</span> {event.title}
                           </button>
                         ))}
-                        {items.length > 3 && <span className="px-1.5 text-caption text-muted-foreground">+{items.length - 3} altri</span>}
+                        {items.length > 3 && <span className="px-1.5 text-caption text-muted-foreground">+{items.length - 3} more</span>}
                       </div>
                       {items.length > 0 && (
-                        <button type="button" onClick={() => setSelected(items[0]?.id ?? null)} aria-label={`Apri gli eventi del ${dayLabel.format(date)}`} className="flex flex-wrap gap-0.5 sm:hidden">
+                        <button type="button" onClick={() => setSelected(items[0]?.id ?? null)} aria-label={`Open events for ${dayLabel.format(date)}`} className="flex flex-wrap gap-0.5 sm:hidden">
                           {items.slice(0, 4).map((event) => (
                             <span key={event.id} className={cn("size-1.5 rounded-full", toneClasses[event.tone ?? "blue"].dot)} />
                           ))}
@@ -231,11 +231,11 @@ function CalendarView({ events, today = "2026-11-30", defaultView = "month", cla
               ))}
             </div>
             <div className="flex items-center justify-between border-b border-border px-2 py-1.5 sm:hidden">
-              <Button variant="ghost" size="icon-xs" aria-label="Giorno precedente" onClick={() => setFocusDay(Math.max(weekStart, focusDay - DAY))}>
+              <Button variant="ghost" size="icon-xs" aria-label="Previous day" onClick={() => setFocusDay(Math.max(weekStart, focusDay - DAY))}>
                 <ChevronLeft />
               </Button>
               <span className="text-footnote font-medium first-letter:uppercase">{dayLabel.format(new Date(focusDay))}</span>
-              <Button variant="ghost" size="icon-xs" aria-label="Giorno successivo" onClick={() => setFocusDay(Math.min(weekStart + 6 * DAY, focusDay + DAY))}>
+              <Button variant="ghost" size="icon-xs" aria-label="Next day" onClick={() => setFocusDay(Math.min(weekStart + 6 * DAY, focusDay + DAY))}>
                 <ChevronRight />
               </Button>
             </div>
@@ -276,7 +276,7 @@ function CalendarView({ events, today = "2026-11-30", defaultView = "month", cla
           </div>
         )}
 
-        <aside aria-label="Dettagli dell'evento" aria-live="polite" className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4">
+        <aside aria-label="Event details" aria-live="polite" className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4">
           {chosen ? (
             <>
               <span className={cn("h-1.5 w-10 rounded-full", toneClasses[chosen.tone ?? "blue"].dot)} />
@@ -296,7 +296,7 @@ function CalendarView({ events, today = "2026-11-30", defaultView = "month", cla
             </>
           ) : (
             <>
-              <p className="text-body-sm font-medium">Oggi</p>
+              <p className="text-body-sm font-medium">Today</p>
               {(byDay.get(todayDay) ?? []).map((event) => (
                 <button key={event.id} type="button" onClick={() => setSelected(event.id)} className="flex items-center gap-2 rounded-lg px-1 py-1 text-left text-body-sm outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/60">
                   <span className={cn("size-2 shrink-0 rounded-full", toneClasses[event.tone ?? "blue"].dot)} />

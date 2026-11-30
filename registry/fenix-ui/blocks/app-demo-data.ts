@@ -1,6 +1,6 @@
 type Person = { id: string; name: string; email: string; role: string; hue: number };
 
-type CustomerStatus = "attivo" | "prova" | "scaduto" | "disdetto";
+type CustomerStatus = "active" | "trial" | "overdue" | "canceled";
 
 type Customer = {
   id: string;
@@ -16,11 +16,11 @@ type Customer = {
   owner: string;
 };
 
-const firstNames = ["Giulia", "Marco", "Sara", "Luca", "Elena", "Tommaso", "Chiara", "Andrea", "Francesca", "Matteo", "Alessia", "Davide", "Martina", "Simone", "Valentina", "Riccardo"];
-const lastNames = ["Rinaldi", "Bellini", "Conti", "Ferri", "Marino", "Greco", "Romano", "Costa", "Gallo", "Fontana", "Moretti", "Barbieri", "Lombardi", "Ricci", "Mancini", "Bruno"];
-const companies = ["Lumen", "Orbitly", "Quanta", "Vela", "Nimbus", "Kairo", "Fieldnote", "Halcyon", "Pellucid", "Tessera", "Cobalto", "Brezza", "Dalia", "Ermes", "Fiordo", "Gemma"];
+const firstNames = ["Emma", "Mark", "Sarah", "Luke", "Elena", "Thomas", "Claire", "Andrew", "Frances", "Matthew", "Alexis", "David", "Martina", "Simon", "Valentina", "Richard"];
+const lastNames = ["Carter", "Bennett", "Collins", "Foster", "Martin", "Green", "Robinson", "Cole", "Gale", "Fisher", "Morgan", "Barber", "Lambert", "Reed", "Mason", "Brooks"];
+const companies = ["Lumen", "Orbitly", "Quanta", "Vela", "Nimbus", "Kairo", "Fieldnote", "Halcyon", "Pellucid", "Tessera", "Cobalt", "Breeze", "Dahlia", "Ember", "Fjord", "Gemma"];
 const companySuffixes = ["", " Lab", " Studio", " Group"];
-const countries = ["Italia", "Spagna", "Francia", "Germania", "Portogallo", "Svizzera"];
+const countries = ["Italy", "Spain", "France", "Germany", "Portugal", "Switzerland"];
 
 function seeded(seed: number) {
   let value = seed;
@@ -48,23 +48,23 @@ function hueOf(text: string): number {
 }
 
 const team: ReadonlyArray<Person> = [
-  { id: "u1", name: "Giulia Rinaldi", email: "giulia@fenix.example", role: "Proprietario", hue: 262 },
-  { id: "u2", name: "Marco Bellini", email: "marco@fenix.example", role: "Admin", hue: 200 },
-  { id: "u3", name: "Sara Conti", email: "sara@fenix.example", role: "Membro", hue: 320 },
-  { id: "u4", name: "Luca Ferri", email: "luca@fenix.example", role: "Membro", hue: 30 },
-  { id: "u5", name: "Elena Marino", email: "elena@fenix.example", role: "Membro", hue: 160 },
-  { id: "u6", name: "Tommaso Greco", email: "tommaso@fenix.example", role: "Ospite", hue: 80 },
+  { id: "u1", name: "Emma Carter", email: "emma@fenix.example", role: "Owner", hue: 262 },
+  { id: "u2", name: "Mark Bennett", email: "mark@fenix.example", role: "Admin", hue: 200 },
+  { id: "u3", name: "Sarah Collins", email: "sarah@fenix.example", role: "Member", hue: 320 },
+  { id: "u4", name: "Luke Foster", email: "luke@fenix.example", role: "Member", hue: 30 },
+  { id: "u5", name: "Elena Martin", email: "elena@fenix.example", role: "Member", hue: 160 },
+  { id: "u6", name: "Thomas Green", email: "thomas@fenix.example", role: "Guest", hue: 80 },
 ];
 
 function generateCustomers(count = 64): Array<Customer> {
   const random = seeded(42);
-  const statuses: ReadonlyArray<CustomerStatus> = ["attivo", "attivo", "attivo", "prova", "scaduto", "disdetto"];
+  const statuses: ReadonlyArray<CustomerStatus> = ["active", "active", "active", "trial", "overdue", "canceled"];
   return Array.from({ length: count }, (_, index) => {
     const name = `${pick(firstNames, random)} ${pick(lastNames, random)}`;
     const company = `${companies[index % companies.length]}${companySuffixes[Math.floor(index / companies.length) % companySuffixes.length]}`;
     const plan = pick(["Free", "Pro", "Pro", "Business"] as const, random);
     const seats = plan === "Free" ? 1 + Math.floor(random() * 3) : 2 + Math.floor(random() * 40);
-    const status = plan === "Free" ? "attivo" : pick(statuses, random);
+    const status = plan === "Free" ? "active" : pick(statuses, random);
     const month = 1 + Math.floor(random() * 11);
     const day = 1 + Math.floor(random() * 27);
     return {
@@ -86,26 +86,26 @@ function generateCustomers(count = 64): Array<Customer> {
 type ActivityItem = { id: string; actor: string; action: string; target: string; time: string; kind: "comment" | "update" | "payment" | "create" };
 
 const activity: ReadonlyArray<ActivityItem> = [
-  { id: "a1", actor: "Marco Bellini", action: "ha aggiornato il piano di", target: "Lumen", time: "3 min fa", kind: "update" },
-  { id: "a2", actor: "Sistema", action: "ha registrato un pagamento di € 1.240 da", target: "Studio Ferri", time: "18 min fa", kind: "payment" },
-  { id: "a3", actor: "Sara Conti", action: "ha commentato su", target: "Rinnovo Orbitly", time: "1 h fa", kind: "comment" },
-  { id: "a4", actor: "Luca Ferri", action: "ha creato il cliente", target: "Pellucid", time: "2 h fa", kind: "create" },
-  { id: "a5", actor: "Elena Marino", action: "ha chiuso il ticket di", target: "Halcyon", time: "ieri", kind: "update" },
+  { id: "a1", actor: "Mark Bennett", action: "updated the plan for", target: "Lumen", time: "3 min ago", kind: "update" },
+  { id: "a2", actor: "System", action: "recorded a payment of $1,240 from", target: "Foster Studio", time: "18 min ago", kind: "payment" },
+  { id: "a3", actor: "Sarah Collins", action: "commented on", target: "Orbitly renewal", time: "1h ago", kind: "comment" },
+  { id: "a4", actor: "Luke Foster", action: "created the customer", target: "Pellucid", time: "2h ago", kind: "create" },
+  { id: "a5", actor: "Elena Martin", action: "closed the ticket for", target: "Halcyon", time: "yesterday", kind: "update" },
 ];
 
 type Notification = { id: string; actor: string; text: string; time: string; unread: boolean; mention: boolean };
 
 const notifications: ReadonlyArray<Notification> = [
-  { id: "n1", actor: "Marco Bellini", text: "ti ha menzionato in Rinnovo Orbitly", time: "2 min fa", unread: true, mention: true },
-  { id: "n2", actor: "Sistema", text: "Il pagamento di Studio Ferri è andato a buon fine", time: "18 min fa", unread: true, mention: false },
-  { id: "n3", actor: "Sara Conti", text: "ha assegnato a te il cliente Lumen", time: "1 h fa", unread: true, mention: false },
-  { id: "n4", actor: "Elena Marino", text: "ha risposto al tuo commento", time: "ieri", unread: false, mention: true },
-  { id: "n5", actor: "Sistema", text: "Il report di ottobre è pronto", time: "2 giorni fa", unread: false, mention: false },
+  { id: "n1", actor: "Mark Bennett", text: "mentioned you in Orbitly renewal", time: "2 min ago", unread: true, mention: true },
+  { id: "n2", actor: "System", text: "The payment from Foster Studio went through", time: "18 min ago", unread: true, mention: false },
+  { id: "n3", actor: "Sarah Collins", text: "assigned the customer Lumen to you", time: "1h ago", unread: true, mention: false },
+  { id: "n4", actor: "Elena Martin", text: "replied to your comment", time: "yesterday", unread: false, mention: true },
+  { id: "n5", actor: "System", text: "The October report is ready", time: "2 days ago", unread: false, mention: false },
 ];
 
-const euro = (value: number, digits = 0) => value.toLocaleString("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: digits, minimumFractionDigits: digits, useGrouping: "always" });
+const money = (value: number, digits = 0) => value.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: digits, minimumFractionDigits: digits, useGrouping: "always" });
 
-const shortDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString("it-IT", { day: "numeric", month: "short", year: "numeric" });
+const shortDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" });
 
-export { activity, euro, generateCustomers, hueOf, initials, notifications, seeded, shortDate, team };
+export { activity, money, generateCustomers, hueOf, initials, notifications, seeded, shortDate, team };
 export type { ActivityItem, Customer, CustomerStatus, Notification, Person };

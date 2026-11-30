@@ -16,17 +16,17 @@ type FaqProps = {
 };
 
 function Faq({
-  eyebrow = "Domande frequenti",
-  title = "Tutto quello che vuoi sapere",
-  description = "Se la risposta non è qui, scrivici: rispondiamo in media in 6 minuti.",
+  eyebrow = "FAQ",
+  title = "Everything you want to know",
+  description = "If the answer isn't here, message us: we reply in 6 minutes on average.",
   items = [
-    { question: "Posso provarlo senza carta di credito?", answer: "Sì. La prova di 14 giorni non chiede dati di pagamento e alla fine passi al piano gratuito se non scegli altro." },
-    { question: "Come importo i dati che ho già?", answer: "Puoi caricare file Excel o CSV, oppure collegare Shopify, WooCommerce e i gestionali più diffusi. La procedura guidata ti mostra un'anteprima prima di importare." },
-    { question: "Dove sono conservati i miei dati?", answer: "Su server in Europa, a Francoforte e Milano. Facciamo backup ogni giorno e li conserviamo per 30 giorni." },
-    { question: "Posso disdire quando voglio?", answer: "Sì, dalle impostazioni in due clic. Puoi esportare tutti i dati in qualsiasi momento, anche dopo la disdetta per 30 giorni." },
-    { question: "Emettete fattura elettronica?", answer: "Sì, ricevi ogni mese la fattura elettronica direttamente nel tuo cassetto fiscale." },
+    { question: "Can I try it without a credit card?", answer: "Yes. The 14-day trial doesn't ask for payment details, and at the end you move to the free plan unless you choose otherwise." },
+    { question: "How do I import the data I already have?", answer: "You can upload Excel or CSV files, or connect Shopify, WooCommerce and the most popular ERPs. The guided setup shows you a preview before importing." },
+    { question: "Where is my data stored?", answer: "On servers in the US, in Virginia and Oregon. We back up every day and keep backups for 30 days." },
+    { question: "Can I cancel anytime?", answer: "Yes, in two clicks from Settings. You can export all your data at any time, including for 30 days after you cancel." },
+    { question: "Do you send invoices?", answer: "Yes, you get an invoice by email every month, ready for your accountant." },
   ],
-  contact = { label: "Scrivi al supporto", href: "#" },
+  contact = { label: "Contact support", href: "#" },
   className,
 }: FaqProps) {
   return (

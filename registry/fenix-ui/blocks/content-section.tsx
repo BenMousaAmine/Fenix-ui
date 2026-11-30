@@ -16,11 +16,11 @@ function DefaultBody() {
   return (
     <>
       <p>
-        Nel 2019 gestivamo un negozio online con tre persone e undici strumenti diversi. Ogni lunedì passavamo la mattina a copiare numeri da un foglio all'altro, e il martedì scoprivamo che erano già vecchi.
+        In 2019 we ran an online store with three people and eleven different tools. Every Monday we spent the morning copying numbers from one spreadsheet to another, and by Tuesday we found out they were already out of date.
       </p>
-      <p>Fenix è nato per risolvere quel problema: un posto solo dove ordini, clienti e magazzino parlano la stessa lingua.</p>
+      <p>Fenix was born to fix that: one place where orders, customers and inventory speak the same language.</p>
       <ul>
-        {["Un'unica fonte di verità per tutto il team", "Numeri aggiornati mentre succedono", "Automazioni che chiunque può costruire"].map((item) => (
+        {["A single source of truth for the whole team", "Numbers that update as things happen", "Automations anyone can build"].map((item) => (
           <li key={item}>
             <Check aria-hidden="true" />
             {item}
@@ -28,19 +28,19 @@ function DefaultBody() {
         ))}
       </ul>
       <blockquote>
-        <p>&ldquo;Il miglior software è quello che non ti accorgi di usare. Ti accorgi solo del tempo che ti restituisce.&rdquo;</p>
-        <cite>Giulia Rinaldi, cofondatrice</cite>
+        <p>&ldquo;The best software is the kind you don&apos;t notice you&apos;re using. You only notice the time it gives back.&rdquo;</p>
+        <cite>Emma Carter, cofounder</cite>
       </blockquote>
-      <h3>Cosa abbiamo imparato</h3>
-      <p>Ogni funzione nuova parte da una conversazione con un cliente. Se non riusciamo a spiegarla in una frase, non la costruiamo.</p>
+      <h3>What we learned</h3>
+      <p>Every new feature starts with a customer conversation. If we can&apos;t explain it in one sentence, we don&apos;t build it.</p>
     </>
   );
 }
 
 function ContentSection({
-  eyebrow = "La nostra storia",
-  title = "Da un problema di lunedì mattina a 4.000 aziende",
-  lead = "Come tre persone stanche di copiare numeri hanno costruito lo strumento che volevano usare.",
+  eyebrow = "Our story",
+  title = "From a Monday morning problem to 4,000 companies",
+  lead = "How three people tired of copying numbers built the tool they wanted to use.",
   children,
   media,
   className,
@@ -53,7 +53,7 @@ function ContentSection({
           <h2 className="mt-4 text-balance text-display-sm tracking-tight">{title}</h2>
           <p className="mt-6 text-pretty text-body-lg text-muted-foreground">{lead}</p>
           <div className="mt-8 overflow-hidden rounded-3xl border border-border">
-            {media ?? <div role="img" aria-label="Il team al lavoro" className="aspect-[4/3] [background:radial-gradient(80%_80%_at_20%_20%,oklch(0.78_0.12_262/0.6),transparent),radial-gradient(70%_70%_at_90%_80%,oklch(0.78_0.14_30/0.5),transparent),var(--muted)]" />}
+            {media ?? <div role="img" aria-label="The team at work" className="aspect-[4/3] [background:radial-gradient(80%_80%_at_20%_20%,oklch(0.78_0.12_262/0.6),transparent),radial-gradient(70%_70%_at_90%_80%,oklch(0.78_0.14_30/0.5),transparent),var(--muted)]" />}
           </div>
         </div>
         <div className="flex max-w-prose flex-col gap-5 text-body-lg text-muted-foreground [&_blockquote]:my-4 [&_blockquote]:border-l-2 [&_blockquote]:border-primary [&_blockquote]:pl-6 [&_blockquote_p]:text-title-sm [&_blockquote_p]:text-foreground [&_cite]:mt-3 [&_cite]:block [&_cite]:text-body-sm [&_cite]:not-italic [&_h3]:mt-6 [&_h3]:text-title [&_h3]:text-foreground [&_li]:flex [&_li]:items-start [&_li]:gap-3 [&_li]:text-foreground [&_li_svg]:mt-1.5 [&_li_svg]:size-4 [&_li_svg]:shrink-0 [&_li_svg]:text-primary [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-3">

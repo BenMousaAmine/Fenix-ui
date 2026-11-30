@@ -17,10 +17,10 @@ type HeroProductProps = {
 };
 
 function HeroProduct({
-  title = "Il CRM che il tuo team aprirà volentieri",
-  description = "Pipeline, email e note in una vista veloce come un'app nativa. Scorciatoie da tastiera ovunque, zero campi inutili.",
-  primary = { label: "Inizia gratis", href: "#" },
-  secondary = { label: "Vedi i prezzi", href: "#" },
+  title = "The CRM your team will actually want to open",
+  description = "Pipeline, email and notes in one view as fast as a native app. Keyboard shortcuts everywhere, zero useless fields.",
+  primary = { label: "Get started for free", href: "#" },
+  secondary = { label: "See pricing", href: "#" },
   media,
   className,
 }: HeroProductProps) {

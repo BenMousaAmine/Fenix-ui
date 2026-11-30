@@ -23,18 +23,18 @@ function Mark({ item, className }: { item: Integration; className?: string }) {
 
 function ConnectedIntegrations({ integrations = demo, className }: { integrations?: ReadonlyArray<Integration>; className?: string }) {
   const [items, setItems] = useState<Array<Integration>>(() => [...integrations]);
-  const [filter, setFilter] = useState<"tutte" | "collegate">("tutte");
+  const [filter, setFilter] = useState<"all" | "connected">("all");
   const [connecting, setConnecting] = useState<Integration | null>(null);
   const [authorizing, setAuthorizing] = useState(false);
   const [removing, setRemoving] = useState<Integration | null>(null);
-  const visible = filter === "tutte" ? items : items.filter((item) => item.connected);
+  const visible = filter === "all" ? items : items.filter((item) => item.connected);
 
   const authorize = () => {
     if (!connecting) return;
     setAuthorizing(true);
     window.setTimeout(() => {
-      setItems((current) => current.map((item) => (item.id === connecting.id ? { ...item, connected: true, account: "giulia@studio.example" } : item)));
-      toast.success(`${connecting.name} collegato`);
+      setItems((current) => current.map((item) => (item.id === connecting.id ? { ...item, connected: true, account: "emma@studio.example" } : item)));
+      toast.success(`${connecting.name} connected`);
       setAuthorizing(false);
       setConnecting(null);
     }, 1200);
@@ -43,20 +43,20 @@ function ConnectedIntegrations({ integrations = demo, className }: { integration
   const disconnect = () => {
     if (!removing) return;
     setItems((current) => current.map((item) => (item.id === removing.id ? { ...item, connected: false, account: undefined } : item)));
-    toast(`${removing.name} scollegato`);
+    toast(`${removing.name} disconnected`);
     setRemoving(null);
   };
 
   return (
-    <section data-slot="connected-integrations" aria-label="Integrazioni" className={cn("flex flex-col gap-4 rounded-3xl border border-border bg-card p-5", className)}>
+    <section data-slot="connected-integrations" aria-label="Integrations" className={cn("flex flex-col gap-4 rounded-3xl border border-border bg-card p-5", className)}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-body font-medium">Integrazioni</h2>
-          <p className="text-footnote text-muted-foreground">{items.filter((item) => item.connected).length} collegate su {items.length}</p>
+          <h2 className="text-body font-medium">Integrations</h2>
+          <p className="text-footnote text-muted-foreground">{items.filter((item) => item.connected).length} of {items.length} connected</p>
         </div>
-        <SegmentedControl value={filter} onValueChange={setFilter} size="sm" aria-label="Mostra">
-          <SegmentedControlItem value="tutte">Tutte</SegmentedControlItem>
-          <SegmentedControlItem value="collegate">Collegate</SegmentedControlItem>
+        <SegmentedControl value={filter} onValueChange={setFilter} size="sm" aria-label="Show">
+          <SegmentedControlItem value="all">All</SegmentedControlItem>
+          <SegmentedControlItem value="connected">Connected</SegmentedControlItem>
         </SegmentedControl>
       </div>
       <ul className="grid gap-3 md:grid-cols-2">
@@ -70,7 +70,7 @@ function ConnectedIntegrations({ integrations = demo, className }: { integration
                     {item.name}
                     {item.connected && (
                       <Badge variant="success" size="sm" dot>
-                        Collegata
+                        Connected
                       </Badge>
                     )}
                   </span>
@@ -78,15 +78,15 @@ function ConnectedIntegrations({ integrations = demo, className }: { integration
                 </div>
               </div>
               <div className="mt-auto flex items-center justify-between gap-2">
-                <span className="truncate text-caption text-muted-foreground">{item.connected ? `Come ${item.account}` : "Non collegata"}</span>
+                <span className="truncate text-caption text-muted-foreground">{item.connected ? `As ${item.account}` : "Not connected"}</span>
                 {item.connected ? (
                   <Button variant="ghost" size="sm" onClick={() => setRemoving(item)}>
-                    Scollega
+                    Disconnect
                   </Button>
                 ) : (
                   <Button variant="outline" size="sm" onClick={() => setConnecting(item)}>
                     <Plug />
-                    Collega
+                    Connect
                   </Button>
                 )}
               </div>
@@ -106,8 +106,8 @@ function ConnectedIntegrations({ integrations = demo, className }: { integration
               </motion.span>
               <Mark item={connecting} className="size-12" />
             </div>
-            <DialogTitle className="text-center">Collega {connecting.name}</DialogTitle>
-            <DialogDescription className="text-center">Fenix potrà:</DialogDescription>
+            <DialogTitle className="text-center">Connect {connecting.name}</DialogTitle>
+            <DialogDescription className="text-center">Fenix will be able to:</DialogDescription>
             <ul className="flex flex-col gap-2 rounded-2xl bg-muted/50 p-3 text-body-sm">
               {connecting.scopes.map((scope) => (
                 <li key={scope} className="flex items-center gap-2">
@@ -118,10 +118,10 @@ function ConnectedIntegrations({ integrations = demo, className }: { integration
             </ul>
             <p className="flex items-center gap-2 text-caption text-muted-foreground">
               <ShieldCheck className="size-3.5" aria-hidden="true" />
-              Puoi revocare l&apos;accesso in qualsiasi momento.
+              You can revoke access at any time.
             </p>
             <Button loading={authorizing} onClick={authorize}>
-              Autorizza
+              Authorize
             </Button>
           </DialogContent>
         )}
@@ -129,13 +129,13 @@ function ConnectedIntegrations({ integrations = demo, className }: { integration
       <AlertDialog open={removing !== null} onOpenChange={(open) => !open && setRemoving(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Scollegare {removing?.name}?</AlertDialogTitle>
-            <AlertDialogDescription>Le automazioni che la usano smetteranno di funzionare. Potrai ricollegarla quando vuoi.</AlertDialogDescription>
+            <AlertDialogTitle>Disconnect {removing?.name}?</AlertDialogTitle>
+            <AlertDialogDescription>Automations that use it will stop working. You can reconnect it anytime.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogClose render={<Button variant="ghost" />}>Annulla</AlertDialogClose>
+            <AlertDialogClose render={<Button variant="ghost" />}>Cancel</AlertDialogClose>
             <Button variant="destructive" onClick={disconnect}>
-              Scollega
+              Disconnect
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

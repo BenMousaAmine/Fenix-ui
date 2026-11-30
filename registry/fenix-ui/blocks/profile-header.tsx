@@ -25,7 +25,7 @@ function ProfileHeader({ user = users[0] as SocialUser, stats = { posts: 412, fo
   const [following, setFollowing] = useState(defaultFollowing);
   const [hover, setHover] = useState(false);
   const [notify, setNotify] = useState(false);
-  const [internalTab, setInternalTab] = useState("post");
+  const [internalTab, setInternalTab] = useState("posts");
   const tab = controlledTab ?? internalTab;
   const followers = stats.followers + (following && !defaultFollowing ? 1 : 0) - (!following && defaultFollowing ? 1 : 0);
 
@@ -36,24 +36,24 @@ function ProfileHeader({ user = users[0] as SocialUser, stats = { posts: 412, fo
   };
 
   return (
-    <section data-slot="profile-header" aria-label={`Profilo di ${user.name}`} className={cn("overflow-hidden rounded-3xl border border-border bg-card", className)}>
+    <section data-slot="profile-header" aria-label={`${user.name}'s profile`} className={cn("overflow-hidden rounded-3xl border border-border bg-card", className)}>
       <div className="relative aspect-[3/1] w-full overflow-hidden">
-        <MediaPlaceholder seed={user.hue * 7 + 3} label="Immagine di copertina" />
+        <MediaPlaceholder seed={user.hue * 7 + 3} label="Cover image" />
       </div>
       <div className="flex flex-col gap-4 px-5 pb-0">
         <div className="flex items-end justify-between gap-3">
           <SocialAvatar user={user} size="xl" className="-mt-12 ring-4 ring-card" />
           <div className="flex items-center gap-2 pt-3">
-            <Button variant="outline" size="icon-sm" aria-label="Altre azioni" className="rounded-full">
+            <Button variant="outline" size="icon-sm" aria-label="More actions" className="rounded-full">
               <MoreHorizontal />
             </Button>
-            <Button variant="outline" size="icon-sm" aria-label={`Scrivi a ${user.name}`} className="rounded-full">
+            <Button variant="outline" size="icon-sm" aria-label={`Message ${user.name}`} className="rounded-full">
               <Mail />
             </Button>
             <AnimatePresence initial={false}>
               {following && (
                 <motion.span initial={{ opacity: 0, scale: 0.6, width: 0 }} animate={{ opacity: 1, scale: 1, width: "auto" }} exit={{ opacity: 0, scale: 0.6, width: 0 }} transition={spring.snappy}>
-                  <Button variant={notify ? "primary" : "outline"} size="icon-sm" aria-pressed={notify} aria-label={notify ? "Disattiva le notifiche" : "Attiva le notifiche"} className="rounded-full" onClick={() => { setNotify((value) => !value); toast(notify ? "Notifiche disattivate" : `Riceverai una notifica per ogni post di ${user.name}`); }}>
+                  <Button variant={notify ? "primary" : "outline"} size="icon-sm" aria-pressed={notify} aria-label={notify ? "Turn off notifications" : "Turn on notifications"} className="rounded-full" onClick={() => { setNotify((value) => !value); toast(notify ? "Notifications turned off" : `You'll be notified about every post from ${user.name}`); }}>
                     <Bell />
                   </Button>
                 </motion.span>
@@ -68,7 +68,7 @@ function ProfileHeader({ user = users[0] as SocialUser, stats = { posts: 412, fo
               onPointerLeave={() => setHover(false)}
               className="min-w-32 rounded-full"
             >
-              {following ? (hover ? "Smetti di seguire" : "Segui già") : "Segui"}
+              {following ? (hover ? "Unfollow" : "Following") : "Follow"}
             </Button>
           </div>
         </div>
@@ -82,24 +82,24 @@ function ProfileHeader({ user = users[0] as SocialUser, stats = { posts: 412, fo
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-footnote text-muted-foreground">
           <li className="flex items-center gap-1">
             <MapPin className="size-4" aria-hidden="true" />
-            Milano
+            New York
           </li>
           <li className="flex items-center gap-1">
             <Link2 className="size-4" aria-hidden="true" />
             <a href="#" className="text-primary hover:underline">
-              giuliarinaldi.example
+              emmacarter.example
             </a>
           </li>
           <li className="flex items-center gap-1">
             <CalendarDays className="size-4" aria-hidden="true" />
-            Su Fenix da marzo 2021
+            On Fenix since March 2021
           </li>
         </ul>
         <ul className="flex gap-5 text-body-sm">
           {[
-            { label: "post", value: stats.posts },
-            { label: "follower", value: followers },
-            { label: "seguiti", value: stats.following },
+            { label: "posts", value: stats.posts },
+            { label: "followers", value: followers },
+            { label: "following", value: stats.following },
           ].map((stat) => (
             <li key={stat.label}>
               <a href="#" className="hover:underline">
@@ -110,7 +110,7 @@ function ProfileHeader({ user = users[0] as SocialUser, stats = { posts: 412, fo
         </ul>
         <Tabs value={tab} onValueChange={(value) => { setInternalTab(String(value)); onTabChange?.(String(value)); }}>
           <TabsList variant="line" className="-mx-5 w-[calc(100%+2.5rem)] overflow-x-auto px-3 [scrollbar-width:none]">
-            {["post", "risposte", "media", "mi piace"].map((item) => (
+            {["posts", "replies", "media", "likes"].map((item) => (
               <TabsTrigger key={item} value={item} className="flex-1 capitalize">
                 {item}
               </TabsTrigger>

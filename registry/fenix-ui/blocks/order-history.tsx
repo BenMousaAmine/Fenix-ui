@@ -12,10 +12,10 @@ import { SegmentedControl, SegmentedControlItem } from "@/registry/fenix-ui/ui/s
 import { toast } from "@/registry/fenix-ui/ui/toast";
 
 const statusStyle: Record<Order["status"], { label: string; variant: "soft" | "warning" | "success" | "secondary" }> = {
-  "in preparazione": { label: "In preparazione", variant: "warning" },
-  spedito: { label: "Spedito", variant: "soft" },
-  consegnato: { label: "Consegnato", variant: "success" },
-  reso: { label: "Reso", variant: "secondary" },
+  processing: { label: "Processing", variant: "warning" },
+  shipped: { label: "Shipped", variant: "soft" },
+  delivered: { label: "Delivered", variant: "success" },
+  returned: { label: "Returned", variant: "secondary" },
 };
 
 type OrderHistoryProps = {
@@ -26,25 +26,25 @@ type OrderHistoryProps = {
 
 function OrderHistory({ orders = demoOrders, onTrack, className }: OrderHistoryProps) {
   const cart = useCartOptional();
-  const [filter, setFilter] = useState<"tutti" | "in corso" | "consegnati">("tutti");
-  const visible = orders.filter((order) => filter === "tutti" || (filter === "in corso" ? order.status === "in preparazione" || order.status === "spedito" : order.status === "consegnato"));
+  const [filter, setFilter] = useState<"all" | "active" | "delivered">("all");
+  const visible = orders.filter((order) => filter === "all" || (filter === "active" ? order.status === "processing" || order.status === "shipped" : order.status === "delivered"));
 
   const reorder = (order: Order) => {
     order.items.forEach((item, index) => {
       const product = findProduct(item.productId);
       if (product) cart?.add(product, { color: item.color, size: item.size, quantity: item.quantity, openCart: index === order.items.length - 1 });
     });
-    if (!cart) toast.success(`Prodotti dell'ordine ${order.id} aggiunti al carrello`);
+    if (!cart) toast.success(`Items from order ${order.id} added to cart`);
   };
 
   return (
-    <section data-slot="order-history" aria-label="I tuoi ordini" className={cn("flex flex-col gap-4", className)}>
+    <section data-slot="order-history" aria-label="Your orders" className={cn("flex flex-col gap-4", className)}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-title-sm">I tuoi ordini</h2>
-        <SegmentedControl value={filter} onValueChange={setFilter} size="sm" aria-label="Filtra ordini">
-          <SegmentedControlItem value="tutti">Tutti</SegmentedControlItem>
-          <SegmentedControlItem value="in corso">In corso</SegmentedControlItem>
-          <SegmentedControlItem value="consegnati">Consegnati</SegmentedControlItem>
+        <h2 className="text-title-sm">Your orders</h2>
+        <SegmentedControl value={filter} onValueChange={setFilter} size="sm" aria-label="Filter orders">
+          <SegmentedControlItem value="all">All</SegmentedControlItem>
+          <SegmentedControlItem value="active">In progress</SegmentedControlItem>
+          <SegmentedControlItem value="delivered">Delivered</SegmentedControlItem>
         </SegmentedControl>
       </div>
       <ul className="flex flex-col gap-3">
@@ -52,7 +52,7 @@ function OrderHistory({ orders = demoOrders, onTrack, className }: OrderHistoryP
           <li key={order.id} className="overflow-hidden rounded-3xl border border-border bg-card">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-border bg-muted/40 px-5 py-3 text-footnote">
               <span>
-                <span className="text-muted-foreground">Ordine </span>
+                <span className="text-muted-foreground">Order </span>
                 <span className="font-mono font-medium">{order.id}</span>
               </span>
               <span className="text-muted-foreground">{longDate(order.date)}</span>
@@ -72,7 +72,7 @@ function OrderHistory({ orders = demoOrders, onTrack, className }: OrderHistoryP
                       <span className="flex min-w-0 flex-col">
                         <span className="truncate text-body-sm font-medium">{product.name}</span>
                         <span className="text-caption text-muted-foreground">
-                          {[item.color, item.size, `${item.quantity} pz`].filter(Boolean).join(" · ")}
+                          {[item.color, item.size, `Qty ${item.quantity}`].filter(Boolean).join(" · ")}
                         </span>
                       </span>
                     </li>
@@ -80,25 +80,25 @@ function OrderHistory({ orders = demoOrders, onTrack, className }: OrderHistoryP
                 })}
               </ul>
               <div className="flex flex-wrap gap-2 sm:flex-col">
-                {order.status === "spedito" && (
+                {order.status === "shipped" && (
                   <Button size="sm" onClick={() => (onTrack ? onTrack(order) : toast(`Tracking: ${order.tracking}`))}>
                     <Truck />
-                    Segui la spedizione
+                    Track shipment
                   </Button>
                 )}
                 <Button size="sm" variant="outline" onClick={() => reorder(order)}>
                   <RefreshCw />
-                  Ordina di nuovo
+                  Buy again
                 </Button>
-                <Button size="sm" variant="ghost" onClick={() => toast(`Fattura ${order.id}.pdf scaricata`)}>
+                <Button size="sm" variant="ghost" onClick={() => toast(`Invoice ${order.id}.pdf downloaded`)}>
                   <FileDown />
-                  Fattura
+                  Invoice
                 </Button>
               </div>
             </div>
           </li>
         ))}
-        {visible.length === 0 && <li className="rounded-3xl border border-dashed border-border px-6 py-10 text-center text-body-sm text-muted-foreground">Nessun ordine in questa vista.</li>}
+        {visible.length === 0 && <li className="rounded-3xl border border-dashed border-border px-6 py-10 text-center text-body-sm text-muted-foreground">No orders in this view.</li>}
       </ul>
     </section>
   );

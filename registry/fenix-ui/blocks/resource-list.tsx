@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { CircleCheck, CircleDashed, CircleSlash, Clock, Download, MoreHorizontal, Plus, Upload } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { euro, generateCustomers, hueOf, initials, shortDate, type Customer, type CustomerStatus } from "@/registry/fenix-ui/blocks/app-demo-data";
+import { money, generateCustomers, hueOf, initials, shortDate, type Customer, type CustomerStatus } from "@/registry/fenix-ui/blocks/app-demo-data";
 import { AppPageHeader } from "@/registry/fenix-ui/blocks/app-page-header";
 import { Badge } from "@/registry/fenix-ui/ui/badge";
 import { Button } from "@/registry/fenix-ui/ui/button";
@@ -12,17 +12,17 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSepara
 import { toast } from "@/registry/fenix-ui/ui/toast";
 
 const statusStyle: Record<CustomerStatus, { label: string; variant: "success" | "soft" | "warning" | "secondary" }> = {
-  attivo: { label: "Attivo", variant: "success" },
-  prova: { label: "In prova", variant: "soft" },
-  scaduto: { label: "Pagamento scaduto", variant: "warning" },
-  disdetto: { label: "Disdetto", variant: "secondary" },
+  active: { label: "Active", variant: "success" },
+  trial: { label: "Trial", variant: "soft" },
+  overdue: { label: "Past due", variant: "warning" },
+  canceled: { label: "Canceled", variant: "secondary" },
 };
 
 const statusOptions = [
-  { value: "attivo", label: "Attivo", icon: CircleCheck },
-  { value: "prova", label: "In prova", icon: CircleDashed },
-  { value: "scaduto", label: "Pagamento scaduto", icon: Clock },
-  { value: "disdetto", label: "Disdetto", icon: CircleSlash },
+  { value: "active", label: "Active", icon: CircleCheck },
+  { value: "trial", label: "Trial", icon: CircleDashed },
+  { value: "overdue", label: "Past due", icon: Clock },
+  { value: "canceled", label: "Canceled", icon: CircleSlash },
 ];
 
 const planOptions = [
@@ -36,7 +36,7 @@ const helper = createDataTableColumns<Customer>();
 const columns = helper.columns([
   selectColumn<Customer>(),
   helper.accessor("company", {
-    header: ({ column }) => <DataTableColumnHeader column={column} title="Cliente" />,
+    header: ({ column }) => <DataTableColumnHeader column={column} title="Customer" />,
     cell: ({ row }) => (
       <div className="flex items-center gap-3">
         <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-lg text-caption font-medium text-white" style={{ background: `oklch(0.6 0.15 ${hueOf(row.original.company)})` }}>
@@ -50,7 +50,7 @@ const columns = helper.columns([
     ),
   }),
   helper.accessor("status", {
-    header: "Stato",
+    header: "Status",
     filterFn: "arrIncludesSome",
     cell: ({ getValue }) => {
       const style = statusStyle[getValue()];
@@ -61,34 +61,34 @@ const columns = helper.columns([
       );
     },
   }),
-  helper.accessor("plan", { header: "Piano", filterFn: "arrIncludesSome" }),
+  helper.accessor("plan", { header: "Plan", filterFn: "arrIncludesSome" }),
   helper.accessor("mrr", {
-    header: ({ column }) => <DataTableColumnHeader column={column} title="Ricavo mensile" />,
-    cell: ({ getValue }) => <span className="tabular-nums">{euro(getValue())}</span>,
+    header: ({ column }) => <DataTableColumnHeader column={column} title="Monthly revenue" />,
+    cell: ({ getValue }) => <span className="tabular-nums">{money(getValue())}</span>,
   }),
   helper.accessor("seats", {
-    header: ({ column }) => <DataTableColumnHeader column={column} title="Posti" />,
+    header: ({ column }) => <DataTableColumnHeader column={column} title="Seats" />,
     cell: ({ getValue }) => <span className="tabular-nums">{getValue()}</span>,
   }),
   helper.accessor("createdAt", {
-    header: ({ column }) => <DataTableColumnHeader column={column} title="Cliente dal" />,
+    header: ({ column }) => <DataTableColumnHeader column={column} title="Customer since" />,
     cell: ({ getValue }) => <span className="text-muted-foreground">{shortDate(getValue())}</span>,
   }),
   helper.display({
-    id: "azioni",
-    header: () => <span className="sr-only">Azioni</span>,
+    id: "actions",
+    header: () => <span className="sr-only">Actions</span>,
     enableHiding: false,
     cell: ({ row }) => (
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label={`Azioni per ${row.original.company}`} />}>
+        <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label={`Actions for ${row.original.company}`} />}>
           <MoreHorizontal />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuItem onClick={() => toast(`Apro ${row.original.company}`)}>Apri scheda</DropdownMenuItem>
-          <DropdownMenuItem onClick={() => toast(`Email copiata: ${row.original.email}`)}>Copia email</DropdownMenuItem>
+          <DropdownMenuItem onClick={() => toast(`Opening ${row.original.company}`)}>Open details</DropdownMenuItem>
+          <DropdownMenuItem onClick={() => toast(`Email copied: ${row.original.email}`)}>Copy email</DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive" onClick={() => toast.success(`${row.original.company} archiviato`)}>
-            Archivia
+          <DropdownMenuItem variant="destructive" onClick={() => toast.success(`${row.original.company} archived`)}>
+            Archive
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -99,10 +99,10 @@ const columns = helper.columns([
 type View = { id: string; label: string; filter: (customer: Customer) => boolean };
 
 const views: ReadonlyArray<View> = [
-  { id: "tutti", label: "Tutti", filter: () => true },
-  { id: "attivi", label: "Attivi", filter: (customer) => customer.status === "attivo" },
-  { id: "prova", label: "In prova", filter: (customer) => customer.status === "prova" },
-  { id: "rischio", label: "A rischio", filter: (customer) => customer.status === "scaduto" || customer.status === "disdetto" },
+  { id: "all", label: "All", filter: () => true },
+  { id: "active", label: "Active", filter: (customer) => customer.status === "active" },
+  { id: "trial", label: "Trial", filter: (customer) => customer.status === "trial" },
+  { id: "at-risk", label: "At risk", filter: (customer) => customer.status === "overdue" || customer.status === "canceled" },
 ];
 
 type ResourceListProps = {
@@ -112,9 +112,9 @@ type ResourceListProps = {
   className?: string;
 };
 
-function ResourceList({ title = "Clienti", description = "Tutti i clienti del workspace, con piano e ricavo.", data, className }: ResourceListProps) {
+function ResourceList({ title = "Customers", description = "Every customer in the workspace, with plan and revenue.", data, className }: ResourceListProps) {
   const rows = useMemo(() => [...(data ?? generateCustomers(64))], [data]);
-  const [view, setView] = useState("tutti");
+  const [view, setView] = useState("all");
   const active = views.find((item) => item.id === view) ?? views[0];
   const visible = useMemo(() => rows.filter(active?.filter ?? (() => true)), [rows, active]);
 
@@ -127,11 +127,11 @@ function ResourceList({ title = "Clienti", description = "Tutti i clienti del wo
           <>
             <Button variant="outline">
               <Upload />
-              Importa
+              Import
             </Button>
             <Button>
               <Plus />
-              Nuovo cliente
+              New customer
             </Button>
           </>
         }
@@ -149,12 +149,12 @@ function ResourceList({ title = "Clienti", description = "Tutti i clienti del wo
           columns={columns}
           data={visible}
           getRowId={(row) => row.id}
-          searchPlaceholder="Cerca per nome, azienda o email…"
-          emptyMessage="Nessun cliente in questa vista."
+          searchPlaceholder="Search by name, company or email…"
+          emptyMessage="No customers in this view."
           toolbar={(table) => (
             <>
-              <DataTableFacetFilter column={table.getColumn("status")} title="Stato" options={statusOptions} />
-              <DataTableFacetFilter column={table.getColumn("plan")} title="Piano" options={planOptions} />
+              <DataTableFacetFilter column={table.getColumn("status")} title="Status" options={statusOptions} />
+              <DataTableFacetFilter column={table.getColumn("plan")} title="Plan" options={planOptions} />
             </>
           )}
           bulkActions={(selected, clear) => (
@@ -163,22 +163,22 @@ function ResourceList({ title = "Clienti", description = "Tutti i clienti del wo
                 variant="ghost"
                 size="sm"
                 onClick={() => {
-                  toast.success(`${selected.length} clienti esportati`);
+                  toast.success(`${selected.length} ${selected.length === 1 ? "customer" : "customers"} exported`);
                   clear();
                 }}
               >
                 <Download />
-                Esporta
+                Export
               </Button>
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => {
-                  toast(`${selected.length} clienti assegnati a te`);
+                  toast(`${selected.length} ${selected.length === 1 ? "customer" : "customers"} assigned to you`);
                   clear();
                 }}
               >
-                Assegna a me
+                Assign to me
               </Button>
             </>
           )}

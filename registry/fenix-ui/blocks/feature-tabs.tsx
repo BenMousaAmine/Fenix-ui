@@ -29,38 +29,38 @@ type FeatureTabsProps = {
 
 const defaultTabs: ReadonlyArray<FeatureTab> = [
   {
-    id: "analisi",
-    label: "Analisi",
+    id: "analytics",
+    label: "Analytics",
     icon: BarChart3,
-    title: "Capisci cosa funziona in un colpo d'occhio",
-    text: "Metti a confronto periodi, canali e prodotti senza esportare nulla.",
-    points: ["Confronto con il periodo precedente", "Filtri salvati per il team", "Esportazione in PDF e CSV"],
+    title: "See what works at a glance",
+    text: "Compare periods, channels and products without exporting anything.",
+    points: ["Comparison with the previous period", "Saved filters for the team", "Export to PDF and CSV"],
     media: <ProductMock variant="dashboard" />,
   },
   {
-    id: "dati",
+    id: "data",
     label: "Database",
     icon: Table2,
-    title: "Tabelle che sembrano fogli, ma con superpoteri",
-    text: "Viste filtrate, campi collegati e modifiche in blocco su migliaia di righe.",
-    points: ["Viste personali e condivise", "Campi formula e relazioni", "Cronologia di ogni modifica"],
+    title: "Tables that feel like spreadsheets, with superpowers",
+    text: "Filtered views, linked fields and bulk edits across thousands of rows.",
+    points: ["Personal and shared views", "Formula fields and relations", "History of every change"],
     media: <ProductMock variant="table" />,
   },
   {
-    id: "documenti",
-    label: "Documenti",
+    id: "docs",
+    label: "Docs",
     icon: FileText,
-    title: "Scrivi insieme, decidi più in fretta",
-    text: "Documenti collegati ai dati, con commenti e approvazioni nello stesso posto.",
-    points: ["Modifica in tempo reale", "Commenti e menzioni", "Modelli per ogni processo"],
+    title: "Write together, decide faster",
+    text: "Docs linked to your data, with comments and approvals in the same place.",
+    points: ["Real-time editing", "Comments and mentions", "Templates for every process"],
     media: <ProductMock variant="editor" />,
   },
 ];
 
 function FeatureTabs({
-  eyebrow = "Come funziona",
-  title = "Tre strumenti, un'unica fonte di verità",
-  description = "Passa da una vista all'altra senza perdere il filo: i dati sono sempre gli stessi.",
+  eyebrow = "How it works",
+  title = "Three tools, one source of truth",
+  description = "Switch between views without losing your place: the data is always the same.",
   tabs = defaultTabs,
   className,
 }: FeatureTabsProps) {
@@ -71,7 +71,7 @@ function FeatureTabs({
     <section data-slot="feature-tabs" className={cn("py-20 sm:py-28", className)}>
       <BlockContainer>
         <SectionHeading eyebrow={eyebrow} title={title} description={description} />
-        <div role="tablist" aria-label="Funzioni" className="mx-auto mt-12 flex w-fit max-w-full gap-1 overflow-x-auto rounded-2xl border border-border bg-muted/60 p-1 [scrollbar-width:none]">
+        <div role="tablist" aria-label="Features" className="mx-auto mt-12 flex w-fit max-w-full gap-1 overflow-x-auto rounded-2xl border border-border bg-muted/60 p-1 [scrollbar-width:none]">
           {tabs.map((tab) => {
             const selected = tab.id === current?.id;
             return (

@@ -13,34 +13,34 @@ type ChatMessage = { id: string; author: string; text: string; time: string; fil
 
 type Channel = { id: string; name: string; unread: number; messages: ReadonlyArray<ChatMessage> };
 
-const me = "Giulia Rinaldi";
+const me = "Emma Carter";
 
 const demoChannels: ReadonlyArray<Channel> = [
   {
-    id: "generale",
-    name: "generale",
+    id: "general",
+    name: "general",
     unread: 0,
     messages: [
-      { id: "c1", author: "Marco Bellini", text: "Buongiorno! Il report di novembre è nella cartella condivisa.", time: "09:02", reactions: { "🙌": 3 } },
-      { id: "c2", author: "Sara Conti", text: "Grande, lo guardo dopo la call delle 10.", time: "09:05" },
-      { id: "c3", author: me, text: "Grazie Marco. Lunedì lo presentiamo a tutto il team?", time: "09:11" },
-      { id: "c4", author: "Marco Bellini", text: "Sì, preparo tre slide con i punti principali.", time: "09:12", files: ["report-novembre.pdf"] },
+      { id: "c1", author: "Mark Bennett", text: "Good morning! The November report is in the shared folder.", time: "9:02 AM", reactions: { "🙌": 3 } },
+      { id: "c2", author: "Sarah Collins", text: "Great, I'll look at it after the 10 o'clock call.", time: "9:05 AM" },
+      { id: "c3", author: me, text: "Thanks Mark. Should we present it to the whole team on Monday?", time: "9:11 AM" },
+      { id: "c4", author: "Mark Bennett", text: "Yes, I'll put together three slides with the key points.", time: "9:12 AM", files: ["november-report.pdf"] },
     ],
   },
   {
-    id: "vendite",
-    name: "vendite",
+    id: "sales",
+    name: "sales",
     unread: 3,
     messages: [
-      { id: "v1", author: "Luca Ferri", text: "Lumen vuole il modulo magazzino da gennaio 🎉", time: "ieri", reactions: { "🎉": 4, "🔥": 2 } },
-      { id: "v2", author: "Elena Marino", text: "Ottimo. Preparo io il preventivo?", time: "ieri" },
+      { id: "v1", author: "Luke Foster", text: "Lumen wants the inventory module starting in January 🎉", time: "Yesterday", reactions: { "🎉": 4, "🔥": 2 } },
+      { id: "v2", author: "Elena Martin", text: "Great. Should I prepare the quote?", time: "Yesterday" },
     ],
   },
-  { id: "design", name: "design", unread: 1, messages: [{ id: "d1", author: "Sara Conti", text: "Ho caricato i mockup della nuova onboarding.", time: "lun" }] },
-  { id: "supporto", name: "supporto", unread: 0, messages: [{ id: "s1", author: "Andrea Costa", text: "Ticket di Halcyon risolto, era un problema di encoding nel CSV.", time: "lun" }] },
+  { id: "design", name: "design", unread: 1, messages: [{ id: "d1", author: "Sarah Collins", text: "I uploaded the mockups for the new onboarding.", time: "Mon" }] },
+  { id: "support", name: "support", unread: 0, messages: [{ id: "s1", author: "Andrew Cole", text: "Halcyon's ticket is resolved, it was an encoding issue in the CSV.", time: "Mon" }] },
 ];
 
-const replies = ["Perfetto, ci penso io.", "Ottima idea!", "Ne parliamo alla prossima call?", "Fatto ✅"];
+const replies = ["Perfect, I'll handle it.", "Great idea!", "Shall we discuss it on the next call?", "Done ✅"];
 
 function Avatar({ name }: { name: string }) {
   return (
@@ -79,11 +79,11 @@ function Chat({ channels: initialChannels = demoChannels, className }: { channel
     event?.preventDefault();
     if (!current || (!text.trim() && files.length === 0)) return;
     const channelId = current.id;
-    const time = new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+    const time = new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
     push(channelId, { id: `m${Date.now()}`, author: me, text: text.trim(), time, files: files.length ? files : undefined });
     setText("");
     setFiles([]);
-    const responder = current.messages.find((message) => message.author !== me)?.author ?? "Marco Bellini";
+    const responder = current.messages.find((message) => message.author !== me)?.author ?? "Mark Bennett";
     window.setTimeout(() => setTyping(responder), 600);
     window.setTimeout(() => {
       setTyping(null);
@@ -102,8 +102,8 @@ function Chat({ channels: initialChannels = demoChannels, className }: { channel
     setChannels((list) => list.map((channel) => ({ ...channel, messages: channel.messages.map((message) => (message.id === messageId ? { ...message, reactions: { ...message.reactions, [emoji]: (message.reactions?.[emoji] ?? 0) + 1 } } : message)) })));
 
   const sidebar = (
-    <nav aria-label="Canali" className="flex h-full flex-col gap-1 overflow-y-auto border-r border-border p-3 max-md:border-r-0">
-      <p className="px-2 pb-1 text-caption font-medium uppercase tracking-wider text-muted-foreground">Canali</p>
+    <nav aria-label="Channels" className="flex h-full flex-col gap-1 overflow-y-auto border-r border-border p-3 max-md:border-r-0">
+      <p className="px-2 pb-1 text-caption font-medium uppercase tracking-wider text-muted-foreground">Channels</p>
       {channels.map((channel) => (
         <button
           key={channel.id}
@@ -121,10 +121,10 @@ function Chat({ channels: initialChannels = demoChannels, className }: { channel
   );
 
   const conversation = current && (
-    <section aria-label={`Canale ${current.name}`} className="flex h-full min-h-0 min-w-0 flex-col">
+    <section aria-label={`Channel ${current.name}`} className="flex h-full min-h-0 min-w-0 flex-col">
       <header className="flex items-center gap-2 border-b border-border px-4 py-3">
         {isMobile && (
-          <Button variant="ghost" size="icon-sm" aria-label="Torna ai canali" onClick={() => setMobileOpen(false)}>
+          <Button variant="ghost" size="icon-sm" aria-label="Back to channels" onClick={() => setMobileOpen(false)}>
             <ArrowLeft />
           </Button>
         )}
@@ -156,11 +156,11 @@ function Chat({ channels: initialChannels = demoChannels, className }: { channel
                   ))}
                   <div className="flex flex-wrap items-center gap-1">
                     {Object.entries(message.reactions ?? {}).map(([emoji, count]) => (
-                      <button key={emoji} type="button" onClick={() => react(message.id, emoji)} aria-label={`${emoji} ${count}, aggiungi la tua reazione`} className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2 py-0.5 text-caption transition-colors hover:border-primary">
+                      <button key={emoji} type="button" onClick={() => react(message.id, emoji)} aria-label={`${emoji} ${count}, add your reaction`} className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2 py-0.5 text-caption transition-colors hover:border-primary">
                         {emoji} <span className="tabular-nums">{count}</span>
                       </button>
                     ))}
-                    <button type="button" onClick={() => react(message.id, "👍")} aria-label="Aggiungi 👍" className="inline-flex size-6 items-center justify-center rounded-full text-muted-foreground opacity-0 transition-opacity hover:bg-accent focus-visible:opacity-100 group-hover/message:opacity-100">
+                    <button type="button" onClick={() => react(message.id, "👍")} aria-label="Add 👍" className="inline-flex size-6 items-center justify-center rounded-full text-muted-foreground opacity-0 transition-opacity hover:bg-accent focus-visible:opacity-100 group-hover/message:opacity-100">
                       <SmilePlus className="size-3.5" />
                     </button>
                   </div>
@@ -177,7 +177,7 @@ function Chat({ channels: initialChannels = demoChannels, className }: { channel
                   <motion.span key={dot} className="size-1.5 rounded-full bg-muted-foreground" animate={{ y: [0, -3, 0] }} transition={{ duration: 0.8, repeat: Infinity, delay: dot * 0.15 }} />
                 ))}
               </span>
-              {typing} sta scrivendo…
+              {typing} is typing…
             </motion.p>
           )}
         </AnimatePresence>
@@ -190,7 +190,7 @@ function Chat({ channels: initialChannels = demoChannels, className }: { channel
                 <li key={file} className="inline-flex items-center gap-1.5 rounded-lg bg-muted py-1 pl-2 pr-1 text-caption">
                   <FileText className="size-3.5" aria-hidden="true" />
                   {file}
-                  <button type="button" aria-label={`Togli ${file}`} onClick={() => setFiles((list) => list.filter((item) => item !== file))} className="flex size-5 items-center justify-center rounded hover:bg-background">
+                  <button type="button" aria-label={`Remove ${file}`} onClick={() => setFiles((list) => list.filter((item) => item !== file))} className="flex size-5 items-center justify-center rounded hover:bg-background">
                     <X className="size-3" />
                   </button>
                 </li>
@@ -198,7 +198,7 @@ function Chat({ channels: initialChannels = demoChannels, className }: { channel
             </ul>
           )}
           <label htmlFor={`${id}-text`} className="sr-only">
-            Messaggio per {current.name}
+            Message for {current.name}
           </label>
           <textarea
             id={`${id}-text`}
@@ -206,7 +206,7 @@ function Chat({ channels: initialChannels = demoChannels, className }: { channel
             rows={1}
             onChange={(event) => setText(event.target.value)}
             onKeyDown={onKey}
-            placeholder={`Scrivi in #${current.name}`}
+            placeholder={`Message #${current.name}`}
             className="max-h-40 min-h-9 resize-none bg-transparent px-2 py-1.5 text-body-sm outline-none [field-sizing:content] placeholder:text-muted-foreground"
           />
           <div className="flex items-center gap-1">
@@ -215,18 +215,18 @@ function Chat({ channels: initialChannels = demoChannels, className }: { channel
               type="file"
               multiple
               className="sr-only"
-              aria-label="Allega file"
+              aria-label="Attach files"
               onChange={(event: ChangeEvent<HTMLInputElement>) => {
                 const names = Array.from(event.target.files ?? []).map((file) => file.name);
                 setFiles((list) => Array.from(new Set([...list, ...names])));
                 event.target.value = "";
               }}
             />
-            <Button type="button" variant="ghost" size="icon-sm" aria-label="Allega file" onClick={() => fileInput.current?.click()}>
+            <Button type="button" variant="ghost" size="icon-sm" aria-label="Attach files" onClick={() => fileInput.current?.click()}>
               <Paperclip />
             </Button>
-            <span className="ml-auto hidden text-caption text-muted-foreground sm:inline">Invio per mandare, Maiusc+Invio per andare a capo</span>
-            <Button type="submit" size="icon-sm" aria-label="Invia" disabled={!text.trim() && files.length === 0}>
+            <span className="ml-auto hidden text-caption text-muted-foreground sm:inline">Enter to send, Shift+Enter for a new line</span>
+            <Button type="submit" size="icon-sm" aria-label="Send" disabled={!text.trim() && files.length === 0}>
               <SendHorizontal />
             </Button>
           </div>

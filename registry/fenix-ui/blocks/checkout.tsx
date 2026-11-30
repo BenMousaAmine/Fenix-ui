@@ -20,17 +20,17 @@ type Card = { number: string; expiry: string; cvc: string; holder: string };
 type ShippingOption = { id: string; label: string; detail: string; price: number; icon: typeof Truck };
 
 const shippingOptions: ReadonlyArray<ShippingOption> = [
-  { id: "standard", label: "Standard", detail: "1–3 giorni lavorativi", price: 5.9, icon: Truck },
-  { id: "express", label: "Express", detail: "Domani entro le 13", price: 9.9, icon: Zap },
-  { id: "store", label: "Ritiro in negozio", detail: "Fenix Brera, da domani", price: 0, icon: Store },
+  { id: "standard", label: "Standard", detail: "1–3 business days", price: 5.9, icon: Truck },
+  { id: "express", label: "Express", detail: "Tomorrow by 1 PM", price: 9.9, icon: Zap },
+  { id: "store", label: "Store pickup", detail: "Fenix SoHo, from tomorrow", price: 0, icon: Store },
 ];
 
 const demoLines: ReadonlyArray<CartLine> = [
-  { key: "p1|Oliva|M", productId: "p1", quantity: 1, color: "Oliva", size: "M" },
-  { key: "p7|Sabbia", productId: "p7", quantity: 2, color: "Sabbia" },
+  { key: "p1|Olive|M", productId: "p1", quantity: 1, color: "Olive", size: "M" },
+  { key: "p7|Sand", productId: "p7", quantity: 2, color: "Sand" },
 ];
 
-const steps = ["Indirizzo", "Spedizione", "Pagamento"];
+const steps = ["Address", "Shipping", "Payment"];
 
 function formatCard(value: string): string {
   return value
@@ -96,11 +96,11 @@ function Checkout({ lines: provided, onComplete, className }: CheckoutProps) {
   const totals = computeTotals(lines, discount, shippingPrice, threshold, 0.22);
 
   const addressErrors: Partial<Record<keyof Address, string>> = {
-    ...(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address.email) && { email: "Inserisci un'email valida." }),
-    ...(address.name.trim().length < 3 && { name: "Inserisci nome e cognome." }),
-    ...(address.street.trim().length < 5 && { street: "Inserisci via e numero civico." }),
-    ...(address.city.trim().length < 2 && { city: "Inserisci la città." }),
-    ...(!/^\d{5}$/.test(address.zip) && { zip: "Il CAP ha 5 cifre." }),
+    ...(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address.email) && { email: "Enter a valid email." }),
+    ...(address.name.trim().length < 3 && { name: "Enter your full name." }),
+    ...(address.street.trim().length < 5 && { street: "Enter your street address." }),
+    ...(address.city.trim().length < 2 && { city: "Enter your city." }),
+    ...(!/^\d{5}$/.test(address.zip) && { zip: "ZIP code must be 5 digits." }),
   };
   const expiryValid = (() => {
     const [month, year] = card.expiry.split("/").map(Number);
@@ -111,10 +111,10 @@ function Checkout({ lines: provided, onComplete, className }: CheckoutProps) {
   const cardErrors: Partial<Record<keyof Card, string>> =
     payment === "card"
       ? {
-          ...(card.number.replace(/\s/g, "").length < 15 && { number: "Controlla il numero della carta." }),
-          ...(!expiryValid && { expiry: "Scadenza non valida." }),
-          ...(!/^\d{3,4}$/.test(card.cvc) && { cvc: "3 o 4 cifre." }),
-          ...(card.holder.trim().length < 3 && { holder: "Scrivi il nome sulla carta." }),
+          ...(card.number.replace(/\s/g, "").length < 15 && { number: "Check your card number." }),
+          ...(!expiryValid && { expiry: "Invalid expiration date." }),
+          ...(!/^\d{3,4}$/.test(card.cvc) && { cvc: "3 or 4 digits." }),
+          ...(card.holder.trim().length < 3 && { holder: "Enter the name on the card." }),
         }
       : {};
 
@@ -150,12 +150,12 @@ function Checkout({ lines: provided, onComplete, className }: CheckoutProps) {
         <motion.span initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={spring.delight} className="flex size-16 items-center justify-center rounded-3xl bg-success-soft text-success-text">
           <Check className="size-8" aria-hidden="true" />
         </motion.span>
-        <h1 className="text-title-lg">Grazie, ordine ricevuto!</h1>
+        <h1 className="text-title-lg">Thanks, we got your order!</h1>
         <p className="text-body text-muted-foreground">
-          Il numero d&apos;ordine è <strong className="font-mono font-medium text-foreground">{orderId}</strong>. Ti abbiamo mandato la conferma a {address.email || "la tua email"}.
+          Your order number is <strong className="font-mono font-medium text-foreground">{orderId}</strong>. We sent a confirmation to {address.email || "your email"}.
         </p>
-        <p className="text-body-sm text-muted-foreground">Totale pagato {price(paid)}</p>
-        <Button onClick={() => { setOrderId(null); setStep(0); }}>Torna al negozio</Button>
+        <p className="text-body-sm text-muted-foreground">Total paid {price(paid)}</p>
+        <Button onClick={() => { setOrderId(null); setStep(0); }}>Back to the store</Button>
       </section>
     );
   }
@@ -163,7 +163,7 @@ function Checkout({ lines: provided, onComplete, className }: CheckoutProps) {
   return (
     <section data-slot="checkout" aria-label="Checkout" className={cn("mx-auto grid w-full max-w-content gap-8 px-[var(--fenix-gutter)] py-8 lg:grid-cols-[1fr_24rem] lg:gap-12", className)}>
       <div className="flex min-w-0 flex-col gap-6">
-        <ol className="flex items-center gap-2 text-footnote" aria-label="Passi del checkout">
+        <ol className="flex items-center gap-2 text-footnote" aria-label="Checkout steps">
           {steps.map((label, index) => (
             <li key={label} className="flex items-center gap-2">
               <button type="button" disabled={index >= step} onClick={() => go(index)} aria-current={index === step ? "step" : undefined} className={cn("flex items-center gap-2 rounded-full py-1 pl-1 pr-3 transition-colors disabled:cursor-default", index === step ? "bg-fenix-blue-3 font-medium text-fenix-blue-11" : index < step ? "text-foreground hover:bg-accent" : "text-muted-foreground")}>
@@ -193,37 +193,37 @@ function Checkout({ lines: provided, onComplete, className }: CheckoutProps) {
             >
               {step === 0 && (
                 <>
-                  <h2 className="text-title">Dove lo spediamo?</h2>
+                  <h2 className="text-title">Where should we ship it?</h2>
                   <Field id={`${id}-email`} label="Email" error={shown(addressErrors.email)}>
                     <Input {...input("email", addressErrors.email)} type="email" autoComplete="email" value={address.email} onChange={(event) => setAddress({ ...address, email: event.target.value })} />
                   </Field>
                   <label className="flex items-center gap-2 text-body-sm">
                     <Checkbox checked={newsletter} onCheckedChange={(checked) => setNewsletter(checked === true)} />
-                    Mandami offerte e novità, al massimo una volta a settimana
+                    Send me offers and news, at most once a week
                   </label>
-                  <Field id={`${id}-name`} label="Nome e cognome" error={shown(addressErrors.name)}>
+                  <Field id={`${id}-name`} label="Full name" error={shown(addressErrors.name)}>
                     <Input {...input("name", addressErrors.name)} autoComplete="name" value={address.name} onChange={(event) => setAddress({ ...address, name: event.target.value })} />
                   </Field>
-                  <Field id={`${id}-street`} label="Indirizzo" error={shown(addressErrors.street)}>
-                    <Input {...input("street", addressErrors.street)} autoComplete="street-address" placeholder="Via e numero civico" value={address.street} onChange={(event) => setAddress({ ...address, street: event.target.value })} />
+                  <Field id={`${id}-street`} label="Address" error={shown(addressErrors.street)}>
+                    <Input {...input("street", addressErrors.street)} autoComplete="street-address" placeholder="Street address" value={address.street} onChange={(event) => setAddress({ ...address, street: event.target.value })} />
                   </Field>
                   <div className="grid gap-4 sm:grid-cols-[1fr_8rem]">
-                    <Field id={`${id}-city`} label="Città" error={shown(addressErrors.city)}>
+                    <Field id={`${id}-city`} label="City" error={shown(addressErrors.city)}>
                       <Input {...input("city", addressErrors.city)} autoComplete="address-level2" value={address.city} onChange={(event) => setAddress({ ...address, city: event.target.value })} />
                     </Field>
-                    <Field id={`${id}-zip`} label="CAP" error={shown(addressErrors.zip)}>
+                    <Field id={`${id}-zip`} label="ZIP code" error={shown(addressErrors.zip)}>
                       <Input {...input("zip", addressErrors.zip)} autoComplete="postal-code" inputMode="numeric" maxLength={5} value={address.zip} onChange={(event) => setAddress({ ...address, zip: event.target.value.replace(/\D/g, "") })} />
                     </Field>
                   </div>
-                  <Field id={`${id}-phone`} label="Telefono (facoltativo)">
-                    <Input id={`${id}-phone`} type="tel" autoComplete="tel" placeholder="Per il corriere" value={address.phone} onChange={(event) => setAddress({ ...address, phone: event.target.value })} />
+                  <Field id={`${id}-phone`} label="Phone (optional)">
+                    <Input id={`${id}-phone`} type="tel" autoComplete="tel" placeholder="For the courier" value={address.phone} onChange={(event) => setAddress({ ...address, phone: event.target.value })} />
                   </Field>
                 </>
               )}
               {step === 1 && (
                 <>
-                  <h2 className="text-title">Come vuoi riceverlo?</h2>
-                  <div role="radiogroup" aria-label="Spedizione" className="flex flex-col gap-2">
+                  <h2 className="text-title">How would you like to get it?</h2>
+                  <div role="radiogroup" aria-label="Shipping" className="flex flex-col gap-2">
                     {shippingOptions.map((option) => {
                       const free = (option.id === "standard" && totals.subtotal - totals.discountValue >= 79) || Boolean(discount?.freeShipping);
                       return (
@@ -233,13 +233,13 @@ function Checkout({ lines: provided, onComplete, className }: CheckoutProps) {
                             <span className="text-body-sm font-medium">{option.label}</span>
                             <span className="text-caption text-muted-foreground">{option.detail}</span>
                           </span>
-                          <span className="text-body-sm tabular-nums">{option.price === 0 || free ? "Gratis" : price(option.price)}</span>
+                          <span className="text-body-sm tabular-nums">{option.price === 0 || free ? "Free" : price(option.price)}</span>
                         </button>
                       );
                     })}
                   </div>
                   <div className="rounded-2xl bg-muted/50 p-4 text-body-sm">
-                    <p className="font-medium">Consegna a</p>
+                    <p className="font-medium">Deliver to</p>
                     <p className="text-muted-foreground">
                       {address.name}, {address.street}, {address.zip} {address.city}
                     </p>
@@ -248,12 +248,12 @@ function Checkout({ lines: provided, onComplete, className }: CheckoutProps) {
               )}
               {step === 2 && (
                 <>
-                  <h2 className="text-title">Pagamento</h2>
-                  <div role="radiogroup" aria-label="Metodo di pagamento" className="grid grid-cols-3 gap-2">
+                  <h2 className="text-title">Payment</h2>
+                  <div role="radiogroup" aria-label="Payment method" className="grid grid-cols-3 gap-2">
                     {[
-                      { id: "card" as const, label: "Carta", icon: CreditCard },
+                      { id: "card" as const, label: "Card", icon: CreditCard },
                       { id: "paypal" as const, label: "PayPal", icon: Wallet },
-                      { id: "transfer" as const, label: "Bonifico", icon: Building2 },
+                      { id: "transfer" as const, label: "Bank transfer", icon: Building2 },
                     ].map((method) => (
                       <button key={method.id} type="button" role="radio" aria-checked={payment === method.id} onClick={() => setPayment(method.id)} className={cn("flex flex-col items-center gap-2 rounded-2xl border p-3 text-body-sm outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50", payment === method.id ? "border-primary bg-fenix-blue-3/30 font-medium" : "border-border hover:bg-accent/40")}>
                         <method.icon className="size-5" aria-hidden="true" />
@@ -263,49 +263,49 @@ function Checkout({ lines: provided, onComplete, className }: CheckoutProps) {
                   </div>
                   {payment === "card" && (
                     <div className="flex flex-col gap-4">
-                      <Field id={`${id}-number`} label="Numero della carta" error={shown(cardErrors.number)}>
+                      <Field id={`${id}-number`} label="Card number" error={shown(cardErrors.number)}>
                         <div className="relative">
                           <Input {...input("number", cardErrors.number)} inputMode="numeric" autoComplete="cc-number" placeholder="1234 5678 9012 3456" value={card.number} onChange={(event) => setCard({ ...card, number: formatCard(event.target.value) })} className="pr-28 font-mono" />
                           {brandOf(card.number) && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-caption font-semibold text-muted-foreground">{brandOf(card.number)}</span>}
                         </div>
                       </Field>
                       <div className="grid grid-cols-2 gap-4">
-                        <Field id={`${id}-expiry`} label="Scadenza" error={shown(cardErrors.expiry)}>
-                          <Input {...input("expiry", cardErrors.expiry)} inputMode="numeric" autoComplete="cc-exp" placeholder="MM/AA" value={card.expiry} onChange={(event) => setCard({ ...card, expiry: formatExpiry(event.target.value) })} className="font-mono" />
+                        <Field id={`${id}-expiry`} label="Expiration date" error={shown(cardErrors.expiry)}>
+                          <Input {...input("expiry", cardErrors.expiry)} inputMode="numeric" autoComplete="cc-exp" placeholder="MM/YY" value={card.expiry} onChange={(event) => setCard({ ...card, expiry: formatExpiry(event.target.value) })} className="font-mono" />
                         </Field>
-                        <Field id={`${id}-cvc`} label="Codice di sicurezza" error={shown(cardErrors.cvc)}>
+                        <Field id={`${id}-cvc`} label="Security code" error={shown(cardErrors.cvc)}>
                           <Input {...input("cvc", cardErrors.cvc)} inputMode="numeric" autoComplete="cc-csc" placeholder="123" maxLength={4} value={card.cvc} onChange={(event) => setCard({ ...card, cvc: event.target.value.replace(/\D/g, "") })} className="font-mono" />
                         </Field>
                       </div>
-                      <Field id={`${id}-holder`} label="Nome sulla carta" error={shown(cardErrors.holder)}>
+                      <Field id={`${id}-holder`} label="Name on card" error={shown(cardErrors.holder)}>
                         <Input {...input("holder", cardErrors.holder)} autoComplete="cc-name" value={card.holder} onChange={(event) => setCard({ ...card, holder: event.target.value })} />
                       </Field>
                     </div>
                   )}
-                  {payment === "paypal" && <p className="rounded-2xl bg-muted/50 p-4 text-body-sm text-muted-foreground">Dopo la conferma ti portiamo su PayPal per completare il pagamento.</p>}
-                  {payment === "transfer" && <p className="rounded-2xl bg-muted/50 p-4 text-body-sm text-muted-foreground">Riceverai IBAN e causale via email. Spediamo appena arriva il bonifico, di solito in 1–2 giorni.</p>}
+                  {payment === "paypal" && <p className="rounded-2xl bg-muted/50 p-4 text-body-sm text-muted-foreground">After you confirm, we&apos;ll take you to PayPal to complete the payment.</p>}
+                  {payment === "transfer" && <p className="rounded-2xl bg-muted/50 p-4 text-body-sm text-muted-foreground">You&apos;ll get the bank details and reference by email. We ship as soon as the transfer arrives, usually within 1–2 days.</p>}
                   <p className="flex items-center gap-2 text-caption text-muted-foreground">
                     <Lock className="size-3.5" aria-hidden="true" />
-                    Pagamento cifrato. Non salviamo i dati della carta.
+                    Encrypted payment. We never store your card details.
                   </p>
                 </>
               )}
               {touched && Object.keys(errors).length > 0 && (
                 <p role="alert" className="text-footnote text-danger-text">
-                  Controlla i campi evidenziati.
+                  Check the highlighted fields.
                 </p>
               )}
               <div className="flex items-center justify-between gap-3 border-t border-border pt-5">
                 {step > 0 ? (
                   <Button type="button" variant="ghost" onClick={() => go(step - 1)}>
                     <ArrowLeft />
-                    Indietro
+                    Back
                   </Button>
                 ) : (
                   <span />
                 )}
                 <Button type="submit" size="lg" loading={placing}>
-                  {step === 2 ? `Paga ${price(totals.total)}` : "Continua"}
+                  {step === 2 ? `Pay ${price(totals.total)}` : "Continue"}
                 </Button>
               </div>
             </motion.form>

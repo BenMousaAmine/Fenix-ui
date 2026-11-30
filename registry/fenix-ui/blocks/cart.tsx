@@ -52,7 +52,7 @@ function useCartOptional(): CartContextValue | null {
 
 function useCart(): CartContextValue {
   const context = useContext(CartContext);
-  if (!context) throw new Error("useCart va usato dentro CartProvider.");
+  if (!context) throw new Error("useCart must be used within CartProvider.");
   return context;
 }
 

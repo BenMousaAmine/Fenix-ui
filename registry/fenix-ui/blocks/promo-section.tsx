@@ -31,7 +31,7 @@ function useCountdown(target: number) {
   return { hours: Math.floor(left / 3_600_000), minutes: Math.floor(left / 60_000) % 60, seconds: Math.floor(left / 1000) % 60 };
 }
 
-function PromoSection({ title = "Black Friday: −30% su tutto il catalogo", description = "Solo fino a mezzanotte, spedizione gratuita compresa.", endsAt, bundle = [products[3], products[8], products[6]].filter((item): item is Product => Boolean(item)), bundleDiscount = 0.2, className }: PromoSectionProps) {
+function PromoSection({ title = "Black Friday: 30% off everything", description = "Until midnight only, free shipping included.", endsAt, bundle = [products[3], products[8], products[6]].filter((item): item is Product => Boolean(item)), bundleDiscount = 0.2, className }: PromoSectionProps) {
   const cart = useCartOptional();
   const [target] = useState(() => (endsAt ?? new Date(Date.now() + 9 * 3_600_000 + 27 * 60_000)).getTime());
   const time = useCountdown(target);
@@ -41,7 +41,7 @@ function PromoSection({ title = "Black Friday: −30% su tutto il catalogo", des
 
   const addBundle = () => {
     if (cart) bundle.forEach((product, index) => cart.add(product, { color: product.colors[0]?.name, openCart: index === bundle.length - 1 }));
-    else toast.success("Kit aggiunto al carrello");
+    else toast.success("Bundle added to cart");
   };
 
   return (
@@ -50,29 +50,29 @@ function PromoSection({ title = "Black Friday: −30% su tutto il catalogo", des
         <div className="relative isolate flex flex-col justify-between gap-8 overflow-hidden rounded-[2rem] bg-fenix-black p-8 text-fenix-white ring-1 ring-white/10 sm:p-10">
           <div aria-hidden="true" className="absolute -right-20 -top-20 -z-10 size-80 rounded-full bg-[radial-gradient(closest-side,oklch(0.65_0.22_25/0.7),transparent)]" />
           <div className="flex flex-col gap-3">
-            <span className="w-fit rounded-full bg-white/15 px-3 py-1 text-caption font-semibold uppercase tracking-wider">Offerta a tempo</span>
+            <span className="w-fit rounded-full bg-white/15 px-3 py-1 text-caption font-semibold uppercase tracking-wider">Limited-time offer</span>
             <h2 className="max-w-md text-balance text-display-sm tracking-tight">{title}</h2>
             <p className="text-body text-white/70">{description}</p>
           </div>
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="flex gap-2" role="timer" aria-label={time ? `Mancano ${time.hours} ore e ${time.minutes} minuti` : "Conto alla rovescia"}>
+            <div className="flex gap-2" role="timer" aria-label={time ? `${time.hours} hours and ${time.minutes} minutes left` : "Countdown"}>
               {(["hours", "minutes", "seconds"] as const).map((unit, index) => (
                 <span key={unit} className="flex flex-col items-center gap-1">
                   <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-title tabular-nums">{time ? pad(time[unit]) : "--"}</span>
-                  <span className="text-caption text-white/60">{["ore", "min", "sec"][index]}</span>
+                  <span className="text-caption text-white/60">{["hrs", "min", "sec"][index]}</span>
                 </span>
               ))}
             </div>
             <a href="#" className={cn(buttonVariants({ size: "lg" }), "bg-white text-black hover:bg-white/90")}>
-              Vai ai saldi
+              Shop the sale
               <ArrowRight />
             </a>
           </div>
         </div>
         <div className="flex flex-col gap-5 rounded-[2rem] border border-border bg-card p-6">
           <div>
-            <p className="text-caption font-semibold uppercase tracking-wider text-primary">Kit da viaggio</p>
-            <h3 className="mt-1 text-title-sm">Compra insieme e risparmia il {Math.round(bundleDiscount * 100)}%</h3>
+            <p className="text-caption font-semibold uppercase tracking-wider text-primary">Travel kit</p>
+            <h3 className="mt-1 text-title-sm">Buy together and save {Math.round(bundleDiscount * 100)}%</h3>
           </div>
           <ul className="flex items-center gap-2">
             {bundle.map((product, index) => (
@@ -95,7 +95,7 @@ function PromoSection({ title = "Black Friday: −30% su tutto il catalogo", des
               <span className="text-title tabular-nums">{price(discounted)}</span>
               <span className="text-body-sm tabular-nums text-muted-foreground line-through">{price(full)}</span>
             </p>
-            <Button onClick={addBundle}>Aggiungi il kit</Button>
+            <Button onClick={addBundle}>Add the bundle</Button>
           </div>
         </div>
       </BlockContainer>

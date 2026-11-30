@@ -24,34 +24,34 @@ export type KanbanColumn = {
 
 const demo: Array<KanbanColumn> = [
   {
-    id: "idee",
-    title: "Idee",
+    id: "ideas",
+    title: "Ideas",
     cards: [
-      { id: "k1", title: "Modalità offline per l'app", tag: { label: "Ricerca", tone: "secondary" }, assignee: "GR" },
-      { id: "k2", title: "Esportazione in PDF dei report", tag: { label: "Funzione", tone: "info" }, assignee: "ML", due: "12 dic" },
+      { id: "k1", title: "Offline mode for the app", tag: { label: "Research", tone: "secondary" }, assignee: "EC" },
+      { id: "k2", title: "PDF export for reports", tag: { label: "Feature", tone: "info" }, assignee: "ML", due: "Dec 12" },
     ],
   },
   {
-    id: "da-fare",
-    title: "Da fare",
+    id: "todo",
+    title: "To do",
     cards: [
-      { id: "k3", title: "Nuova pagina dei prezzi", tag: { label: "Marketing", tone: "warning" }, assignee: "SC", due: "4 dic" },
-      { id: "k4", title: "Inviti al team via link", tag: { label: "Funzione", tone: "info" }, assignee: "AB" },
-      { id: "k5", title: "Errore nel calcolo IVA", tag: { label: "Bug", tone: "danger" }, assignee: "GR", due: "2 dic" },
+      { id: "k3", title: "New pricing page", tag: { label: "Marketing", tone: "warning" }, assignee: "SC", due: "Dec 4" },
+      { id: "k4", title: "Team invites via link", tag: { label: "Feature", tone: "info" }, assignee: "AB" },
+      { id: "k5", title: "Sales tax calculation error", tag: { label: "Bug", tone: "danger" }, assignee: "EC", due: "Dec 2" },
     ],
   },
   {
-    id: "in-corso",
-    title: "In corso",
+    id: "in-progress",
+    title: "In progress",
     cards: [
-      { id: "k6", title: "Dock in vetro per la home", tag: { label: "Design", tone: "secondary" }, assignee: "LT", due: "3 dic" },
-      { id: "k7", title: "Migrazione al nuovo database", tag: { label: "Piattaforma", tone: "warning" }, assignee: "FD" },
+      { id: "k6", title: "Glass dock for the home screen", tag: { label: "Design", tone: "secondary" }, assignee: "LT", due: "Dec 3" },
+      { id: "k7", title: "Migration to the new database", tag: { label: "Platform", tone: "warning" }, assignee: "FD" },
     ],
   },
   {
-    id: "fatto",
-    title: "Fatto",
-    cards: [{ id: "k8", title: "Tema personalizzabile", tag: { label: "Rilasciato", tone: "success" }, assignee: "EP" }],
+    id: "done",
+    title: "Done",
+    cards: [{ id: "k8", title: "Customizable theme", tag: { label: "Shipped", tone: "success" }, assignee: "EP" }],
   },
 ];
 
@@ -112,7 +112,7 @@ function Kanban({ columns: initial = demo, onChange, className }: KanbanProps) {
   const describe = (state: Array<KanbanColumn>, cardId: string) => {
     const place = locate(state, cardId);
     const column = state[place.column];
-    return column ? `colonna ${column.title}, posizione ${place.index + 1} di ${column.cards.length}` : "";
+    return column ? `column ${column.title}, position ${place.index + 1} of ${column.cards.length}` : "";
   };
 
   const findTarget = (x: number, y: number, cardId: string): Target | null => {
@@ -171,7 +171,7 @@ function Kanban({ columns: initial = demo, onChange, className }: KanbanProps) {
     if (current?.active && found) {
       const next = move(columns, current.card.id, found);
       commit(next);
-      setAnnouncement(`${current.card.title} spostata in ${describe(next, current.card.id)}`);
+      setAnnouncement(`${current.card.title} moved to ${describe(next, current.card.id)}`);
     }
     dragRef.current = null;
     targetRef.current = null;
@@ -184,10 +184,10 @@ function Kanban({ columns: initial = demo, onChange, className }: KanbanProps) {
       event.preventDefault();
       if (lifted?.id === card.id) {
         setLifted(null);
-        setAnnouncement(`${card.title} rilasciata in ${describe(columns, card.id)}`);
+        setAnnouncement(`${card.title} dropped in ${describe(columns, card.id)}`);
       } else {
         setLifted({ id: card.id, snapshot: columns });
-        setAnnouncement(`${card.title} sollevata, ${describe(columns, card.id)}. Usa le frecce per spostarla, Spazio per rilasciarla, Esc per annullare.`);
+        setAnnouncement(`${card.title} picked up, ${describe(columns, card.id)}. Use the arrow keys to move it, Space to drop it, Esc to cancel.`);
       }
       return;
     }
@@ -197,7 +197,7 @@ function Kanban({ columns: initial = demo, onChange, className }: KanbanProps) {
       setColumns(lifted.snapshot);
       setLifted(null);
       focusAfter.current = card.id;
-      setAnnouncement(`Spostamento annullato, ${card.title} è tornata al suo posto`);
+      setAnnouncement(`Move canceled, ${card.title} is back in its place`);
       return;
     }
     const place = locate(columns, card.id);
@@ -262,9 +262,9 @@ function Kanban({ columns: initial = demo, onChange, className }: KanbanProps) {
                         cardRefs.current.set(card.id, node);
                       }}
                       tabIndex={0}
-                      aria-roledescription="scheda trascinabile"
+                      aria-roledescription="draggable card"
                       aria-pressed={lifted?.id === card.id}
-                      aria-label={`${card.title}${card.due ? `, scade il ${card.due}` : ""}`}
+                      aria-label={`${card.title}${card.due ? `, due ${card.due}` : ""}`}
                       onPointerDown={(event) => onPointerDown(event, card, column.id)}
                       onKeyDown={(event) => onCardKeyDown(event, card)}
                       className={cn(
@@ -323,15 +323,15 @@ function Kanban({ columns: initial = demo, onChange, className }: KanbanProps) {
                   onKeyDown={(event) => {
                     if (event.key === "Escape") setAdding(null);
                   }}
-                  placeholder="Titolo della scheda"
-                  aria-label={`Nuova scheda in ${column.title}`}
+                  placeholder="Card title"
+                  aria-label={`New card in ${column.title}`}
                 />
                 <div className="flex gap-2">
                   <Button size="xs" type="submit">
-                    Aggiungi
+                    Add
                   </Button>
                   <Button size="xs" variant="ghost" type="button" onClick={() => setAdding(null)}>
-                    Annulla
+                    Cancel
                   </Button>
                 </div>
               </form>
@@ -346,7 +346,7 @@ function Kanban({ columns: initial = demo, onChange, className }: KanbanProps) {
                 }}
               >
                 <Plus />
-                Aggiungi una scheda
+                Add a card
               </Button>
             )}
           </section>

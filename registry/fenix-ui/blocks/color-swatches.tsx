@@ -29,11 +29,11 @@ function ColorSwatches({ colors, value, onValueChange, unavailable = [], size = 
     <div data-slot="color-swatches" className={cn("flex flex-col gap-2", className)}>
       {showLabel && (
         <p className="text-body-sm">
-          <span className="text-muted-foreground">Colore: </span>
+          <span className="text-muted-foreground">Color: </span>
           <span className="font-medium">{value}</span>
         </p>
       )}
-      <div role="radiogroup" aria-label="Colore" className="flex flex-wrap gap-2">
+      <div role="radiogroup" aria-label="Color" className="flex flex-wrap gap-2">
         {colors.map((color) => {
           const selected = color.name === value;
           const disabled = unavailable.includes(color.name);
@@ -43,7 +43,7 @@ function ColorSwatches({ colors, value, onValueChange, unavailable = [], size = 
               type="button"
               role="radio"
               aria-checked={selected}
-              aria-label={disabled ? `${color.name}, esaurito` : color.name}
+              aria-label={disabled ? `${color.name}, sold out` : color.name}
               disabled={disabled}
               title={color.name}
               onClick={() => onValueChange(color.name)}

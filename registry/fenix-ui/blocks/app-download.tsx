@@ -26,7 +26,7 @@ function QrPattern() {
     return ((x * 7 + y * 13 + x * y) % 5) < 2;
   });
   return (
-    <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label="Codice QR di esempio per scaricare l'app" className="size-full" shapeRendering="crispEdges">
+    <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label="Sample QR code to download the app" className="size-full" shapeRendering="crispEdges">
       {cells.map((on, index) => (on ? <rect key={index} x={index % size} y={Math.floor(index / size)} width={1} height={1} fill="currentColor" /> : null))}
     </svg>
   );
@@ -36,22 +36,22 @@ function PhoneScreen() {
   return (
     <div className="flex h-full flex-col gap-3 bg-background p-4 pt-10">
       <div className="flex items-center justify-between">
-        <span className="text-title-sm">Oggi</span>
+        <span className="text-title-sm">Today</span>
         <Bell className="size-4 text-muted-foreground" aria-hidden="true" />
       </div>
       <div className="rounded-2xl bg-primary p-4 text-primary-foreground">
-        <p className="text-caption opacity-80">Incassato oggi</p>
-        <p className="text-title tabular-nums">€ 3.482</p>
-        <p className="text-caption opacity-80">+18% rispetto a ieri</p>
+        <p className="text-caption opacity-80">Collected today</p>
+        <p className="text-title tabular-nums">$3,482</p>
+        <p className="text-caption opacity-80">+18% vs yesterday</p>
       </div>
-      {["Ordine #2841", "Ordine #2840", "Reso #118", "Ordine #2839"].map((label, index) => (
+      {["Order #2841", "Order #2840", "Return #118", "Order #2839"].map((label, index) => (
         <div key={label} className="flex items-center gap-3 rounded-xl border border-border bg-card p-3">
           <span className="size-8 rounded-lg" style={{ background: `oklch(0.75 0.12 ${200 + index * 40})` }} />
           <span className="flex flex-1 flex-col">
             <span className="text-footnote font-medium">{label}</span>
-            <span className="text-caption text-muted-foreground">{index === 2 ? "In attesa" : "Pagato"}</span>
+            <span className="text-caption text-muted-foreground">{index === 2 ? "Pending" : "Paid"}</span>
           </span>
-          <span className="text-footnote tabular-nums">€ {(84 + index * 37).toLocaleString("it-IT", { useGrouping: "always" })}</span>
+          <span className="text-footnote tabular-nums">${(84 + index * 37).toLocaleString("en-US", { useGrouping: "always" })}</span>
         </div>
       ))}
     </div>
@@ -59,9 +59,9 @@ function PhoneScreen() {
 }
 
 function AppDownload({
-  title = "Il tuo negozio, in tasca",
-  description = "Controlla vendite e ordini ovunque. Ricevi una notifica per ogni pagamento e rispondi ai clienti dal telefono.",
-  rating = "4,8 · 3.500 valutazioni",
+  title = "Your store, in your pocket",
+  description = "Track sales and orders from anywhere. Get notified for every payment and reply to customers from your phone.",
+  rating = "4.8 · 3,500 ratings",
   iosHref = "#",
   androidHref = "#",
   className,
@@ -82,14 +82,14 @@ function AppDownload({
               <a href={iosHref} className="inline-flex h-12 items-center gap-2.5 rounded-xl bg-fenix-black px-4 text-fenix-white outline-none transition-opacity hover:opacity-90 focus-visible:ring-3 focus-visible:ring-ring/50">
                 <Apple className="size-6" aria-hidden="true" />
                 <span className="flex flex-col leading-tight">
-                  <span className="text-caption opacity-75">Scarica su</span>
+                  <span className="text-caption opacity-75">Download on the</span>
                   <span className="text-body-sm font-semibold">App Store</span>
                 </span>
               </a>
               <a href={androidHref} className="inline-flex h-12 items-center gap-2.5 rounded-xl bg-fenix-black px-4 text-fenix-white outline-none transition-opacity hover:opacity-90 focus-visible:ring-3 focus-visible:ring-ring/50">
                 <Play className="size-5 fill-current" aria-hidden="true" />
                 <span className="flex flex-col leading-tight">
-                  <span className="text-caption opacity-75">Disponibile su</span>
+                  <span className="text-caption opacity-75">Get it on</span>
                   <span className="text-body-sm font-semibold">Google Play</span>
                 </span>
               </a>
@@ -97,14 +97,14 @@ function AppDownload({
                 <span className="size-16 rounded-md bg-white p-1 text-black">
                   <QrPattern />
                 </span>
-                <span className="max-w-24 text-caption text-muted-foreground">Inquadra con la fotocamera</span>
+                <span className="max-w-24 text-caption text-muted-foreground">Scan with your camera</span>
               </div>
             </div>
           </div>
           <ScrollTilt angle={14} className="mx-auto w-full max-w-[18rem] self-end">
             <div className="relative mx-auto aspect-[9/19] w-full overflow-hidden rounded-t-[2.75rem] border-[10px] border-b-0 border-fenix-black bg-fenix-black shadow-2xl">
               <span aria-hidden="true" className="absolute left-1/2 top-2 z-10 h-6 w-24 -translate-x-1/2 rounded-full bg-fenix-black" />
-              <div className="size-full overflow-hidden rounded-t-[2rem]" role="img" aria-label="Schermata dell'app con gli incassi di oggi">
+              <div className="size-full overflow-hidden rounded-t-[2rem]" role="img" aria-label="App screen showing today's earnings">
                 <PhoneScreen />
               </div>
             </div>

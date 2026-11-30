@@ -14,9 +14,9 @@ import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } f
 type Month = { label: string; spending: Partial<Record<Category, number>>; previous?: number };
 
 const defaultMonths: ReadonlyArray<Month> = [
-  { label: "Settembre 2026", spending: { casa: 640, spesa: 388, ristoranti: 162, trasporti: 96, svago: 140, salute: 58, abbonamenti: 41 } },
-  { label: "Ottobre 2026", spending: { casa: 655, spesa: 412, ristoranti: 214, trasporti: 120, svago: 96, salute: 63, abbonamenti: 41 } },
-  { label: "Novembre 2026", spending: { casa: 702, spesa: 365, ristoranti: 248, trasporti: 88, svago: 175, salute: 63, abbonamenti: 54 } },
+  { label: "September 2026", spending: { home: 640, groceries: 388, dining: 162, transport: 96, entertainment: 140, health: 58, subscriptions: 41 } },
+  { label: "October 2026", spending: { home: 655, groceries: 412, dining: 214, transport: 120, entertainment: 96, health: 63, subscriptions: 41 } },
+  { label: "November 2026", spending: { home: 702, groceries: 365, dining: 248, transport: 88, entertainment: 175, health: 63, subscriptions: 54 } },
 ];
 
 function SpendingCategories({ months = defaultMonths, className }: { months?: ReadonlyArray<Month>; className?: string }) {
@@ -38,17 +38,17 @@ function SpendingCategories({ months = defaultMonths, className }: { months?: Re
   const focus = rows.find((row) => row.category === active);
 
   return (
-    <section data-slot="spending-categories" aria-label="Spese per categoria" className={cn("flex flex-col gap-5 rounded-3xl border border-border bg-card p-5", className)}>
+    <section data-slot="spending-categories" aria-label="Spending by category" className={cn("flex flex-col gap-5 rounded-3xl border border-border bg-card p-5", className)}>
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-title-sm">Dove vanno i soldi</h2>
+        <h2 className="text-title-sm">Where your money goes</h2>
         <div className="flex items-center gap-1">
-          <Button variant="ghost" size="icon-sm" aria-label="Mese precedente" disabled={index === 0} onClick={() => setIndex((value) => value - 1)}>
+          <Button variant="ghost" size="icon-sm" aria-label="Previous month" disabled={index === 0} onClick={() => setIndex((value) => value - 1)}>
             <ChevronLeft />
           </Button>
           <span className="w-32 text-center text-footnote font-medium" aria-live="polite">
             {month?.label}
           </span>
-          <Button variant="ghost" size="icon-sm" aria-label="Mese successivo" disabled={index === months.length - 1} onClick={() => setIndex((value) => value + 1)}>
+          <Button variant="ghost" size="icon-sm" aria-label="Next month" disabled={index === months.length - 1} onClick={() => setIndex((value) => value + 1)}>
             <ChevronRight />
           </Button>
         </div>
@@ -66,11 +66,11 @@ function SpendingCategories({ months = defaultMonths, className }: { months?: Re
             </PieChart>
           </ChartContainer>
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="text-caption text-muted-foreground">{focus ? focus.label : "Totale"}</span>
+            <span className="text-caption text-muted-foreground">{focus ? focus.label : "Total"}</span>
             <span className="text-title-sm tabular-nums">{money(focus ? focus.value : total)}</span>
             {!focus && previousTotal !== null && (
               <span className={cn("text-caption tabular-nums", total > previousTotal ? "text-danger-text" : "text-success-text")}>
-                {money(total - previousTotal, "EUR", { sign: true })} sul mese prima
+                {money(total - previousTotal, "USD", { sign: true })} vs last month
               </span>
             )}
           </div>
@@ -91,7 +91,7 @@ function SpendingCategories({ months = defaultMonths, className }: { months?: Re
                       <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-fenix-gray-4">
                         <motion.span className="block h-full rounded-full" style={{ background: row.fill }} initial={false} animate={{ width: `${(row.value / total) * 100}%` }} transition={spring.smooth} />
                       </span>
-                      {change !== null && <span className={cn("w-12 text-right text-caption tabular-nums", change > 0 ? "text-danger-text" : "text-success-text")}>{change.toLocaleString("it-IT", { maximumFractionDigits: 0, signDisplay: "exceptZero" })}%</span>}
+                      {change !== null && <span className={cn("w-12 text-right text-caption tabular-nums", change > 0 ? "text-danger-text" : "text-success-text")}>{change.toLocaleString("en-US", { maximumFractionDigits: 0, signDisplay: "exceptZero" })}%</span>}
                     </span>
                   </span>
                 </button>

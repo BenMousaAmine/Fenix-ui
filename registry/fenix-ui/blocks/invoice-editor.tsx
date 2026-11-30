@@ -18,14 +18,14 @@ type Line = { id: string; description: string; quantity: string; price: string; 
 type Invoice = { number: string; date: string; due: string; client: string; vatNumber: string; address: string; lines: Array<Line>; withholding: boolean; notes: string };
 
 const vatRates = [
-  { value: "22", label: "22%" },
+  { value: "20", label: "20%" },
   { value: "10", label: "10%" },
-  { value: "4", label: "4%" },
-  { value: "0", label: "Esente" },
+  { value: "5", label: "5%" },
+  { value: "0", label: "Exempt" },
 ];
 
 function parse(value: string): number {
-  return Number(value.replace(/\./g, "").replace(",", ".")) || 0;
+  return Number(value.replace(/,/g, "")) || 0;
 }
 
 function computeInvoice(invoice: Invoice) {
@@ -40,40 +40,40 @@ function computeInvoice(invoice: Invoice) {
 }
 
 let counter = 10;
-const newLine = (): Line => ({ id: `l${(counter += 1)}`, description: "", quantity: "1", price: "", vat: "22" });
+const newLine = (): Line => ({ id: `l${(counter += 1)}`, description: "", quantity: "1", price: "", vat: "20" });
 
 const initialInvoice: Invoice = {
   number: "2026/048",
   date: "2026-11-27",
   due: "2026-12-27",
-  client: "Studio Esempio Srl",
-  vatNumber: "IT01234567890",
-  address: "Via di Prova 21, 40121 Bologna BO",
+  client: "Example Studio LLC",
+  vatNumber: "12-3456789",
+  address: "123 Market Street, New York, NY 10001",
   lines: [
-    { id: "l1", description: "Progettazione interfaccia, sprint 3", quantity: "1", price: "2.400", vat: "22" },
-    { id: "l2", description: "Sviluppo componenti", quantity: "12", price: "85", vat: "22" },
-    { id: "l3", description: "Licenza font, uso web", quantity: "1", price: "180", vat: "22" },
+    { id: "l1", description: "Interface design, sprint 3", quantity: "1", price: "2,400", vat: "20" },
+    { id: "l2", description: "Component development", quantity: "12", price: "85", vat: "20" },
+    { id: "l3", description: "Font license, web use", quantity: "1", price: "180", vat: "20" },
   ],
   withholding: true,
-  notes: "Pagamento con bonifico entro 30 giorni. Grazie!",
+  notes: "Payment by bank transfer within 30 days. Thank you!",
 };
 
 function LineRow({ line, total, index, onChange, onRemove, removable }: { line: Line; total: number; index: number; onChange: (patch: Partial<Line>) => void; onRemove: () => void; removable: boolean }) {
   const controls = useDragControls();
   return (
     <Reorder.Item value={line} dragListener={false} dragControls={controls} layout="position" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }} transition={spring.snappy} className="grid grid-cols-[auto_1fr_auto] items-start gap-2 rounded-2xl border border-border bg-card p-2 sm:grid-cols-[auto_1fr_4.5rem_6.5rem_7.5rem_7rem_auto] sm:items-center sm:border-0 sm:p-0">
-      <button type="button" aria-label={`Sposta la riga ${index + 1}`} onPointerDown={(event) => controls.start(event)} className="mt-2 flex size-7 cursor-grab touch-none items-center justify-center rounded-md text-muted-foreground hover:bg-accent active:cursor-grabbing sm:mt-0">
+      <button type="button" aria-label={`Move line ${index + 1}`} onPointerDown={(event) => controls.start(event)} className="mt-2 flex size-7 cursor-grab touch-none items-center justify-center rounded-md text-muted-foreground hover:bg-accent active:cursor-grabbing sm:mt-0">
         <GripVertical className="size-4" aria-hidden="true" />
       </button>
-      <Input value={line.description} onChange={(event) => onChange({ description: event.target.value })} placeholder="Descrizione" aria-label={`Descrizione riga ${index + 1}`} />
-      <Button variant="ghost" size="icon-sm" aria-label={`Elimina la riga ${index + 1}`} disabled={!removable} onClick={onRemove} className="hover:text-danger-text sm:order-last">
+      <Input value={line.description} onChange={(event) => onChange({ description: event.target.value })} placeholder="Description" aria-label={`Line ${index + 1} description`} />
+      <Button variant="ghost" size="icon-sm" aria-label={`Delete line ${index + 1}`} disabled={!removable} onClick={onRemove} className="hover:text-danger-text sm:order-last">
         <Trash2 />
       </Button>
       <div className="col-span-3 grid grid-cols-[4.5rem_1fr_7.5rem] items-center gap-2 sm:col-span-4 sm:grid-cols-subgrid">
-        <Input inputMode="decimal" value={line.quantity} onChange={(event) => onChange({ quantity: event.target.value.replace(/[^\d.,]/g, "") })} aria-label={`Quantità riga ${index + 1}`} className="text-right tabular-nums" />
-        <Input inputMode="decimal" value={line.price} onChange={(event) => onChange({ price: event.target.value.replace(/[^\d.,]/g, "") })} placeholder="0,00" aria-label={`Prezzo unitario riga ${index + 1}`} className="text-right tabular-nums" />
+        <Input inputMode="decimal" value={line.quantity} onChange={(event) => onChange({ quantity: event.target.value.replace(/[^\d.,]/g, "") })} aria-label={`Line ${index + 1} quantity`} className="text-right tabular-nums" />
+        <Input inputMode="decimal" value={line.price} onChange={(event) => onChange({ price: event.target.value.replace(/[^\d.,]/g, "") })} placeholder="0.00" aria-label={`Line ${index + 1} unit price`} className="text-right tabular-nums" />
         <Select items={vatRates} value={line.vat} onValueChange={(value) => onChange({ vat: String(value) })}>
-          <SelectTrigger aria-label={`IVA riga ${index + 1}`} className="w-full min-w-0">
+          <SelectTrigger aria-label={`Line ${index + 1} tax`} className="w-full min-w-0">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -84,7 +84,7 @@ function LineRow({ line, total, index, onChange, onRemove, removable }: { line: 
             ))}
           </SelectContent>
         </Select>
-        <output className="col-span-3 text-right text-body-sm font-medium tabular-nums sm:col-span-1" aria-label={`Totale riga ${index + 1}`}>
+        <output className="col-span-3 text-right text-body-sm font-medium tabular-nums sm:col-span-1" aria-label={`Line ${index + 1} total`}>
           {money(total)}
         </output>
       </div>
@@ -109,47 +109,47 @@ function InvoiceEditor({ defaultInvoice = initialInvoice, className }: { default
   );
 
   return (
-    <section data-slot="invoice-editor" aria-label="Nuova fattura" className={cn("flex flex-col gap-6 rounded-[2rem] border border-border bg-card p-5 sm:p-6", className)}>
+    <section data-slot="invoice-editor" aria-label="New invoice" className={cn("flex flex-col gap-6 rounded-[2rem] border border-border bg-card p-5 sm:p-6", className)}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-footnote text-muted-foreground">Bozza</p>
-          <h2 className="text-title">Fattura n. {invoice.number}</h2>
+          <p className="text-footnote text-muted-foreground">Draft</p>
+          <h2 className="text-title">Invoice no. {invoice.number}</h2>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" onClick={() => toast(`Fattura ${invoice.number}.pdf scaricata`)}>
+          <Button variant="outline" onClick={() => toast(`Invoice ${invoice.number}.pdf downloaded`)}>
             <Download />
             PDF
           </Button>
-          <Button disabled={totals.taxable === 0 || !invoice.client.trim()} onClick={() => toast.success(`Fattura inviata a ${invoice.client} tramite SDI`)}>
+          <Button disabled={totals.taxable === 0 || !invoice.client.trim()} onClick={() => toast.success(`Invoice sent to ${invoice.client}`)}>
             <Send />
-            Invia
+            Send
           </Button>
         </div>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
         <fieldset className="flex flex-col gap-3">
-          <legend className="mb-3 text-body-sm font-medium">Cliente</legend>
-          {field("client", "Ragione sociale")}
-          {field("vatNumber", "Partita IVA")}
-          {field("address", "Indirizzo")}
+          <legend className="mb-3 text-body-sm font-medium">Customer</legend>
+          {field("client", "Company name")}
+          {field("vatNumber", "Tax ID")}
+          {field("address", "Address")}
         </fieldset>
         <fieldset className="flex flex-col gap-3">
-          <legend className="mb-3 text-body-sm font-medium">Documento</legend>
-          {field("number", "Numero")}
+          <legend className="mb-3 text-body-sm font-medium">Document</legend>
+          {field("number", "Number")}
           <div className="grid grid-cols-2 gap-3">
-            {field("date", "Data", "date")}
-            {field("due", "Scadenza", "date")}
+            {field("date", "Date", "date")}
+            {field("due", "Due date", "date")}
           </div>
         </fieldset>
       </div>
       <div className="flex flex-col gap-2">
         <div className="hidden grid-cols-[auto_1fr_4.5rem_6.5rem_7.5rem_7rem_auto] gap-2 px-0 text-caption text-muted-foreground sm:grid" aria-hidden="true">
           <span className="w-7" />
-          <span>Descrizione</span>
-          <span className="text-right">Q.tà</span>
-          <span className="text-right">Prezzo</span>
-          <span>IVA</span>
-          <span className="text-right">Totale</span>
+          <span>Description</span>
+          <span className="text-right">Qty</span>
+          <span className="text-right">Price</span>
+          <span>Tax</span>
+          <span className="text-right">Total</span>
           <span className="w-8" />
         </div>
         <Reorder.Group axis="y" values={invoice.lines} onReorder={(lines) => set({ lines })} className="flex flex-col gap-2">
@@ -161,49 +161,49 @@ function InvoiceEditor({ defaultInvoice = initialInvoice, className }: { default
         </Reorder.Group>
         <Button variant="ghost" className="w-fit" onClick={() => set({ lines: [...invoice.lines, newLine()] })}>
           <Plus />
-          Aggiungi riga
+          Add line
         </Button>
       </div>
       <div className="grid gap-6 border-t border-border pt-5 md:grid-cols-[1fr_20rem]">
         <div className="flex flex-col gap-3">
           <label className="flex items-center gap-3 text-body-sm">
             <Switch checked={invoice.withholding} onCheckedChange={(withholding) => set({ withholding })} />
-            Applica la ritenuta d&apos;acconto del 20%
+            Apply 20% withholding tax
           </label>
           <div className="flex flex-col gap-1.5">
             <label htmlFor={`${id}-notes`} className="text-footnote text-muted-foreground">
-              Note
+              Notes
             </label>
             <Textarea id={`${id}-notes`} value={invoice.notes} onChange={(event) => set({ notes: event.target.value })} rows={3} />
           </div>
         </div>
         <dl className="flex flex-col gap-2 text-body-sm" aria-live="polite">
           <div className="flex justify-between">
-            <dt className="text-muted-foreground">Imponibile</dt>
+            <dt className="text-muted-foreground">Subtotal</dt>
             <dd className="tabular-nums">{money(totals.taxable)}</dd>
           </div>
           {totals.vat.map((item) => (
             <div key={item.rate} className="flex justify-between">
               <dt className="text-muted-foreground">
-                IVA {item.rate}% su {money(item.base)}
+                Tax {item.rate}% on {money(item.base)}
               </dt>
               <dd className="tabular-nums">{money(item.value)}</dd>
             </div>
           ))}
           <div className="flex justify-between border-t border-border pt-2 font-medium">
-            <dt>Totale documento</dt>
+            <dt>Invoice total</dt>
             <dd className="tabular-nums">{money(totals.total)}</dd>
           </div>
           <AnimatePresence initial={false}>
             {invoice.withholding && (
               <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring.snappy} className="flex justify-between overflow-hidden">
-                <dt className="text-muted-foreground">Ritenuta d&apos;acconto 20%</dt>
+                <dt className="text-muted-foreground">Withholding tax 20%</dt>
                 <dd className="tabular-nums">−{money(totals.withholding)}</dd>
               </motion.div>
             )}
           </AnimatePresence>
           <div className="flex items-baseline justify-between rounded-2xl bg-fenix-blue-3 px-4 py-3 text-fenix-blue-11">
-            <dt className="font-medium">Netto a pagare</dt>
+            <dt className="font-medium">Amount due</dt>
             <dd className="text-title-sm tabular-nums">{money(totals.due)}</dd>
           </div>
         </dl>

@@ -17,10 +17,10 @@ type AnnouncementBarProps = {
 };
 
 function AnnouncementBar({
-  badge = "Novità",
-  message = "Fenix 2.0 è arrivato: materiali liquid glass e nuove animazioni.",
+  badge = "New",
+  message = "Fenix 2.0 is here: Liquid Glass materials and new animations.",
   href = "#",
-  linkLabel = "Scopri cosa cambia",
+  linkLabel = "See what's new",
   dismissible = true,
   storageKey = "fenix-announcement",
   className,
@@ -52,7 +52,7 @@ function AnnouncementBar({
         <motion.div
           data-slot="announcement-bar"
           role="region"
-          aria-label="Annuncio"
+          aria-label="Announcement"
           initial={{ height: 0, opacity: 0 }}
           animate={{ height: "auto", opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
@@ -69,7 +69,7 @@ function AnnouncementBar({
             </a>
           </div>
           {dismissible && (
-            <button type="button" onClick={close} aria-label="Chiudi l'annuncio" className="absolute right-2 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-white/70 outline-none transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-3 focus-visible:ring-white/40">
+            <button type="button" onClick={close} aria-label="Dismiss announcement" className="absolute right-2 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-white/70 outline-none transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-3 focus-visible:ring-white/40">
               <X className="size-4" />
             </button>
           )}

@@ -18,14 +18,14 @@ type HeroShaderProps = {
 };
 
 function HeroShader({
-  title = "Infrastruttura che si scala da sola",
-  description = "Distribuisci in 40 regioni con un comando. Fenix bilancia il traffico, ripara i nodi e ti mostra ogni richiesta in tempo reale.",
-  primary = { label: "Distribuisci ora", href: "#" },
-  secondary = { label: "Leggi la documentazione", href: "#" },
+  title = "Infrastructure that scales itself",
+  description = "Deploy to 40 regions with one command. Fenix balances traffic, heals nodes and shows you every request in real time.",
+  primary = { label: "Deploy now", href: "#" },
+  secondary = { label: "Read the docs", href: "#" },
   stats = [
-    { value: "99,99%", label: "uptime garantito" },
-    { value: "40", label: "regioni nel mondo" },
-    { value: "12 ms", label: "latenza media" },
+    { value: "99.99%", label: "guaranteed uptime" },
+    { value: "40", label: "regions worldwide" },
+    { value: "12 ms", label: "average latency" },
   ],
   colors = ["#2b6bff", "#7c5cff", "#0b1020", "#22b8cf"],
   shader = "mesh",

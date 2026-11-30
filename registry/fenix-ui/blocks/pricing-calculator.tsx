@@ -36,16 +36,16 @@ function useAnimatedNumber(target: number) {
   return value;
 }
 
-const euro = (value: number) => value.toLocaleString("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0, useGrouping: "always" });
+const usd = (value: number) => value.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0, useGrouping: "always" });
 
 function PricingCalculator({
-  eyebrow = "Prezzo trasparente",
-  title = "Paghi solo quello che usi",
-  description = "Sposta i cursori e guarda il prezzo aggiornarsi. Nessun costo nascosto, disdici quando vuoi.",
+  eyebrow = "Transparent pricing",
+  title = "Pay only for what you use",
+  description = "Move the sliders and watch the price update. No hidden fees, cancel anytime.",
   seatPrice = 12,
   orderPrice = 0.04,
   yearlyDiscount = 0.2,
-  cta = { label: "Inizia con questo piano", href: "#" },
+  cta = { label: "Start with this plan", href: "#" },
   className,
 }: PricingCalculatorProps) {
   const id = useId();
@@ -65,7 +65,7 @@ function PricingCalculator({
             <div className="flex flex-col gap-3">
               <div className="flex items-baseline justify-between">
                 <span id={`${id}-seats`} className="text-body-sm font-medium">
-                  Persone nel team
+                  Team members
                 </span>
                 <span className="text-title-sm tabular-nums">{seats}</span>
               </div>
@@ -74,27 +74,27 @@ function PricingCalculator({
             <div className="flex flex-col gap-3">
               <div className="flex items-baseline justify-between">
                 <span id={`${id}-orders`} className="text-body-sm font-medium">
-                  Ordini al mese
+                  Orders per month
                 </span>
-                <span className="text-title-sm tabular-nums">{orders.toLocaleString("it-IT", { useGrouping: "always" })}</span>
+                <span className="text-title-sm tabular-nums">{orders.toLocaleString("en-US", { useGrouping: "always" })}</span>
               </div>
               <Slider value={orders} min={0} max={20000} step={250} onValueChange={(next) => setOrders(Array.isArray(next) ? (next[0] ?? 0) : next)} aria-labelledby={`${id}-orders`} />
             </div>
-            <SegmentedControl value={billing} onValueChange={setBilling} aria-label="Fatturazione">
-              <SegmentedControlItem value="monthly">Mensile</SegmentedControlItem>
-              <SegmentedControlItem value="yearly">Annuale −{Math.round(yearlyDiscount * 100)}%</SegmentedControlItem>
+            <SegmentedControl value={billing} onValueChange={setBilling} aria-label="Billing">
+              <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
+              <SegmentedControlItem value="yearly">Yearly −{Math.round(yearlyDiscount * 100)}%</SegmentedControlItem>
             </SegmentedControl>
           </div>
           <div className="flex flex-col justify-between gap-6 border-t border-border bg-muted/50 p-8 md:border-l md:border-t-0">
             <div>
-              <p className="text-footnote text-muted-foreground">Totale stimato</p>
+              <p className="text-footnote text-muted-foreground">Estimated total</p>
               <p className="mt-2 text-display-sm tracking-tight tabular-nums" aria-live="polite">
-                {euro(shown)}
-                <span className="text-body text-muted-foreground"> /mese</span>
+                {usd(shown)}
+                <span className="text-body text-muted-foreground"> /month</span>
               </p>
               <p className="mt-2 text-footnote text-muted-foreground">
-                {seats} × {euro(seatPrice)} + {orders.toLocaleString("it-IT", { useGrouping: "always" })} ordini × {orderPrice.toLocaleString("it-IT", { style: "currency", currency: "EUR" })}
-                {billing === "yearly" && `, sconto annuale incluso`}
+                {seats} × {usd(seatPrice)} + {orders.toLocaleString("en-US", { useGrouping: "always" })} orders × {orderPrice.toLocaleString("en-US", { style: "currency", currency: "USD" })}
+                {billing === "yearly" && `, yearly discount included`}
               </p>
             </div>
             <a href={cta.href} className={cn(buttonVariants({ size: "lg" }), "w-full")}>

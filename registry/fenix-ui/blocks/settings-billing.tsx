@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Check, CreditCard, Download, Plus, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { euro, shortDate } from "@/registry/fenix-ui/blocks/app-demo-data";
+import { money, shortDate } from "@/registry/fenix-ui/blocks/app-demo-data";
 import { ActionPanel } from "@/registry/fenix-ui/blocks/action-panel";
 import { SettingsSection } from "@/registry/fenix-ui/blocks/settings-layout";
 import { Badge } from "@/registry/fenix-ui/ui/badge";
@@ -19,16 +19,16 @@ type Plan = { id: string; name: string; price: number; features: string };
 type PaymentMethod = { id: string; brand: string; last4: string; expiry: string };
 
 const plans: ReadonlyArray<Plan> = [
-  { id: "starter", name: "Starter", price: 0, features: "3 persone, report di base" },
-  { id: "pro", name: "Pro", price: 19, features: "Persone illimitate, automazioni" },
-  { id: "business", name: "Business", price: 39, features: "SSO, ruoli avanzati, supporto dedicato" },
+  { id: "starter", name: "Starter", price: 0, features: "3 seats, basic reports" },
+  { id: "pro", name: "Pro", price: 19, features: "Unlimited seats, automations" },
+  { id: "business", name: "Business", price: 39, features: "SSO, advanced roles, dedicated support" },
 ];
 
 const invoices = [
-  { id: "F-2026-118", date: "2026-11-01", amount: 936 },
-  { id: "F-2026-097", date: "2026-10-01", amount: 936 },
-  { id: "F-2026-081", date: "2026-09-01", amount: 858 },
-  { id: "F-2026-063", date: "2026-08-01", amount: 858 },
+  { id: "INV-2026-118", date: "2026-11-01", amount: 936 },
+  { id: "INV-2026-097", date: "2026-10-01", amount: 936 },
+  { id: "INV-2026-081", date: "2026-09-01", amount: 858 },
+  { id: "INV-2026-063", date: "2026-08-01", amount: 858 },
 ];
 
 type SettingsBillingProps = {
@@ -49,28 +49,28 @@ function SettingsBilling({ seats = 24, renewal = "2026-12-01", className }: Sett
 
   return (
     <div data-slot="settings-billing" className={cn("flex flex-col", className)}>
-      <SettingsSection title="Piano">
+      <SettingsSection title="Plan">
         <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-5">
           <div aria-hidden="true" className="absolute -right-16 -top-16 size-48 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklch,var(--fenix-blue-9)_25%,transparent),transparent)]" />
           <div className="relative flex flex-wrap items-start justify-between gap-4">
             <div className="flex flex-col gap-1">
               <span className="flex items-center gap-2 text-title-sm">
                 <Sparkles className="size-4 text-primary" aria-hidden="true" />
-                Piano {plan?.name}
+                {plan?.name} plan
               </span>
               <span className="text-body-sm text-muted-foreground">
-                {euro(plan?.price ?? 0)} a persona al mese · {seats} posti · si rinnova il {shortDate(renewal)}
+                {money(plan?.price ?? 0)} per seat/month · {seats} seats · renews on {shortDate(renewal)}
               </span>
-              <span className="mt-2 text-title tabular-nums">{euro((plan?.price ?? 0) * seats)} <span className="text-body-sm text-muted-foreground">/mese</span></span>
+              <span className="mt-2 text-title tabular-nums">{money((plan?.price ?? 0) * seats)} <span className="text-body-sm text-muted-foreground">/month</span></span>
             </div>
             <Dialog onOpenChange={(open) => open && setChoice(current)}>
-              <DialogTrigger render={<Button variant="outline" />}>Cambia piano</DialogTrigger>
+              <DialogTrigger render={<Button variant="outline" />}>Change plan</DialogTrigger>
               <DialogContent className="max-w-md">
                 <DialogHeader>
-                  <DialogTitle>Scegli il piano</DialogTitle>
-                  <DialogDescription>Il cambio vale da subito. La differenza viene calcolata in proporzione.</DialogDescription>
+                  <DialogTitle>Choose a plan</DialogTitle>
+                  <DialogDescription>The change takes effect immediately. The difference is prorated.</DialogDescription>
                 </DialogHeader>
-                <RadioGroup value={choice} onValueChange={(value) => setChoice(String(value))} aria-label="Piano">
+                <RadioGroup value={choice} onValueChange={(value) => setChoice(String(value))} aria-label="Plan">
                   {plans.map((item) => (
                     <label key={item.id} className={cn("flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition-colors", choice === item.id ? "border-primary bg-fenix-blue-3/40" : "border-border hover:bg-accent/40")}>
                       <RadioGroupItem value={item.id} />
@@ -78,24 +78,24 @@ function SettingsBilling({ seats = 24, renewal = "2026-12-01", className }: Sett
                         <span className="text-body-sm font-medium">{item.name}</span>
                         <span className="text-caption text-muted-foreground">{item.features}</span>
                       </span>
-                      <span className="text-body-sm tabular-nums">{item.price === 0 ? "Gratis" : `${euro(item.price)}/persona`}</span>
+                      <span className="text-body-sm tabular-nums">{item.price === 0 ? "Free" : `${money(item.price)}/seat`}</span>
                     </label>
                   ))}
                 </RadioGroup>
                 <DialogFooter>
-                  <DialogClose render={<Button variant="outline" />}>Annulla</DialogClose>
+                  <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
                   <DialogClose
                     render={
                       <Button
                         disabled={choice === current}
                         onClick={() => {
                           setCurrent(choice);
-                          toast.success(`Piano cambiato in ${plans.find((item) => item.id === choice)?.name}`);
+                          toast.success(`Plan changed to ${plans.find((item) => item.id === choice)?.name}`);
                         }}
                       />
                     }
                   >
-                    Conferma
+                    Confirm
                   </DialogClose>
                 </DialogFooter>
               </DialogContent>
@@ -103,14 +103,14 @@ function SettingsBilling({ seats = 24, renewal = "2026-12-01", className }: Sett
           </div>
         </div>
       </SettingsSection>
-      <SettingsSection title="Utilizzo" description="Si azzera il primo di ogni mese.">
+      <SettingsSection title="Usage" description="Resets on the first of every month.">
         <div className="grid gap-4 sm:grid-cols-3">
-          <Meter label="Posti · 24 di 30" value={80} />
-          <Meter label="Spazio · 46 di 100 GB" value={46} />
-          <Meter label="Chiamate API · 910k di 1M" value={91} />
+          <Meter label="Seats · 24 of 30" value={80} />
+          <Meter label="Storage · 46 of 100 GB" value={46} />
+          <Meter label="API calls · 910k of 1M" value={91} />
         </div>
       </SettingsSection>
-      <SettingsSection title="Metodi di pagamento">
+      <SettingsSection title="Payment methods">
         <ul className="flex flex-col gap-2">
           {methods.map((method) => (
             <li key={method.id} className="flex items-center gap-4 rounded-2xl border border-border bg-card px-4 py-3">
@@ -119,39 +119,39 @@ function SettingsBilling({ seats = 24, renewal = "2026-12-01", className }: Sett
               </span>
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="flex items-center gap-2 text-body-sm font-medium">
-                  {method.brand} che finisce con {method.last4}
+                  {method.brand} ending in {method.last4}
                   {defaultMethod === method.id && (
                     <Badge variant="soft" size="sm">
-                      Predefinito
+                      Default
                     </Badge>
                   )}
                 </span>
-                <span className="text-caption text-muted-foreground">Scade {method.expiry}</span>
+                <span className="text-caption text-muted-foreground">Expires {method.expiry}</span>
               </span>
               <DropdownMenu>
-                <DropdownMenuTrigger render={<Button variant="ghost" size="sm" />}>Gestisci</DropdownMenuTrigger>
+                <DropdownMenuTrigger render={<Button variant="ghost" size="sm" />}>Manage</DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                   <DropdownMenuItem disabled={defaultMethod === method.id} onClick={() => setDefaultMethod(method.id)}>
                     <Check />
-                    Imposta come predefinito
+                    Set as default
                   </DropdownMenuItem>
                   <DropdownMenuItem variant="destructive" disabled={defaultMethod === method.id} onClick={() => setMethods((list) => list.filter((item) => item.id !== method.id))}>
-                    Rimuovi
+                    Remove
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             </li>
           ))}
         </ul>
-        <Button variant="outline" className="w-fit" onClick={() => toast("Ti portiamo alla pagina sicura del fornitore dei pagamenti")}>
+        <Button variant="outline" className="w-fit" onClick={() => toast("Taking you to the payment provider's secure page")}>
           <Plus />
-          Aggiungi metodo
+          Add method
         </Button>
       </SettingsSection>
-      <SettingsSection title="Dati di fatturazione">
-        <ActionPanel title="Fenix Studio Srl" description="Via dell'Esempio 12, 20100 Milano · P. IVA IT 00000000000 · fatture@fenix.example" action={<Button variant="outline" size="sm">Modifica</Button>} />
+      <SettingsSection title="Billing details">
+        <ActionPanel title="Fenix Studio Inc." description="123 Market Street, New York, NY 10001 · Tax ID 00-0000000 · billing@fenix.example" action={<Button variant="outline" size="sm">Edit</Button>} />
       </SettingsSection>
-      <SettingsSection title="Fatture">
+      <SettingsSection title="Invoices">
         <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
           {invoices.map((invoice) => (
             <li key={invoice.id} className="flex items-center gap-4 px-4 py-3">
@@ -160,10 +160,10 @@ function SettingsBilling({ seats = 24, renewal = "2026-12-01", className }: Sett
                 <span className="text-caption text-muted-foreground">{shortDate(invoice.date)}</span>
               </span>
               <Badge variant="success" size="sm">
-                Pagata
+                Paid
               </Badge>
-              <span className="w-20 text-right text-body-sm tabular-nums">{euro(invoice.amount)}</span>
-              <Button variant="ghost" size="icon-sm" aria-label={`Scarica la fattura ${invoice.id}`} onClick={() => toast(`Scarico ${invoice.id}.pdf`)}>
+              <span className="w-20 text-right text-body-sm tabular-nums">{money(invoice.amount)}</span>
+              <Button variant="ghost" size="icon-sm" aria-label={`Download invoice ${invoice.id}`} onClick={() => toast(`Downloading ${invoice.id}.pdf`)}>
                 <Download />
               </Button>
             </li>

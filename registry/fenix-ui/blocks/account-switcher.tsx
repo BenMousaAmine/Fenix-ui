@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { accounts as demo, money, type Account } from "@/registry/fenix-ui/blocks/fintech-demo-data";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/registry/fenix-ui/ui/dropdown-menu";
 
-const kindIcon: Record<Account["kind"], LucideIcon> = { conto: Landmark, risparmio: PiggyBank, carta: CreditCard, investimenti: LineChart };
+const kindIcon: Record<Account["kind"], LucideIcon> = { checking: Landmark, savings: PiggyBank, card: CreditCard, investments: LineChart };
 
 function AccountMark({ account, className }: { account: Account; className?: string }) {
   const Icon = kindIcon[account.kind];
@@ -28,7 +28,7 @@ type AccountSwitcherProps = {
 function AccountSwitcher({ accounts = demo, value, onValueChange, onAdd, className }: AccountSwitcherProps) {
   const current = accounts.find((account) => account.id === value) ?? accounts[0];
   if (!current) return null;
-  const total = accounts.filter((account) => account.currency === "EUR").reduce((sum, account) => sum + account.balance, 0);
+  const total = accounts.filter((account) => account.currency === "USD").reduce((sum, account) => sum + account.balance, 0);
 
   return (
     <DropdownMenu>
@@ -43,7 +43,7 @@ function AccountSwitcher({ accounts = demo, value, onValueChange, onAdd, classNa
       <DropdownMenuContent className="w-(--anchor-width) min-w-72">
         <DropdownMenuGroup>
           <DropdownMenuLabel className="flex justify-between">
-            <span>I tuoi conti</span>
+            <span>Your accounts</span>
             <span className="tabular-nums">{money(total)}</span>
           </DropdownMenuLabel>
           {accounts.map((account) => (
@@ -53,14 +53,14 @@ function AccountSwitcher({ accounts = demo, value, onValueChange, onAdd, classNa
                 <span className="truncate">{account.name}</span>
                 <span className="text-caption tabular-nums text-muted-foreground">{money(account.balance, account.currency)}</span>
               </span>
-              {account.id === current.id && <Check className="size-4 text-primary" aria-label="Selezionato" />}
+              {account.id === current.id && <Check className="size-4 text-primary" aria-label="Selected" />}
             </DropdownMenuItem>
           ))}
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={onAdd} className="gap-3">
           <Plus className="size-4" aria-hidden="true" />
-          Apri un nuovo conto
+          Open a new account
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

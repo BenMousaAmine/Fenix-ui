@@ -23,26 +23,26 @@ type HelpCenterProps = {
 };
 
 const defaultCategories: ReadonlyArray<HelpCategory> = [
-  { id: "inizio", icon: Rocket, title: "Primi passi", text: "Crea lo spazio, invita il team, importa i dati.", count: 14 },
-  { id: "fatture", icon: CreditCard, title: "Piani e fatture", text: "Cambia piano, scarica le fatture, metodi di pagamento.", count: 9 },
-  { id: "team", icon: Users, title: "Team e permessi", text: "Ruoli, inviti, accesso con SSO.", count: 11 },
-  { id: "integrazioni", icon: Plug, title: "Integrazioni", text: "Shopify, gestionali, API e webhook.", count: 23 },
-  { id: "sicurezza", icon: ShieldCheck, title: "Sicurezza", text: "Due fattori, registro attività, privacy.", count: 7 },
-  { id: "guide", icon: BookOpen, title: "Guide avanzate", text: "Automazioni, report personalizzati, formule.", count: 18 },
+  { id: "getting-started", icon: Rocket, title: "Getting started", text: "Create your workspace, invite your team, import your data.", count: 14 },
+  { id: "billing", icon: CreditCard, title: "Plans and billing", text: "Change plans, download invoices, payment methods.", count: 9 },
+  { id: "team", icon: Users, title: "Team and permissions", text: "Roles, invites, SSO sign-in.", count: 11 },
+  { id: "integrations", icon: Plug, title: "Integrations", text: "Shopify, ERPs, API and webhooks.", count: 23 },
+  { id: "security", icon: ShieldCheck, title: "Security", text: "Two-factor, audit log, privacy.", count: 7 },
+  { id: "guides", icon: BookOpen, title: "Advanced guides", text: "Automations, custom reports, formulas.", count: 18 },
 ];
 
 const defaultArticles: ReadonlyArray<HelpArticle> = [
-  { id: "a1", title: "Come importare clienti da un file Excel", category: "Primi passi", href: "#" },
-  { id: "a2", title: "Invitare colleghi e assegnare i ruoli", category: "Team e permessi", href: "#" },
-  { id: "a3", title: "Scaricare le fatture degli ultimi mesi", category: "Piani e fatture", href: "#" },
-  { id: "a4", title: "Collegare il negozio Shopify", category: "Integrazioni", href: "#" },
-  { id: "a5", title: "Attivare l'accesso a due fattori", category: "Sicurezza", href: "#" },
-  { id: "a6", title: "Creare un'automazione per le scorte basse", category: "Guide avanzate", href: "#" },
-  { id: "a7", title: "Cambiare il metodo di pagamento", category: "Piani e fatture", href: "#" },
-  { id: "a8", title: "Ricevere i webhook per i nuovi ordini", category: "Integrazioni", href: "#" },
+  { id: "a1", title: "How to import customers from an Excel file", category: "Getting started", href: "#" },
+  { id: "a2", title: "Invite teammates and assign roles", category: "Team and permissions", href: "#" },
+  { id: "a3", title: "Download invoices from previous months", category: "Plans and billing", href: "#" },
+  { id: "a4", title: "Connect your Shopify store", category: "Integrations", href: "#" },
+  { id: "a5", title: "Turn on two-factor authentication", category: "Security", href: "#" },
+  { id: "a6", title: "Create a low-stock automation", category: "Advanced guides", href: "#" },
+  { id: "a7", title: "Change your payment method", category: "Plans and billing", href: "#" },
+  { id: "a8", title: "Receive webhooks for new orders", category: "Integrations", href: "#" },
 ];
 
-function HelpCenter({ title = "Come possiamo aiutarti?", categories = defaultCategories, articles = defaultArticles, className }: HelpCenterProps) {
+function HelpCenter({ title = "How can we help?", categories = defaultCategories, articles = defaultArticles, className }: HelpCenterProps) {
   const id = useId();
   const [query, setQuery] = useState("");
   const input = useRef<HTMLInputElement>(null);
@@ -73,7 +73,7 @@ function HelpCenter({ title = "Come possiamo aiutarti?", categories = defaultCat
           <h1 className="mt-6 text-balance text-display tracking-tight">{title}</h1>
           <div className="relative mt-8 w-full max-w-xl">
             <label htmlFor={`${id}-search`} className="sr-only">
-              Cerca negli articoli
+              Search articles
             </label>
             <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
             <input
@@ -86,7 +86,7 @@ function HelpCenter({ title = "Come possiamo aiutarti?", categories = defaultCat
               aria-autocomplete="list"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Cerca: fatture, Shopify, permessi…"
+              placeholder="Search: invoices, Shopify, permissions…"
               className="h-14 w-full rounded-2xl border border-border bg-card pl-12 pr-16 text-body shadow-sm outline-none transition-shadow placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
             />
             {query.length === 0 && (
@@ -104,7 +104,7 @@ function HelpCenter({ title = "Come possiamo aiutarti?", categories = defaultCat
                   className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-2xl border border-border bg-popover text-left shadow-xl"
                 >
                   {results.length > 0 ? (
-                    <ul id={`${id}-results`} role="listbox" aria-label="Risultati">
+                    <ul id={`${id}-results`} role="listbox" aria-label="Results">
                       {results.map((article) => (
                         <li key={article.id} role="option" aria-selected={false}>
                           <a href={article.href} className="flex items-center gap-3 px-4 py-3 outline-none transition-colors hover:bg-accent focus-visible:bg-accent">
@@ -119,7 +119,7 @@ function HelpCenter({ title = "Come possiamo aiutarti?", categories = defaultCat
                     </ul>
                   ) : (
                     <p id={`${id}-results`} className="px-4 py-6 text-center text-body-sm text-muted-foreground">
-                      Nessun articolo per &ldquo;{query}&rdquo;. Prova con un'altra parola o scrivici.
+                      No articles for &ldquo;{query}&rdquo;. Try another word or message us.
                     </p>
                   )}
                 </motion.div>
@@ -129,7 +129,7 @@ function HelpCenter({ title = "Come possiamo aiutarti?", categories = defaultCat
         </BlockContainer>
       </section>
       <BlockContainer className="mt-16">
-        <h2 className="text-title">Sfoglia per argomento</h2>
+        <h2 className="text-title">Browse by topic</h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((category) => (
             <li key={category.id}>
@@ -140,7 +140,7 @@ function HelpCenter({ title = "Come possiamo aiutarti?", categories = defaultCat
                 <span className="flex flex-col gap-1">
                   <span className="text-body font-medium">{category.title}</span>
                   <span className="text-body-sm text-muted-foreground">{category.text}</span>
-                  <span className="mt-2 text-footnote text-primary">{category.count} articoli</span>
+                  <span className="mt-2 text-footnote text-primary">{category.count} articles</span>
                 </span>
               </a>
             </li>
@@ -148,7 +148,7 @@ function HelpCenter({ title = "Come possiamo aiutarti?", categories = defaultCat
         </ul>
         <div className="mt-16 grid gap-10 lg:grid-cols-[1.5fr_1fr]">
           <div>
-            <h2 className="text-title">Articoli più letti</h2>
+            <h2 className="text-title">Most read articles</h2>
             <ul className="mt-4 divide-y divide-border">
               {articles.slice(0, 6).map((article) => (
                 <li key={article.id}>
@@ -162,10 +162,10 @@ function HelpCenter({ title = "Come possiamo aiutarti?", categories = defaultCat
           </div>
           <div className="flex flex-col gap-4 self-start rounded-3xl border border-border bg-card p-6">
             <MessageCircle className="size-6 text-primary" aria-hidden="true" />
-            <h2 className="text-title-sm">Non trovi quello che cerchi?</h2>
-            <p className="text-body-sm text-muted-foreground">Il team di supporto risponde in chat dal lunedì al venerdì, 9–19. Tempo medio di risposta: 6 minuti.</p>
+            <h2 className="text-title-sm">Can&apos;t find what you&apos;re looking for?</h2>
+            <p className="text-body-sm text-muted-foreground">Our support team answers in chat Monday to Friday, 9 AM–7 PM. Average response time: 6 minutes.</p>
             <a href="#" className={buttonVariants()}>
-              Scrivi al supporto
+              Contact support
             </a>
           </div>
         </div>

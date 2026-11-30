@@ -17,9 +17,9 @@ type SubscriptionSelectorProps = {
 };
 
 const defaultFrequencies = [
-  { value: "2", label: "Ogni 2 settimane" },
-  { value: "4", label: "Ogni 4 settimane" },
-  { value: "8", label: "Ogni 8 settimane" },
+  { value: "2", label: "Every 2 weeks" },
+  { value: "4", label: "Every 4 weeks" },
+  { value: "8", label: "Every 8 weeks" },
 ];
 
 function SubscriptionSelector({ basePrice, discount = 0.15, value, onValueChange, frequencies = defaultFrequencies, className }: SubscriptionSelectorProps) {
@@ -28,11 +28,11 @@ function SubscriptionSelector({ basePrice, discount = 0.15, value, onValueChange
   const radio = (selected: boolean) => cn("flex size-5 shrink-0 items-center justify-center rounded-full border-2", selected ? "border-primary bg-primary text-primary-foreground" : "border-fenix-gray-7");
 
   return (
-    <div data-slot="subscription-selector" role="radiogroup" aria-label="Tipo di acquisto" className={cn("flex flex-col gap-3", className)}>
+    <div data-slot="subscription-selector" role="radiogroup" aria-label="Purchase type" className={cn("flex flex-col gap-3", className)}>
       <div role="radio" tabIndex={0} aria-checked={value.mode === "once"} onClick={() => onValueChange({ ...value, mode: "once" })} onKeyDown={(event) => (event.key === " " || event.key === "Enter") && (event.preventDefault(), onValueChange({ ...value, mode: "once" }))} className={option("once")}>
         <span className="flex items-center gap-3">
           <span className={radio(value.mode === "once")}>{value.mode === "once" && <Check className="size-3" strokeWidth={3} aria-hidden="true" />}</span>
-          <span className="flex-1 text-body-sm font-medium">Acquisto singolo</span>
+          <span className="flex-1 text-body-sm font-medium">One-time purchase</span>
           <span className="text-body-sm tabular-nums">{price(basePrice)}</span>
         </span>
       </div>
@@ -41,7 +41,7 @@ function SubscriptionSelector({ basePrice, discount = 0.15, value, onValueChange
           <span className={radio(value.mode === "subscribe")}>{value.mode === "subscribe" && <Check className="size-3" strokeWidth={3} aria-hidden="true" />}</span>
           <span className="flex flex-1 flex-wrap items-center gap-2 text-body-sm font-medium">
             <Repeat className="size-4 text-primary" aria-hidden="true" />
-            Abbonati e risparmia
+            Subscribe and save
             <span className="rounded-full bg-success-soft px-2 py-0.5 text-caption font-semibold text-success-text">−{Math.round(discount * 100)}%</span>
           </span>
           <span className="flex flex-col items-end">
@@ -52,7 +52,7 @@ function SubscriptionSelector({ basePrice, discount = 0.15, value, onValueChange
         {value.mode === "subscribe" && (
           <span className="flex flex-col gap-3 pl-8" onClick={(event) => event.stopPropagation()}>
             <Select items={frequencies} value={value.every} onValueChange={(every) => onValueChange({ ...value, every: String(every) })}>
-              <SelectTrigger size="sm" aria-label="Frequenza di consegna" className="w-56">
+              <SelectTrigger size="sm" aria-label="Delivery frequency" className="w-56">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -64,8 +64,8 @@ function SubscriptionSelector({ basePrice, discount = 0.15, value, onValueChange
               </SelectContent>
             </Select>
             <span className="flex flex-col gap-1 text-caption text-muted-foreground">
-              <span>Spedizione sempre gratuita</span>
-              <span>Salta, sposta o annulla quando vuoi</span>
+              <span>Always free shipping</span>
+              <span>Skip, reschedule or cancel anytime</span>
             </span>
           </span>
         )}

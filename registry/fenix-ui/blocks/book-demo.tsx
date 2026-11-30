@@ -3,8 +3,8 @@
 import { useId, useMemo, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { addDays, format, isWeekend, startOfDay } from "date-fns";
-import { it as dateLocale } from "date-fns/locale";
-import { it } from "react-day-picker/locale";
+import { enUS as dateLocale } from "date-fns/locale";
+import { enUS } from "react-day-picker/locale";
 import { CalendarCheck2, Check, Clock, Video } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BlockContainer } from "@/registry/fenix-ui/blocks/section-heading";
@@ -23,10 +23,10 @@ type BookDemoProps = {
 };
 
 function BookDemo({
-  title = "Prenota una demo di 30 minuti",
-  description = "Ti mostriamo Fenix con i tuoi casi d'uso e rispondiamo a tutte le domande. Senza impegno.",
-  benefits = ["Configurazione sui tuoi dati di esempio", "Stima dei tempi di migrazione", "Prezzo personalizzato per il team"],
-  slots = ["09:30", "10:30", "11:30", "14:00", "15:00", "16:30"],
+  title = "Book a 30-minute demo",
+  description = "We'll walk you through Fenix with your use cases and answer all your questions. No commitment.",
+  benefits = ["Setup with your own sample data", "Migration time estimate", "Custom pricing for your team"],
+  slots = ["9:30 AM", "10:30 AM", "11:30 AM", "2:00 PM", "3:00 PM", "4:30 PM"],
   onBook,
   className,
 }: BookDemoProps) {
@@ -70,11 +70,11 @@ function BookDemo({
           <div className="mt-4 flex flex-wrap gap-4 text-footnote text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
               <Clock className="size-4" aria-hidden="true" />
-              30 minuti
+              30 minutes
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Video className="size-4" aria-hidden="true" />
-              Videochiamata
+              Video call
             </span>
           </div>
         </div>
@@ -85,9 +85,9 @@ function BookDemo({
                 <span className="flex size-14 items-center justify-center rounded-full bg-success-soft text-success-text">
                   <CalendarCheck2 className="size-6" />
                 </span>
-                <h3 className="text-title">Demo confermata</h3>
+                <h3 className="text-title">Demo confirmed</h3>
                 <p className="max-w-sm text-body text-muted-foreground">
-                  Ci vediamo {format(date, "EEEE d MMMM", { locale: dateLocale })} alle {time}. Abbiamo mandato l'invito a {email}.
+                  See you {format(date, "EEEE, MMMM d", { locale: dateLocale })} at {time}. We sent the invite to {email}.
                 </p>
               </motion.div>
             ) : (
@@ -100,13 +100,13 @@ function BookDemo({
                       setDate(next);
                       setTime(null);
                     }}
-                    locale={it}
+                    locale={enUS}
                     disabled={[{ before: addDays(today, 1) }, { after: addDays(today, 45) }, isWeekend]}
                   />
                 </div>
                 <div className="flex flex-col gap-5 p-6">
                   <fieldset className="flex flex-col gap-3">
-                    <legend className="text-body-sm font-medium">{date ? format(date, "EEEE d MMMM", { locale: dateLocale }) : "Scegli un giorno"}</legend>
+                    <legend className="text-body-sm font-medium">{date ? format(date, "EEEE, MMMM d", { locale: dateLocale }) : "Pick a day"}</legend>
                     <div className="grid grid-cols-3 gap-2">
                       {slots.map((slot) => (
                         <button
@@ -124,18 +124,18 @@ function BookDemo({
                   </fieldset>
                   <div className="flex flex-col gap-1.5">
                     <label htmlFor={`${id}-name`} className="text-body-sm font-medium">
-                      Nome e cognome
+                      Full name
                     </label>
-                    <Input id={`${id}-name`} autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} placeholder="Giulia Rinaldi" />
+                    <Input id={`${id}-name`} autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} placeholder="Emma Carter" />
                   </div>
                   <div className="flex flex-col gap-1.5">
                     <label htmlFor={`${id}-email`} className="text-body-sm font-medium">
-                      Email di lavoro
+                      Work email
                     </label>
-                    <Input id={`${id}-email`} type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="nome@azienda.it" />
+                    <Input id={`${id}-email`} type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="name@company.com" />
                   </div>
                   <Button type="submit" size="lg" disabled={!valid} loading={state === "loading"} className="mt-auto">
-                    Conferma la demo
+                    Confirm demo
                   </Button>
                 </div>
               </motion.form>

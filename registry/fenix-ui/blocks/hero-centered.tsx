@@ -23,16 +23,16 @@ type HeroCenteredProps = {
 const hues = [262, 200, 320, 160, 30];
 
 function HeroCentered({
-  announcement = { label: "Nuovo: report automatici ogni lunedì", href: "#" },
+  announcement = { label: "New: automatic reports every Monday", href: "#" },
   title = (
     <>
-      Il gestionale che lavora <GradientText>mentre dormi</GradientText>
+      The back office that works <GradientText>while you sleep</GradientText>
     </>
   ),
-  description = "Ordini, clienti e incassi in un'unica schermata. Fenix prepara i report, ti avvisa quando qualcosa cambia e libera il tuo team dalle attività ripetitive.",
-  primary = { label: "Prova gratis per 14 giorni", href: "#" },
-  secondary = { label: "Guarda la demo", href: "#" },
-  proof = { rating: "4,9 su 5", text: "da oltre 2.000 team", initials: ["GR", "LM", "AS", "FB", "CT"] },
+  description = "Orders, customers and payments on a single screen. Fenix prepares your reports, alerts you when something changes and frees your team from repetitive work.",
+  primary = { label: "Try free for 14 days", href: "#" },
+  secondary = { label: "Watch the demo", href: "#" },
+  proof = { rating: "4.9 out of 5", text: "from over 2,000 teams", initials: ["EC", "LM", "AS", "FB", "CT"] },
   className,
 }: HeroCenteredProps) {
   return (
@@ -42,7 +42,7 @@ function HeroCentered({
       <BlockContainer className="flex flex-col items-center text-center">
         <Reveal variant="blur">
           <a href={announcement.href} className="group/announce inline-flex items-center gap-2 rounded-full border border-border bg-card/80 py-1 pl-1 pr-3 text-footnote shadow-xs backdrop-blur transition-colors hover:bg-accent">
-            <span className="rounded-full bg-primary px-2 py-0.5 text-caption font-medium text-primary-foreground">Novità</span>
+            <span className="rounded-full bg-primary px-2 py-0.5 text-caption font-medium text-primary-foreground">New</span>
             {announcement.label}
             <ArrowRight className="size-3.5 text-muted-foreground transition-transform duration-150 group-hover/announce:translate-x-0.5" />
           </a>

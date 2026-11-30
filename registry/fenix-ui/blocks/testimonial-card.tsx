@@ -10,15 +10,15 @@ type Testimonial = {
 };
 
 const demoTestimonials: ReadonlyArray<Testimonial> = [
-  { quote: "Abbiamo sostituito quattro strumenti con uno solo. Il lunedì mattina ora dura dieci minuti.", name: "Giulia Rinaldi", role: "Operations manager", company: "Lumen", rating: 5 },
-  { quote: "Il supporto risponde in italiano in pochi minuti. Non mi era mai successo con un software.", name: "Marco Bellini", role: "Titolare", company: "Bottega Bellini", rating: 5 },
-  { quote: "Le automazioni ci fanno risparmiare almeno dodici ore a settimana, misurate.", name: "Sara Conti", role: "Head of growth", company: "Orbitly", rating: 5 },
-  { quote: "Finalmente un gestionale che il team apre volentieri. Le scorciatoie da tastiera sono una droga.", name: "Luca Ferri", role: "CTO", company: "Quanta", rating: 5 },
-  { quote: "Abbiamo aperto il secondo negozio senza assumere nessuno in amministrazione.", name: "Elena Marino", role: "Fondatrice", company: "Vela Concept", rating: 5 },
-  { quote: "I report per i clienti sono un link sempre aggiornato. Niente più PDF il venerdì sera.", name: "Tommaso Greco", role: "Account director", company: "Studio Kairo", rating: 4 },
-  { quote: "Migrazione da Excel fatta in un pomeriggio, con i dati di sei anni.", name: "Chiara Romano", role: "Amministrazione", company: "Nimbus Srl", rating: 5 },
-  { quote: "L'app mobile è veloce quanto quella desktop. I tecnici in giro la usano davvero.", name: "Andrea Costa", role: "Responsabile servizi", company: "Halcyon", rating: 5 },
-  { quote: "Il prezzo è chiaro e cresce con noi. Nessuna sorpresa a fine anno.", name: "Francesca Gallo", role: "CFO", company: "Tessera", rating: 5 },
+  { quote: "We replaced four tools with one. Monday morning now takes ten minutes.", name: "Emma Carter", role: "Operations manager", company: "Lumen", rating: 5 },
+  { quote: "Support replies within minutes, from a real person. That had never happened to me with software.", name: "Mark Bennett", role: "Owner", company: "Atelier Bennett", rating: 5 },
+  { quote: "Automations save us at least twelve hours a week. We measured.", name: "Sarah Collins", role: "Head of growth", company: "Orbitly", rating: 5 },
+  { quote: "Finally, business software the team actually enjoys opening. The keyboard shortcuts are addictive.", name: "Luke Foster", role: "CTO", company: "Quanta", rating: 5 },
+  { quote: "We opened our second store without hiring anyone in admin.", name: "Elena Martin", role: "Founder", company: "Vela Concept", rating: 5 },
+  { quote: "Client reports are a link that is always up to date. No more PDFs on Friday night.", name: "Thomas Green", role: "Account director", company: "Studio Kairo", rating: 4 },
+  { quote: "We migrated six years of data from Excel in one afternoon.", name: "Claire Robinson", role: "Finance and admin", company: "Nimbus Inc.", rating: 5 },
+  { quote: "The mobile app is as fast as the desktop one. Our field technicians actually use it.", name: "Andrew Cole", role: "Head of services", company: "Halcyon", rating: 5 },
+  { quote: "Pricing is clear and grows with us. No surprises at the end of the year.", name: "Frances Gale", role: "CFO", company: "Tessera", rating: 5 },
 ];
 
 function initialsOf(name: string): string {
@@ -44,7 +44,7 @@ function TestimonialCard({ testimonial, size = "md", className }: TestimonialCar
   return (
     <figure data-slot="testimonial-card" className={cn("flex flex-col gap-4 rounded-3xl border border-border bg-card p-6 shadow-xs", className)}>
       {testimonial.rating !== undefined && (
-        <span className="flex gap-0.5 text-fenix-amber-9" aria-label={`${testimonial.rating} stelle su 5`}>
+        <span className="flex gap-0.5 text-fenix-amber-9" aria-label={`${testimonial.rating} out of 5 stars`}>
           {Array.from({ length: 5 }, (_, index) => (
             <Star key={index} aria-hidden="true" className={cn("size-4", index < (testimonial.rating ?? 0) ? "fill-current" : "text-fenix-gray-6")} />
           ))}

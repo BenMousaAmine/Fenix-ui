@@ -47,7 +47,7 @@ const fenix = new Fenix({ apiKey: process.env.FENIX_KEY });
 const order = await fenix.orders.create({
   customer: "cus_8f2k",
   items: [{ sku: "TSHIRT-M", quantity: 2 }],
-  currency: "eur",
+  currency: "usd",
 });`,
   },
   {
@@ -60,7 +60,7 @@ fenix = Fenix(api_key="sk_test_...")
 order = fenix.orders.create(
     customer="cus_8f2k",
     items=[{"sku": "TSHIRT-M", "quantity": 2}],
-    currency="eur",
+    currency="usd",
 )`,
   },
   {
@@ -76,12 +76,12 @@ order = fenix.orders.create(
 
 function CodeSection({
   eyebrow = "API",
-  title = "Un'API che si legge come una frase",
-  description = "SDK tipizzati per TypeScript e Python, errori chiari e ambienti di test separati.",
+  title = "An API that reads like a sentence",
+  description = "Typed SDKs for TypeScript and Python, clear errors and separate test environments.",
   points = [
-    { title: "Idempotente", text: "Ripeti una richiesta senza creare doppioni." },
-    { title: "Webhook firmati", text: "Ogni evento arriva verificabile e in ordine." },
-    { title: "Limiti generosi", text: "Mille richieste al secondo già nel piano base." },
+    { title: "Idempotent", text: "Retry a request without creating duplicates." },
+    { title: "Signed webhooks", text: "Every event arrives verifiable and in order." },
+    { title: "Generous limits", text: "A thousand requests per second, even on the base plan." },
   ],
   snippets = defaultSnippets,
   className,
@@ -117,7 +117,7 @@ function CodeSection({
         </div>
         <div className="min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-fenix-black text-fenix-white shadow-2xl">
           <div className="flex items-center gap-1 border-b border-white/10 px-2">
-            <div role="tablist" aria-label="Linguaggio" className="flex gap-1">
+            <div role="tablist" aria-label="Language" className="flex gap-1">
               {snippets.map((snippet) => (
                 <button
                   key={snippet.id}
@@ -133,7 +133,7 @@ function CodeSection({
             </div>
             <button type="button" onClick={copy} className="ml-auto flex items-center gap-1.5 rounded-md px-2 py-1 text-caption text-white/60 outline-none transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-3 focus-visible:ring-white/30">
               {copied ? <Check className="size-3.5 text-fenix-green-9" /> : <Copy className="size-3.5" />}
-              {copied ? "Copiato" : "Copia"}
+              {copied ? "Copied" : "Copy"}
             </button>
           </div>
           <pre role="tabpanel" className="overflow-x-auto p-5 font-mono text-footnote leading-relaxed">

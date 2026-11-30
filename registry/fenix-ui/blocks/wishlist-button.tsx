@@ -32,7 +32,7 @@ function WishlistButton({ label, defaultSaved = false, saved: controlled, onChan
       type="button"
       data-slot="wishlist-button"
       aria-pressed={saved}
-      aria-label={saved ? `Togli ${label} dai preferiti` : `Salva ${label} nei preferiti`}
+      aria-label={saved ? `Remove ${label} from wishlist` : `Save ${label} to wishlist`}
       onClick={toggle}
       className={cn("relative flex items-center justify-center rounded-full bg-background/80 text-foreground shadow-sm outline-none backdrop-blur transition-colors hover:bg-background focus-visible:ring-3 focus-visible:ring-ring/50", size === "sm" ? "size-8" : "size-10", className)}
     >

@@ -23,32 +23,32 @@ type RoadmapProps = {
 const defaultColumns: ReadonlyArray<RoadmapColumn> = [
   {
     id: "done",
-    title: "Rilasciato",
-    period: "Ottobre",
+    title: "Shipped",
+    period: "October",
     tone: "success",
     items: [
-      { id: "r1", title: "Modalità offline", text: "L'app mobile funziona anche senza rete.", votes: 412, tag: "Mobile" },
-      { id: "r2", title: "Report programmati", text: "Ricevi i report via email ogni lunedì.", votes: 298, tag: "Report" },
+      { id: "r1", title: "Offline mode", text: "The mobile app works without a connection.", votes: 412, tag: "Mobile" },
+      { id: "r2", title: "Scheduled reports", text: "Get reports by email every Monday.", votes: 298, tag: "Reports" },
     ],
   },
   {
     id: "doing",
-    title: "In lavorazione",
-    period: "Novembre",
+    title: "In progress",
+    period: "November",
     tone: "soft",
     items: [
-      { id: "r3", title: "Assistente AI", text: "Domande in linguaggio naturale sui tuoi dati.", votes: 871, tag: "AI" },
-      { id: "r4", title: "Fatturazione elettronica", text: "Invio diretto allo SDI dall'ordine.", votes: 534, tag: "Finanza" },
+      { id: "r3", title: "AI assistant", text: "Ask questions about your data in plain language.", votes: 871, tag: "AI" },
+      { id: "r4", title: "E-invoicing", text: "Send e-invoices straight from the order.", votes: 534, tag: "Finance" },
     ],
   },
   {
     id: "next",
-    title: "In arrivo",
-    period: "Primo trimestre",
+    title: "Up next",
+    period: "Q1",
     tone: "secondary",
     items: [
-      { id: "r5", title: "Portale clienti", text: "I tuoi clienti vedono ordini e fatture.", votes: 356, tag: "Clienti" },
-      { id: "r6", title: "Magazzini multipli", text: "Scorte separate per sede.", votes: 211, tag: "Magazzino" },
+      { id: "r5", title: "Customer portal", text: "Your customers can see their orders and invoices.", votes: 356, tag: "Customers" },
+      { id: "r6", title: "Multiple warehouses", text: "Separate stock for each location.", votes: 211, tag: "Inventory" },
     ],
   },
 ];
@@ -59,7 +59,7 @@ function VoteButton({ votes }: { votes: number }) {
     <button
       type="button"
       aria-pressed={voted}
-      aria-label={voted ? "Rimuovi il voto" : "Vota questa funzione"}
+      aria-label={voted ? "Remove vote" : "Vote for this feature"}
       onClick={() => setVoted((value) => !value)}
       className="flex w-12 shrink-0 flex-col items-center rounded-xl border border-border py-1.5 text-caption font-medium text-muted-foreground outline-none transition-colors hover:bg-accent aria-pressed:border-primary aria-pressed:bg-fenix-blue-3 aria-pressed:text-fenix-blue-11 focus-visible:ring-3 focus-visible:ring-ring/50"
     >
@@ -72,9 +72,9 @@ function VoteButton({ votes }: { votes: number }) {
 }
 
 function Roadmap({
-  eyebrow = "Roadmap pubblica",
-  title = "Cosa stiamo costruendo",
-  description = "Vota le funzioni che ti servono: decidiamo le priorità anche in base ai voti.",
+  eyebrow = "Public roadmap",
+  title = "What we're building",
+  description = "Vote for the features you need: your votes help us set priorities.",
   columns = defaultColumns,
   className,
 }: RoadmapProps) {

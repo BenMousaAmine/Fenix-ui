@@ -12,16 +12,16 @@ type PressProps = {
 };
 
 function Press({
-  title = "Ne parlano",
+  title = "In the press",
   quotes = [
-    { outlet: "Il Quotidiano Digitale", style: "font-serif italic", text: "Lo strumento che le PMI italiane aspettavano da anni." },
-    { outlet: "TECHWEEK", style: "font-mono uppercase tracking-widest", text: "Semplice come un foglio, potente come un ERP." },
-    { outlet: "Startup Europa", style: "font-semibold tracking-tight", text: "Una delle dieci aziende da tenere d'occhio nel 2026." },
+    { outlet: "The Digital Daily", style: "font-serif italic", text: "The tool small businesses have been waiting on for years." },
+    { outlet: "TECHWEEK", style: "font-mono uppercase tracking-widest", text: "As simple as a spreadsheet, as powerful as an ERP." },
+    { outlet: "Startup Europe", style: "font-semibold tracking-tight", text: "One of ten companies to watch in 2026." },
   ],
   awards = [
-    { title: "Prodotto dell'anno", year: "2025" },
-    { title: "Miglior esperienza d'uso", year: "2025" },
-    { title: "Startup più promettente", year: "2024" },
+    { title: "Product of the year", year: "2025" },
+    { title: "Best user experience", year: "2025" },
+    { title: "Most promising startup", year: "2024" },
   ],
   className,
 }: PressProps) {

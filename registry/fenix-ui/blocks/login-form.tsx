@@ -31,8 +31,8 @@ function LoginForm({ onLogin, onMagicLink, forgotHref = "#", signupHref = "#", c
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!emailValid) return setError("Scrivi un indirizzo email valido.");
-    if (mode === "password" && password.length === 0) return setError("Scrivi la password.");
+    if (!emailValid) return setError("Enter a valid email address.");
+    if (mode === "password" && password.length === 0) return setError("Enter your password.");
     setError(null);
     setState("loading");
     try {
@@ -50,7 +50,7 @@ function LoginForm({ onLogin, onMagicLink, forgotHref = "#", signupHref = "#", c
       }
     } catch {
       setState("idle");
-      setError("Email o password non corretti. Riprova o usa il link via email.");
+      setError("Incorrect email or password. Try again or use an email link.");
     }
   };
 
@@ -60,7 +60,7 @@ function LoginForm({ onLogin, onMagicLink, forgotHref = "#", signupHref = "#", c
         <span className="flex size-14 items-center justify-center rounded-2xl bg-success-soft text-success-text">
           <CheckCircle2 className="size-6" aria-hidden="true" />
         </span>
-        <AuthHeading title="Accesso eseguito" description="Ti stiamo portando al tuo workspace…" />
+        <AuthHeading title="Signed in" description="Taking you to your workspace…" />
       </motion.div>
     );
   }
@@ -71,9 +71,9 @@ function LoginForm({ onLogin, onMagicLink, forgotHref = "#", signupHref = "#", c
         <span className="flex size-14 items-center justify-center rounded-2xl bg-fenix-blue-3 text-fenix-blue-11">
           <MailCheck className="size-6" aria-hidden="true" />
         </span>
-        <AuthHeading title="Controlla la posta" description={<>Abbiamo mandato un link di accesso a <strong className="font-medium text-foreground">{email}</strong>. Vale per 15 minuti.</>} />
+        <AuthHeading title="Check your inbox" description={<>We sent a sign-in link to <strong className="font-medium text-foreground">{email}</strong>. It&apos;s valid for 15 minutes.</>} />
         <Button variant="ghost" size="sm" onClick={() => setState("idle")}>
-          Usa un altro indirizzo
+          Use a different address
         </Button>
       </motion.div>
     );
@@ -81,24 +81,24 @@ function LoginForm({ onLogin, onMagicLink, forgotHref = "#", signupHref = "#", c
 
   return (
     <div data-slot="login-form" className={cn("flex flex-col gap-6", className)}>
-      <AuthHeading title="Bentornato" description="Accedi al tuo workspace." />
+      <AuthHeading title="Welcome back" description="Sign in to your workspace." />
       <div className="grid gap-2">
         <Button variant="outline" type="button">
           <Fingerprint />
-          Accedi con passkey
+          Sign in with a passkey
         </Button>
         <Button variant="outline" type="button">
           <Building2 />
-          Accedi con SSO aziendale
+          Sign in with company SSO
         </Button>
       </div>
       <AuthDivider />
       <form onSubmit={submit} noValidate className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
           <label htmlFor={`${id}-email`} className="text-body-sm font-medium">
-            Email di lavoro
+            Work email
           </label>
-          <Input id={`${id}-email`} type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="nome@azienda.it" aria-invalid={error && !emailValid ? true : undefined} />
+          <Input id={`${id}-email`} type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="name@company.com" aria-invalid={error && !emailValid ? true : undefined} />
         </div>
         <AnimatePresence initial={false}>
           {mode === "password" && (
@@ -109,18 +109,18 @@ function LoginForm({ onLogin, onMagicLink, forgotHref = "#", signupHref = "#", c
                     Password
                   </label>
                   <a href={forgotHref} className="text-footnote text-primary underline-offset-4 hover:underline">
-                    Password dimenticata?
+                    Forgot password?
                   </a>
                 </div>
                 <div className="relative">
                   <Input id={`${id}-password`} type={visible ? "text" : "password"} autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} className="pr-10" />
-                  <button type="button" onClick={() => setVisible((value) => !value)} aria-label={visible ? "Nascondi la password" : "Mostra la password"} className="absolute right-1 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
+                  <button type="button" onClick={() => setVisible((value) => !value)} aria-label={visible ? "Hide password" : "Show password"} className="absolute right-1 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
                     {visible ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                   </button>
                 </div>
                 <label className="mt-1 flex items-center gap-2 text-body-sm">
                   <Checkbox checked={remember} onCheckedChange={(checked) => setRemember(checked === true)} />
-                  Ricordami su questo dispositivo
+                  Remember me on this device
                 </label>
               </div>
             </motion.div>
@@ -132,17 +132,17 @@ function LoginForm({ onLogin, onMagicLink, forgotHref = "#", signupHref = "#", c
           </motion.p>
         )}
         <Button type="submit" size="lg" loading={state === "loading"}>
-          {mode === "password" ? "Accedi" : "Mandami il link"}
+          {mode === "password" ? "Sign in" : "Send me the link"}
         </Button>
         <Button type="button" variant="ghost" size="sm" onClick={() => { setMode(mode === "password" ? "magic" : "password"); setError(null); }}>
           <Wand2 />
-          {mode === "password" ? "Accedi con un link via email" : "Accedi con la password"}
+          {mode === "password" ? "Sign in with an email link" : "Sign in with a password"}
         </Button>
       </form>
       <p className="text-center text-body-sm text-muted-foreground">
-        Non hai un account?{" "}
+        Don&apos;t have an account?{" "}
         <a href={signupHref} className="font-medium text-primary underline-offset-4 hover:underline">
-          Registrati gratis
+          Sign up for free
         </a>
       </p>
     </div>

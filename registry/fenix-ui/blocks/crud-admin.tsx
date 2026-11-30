@@ -4,7 +4,7 @@ import { useId, useMemo, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Package, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { euro } from "@/registry/fenix-ui/blocks/app-demo-data";
+import { money } from "@/registry/fenix-ui/blocks/app-demo-data";
 import { AppPageHeader } from "@/registry/fenix-ui/blocks/app-page-header";
 import { spring } from "@/registry/fenix-ui/lib/motion";
 import { AlertDialog, AlertDialogClose, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/registry/fenix-ui/ui/alert-dialog";
@@ -18,44 +18,44 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Textarea } from "@/registry/fenix-ui/ui/textarea";
 import { toast } from "@/registry/fenix-ui/ui/toast";
 
-type ProductStatus = "attivo" | "bozza" | "archiviato";
+type ProductStatus = "active" | "draft" | "archived";
 
 type Product = { id: string; name: string; sku: string; category: string; price: number; stock: number; status: ProductStatus; description: string };
 
 type Draft = { name: string; sku: string; category: string; price: string; stock: string; status: ProductStatus; description: string };
 
 const categories = [
-  { value: "Abbigliamento", label: "Abbigliamento" },
-  { value: "Accessori", label: "Accessori" },
-  { value: "Casa", label: "Casa" },
-  { value: "Elettronica", label: "Elettronica" },
+  { value: "Clothing", label: "Clothing" },
+  { value: "Accessories", label: "Accessories" },
+  { value: "Home", label: "Home" },
+  { value: "Electronics", label: "Electronics" },
 ];
 
 const statusBadge: Record<ProductStatus, { label: string; variant: "success" | "secondary" | "outline" }> = {
-  attivo: { label: "Attivo", variant: "success" },
-  bozza: { label: "Bozza", variant: "secondary" },
-  archiviato: { label: "Archiviato", variant: "outline" },
+  active: { label: "Active", variant: "success" },
+  draft: { label: "Draft", variant: "secondary" },
+  archived: { label: "Archived", variant: "outline" },
 };
 
 const seed: ReadonlyArray<Product> = [
-  { id: "p1", name: "T-shirt in cotone biologico", sku: "TSH-001", category: "Abbigliamento", price: 29, stock: 148, status: "attivo", description: "" },
-  { id: "p2", name: "Felpa con cappuccio", sku: "FLP-014", category: "Abbigliamento", price: 69, stock: 42, status: "attivo", description: "" },
-  { id: "p3", name: "Borsa in tela", sku: "BRS-003", category: "Accessori", price: 24, stock: 6, status: "attivo", description: "" },
-  { id: "p4", name: "Tazza in ceramica", sku: "TZZ-021", category: "Casa", price: 16, stock: 0, status: "bozza", description: "" },
-  { id: "p5", name: "Caricatore wireless", sku: "CRW-007", category: "Elettronica", price: 39, stock: 87, status: "attivo", description: "" },
-  { id: "p6", name: "Cappello in lana", sku: "CPL-009", category: "Accessori", price: 34, stock: 0, status: "archiviato", description: "" },
+  { id: "p1", name: "Organic cotton T-shirt", sku: "TSH-001", category: "Clothing", price: 29, stock: 148, status: "active", description: "" },
+  { id: "p2", name: "Hooded sweatshirt", sku: "HOD-014", category: "Clothing", price: 69, stock: 42, status: "active", description: "" },
+  { id: "p3", name: "Canvas tote bag", sku: "TOT-003", category: "Accessories", price: 24, stock: 6, status: "active", description: "" },
+  { id: "p4", name: "Ceramic mug", sku: "MUG-021", category: "Home", price: 16, stock: 0, status: "draft", description: "" },
+  { id: "p5", name: "Wireless charger", sku: "WCH-007", category: "Electronics", price: 39, stock: 87, status: "active", description: "" },
+  { id: "p6", name: "Wool beanie", sku: "HAT-009", category: "Accessories", price: 34, stock: 0, status: "archived", description: "" },
 ];
 
-const emptyDraft: Draft = { name: "", sku: "", category: "Abbigliamento", price: "", stock: "0", status: "bozza", description: "" };
+const emptyDraft: Draft = { name: "", sku: "", category: "Clothing", price: "", stock: "0", status: "draft", description: "" };
 
 function validate(draft: Draft, products: ReadonlyArray<Product>, editingId: string | null): Partial<Record<keyof Draft, string>> {
   const errors: Partial<Record<keyof Draft, string>> = {};
-  if (draft.name.trim().length < 3) errors.name = "Scrivi almeno 3 caratteri.";
-  if (!/^[A-Z]{3}-\d{3}$/.test(draft.sku.trim())) errors.sku = "Usa il formato ABC-123.";
-  else if (products.some((product) => product.sku === draft.sku.trim() && product.id !== editingId)) errors.sku = "Questo codice esiste già.";
+  if (draft.name.trim().length < 3) errors.name = "Enter at least 3 characters.";
+  if (!/^[A-Z]{3}-\d{3}$/.test(draft.sku.trim())) errors.sku = "Use the format ABC-123.";
+  else if (products.some((product) => product.sku === draft.sku.trim() && product.id !== editingId)) errors.sku = "This SKU already exists.";
   const price = Number(draft.price.replace(",", "."));
-  if (!draft.price.trim() || Number.isNaN(price) || price <= 0) errors.price = "Inserisci un prezzo maggiore di zero.";
-  if (!/^\d+$/.test(draft.stock.trim())) errors.stock = "Inserisci un numero intero.";
+  if (!draft.price.trim() || Number.isNaN(price) || price <= 0) errors.price = "Enter a price greater than zero.";
+  if (!/^\d+$/.test(draft.stock.trim())) errors.stock = "Enter a whole number.";
   return errors;
 }
 
@@ -66,7 +66,7 @@ type CrudAdminProps = {
   className?: string;
 };
 
-function CrudAdmin({ title = "Prodotti", description = "Crea, modifica e archivia i prodotti del catalogo.", initialProducts = seed, className }: CrudAdminProps) {
+function CrudAdmin({ title = "Products", description = "Create, edit and archive the products in your catalog.", initialProducts = seed, className }: CrudAdminProps) {
   const id = useId();
   const [products, setProducts] = useState(() => [...initialProducts]);
   const [query, setQuery] = useState("");
@@ -87,7 +87,7 @@ function CrudAdmin({ title = "Prodotti", description = "Crea, modifica e archivi
 
   const startEdit = (product: Product) => {
     setEditingId(product.id);
-    setDraft({ name: product.name, sku: product.sku, category: product.category, price: String(product.price).replace(".", ","), stock: String(product.stock), status: product.status, description: product.description });
+    setDraft({ name: product.name, sku: product.sku, category: product.category, price: String(product.price), stock: String(product.stock), status: product.status, description: product.description });
     setSubmitted(false);
     setOpen(true);
   };
@@ -107,7 +107,7 @@ function CrudAdmin({ title = "Prodotti", description = "Crea, modifica e archivi
       description: draft.description.trim(),
     };
     setProducts((current) => (editingId ? current.map((product) => (product.id === editingId ? next : product)) : [next, ...current]));
-    toast.success(editingId ? `${next.name} aggiornato` : `${next.name} creato`);
+    toast.success(editingId ? `${next.name} updated` : `${next.name} created`);
     setOpen(false);
   };
 
@@ -116,8 +116,8 @@ function CrudAdmin({ title = "Prodotti", description = "Crea, modifica e archivi
     const removed = toDelete;
     setProducts((current) => current.filter((product) => product.id !== removed.id));
     setToDelete(null);
-    toast(`${removed.name} eliminato`, {
-      action: { label: "Annulla", onClick: () => setProducts((current) => [removed, ...current]) },
+    toast(`${removed.name} deleted`, {
+      action: { label: "Undo", onClick: () => setProducts((current) => [removed, ...current]) },
     });
   };
 
@@ -142,29 +142,29 @@ function CrudAdmin({ title = "Prodotti", description = "Crea, modifica e archivi
         actions={
           <Button onClick={startCreate}>
             <Plus />
-            Nuovo prodotto
+            New product
           </Button>
         }
       />
       <div className="flex flex-col gap-4 p-4 md:p-6">
         <div className="relative max-w-sm">
           <label htmlFor={`${id}-search`} className="sr-only">
-            Cerca prodotti
+            Search products
           </label>
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-          <Input id={`${id}-search`} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cerca per nome, codice o categoria…" className="pl-9" />
+          <Input id={`${id}-search`} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by name, SKU or category…" className="pl-9" />
         </div>
         <div className="overflow-hidden rounded-2xl border border-border bg-card">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Prodotto</TableHead>
-                <TableHead className="max-md:hidden">Categoria</TableHead>
-                <TableHead className="text-right">Prezzo</TableHead>
-                <TableHead className="text-right max-sm:hidden">Scorte</TableHead>
-                <TableHead>Stato</TableHead>
+                <TableHead>Product</TableHead>
+                <TableHead className="max-md:hidden">Category</TableHead>
+                <TableHead className="text-right">Price</TableHead>
+                <TableHead className="text-right max-sm:hidden">Stock</TableHead>
+                <TableHead>Status</TableHead>
                 <TableHead>
-                  <span className="sr-only">Azioni</span>
+                  <span className="sr-only">Actions</span>
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -184,7 +184,7 @@ function CrudAdmin({ title = "Prodotti", description = "Crea, modifica e archivi
                       </span>
                     </TableCell>
                     <TableCell className="text-muted-foreground max-md:hidden">{product.category}</TableCell>
-                    <TableCell className="text-right tabular-nums">{euro(product.price, 2)}</TableCell>
+                    <TableCell className="text-right tabular-nums">{money(product.price, 2)}</TableCell>
                     <TableCell className={cn("text-right tabular-nums max-sm:hidden", product.stock === 0 ? "text-danger-text" : product.stock < 10 && "text-warning-text")}>{product.stock}</TableCell>
                     <TableCell>
                       <Badge variant={statusBadge[product.status].variant} size="sm">
@@ -193,10 +193,10 @@ function CrudAdmin({ title = "Prodotti", description = "Crea, modifica e archivi
                     </TableCell>
                     <TableCell>
                       <span className="flex justify-end gap-1">
-                        <Button variant="ghost" size="icon-sm" aria-label={`Modifica ${product.name}`} onClick={() => startEdit(product)}>
+                        <Button variant="ghost" size="icon-sm" aria-label={`Edit ${product.name}`} onClick={() => startEdit(product)}>
                           <Pencil />
                         </Button>
-                        <Button variant="ghost" size="icon-sm" aria-label={`Elimina ${product.name}`} onClick={() => setToDelete(product)} className="hover:text-danger-text">
+                        <Button variant="ghost" size="icon-sm" aria-label={`Delete ${product.name}`} onClick={() => setToDelete(product)} className="hover:text-danger-text">
                           <Trash2 />
                         </Button>
                       </span>
@@ -207,7 +207,7 @@ function CrudAdmin({ title = "Prodotti", description = "Crea, modifica e archivi
               {visible.length === 0 && (
                 <TableRow>
                   <TableCell colSpan={6} className="py-10 text-center text-muted-foreground">
-                    Nessun prodotto trovato.
+                    No products found.
                   </TableCell>
                 </TableRow>
               )}
@@ -219,13 +219,13 @@ function CrudAdmin({ title = "Prodotti", description = "Crea, modifica e archivi
         <DrawerContent className="sm:[--drawer-content-width:28rem]">
           <form onSubmit={save} noValidate className="flex h-full flex-col">
             <DrawerHeader>
-              <DrawerTitle>{editingId ? "Modifica prodotto" : "Nuovo prodotto"}</DrawerTitle>
-              <DrawerDescription>I campi con l&apos;asterisco sono obbligatori.</DrawerDescription>
+              <DrawerTitle>{editingId ? "Edit product" : "New product"}</DrawerTitle>
+              <DrawerDescription>Fields marked with an asterisk are required.</DrawerDescription>
             </DrawerHeader>
             <div className="flex flex-1 flex-col gap-4 overflow-y-auto px-4 pb-4 pt-3">
               <div className="flex flex-col gap-1.5">
                 <label htmlFor={`${id}-name`} className="text-body-sm font-medium">
-                  Nome *
+                  Name *
                 </label>
                 <Input {...field("name")} value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} />
                 {error("name")}
@@ -233,14 +233,14 @@ function CrudAdmin({ title = "Prodotti", description = "Crea, modifica e archivi
               <div className="grid grid-cols-2 gap-3">
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor={`${id}-sku`} className="text-body-sm font-medium">
-                    Codice *
+                    SKU *
                   </label>
                   <Input {...field("sku")} value={draft.sku} onChange={(event) => setDraft({ ...draft, sku: event.target.value.toUpperCase() })} placeholder="ABC-123" className="font-mono" />
                   {error("sku")}
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <span id={`${id}-category-label`} className="text-body-sm font-medium">
-                    Categoria
+                    Category
                   </span>
                   <Select items={categories} value={draft.category} onValueChange={(value) => setDraft({ ...draft, category: String(value) })}>
                     <SelectTrigger aria-labelledby={`${id}-category-label`} className="w-full">
@@ -259,14 +259,14 @@ function CrudAdmin({ title = "Prodotti", description = "Crea, modifica e archivi
               <div className="grid grid-cols-2 gap-3">
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor={`${id}-price`} className="text-body-sm font-medium">
-                    Prezzo in euro *
+                    Price in USD *
                   </label>
-                  <Input {...field("price")} inputMode="decimal" value={draft.price} onChange={(event) => setDraft({ ...draft, price: event.target.value })} placeholder="29,00" />
+                  <Input {...field("price")} inputMode="decimal" value={draft.price} onChange={(event) => setDraft({ ...draft, price: event.target.value })} placeholder="29.00" />
                   {error("price")}
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor={`${id}-stock`} className="text-body-sm font-medium">
-                    Scorte
+                    Stock
                   </label>
                   <Input {...field("stock")} inputMode="numeric" value={draft.stock} onChange={(event) => setDraft({ ...draft, stock: event.target.value })} />
                   {error("stock")}
@@ -274,26 +274,26 @@ function CrudAdmin({ title = "Prodotti", description = "Crea, modifica e archivi
               </div>
               <div className="flex flex-col gap-1.5">
                 <span id={`${id}-status-label`} className="text-body-sm font-medium">
-                  Stato
+                  Status
                 </span>
                 <SegmentedControl value={draft.status} onValueChange={(status) => setDraft({ ...draft, status })} aria-labelledby={`${id}-status-label`} className="w-full">
-                  <SegmentedControlItem value="bozza">Bozza</SegmentedControlItem>
-                  <SegmentedControlItem value="attivo">Attivo</SegmentedControlItem>
-                  <SegmentedControlItem value="archiviato">Archiviato</SegmentedControlItem>
+                  <SegmentedControlItem value="draft">Draft</SegmentedControlItem>
+                  <SegmentedControlItem value="active">Active</SegmentedControlItem>
+                  <SegmentedControlItem value="archived">Archived</SegmentedControlItem>
                 </SegmentedControl>
               </div>
               <div className="flex flex-col gap-1.5">
                 <label htmlFor={`${id}-description`} className="text-body-sm font-medium">
-                  Descrizione
+                  Description
                 </label>
                 <Textarea id={`${id}-description`} value={draft.description} onChange={(event) => setDraft({ ...draft, description: event.target.value })} className="min-h-24" />
               </div>
             </div>
             <DrawerFooter className="flex-row justify-end border-t border-border">
               <Button type="button" variant="outline" onClick={() => setOpen(false)}>
-                Annulla
+                Cancel
               </Button>
-              <Button type="submit">{editingId ? "Salva le modifiche" : "Crea prodotto"}</Button>
+              <Button type="submit">{editingId ? "Save changes" : "Create product"}</Button>
             </DrawerFooter>
           </form>
         </DrawerContent>
@@ -301,13 +301,13 @@ function CrudAdmin({ title = "Prodotti", description = "Crea, modifica e archivi
       <AlertDialog open={toDelete !== null} onOpenChange={(next) => !next && setToDelete(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Eliminare {toDelete?.name}?</AlertDialogTitle>
-            <AlertDialogDescription>Il prodotto sparisce dal catalogo. Per qualche secondo puoi ancora annullare.</AlertDialogDescription>
+            <AlertDialogTitle>Delete {toDelete?.name}?</AlertDialogTitle>
+            <AlertDialogDescription>The product will be removed from the catalog. You can still undo for a few seconds.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogClose render={<Button variant="outline" />}>Annulla</AlertDialogClose>
+            <AlertDialogClose render={<Button variant="outline" />}>Cancel</AlertDialogClose>
             <Button variant="destructive" onClick={confirmDelete}>
-              Elimina
+              Delete
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

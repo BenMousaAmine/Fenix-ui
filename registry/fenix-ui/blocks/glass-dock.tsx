@@ -43,7 +43,7 @@ function DockButton({ item, mouseX, size, magnification, still, focusable, regis
   });
   const target = useTransform(distance, [-size * 2.6, 0, size * 2.6], [size, size * magnification, size]);
   const scale = useSpring(target, { stiffness: 420, damping: 32, mass: 0.35 });
-  const label = item.badge ? `${item.label}, ${item.badge} non letti` : item.label;
+  const label = item.badge ? `${item.label}, ${item.badge} unread` : item.label;
 
   return (
     <motion.button

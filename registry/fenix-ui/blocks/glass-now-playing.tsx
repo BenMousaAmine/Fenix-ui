@@ -14,9 +14,9 @@ export type GlassTrack = {
 };
 
 const defaultTracks: ReadonlyArray<GlassTrack> = [
-  { title: "Rifrazioni", artist: "Lago di Notte", duration: 214, artwork: "linear-gradient(135deg, oklch(0.62 0.22 262), oklch(0.7 0.21 340))" },
-  { title: "Vetro soffiato", artist: "Officina Sonora", duration: 187, artwork: "linear-gradient(135deg, oklch(0.78 0.16 70), oklch(0.62 0.22 25))" },
-  { title: "Onde lente", artist: "Marea", duration: 243, artwork: "linear-gradient(135deg, oklch(0.7 0.14 190), oklch(0.5 0.16 262))" },
+  { title: "Refractions", artist: "Night Lake", duration: 214, artwork: "linear-gradient(135deg, oklch(0.62 0.22 262), oklch(0.7 0.21 340))" },
+  { title: "Blown Glass", artist: "Sound Workshop", duration: 187, artwork: "linear-gradient(135deg, oklch(0.78 0.16 70), oklch(0.62 0.22 25))" },
+  { title: "Slow Waves", artist: "Tide", duration: 243, artwork: "linear-gradient(135deg, oklch(0.7 0.14 190), oklch(0.5 0.16 262))" },
 ];
 
 function time(seconds: number): string {
@@ -52,7 +52,7 @@ function GlassNowPlaying({ tracks = defaultTracks, className }: GlassNowPlayingP
   const ended = position >= duration;
 
   return (
-    <GlassSurface radius={28} optics={{ thickness: 26, bevel: 22, frost: 3, tint: 0.16 }} className={cn("flex w-full max-w-sm flex-col gap-4 p-4", className)} aria-label="In riproduzione" role="region">
+    <GlassSurface radius={28} optics={{ thickness: 26, bevel: 22, frost: 3, tint: 0.16 }} className={cn("flex w-full max-w-sm flex-col gap-4 p-4", className)} aria-label="Now playing" role="region">
       <div className="flex items-center gap-3">
         <span aria-hidden="true" className="size-14 shrink-0 rounded-2xl shadow-md ring-1 ring-white/20" style={{ background: track.artwork }} />
         <div className="flex min-w-0 flex-1 flex-col">
@@ -62,7 +62,7 @@ function GlassNowPlaying({ tracks = defaultTracks, className }: GlassNowPlayingP
         <button
           type="button"
           aria-pressed={liked}
-          aria-label={liked ? "Togli dai preferiti" : "Aggiungi ai preferiti"}
+          aria-label={liked ? "Remove from favorites" : "Add to favorites"}
           onClick={() => setLiked((current) => !current)}
           className="fenix-press flex size-9 items-center justify-center rounded-full outline-none hover:bg-white/15 focus-visible:ring-3 focus-visible:ring-ring/50"
         >
@@ -70,19 +70,19 @@ function GlassNowPlaying({ tracks = defaultTracks, className }: GlassNowPlayingP
         </button>
       </div>
       <div className="flex flex-col gap-1">
-        <Slider material="glass" value={position} max={duration} onValueChange={(next) => setPosition(Array.isArray(next) ? (next[0] ?? 0) : (next as number))} aria-label="Posizione nel brano" />
+        <Slider material="glass" value={position} max={duration} onValueChange={(next) => setPosition(Array.isArray(next) ? (next[0] ?? 0) : (next as number))} aria-label="Track position" />
         <div className="flex justify-between font-mono text-caption tabular-nums text-foreground/70">
           <span>{time(position)}</span>
           <span>-{time(Math.max(0, duration - position))}</span>
         </div>
       </div>
       <div className="flex items-center justify-center gap-3">
-        <button type="button" aria-label="Brano precedente" onClick={() => go(-1)} className="fenix-press flex size-10 items-center justify-center rounded-full outline-none hover:bg-white/15 focus-visible:ring-3 focus-visible:ring-ring/50">
+        <button type="button" aria-label="Previous track" onClick={() => go(-1)} className="fenix-press flex size-10 items-center justify-center rounded-full outline-none hover:bg-white/15 focus-visible:ring-3 focus-visible:ring-ring/50">
           <SkipBack className="size-5 fill-current" />
         </button>
         <button
           type="button"
-          aria-label={playing && !ended ? "Pausa" : "Riproduci"}
+          aria-label={playing && !ended ? "Pause" : "Play"}
           onClick={() => {
             if (ended) setPosition(0);
             setPlaying((current) => !current || ended);
@@ -91,7 +91,7 @@ function GlassNowPlaying({ tracks = defaultTracks, className }: GlassNowPlayingP
         >
           {playing && !ended ? <Pause className="size-5 fill-current" /> : <Play className="size-5 translate-x-px fill-current" />}
         </button>
-        <button type="button" aria-label="Brano successivo" onClick={() => go(1)} className="fenix-press flex size-10 items-center justify-center rounded-full outline-none hover:bg-white/15 focus-visible:ring-3 focus-visible:ring-ring/50">
+        <button type="button" aria-label="Next track" onClick={() => go(1)} className="fenix-press flex size-10 items-center justify-center rounded-full outline-none hover:bg-white/15 focus-visible:ring-3 focus-visible:ring-ring/50">
           <SkipForward className="size-5 fill-current" />
         </button>
       </div>

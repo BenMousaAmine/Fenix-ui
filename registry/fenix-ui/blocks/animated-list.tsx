@@ -12,7 +12,7 @@ type AnimatedListProps<T extends { id: string }> = {
   className?: string;
 };
 
-function AnimatedList<T extends { id: string }>({ items, render, max = 5, label = "Aggiornamenti", className }: AnimatedListProps<T>) {
+function AnimatedList<T extends { id: string }>({ items, render, max = 5, label = "Updates", className }: AnimatedListProps<T>) {
   const reduce = useReducedMotion();
   return (
     <ul aria-label={label} aria-live="polite" data-slot="animated-list" className={cn("flex flex-col gap-2", className)}>

@@ -19,10 +19,10 @@ type SignupFormProps = {
 };
 
 const rules = [
-  { id: "length", label: "Almeno 12 caratteri", test: (value: string) => value.length >= 12 },
-  { id: "case", label: "Maiuscole e minuscole", test: (value: string) => /[A-Z]/.test(value) && /[a-z]/.test(value) },
-  { id: "number", label: "Almeno un numero", test: (value: string) => /\d/.test(value) },
-  { id: "symbol", label: "Almeno un simbolo", test: (value: string) => /[^A-Za-z0-9]/.test(value) },
+  { id: "length", label: "At least 12 characters", test: (value: string) => value.length >= 12 },
+  { id: "case", label: "Upper and lowercase letters", test: (value: string) => /[A-Z]/.test(value) && /[a-z]/.test(value) },
+  { id: "number", label: "At least one number", test: (value: string) => /\d/.test(value) },
+  { id: "symbol", label: "At least one symbol", test: (value: string) => /[^A-Za-z0-9]/.test(value) },
 ];
 
 function SignupForm({ onSignup, loginHref = "#", termsHref = "#", privacyHref = "#", className }: SignupFormProps) {
@@ -57,26 +57,26 @@ function SignupForm({ onSignup, loginHref = "#", termsHref = "#", privacyHref = 
         <span className="flex size-14 items-center justify-center rounded-2xl bg-success-soft text-success-text">
           <MailCheck className="size-6" aria-hidden="true" />
         </span>
-        <AuthHeading title="Conferma la tua email" description={<>Ti abbiamo scritto a <strong className="font-medium text-foreground">{email}</strong>. Apri il link per attivare l&apos;account.</>} />
+        <AuthHeading title="Confirm your email" description={<>We sent an email to <strong className="font-medium text-foreground">{email}</strong>. Open the link to activate your account.</>} />
       </motion.div>
     );
   }
 
   return (
     <div data-slot="signup-form" className={cn("flex flex-col gap-6", className)}>
-      <AuthHeading title="Crea il tuo account" description="14 giorni di prova gratuita, senza carta di credito." />
+      <AuthHeading title="Create your account" description="14-day free trial, no credit card required." />
       <form onSubmit={submit} noValidate className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
           <label htmlFor={`${id}-name`} className="text-body-sm font-medium">
-            Nome e cognome
+            Full name
           </label>
           <Input id={`${id}-name`} autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} aria-invalid={submitted && name.trim().length < 2 ? true : undefined} />
         </div>
         <div className="flex flex-col gap-1.5">
           <label htmlFor={`${id}-email`} className="text-body-sm font-medium">
-            Email di lavoro
+            Work email
           </label>
-          <Input id={`${id}-email`} type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="nome@azienda.it" aria-invalid={submitted && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? true : undefined} />
+          <Input id={`${id}-email`} type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="name@company.com" aria-invalid={submitted && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? true : undefined} />
         </div>
         <div className="flex flex-col gap-1.5">
           <label htmlFor={`${id}-password`} className="text-body-sm font-medium">
@@ -84,7 +84,7 @@ function SignupForm({ onSignup, loginHref = "#", termsHref = "#", privacyHref = 
           </label>
           <div className="relative">
             <Input id={`${id}-password`} type={visible ? "text" : "password"} autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} aria-describedby={`${id}-rules`} aria-invalid={submitted && passed < rules.length ? true : undefined} className="pr-10" />
-            <button type="button" onClick={() => setVisible((value) => !value)} aria-label={visible ? "Nascondi la password" : "Mostra la password"} className="absolute right-1 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
+            <button type="button" onClick={() => setVisible((value) => !value)} aria-label={visible ? "Hide password" : "Show password"} className="absolute right-1 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
               {visible ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
             </button>
           </div>
@@ -100,7 +100,7 @@ function SignupForm({ onSignup, loginHref = "#", termsHref = "#", privacyHref = 
                 <li key={rule.id} className={cn("flex items-center gap-1.5 text-caption transition-colors", ok ? "text-success-text" : "text-muted-foreground")}>
                   {ok ? <Check className="size-3" aria-hidden="true" /> : <X className="size-3" aria-hidden="true" />}
                   {rule.label}
-                  <span className="sr-only">{ok ? "rispettato" : "non rispettato"}</span>
+                  <span className="sr-only">{ok ? "met" : "not met"}</span>
                 </li>
               );
             })}
@@ -109,30 +109,30 @@ function SignupForm({ onSignup, loginHref = "#", termsHref = "#", privacyHref = 
         <label className="flex items-start gap-2 text-body-sm">
           <Checkbox checked={terms} onCheckedChange={(checked) => setTerms(checked === true)} aria-invalid={submitted && !terms ? true : undefined} className="mt-0.5" />
           <span>
-            Accetto i{" "}
+            I accept the{" "}
             <a href={termsHref} className="text-primary underline underline-offset-4">
-              termini di servizio
+              terms of service
             </a>{" "}
-            e ho letto l&apos;
+            and have read the{" "}
             <a href={privacyHref} className="text-primary underline underline-offset-4">
-              informativa sulla privacy
+              privacy policy
             </a>
             .
           </span>
         </label>
         {submitted && !valid && (
           <p role="alert" className="text-footnote text-danger-text">
-            Controlla i campi evidenziati.
+            Check the highlighted fields.
           </p>
         )}
         <Button type="submit" size="lg" loading={state === "loading"}>
-          Crea account
+          Create account
         </Button>
       </form>
       <p className="text-center text-body-sm text-muted-foreground">
-        Hai già un account?{" "}
+        Already have an account?{" "}
         <a href={loginHref} className="font-medium text-primary underline-offset-4 hover:underline">
-          Accedi
+          Sign in
         </a>
       </p>
     </div>

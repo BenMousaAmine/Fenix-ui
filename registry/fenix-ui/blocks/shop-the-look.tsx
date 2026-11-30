@@ -31,7 +31,7 @@ const defaultHotspots: ReadonlyArray<Hotspot> = [
 
 function Scene() {
   return (
-    <svg viewBox="0 0 400 500" role="img" aria-label="Look autunnale: giacca cerata, zaino, sneaker e occhiali" className="size-full">
+    <svg viewBox="0 0 400 500" role="img" aria-label="Fall look: waxed jacket, backpack, sneakers and glasses" className="size-full">
       <defs>
         <linearGradient id="look-sky" x1="0" x2="0" y1="0" y2="1">
           <stop offset="0" stopColor="oklch(0.9 0.05 60)" />
@@ -52,7 +52,7 @@ function Scene() {
   );
 }
 
-function ShopTheLook({ title = "Il look della settimana", description = "Un'uscita in città quando il meteo non si decide. Tocca i punti per vedere i capi.", hotspots = defaultHotspots, className }: ShopTheLookProps) {
+function ShopTheLook({ title = "Look of the week", description = "A day out in the city when the weather can't make up its mind. Tap the dots to see each piece.", hotspots = defaultHotspots, className }: ShopTheLookProps) {
   const cart = useCartOptional();
   const [active, setActive] = useState<string | null>(null);
   const items = hotspots.map((spot) => ({ spot, product: findProduct(spot.productId) })).filter((item): item is { spot: Hotspot; product: Product } => Boolean(item.product));
@@ -60,7 +60,7 @@ function ShopTheLook({ title = "Il look della settimana", description = "Un'usci
 
   const add = (product: Product, openCart = true) => {
     if (cart) cart.add(product, { color: product.colors[0]?.name, size: product.sizes?.[2], openCart });
-    else toast.success(`${product.name} aggiunto al carrello`);
+    else toast.success(`${product.name} added to cart`);
   };
 
   return (
@@ -71,7 +71,7 @@ function ShopTheLook({ title = "Il look della settimana", description = "Un'usci
           {items.map(({ spot, product }, index) => (
             <Popover key={product.id} open={active === product.id} onOpenChange={(open) => setActive(open ? product.id : null)}>
               <PopoverTrigger
-                aria-label={`Vedi ${product.name}`}
+                aria-label={`View ${product.name}`}
                 className="absolute flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-black shadow-lg outline-none ring-offset-2 focus-visible:ring-3 focus-visible:ring-ring/60"
                 style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
               >
@@ -88,7 +88,7 @@ function ShopTheLook({ title = "Il look della settimana", description = "Un'usci
                   </div>
                 </div>
                 <Button size="sm" className="mt-3 w-full" onClick={() => { add(product); setActive(null); }}>
-                  Aggiungi al carrello
+                  Add to cart
                 </Button>
               </PopoverContent>
             </Popover>
@@ -104,7 +104,7 @@ function ShopTheLook({ title = "Il look della settimana", description = "Un'usci
                   <span className="truncate text-body-sm font-medium">{product.name}</span>
                   <span className="text-caption tabular-nums text-muted-foreground">{price(product.price)}</span>
                 </span>
-                <Button variant="outline" size="icon-sm" aria-label={`Aggiungi ${product.name}`} onClick={() => add(product)}>
+                <Button variant="outline" size="icon-sm" aria-label={`Add ${product.name}`} onClick={() => add(product)}>
                   <Plus />
                 </Button>
               </li>
@@ -112,7 +112,7 @@ function ShopTheLook({ title = "Il look della settimana", description = "Un'usci
           </ul>
           <Button size="lg" onClick={() => items.forEach(({ product }, index) => add(product, index === items.length - 1))}>
             <ShoppingBag />
-            Compra tutto il look · {price(total)}
+            Shop the whole look · {price(total)}
           </Button>
         </div>
       </BlockContainer>

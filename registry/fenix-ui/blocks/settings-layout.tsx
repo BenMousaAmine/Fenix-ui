@@ -19,7 +19,7 @@ type SettingsLayoutProps = {
   className?: string;
 };
 
-function SettingsLayout({ title = "Impostazioni", description = "Gestisci il tuo account e il workspace.", sections, value, onValueChange, children, className }: SettingsLayoutProps) {
+function SettingsLayout({ title = "Settings", description = "Manage your account and workspace.", sections, value, onValueChange, children, className }: SettingsLayoutProps) {
   return (
     <div data-slot="settings-layout" className={cn("flex flex-col", className)}>
       <div className="border-b border-border px-4 py-6 md:px-6">
@@ -27,7 +27,7 @@ function SettingsLayout({ title = "Impostazioni", description = "Gestisci il tuo
         <p className="text-body-sm text-muted-foreground">{description}</p>
       </div>
       <div className="grid gap-6 p-4 md:p-6 lg:grid-cols-[13rem_1fr] lg:gap-10">
-        <nav aria-label="Sezioni delle impostazioni" className="-mx-4 flex gap-1 overflow-x-auto px-4 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:px-0">
+        <nav aria-label="Settings sections" className="-mx-4 flex gap-1 overflow-x-auto px-4 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:px-0">
           {sections.map((section) => {
             const active = section.id === value;
             return (
@@ -68,13 +68,13 @@ type SettingsSaveBarProps = {
   message?: string;
 };
 
-function SettingsSaveBar({ dirty, saving = false, onReset, onSave, message = "Hai modifiche non salvate" }: SettingsSaveBarProps) {
+function SettingsSaveBar({ dirty, saving = false, onReset, onSave, message = "You have unsaved changes" }: SettingsSaveBarProps) {
   return (
     <AnimatePresence>
       {dirty && (
         <motion.div
           role="region"
-          aria-label="Modifiche non salvate"
+          aria-label="Unsaved changes"
           initial={{ opacity: 0, y: 24, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 24, scale: 0.98 }}
@@ -85,10 +85,10 @@ function SettingsSaveBar({ dirty, saving = false, onReset, onSave, message = "Ha
           <span className="text-body-sm font-medium">{message}</span>
           <span className="flex gap-2">
             <Button variant="ghost" size="sm" onClick={onReset} disabled={saving}>
-              Annulla
+              Cancel
             </Button>
             <Button size="sm" onClick={onSave} loading={saving}>
-              Salva
+              Save
             </Button>
           </span>
         </motion.div>

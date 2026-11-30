@@ -20,20 +20,20 @@ function NotificationRow({ item, onRead }: { item: Notification; onRead: (id: st
   return (
     <motion.li layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, height: 0 }} transition={spring.snappy}>
       <button type="button" onClick={() => onRead(item.id)} className="flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left outline-none transition-colors hover:bg-accent focus-visible:bg-accent">
-        <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full text-caption font-medium text-white" style={{ background: item.actor === "Sistema" ? "var(--fenix-gray-9)" : `oklch(0.6 0.15 ${hueOf(item.actor)})` }}>
-          {item.actor === "Sistema" ? <Bell className="size-3.5" /> : initials(item.actor)}
+        <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full text-caption font-medium text-white" style={{ background: item.actor === "System" ? "var(--fenix-gray-9)" : `oklch(0.6 0.15 ${hueOf(item.actor)})` }}>
+          {item.actor === "System" ? <Bell className="size-3.5" /> : initials(item.actor)}
         </span>
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="text-body-sm">
-            {item.actor !== "Sistema" && <strong className="font-medium">{item.actor} </strong>}
+            {item.actor !== "System" && <strong className="font-medium">{item.actor} </strong>}
             {item.text}
           </span>
           <span className="flex items-center gap-1.5 text-caption text-muted-foreground">
-            {item.mention && <AtSign className="size-3" aria-label="Menzione" />}
+            {item.mention && <AtSign className="size-3" aria-label="Mention" />}
             {item.time}
           </span>
         </span>
-        {item.unread && <span className="mt-1.5 size-2 shrink-0 rounded-full bg-primary" aria-label="Non letta" />}
+        {item.unread && <span className="mt-1.5 size-2 shrink-0 rounded-full bg-primary" aria-label="Unread" />}
       </button>
     </motion.li>
   );
@@ -62,7 +62,7 @@ function NotificationsPanel({ items = demoNotifications, settingsHref = "#", cla
 
   return (
     <Popover>
-      <PopoverTrigger render={<Button variant="ghost" size="icon-sm" aria-label={unread ? `Notifiche, ${unread} da leggere` : "Notifiche"} className={cn("relative", className)} />}>
+      <PopoverTrigger render={<Button variant="ghost" size="icon-sm" aria-label={unread ? `Notifications, ${unread} unread` : "Notifications"} className={cn("relative", className)} />}>
         <Bell />
         <AnimatePresence>
           {unread > 0 && (
@@ -74,25 +74,25 @@ function NotificationsPanel({ items = demoNotifications, settingsHref = "#", cla
       </PopoverTrigger>
       <PopoverContent align="end" className="w-[min(24rem,calc(100vw-2rem))] p-0">
         <div className="flex items-center justify-between px-4 pb-2 pt-3">
-          <PopoverTitle className="text-body font-medium">Notifiche</PopoverTitle>
+          <PopoverTitle className="text-body font-medium">Notifications</PopoverTitle>
           <Button variant="ghost" size="xs" onClick={readAll} disabled={unread === 0}>
             <CheckCheck />
-            Segna tutte come lette
+            Mark all as read
           </Button>
         </div>
         <Tabs defaultValue="all">
           <TabsList variant="line" className="w-full justify-start px-3">
-            <TabsTrigger value="all">Tutte</TabsTrigger>
-            <TabsTrigger value="unread">Da leggere {unread > 0 && `(${unread})`}</TabsTrigger>
-            <TabsTrigger value="mentions">Menzioni</TabsTrigger>
+            <TabsTrigger value="all">All</TabsTrigger>
+            <TabsTrigger value="unread">Unread {unread > 0 && `(${unread})`}</TabsTrigger>
+            <TabsTrigger value="mentions">Mentions</TabsTrigger>
           </TabsList>
-          <TabsContent value="all">{render(() => true, "Nessuna notifica.")}</TabsContent>
-          <TabsContent value="unread">{render((item) => item.unread, "Hai letto tutto.")}</TabsContent>
-          <TabsContent value="mentions">{render((item) => item.mention, "Nessuna menzione.")}</TabsContent>
+          <TabsContent value="all">{render(() => true, "No notifications.")}</TabsContent>
+          <TabsContent value="unread">{render((item) => item.unread, "You're all caught up.")}</TabsContent>
+          <TabsContent value="mentions">{render((item) => item.mention, "No mentions.")}</TabsContent>
         </Tabs>
         <a href={settingsHref} className="flex items-center gap-2 border-t border-border px-4 py-3 text-footnote text-muted-foreground transition-colors hover:text-foreground">
           <Settings className="size-3.5" />
-          Impostazioni delle notifiche
+          Notification settings
         </a>
       </PopoverContent>
     </Popover>

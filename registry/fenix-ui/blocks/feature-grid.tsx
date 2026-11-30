@@ -15,18 +15,18 @@ type FeatureGridProps = {
 };
 
 const defaultFeatures: ReadonlyArray<Feature> = [
-  { icon: Bolt, title: "Veloce per davvero", text: "Ogni schermata si apre in meno di 100 ms, anche con milioni di righe." },
-  { icon: Workflow, title: "Automazioni", text: "Regole se-allora che spostano, assegnano e notificano al posto tuo." },
-  { icon: LineChart, title: "Report pronti", text: "Grafici che si aggiornano da soli e si condividono con un link." },
-  { icon: Bell, title: "Avvisi intelligenti", text: "Ti scriviamo solo quando qualcosa richiede davvero la tua attenzione." },
-  { icon: KeyRound, title: "Accesso sicuro", text: "SSO, ruoli granulari e registro di ogni azione fatta nel workspace." },
-  { icon: Globe, title: "Ovunque tu sia", text: "App per web, iOS e Android sempre sincronizzate, anche offline." },
+  { icon: Bolt, title: "Genuinely fast", text: "Every screen opens in under 100 ms, even with millions of rows." },
+  { icon: Workflow, title: "Automations", text: "If-then rules that move, assign and notify for you." },
+  { icon: LineChart, title: "Ready-made reports", text: "Charts that update themselves and can be shared with a link." },
+  { icon: Bell, title: "Smart alerts", text: "We only ping you when something truly needs your attention." },
+  { icon: KeyRound, title: "Secure access", text: "SSO, granular roles and a log of every action taken in the workspace." },
+  { icon: Globe, title: "Wherever you are", text: "Web, iOS and Android apps always in sync, even offline." },
 ];
 
 function FeatureGrid({
-  eyebrow = "Funzioni",
-  title = "Tutto quello che serve, niente di superfluo",
-  description = "Sei strumenti pensati per lavorare insieme, così non devi incollare tra loro dieci app diverse.",
+  eyebrow = "Features",
+  title = "Everything you need, nothing you don't",
+  description = "Six tools designed to work together, so you don't have to stitch ten different apps together.",
   features = defaultFeatures,
   className,
 }: FeatureGridProps) {

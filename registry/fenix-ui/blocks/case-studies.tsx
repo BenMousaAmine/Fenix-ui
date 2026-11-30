@@ -14,18 +14,18 @@ type CaseStudiesProps = {
   className?: string;
 };
 
-const fallbackBrand: DemoBrand = { name: "Cliente", mark: <circle cx="12" cy="12" r="8" /> };
+const fallbackBrand: DemoBrand = { name: "Customer", mark: <circle cx="12" cy="12" r="8" /> };
 
 const defaultCases: ReadonlyArray<CaseStudy> = [
-  { brand: demoBrands[0] ?? fallbackBrand, sector: "E-commerce", metric: "+38%", metricLabel: "conversioni in 3 mesi", quote: "Abbiamo smesso di inseguire i dati e iniziato a usarli.", href: "#", hue: 262 },
-  { brand: demoBrands[3] ?? fallbackBrand, sector: "Logistica", metric: "−12 h", metricLabel: "di lavoro manuale a settimana", quote: "Le spedizioni partono da sole quando l'ordine è pronto.", href: "#", hue: 200 },
-  { brand: demoBrands[5] ?? fallbackBrand, sector: "Agenzia", metric: "3×", metricLabel: "progetti gestiti per persona", quote: "Finalmente vediamo i margini di ogni cliente.", href: "#", hue: 320 },
+  { brand: demoBrands[0] ?? fallbackBrand, sector: "E-commerce", metric: "+38%", metricLabel: "conversions in 3 months", quote: "We stopped chasing our data and started using it.", href: "#", hue: 262 },
+  { brand: demoBrands[3] ?? fallbackBrand, sector: "Logistics", metric: "−12 h", metricLabel: "of manual work per week", quote: "Shipments go out on their own as soon as an order is ready.", href: "#", hue: 200 },
+  { brand: demoBrands[5] ?? fallbackBrand, sector: "Agency", metric: "3×", metricLabel: "projects managed per person", quote: "We can finally see the margins on every client.", href: "#", hue: 320 },
 ];
 
 function CaseStudies({
-  eyebrow = "Casi studio",
-  title = "Risultati misurati, non promesse",
-  description = "Come lavorano oggi alcune delle aziende che hanno scelto Fenix.",
+  eyebrow = "Case studies",
+  title = "Measured results, not promises",
+  description = "How some of the companies that chose Fenix work today.",
   cases = defaultCases,
   className,
 }: CaseStudiesProps) {
@@ -49,7 +49,7 @@ function CaseStudies({
                   <p className="-mt-2 text-body-sm text-muted-foreground">{item.metricLabel}</p>
                   <p className="text-body-sm">&ldquo;{item.quote}&rdquo;</p>
                   <span className="mt-auto inline-flex items-center gap-1 pt-2 text-body-sm font-medium text-primary">
-                    Leggi il caso
+                    Read the story
                     <ArrowUpRight className="size-4 transition-transform duration-150 group-hover/case:-translate-y-0.5 group-hover/case:translate-x-0.5" />
                   </span>
                 </div>

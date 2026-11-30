@@ -36,10 +36,10 @@ function Ring({ brands, radius, duration, reverse = false }: { brands: ReadonlyA
 }
 
 function IntegrationsOrbit({
-  eyebrow = "Integrazioni",
-  title = "Si collega agli strumenti che usi già",
-  description = "Oltre 80 integrazioni native, più API aperte e webhook per tutto il resto. I dati restano sincronizzati nei due sensi.",
-  cta = { label: "Vedi tutte le integrazioni", href: "#" },
+  eyebrow = "Integrations",
+  title = "Connects to the tools you already use",
+  description = "Over 80 native integrations, plus open APIs and webhooks for everything else. Your data stays in sync both ways.",
+  cta = { label: "View all integrations", href: "#" },
   brands = demoBrands,
   className,
 }: IntegrationsOrbitProps) {
@@ -52,7 +52,7 @@ function IntegrationsOrbit({
             <ArrowRight />
           </a>
         </SectionHeading>
-        <div className="relative mx-auto aspect-square w-full max-w-[30rem] scale-[0.8] sm:scale-100" role="img" aria-label={`Integrazioni con ${brands.map((brand) => brand.name).join(", ")}`}>
+        <div className="relative mx-auto aspect-square w-full max-w-[30rem] scale-[0.8] sm:scale-100" role="img" aria-label={`Integrations with ${brands.map((brand) => brand.name).join(", ")}`}>
           <div aria-hidden="true" className="absolute inset-[18%] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklch,var(--fenix-blue-9)_22%,transparent),transparent)]" />
           <Ring brands={brands.slice(0, 4)} radius={110} duration={40} />
           <Ring brands={brands.slice(4, 10)} radius={210} duration={60} reverse />

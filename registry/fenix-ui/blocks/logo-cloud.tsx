@@ -10,13 +10,13 @@ type LogoCloudProps = {
   className?: string;
 };
 
-function LogoCloud({ title = "Scelto da oltre 4.000 aziende in Europa", variant = "marquee", brands = demoBrands, className }: LogoCloudProps) {
+function LogoCloud({ title = "Trusted by over 4,000 companies worldwide", variant = "marquee", brands = demoBrands, className }: LogoCloudProps) {
   return (
     <section data-slot="logo-cloud" className={cn("py-16", className)}>
       <BlockContainer>
         <p className="text-center text-footnote text-muted-foreground">{title}</p>
         {variant === "marquee" ? (
-          <Marquee className="mt-8" duration={40} gap="4rem" pauseOnHover label="Loghi dei clienti">
+          <Marquee className="mt-8" duration={40} gap="4rem" pauseOnHover label="Customer logos">
             {brands.map((brand) => (
               <DemoLogo key={brand.name} brand={brand} className="text-muted-foreground transition-colors duration-150 hover:text-foreground" />
             ))}

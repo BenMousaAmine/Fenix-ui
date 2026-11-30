@@ -11,10 +11,10 @@ import { Button } from "@/registry/fenix-ui/ui/button";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/registry/fenix-ui/ui/chart";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/fenix-ui/ui/select";
 
-const names: Record<string, string> = { EUR: "Euro", USD: "Dollaro USA", GBP: "Sterlina", CHF: "Franco svizzero", JPY: "Yen", SEK: "Corona svedese" };
+const names: Record<string, string> = { EUR: "Euro", USD: "US dollar", GBP: "British pound", CHF: "Swiss franc", JPY: "Japanese yen", SEK: "Swedish krona" };
 const flags: Record<string, string> = { EUR: "🇪🇺", USD: "🇺🇸", GBP: "🇬🇧", CHF: "🇨🇭", JPY: "🇯🇵", SEK: "🇸🇪" };
 
-const config = { tasso: { label: "Tasso", color: "var(--chart-1)" } } satisfies ChartConfig;
+const config = { rate: { label: "Rate", color: "var(--chart-1)" } } satisfies ChartConfig;
 
 type CurrencyConverterProps = {
   defaultFrom?: string;
@@ -24,7 +24,7 @@ type CurrencyConverterProps = {
   className?: string;
 };
 
-function CurrencyConverter({ defaultFrom = "EUR", defaultTo = "USD", defaultAmount = 1000, fee = 0.0035, className }: CurrencyConverterProps) {
+function CurrencyConverter({ defaultFrom = "USD", defaultTo = "EUR", defaultAmount = 1000, fee = 0.0035, className }: CurrencyConverterProps) {
   const id = useId();
   const [from, setFrom] = useState(defaultFrom);
   const [to, setTo] = useState(defaultTo);
@@ -33,7 +33,7 @@ function CurrencyConverter({ defaultFrom = "EUR", defaultTo = "USD", defaultAmou
   const currencies = Object.keys(rates);
   const items = currencies.map((code) => ({ value: code, label: `${flags[code] ?? ""} ${code}` }));
 
-  const amount = Number(raw.replace(/\./g, "").replace(",", ".")) || 0;
+  const amount = Number(raw.replace(/,/g, "")) || 0;
   const rate = convert(1, from, to);
   const feeValue = Math.round(amount * fee * 100) / 100;
   const received = convert(amount - feeValue, from, to);
@@ -41,12 +41,12 @@ function CurrencyConverter({ defaultFrom = "EUR", defaultTo = "USD", defaultAmou
   const history = useMemo(
     () =>
       Array.from({ length: 30 }, (_, index) => ({
-        giorno: index + 1,
-        tasso: Math.round(rate * (1 + Math.sin(index / 3.2) * 0.012 + Math.cos(index / 1.7) * 0.004 - (29 - index) * 0.0004) * 10000) / 10000,
+        day: index + 1,
+        rate: Math.round(rate * (1 + Math.sin(index / 3.2) * 0.012 + Math.cos(index / 1.7) * 0.004 - (29 - index) * 0.0004) * 10000) / 10000,
       })),
     [rate],
   );
-  const first = history[0]?.tasso ?? rate;
+  const first = history[0]?.rate ?? rate;
   const change = ((rate - first) / first) * 100;
   const digits = rate < 10 ? 4 : 2;
 
@@ -72,67 +72,67 @@ function CurrencyConverter({ defaultFrom = "EUR", defaultTo = "USD", defaultAmou
   );
 
   return (
-    <section data-slot="currency-converter" aria-label="Cambio valuta" className={cn("flex flex-col gap-5 rounded-[2rem] border border-border bg-card p-5", className)}>
-      <h2 className="text-title-sm">Cambia valuta</h2>
+    <section data-slot="currency-converter" aria-label="Currency exchange" className={cn("flex flex-col gap-5 rounded-[2rem] border border-border bg-card p-5", className)}>
+      <h2 className="text-title-sm">Exchange currency</h2>
       <div className="relative flex flex-col gap-2">
         <div className="flex items-center gap-3 rounded-2xl bg-muted/60 p-3">
           <div className="flex min-w-0 flex-1 flex-col">
             <label htmlFor={`${id}-from`} className="text-caption text-muted-foreground">
-              Invii
+              You send
             </label>
             <input id={`${id}-from`} inputMode="decimal" value={raw} onChange={(event) => setRaw(event.target.value.replace(/[^\d.,]/g, ""))} className="w-full bg-transparent text-title tabular-nums outline-none" />
           </div>
-          {currencySelect(from, (next) => (next === to ? swap() : setFrom(next)), "Valuta di partenza")}
+          {currencySelect(from, (next) => (next === to ? swap() : setFrom(next)), "From currency")}
         </div>
         <motion.span animate={{ rotate: turns * 180 }} transition={spring.release} className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
-          <Button variant="outline" size="icon" aria-label="Inverti le valute" onClick={swap} className="rounded-full bg-card shadow-sm">
+          <Button variant="outline" size="icon" aria-label="Swap currencies" onClick={swap} className="rounded-full bg-card shadow-sm">
             <ArrowUpDown />
           </Button>
         </motion.span>
         <div className="flex items-center gap-3 rounded-2xl bg-muted/60 p-3">
           <div className="flex min-w-0 flex-1 flex-col">
-            <span className="text-caption text-muted-foreground">Ricevono</span>
+            <span className="text-caption text-muted-foreground">They receive</span>
             <output htmlFor={`${id}-from`} aria-live="polite" className="truncate text-title tabular-nums">
               {money(received, to).replace(/[^\d.,−-]/g, "").trim()}
             </output>
           </div>
-          {currencySelect(to, (next) => (next === from ? swap() : setTo(next)), "Valuta di arrivo")}
+          {currencySelect(to, (next) => (next === from ? swap() : setTo(next)), "To currency")}
         </div>
       </div>
       <dl className="flex flex-col gap-2 text-body-sm">
         <div className="flex justify-between">
-          <dt className="text-muted-foreground">Tasso</dt>
+          <dt className="text-muted-foreground">Rate</dt>
           <dd className="tabular-nums">
-            1 {from} = {rate.toLocaleString("it-IT", { maximumFractionDigits: digits, minimumFractionDigits: digits })} {to}
+            1 {from} = {rate.toLocaleString("en-US", { maximumFractionDigits: digits, minimumFractionDigits: digits })} {to}
           </dd>
         </div>
         <div className="flex justify-between">
           <dt className="flex items-center gap-1 text-muted-foreground">
-            Commissione {(fee * 100).toLocaleString("it-IT")}%
+            Fee {(fee * 100).toLocaleString("en-US")}%
             <Info className="size-3.5" aria-hidden="true" />
           </dt>
           <dd className="tabular-nums">−{money(feeValue, from)}</dd>
         </div>
         <div className="flex justify-between">
-          <dt className="text-muted-foreground">Arrivo</dt>
-          <dd>Entro pochi secondi</dd>
+          <dt className="text-muted-foreground">Arrives</dt>
+          <dd>Within seconds</dd>
         </div>
       </dl>
       <div className="flex flex-col gap-2 rounded-2xl border border-border p-3">
         <div className="flex items-baseline justify-between text-footnote">
-          <span className="text-muted-foreground">Ultimi 30 giorni</span>
-          <span className={cn("tabular-nums", change >= 0 ? "text-success-text" : "text-danger-text")}>{change.toLocaleString("it-IT", { maximumFractionDigits: 2, signDisplay: "always" })}%</span>
+          <span className="text-muted-foreground">Last 30 days</span>
+          <span className={cn("tabular-nums", change >= 0 ? "text-success-text" : "text-danger-text")}>{change.toLocaleString("en-US", { maximumFractionDigits: 2, signDisplay: "always" })}%</span>
         </div>
         <ChartContainer config={config} className="aspect-auto h-20 w-full">
           <LineChart data={history} margin={{ left: 0, right: 0, top: 4, bottom: 4 }}>
             <YAxis hide domain={["dataMin", "dataMax"]} />
-            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel valueFormatter={(value: number) => value.toLocaleString("it-IT", { maximumFractionDigits: digits })} />} />
-            <Line dataKey="tasso" type="monotone" stroke="var(--color-tasso)" strokeWidth={2} dot={false} />
+            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel valueFormatter={(value: number) => value.toLocaleString("en-US", { maximumFractionDigits: digits })} />} />
+            <Line dataKey="rate" type="monotone" stroke="var(--color-rate)" strokeWidth={2} dot={false} />
           </LineChart>
         </ChartContainer>
       </div>
       <Button size="lg" disabled={amount <= 0}>
-        Cambia {money(amount, from)}
+        Exchange {money(amount, from)}
       </Button>
     </section>
   );

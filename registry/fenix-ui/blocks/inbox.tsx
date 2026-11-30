@@ -18,12 +18,12 @@ import { toast } from "@/registry/fenix-ui/ui/toast";
 type Message = { id: string; from: string; email: string; subject: string; preview: string; body: ReadonlyArray<string>; time: string; unread: boolean; starred: boolean; attachment?: string; label?: string };
 
 const demoMessages: ReadonlyArray<Message> = [
-  { id: "m1", from: "Laura Fontana", email: "laura@lumen.example", subject: "Rinnovo del contratto 2027", preview: "Ciao Giulia, abbiamo visto la proposta e vorremmo aggiungere il modulo magazzino…", body: ["Ciao Giulia,", "abbiamo visto la proposta di rinnovo e siamo d'accordo sul piano Business. Vorremmo aggiungere il modulo magazzino da gennaio, per i due negozi nuovi.", "Puoi mandarci un preventivo aggiornato entro venerdì?", "Grazie, Laura"], time: "09:42", unread: true, starred: true, attachment: "proposta-2027.pdf", label: "Clienti" },
-  { id: "m2", from: "Marco Bellini", email: "marco@fenix.example", subject: "Report di novembre pronto", preview: "Ho caricato il report con i numeri del mese, i ricavi sono sopra del 9%…", body: ["Ciao a tutti,", "ho caricato il report di novembre nella cartella condivisa. I ricavi sono sopra del 9% rispetto a ottobre, l'abbandono è stabile.", "Ne parliamo lunedì?"], time: "08:15", unread: true, starred: false, label: "Team" },
-  { id: "m3", from: "Studio Ferri", email: "amministrazione@ferri.example", subject: "Fattura F-2026-118", preview: "In allegato trovate la ricevuta del pagamento della fattura di novembre.", body: ["Buongiorno,", "in allegato trovate la ricevuta del pagamento della fattura F-2026-118.", "Cordiali saluti"], time: "ieri", unread: false, starred: false, attachment: "ricevuta.pdf" },
-  { id: "m4", from: "Sara Conti", email: "sara@fenix.example", subject: "Bozza della nuova onboarding", preview: "Ti mando i mockup della nuova onboarding, dimmi cosa ne pensi prima di…", body: ["Giulia,", "ti mando i mockup della nuova onboarding. Abbiamo ridotto i passi da sei a quattro.", "Dimmi cosa ne pensi prima di giovedì."], time: "ieri", unread: false, starred: true, label: "Design" },
-  { id: "m5", from: "Andrea Costa", email: "andrea@halcyon.example", subject: "Problema con l'importazione", preview: "Quando importiamo il CSV dei prodotti alcune righe vengono saltate…", body: ["Ciao,", "quando importiamo il CSV dei prodotti alcune righe vengono saltate senza errore.", "Ci date una mano?"], time: "lun", unread: false, starred: false, label: "Supporto" },
-  { id: "m6", from: "Elena Marino", email: "elena@fenix.example", subject: "Ferie di dicembre", preview: "Ho aggiornato il calendario con le ferie del team per dicembre.", body: ["Ciao,", "ho aggiornato il calendario con le ferie del team per dicembre. Controllate che sia tutto giusto."], time: "lun", unread: false, starred: false, label: "Team" },
+  { id: "m1", from: "Laura Fisher", email: "laura@lumen.example", subject: "2027 contract renewal", preview: "Hi Emma, we've reviewed the proposal and would like to add the inventory module…", body: ["Hi Emma,", "We've reviewed the renewal proposal and we're happy with the Business plan. We'd like to add the inventory module starting in January, for the two new stores.", "Could you send us an updated quote by Friday?", "Thanks, Laura"], time: "9:42 AM", unread: true, starred: true, attachment: "proposal-2027.pdf", label: "Customers" },
+  { id: "m2", from: "Mark Bennett", email: "mark@fenix.example", subject: "November report is ready", preview: "I uploaded the report with this month's numbers, revenue is up 9%…", body: ["Hi everyone,", "I uploaded the November report to the shared folder. Revenue is up 9% compared to October, and churn is stable.", "Shall we go over it on Monday?"], time: "8:15 AM", unread: true, starred: false, label: "Team" },
+  { id: "m3", from: "Foster Studio", email: "billing@foster.example", subject: "Invoice F-2026-118", preview: "Attached is the payment receipt for the November invoice.", body: ["Good morning,", "Attached is the payment receipt for invoice F-2026-118.", "Best regards"], time: "Yesterday", unread: false, starred: false, attachment: "receipt.pdf" },
+  { id: "m4", from: "Sarah Collins", email: "sarah@fenix.example", subject: "New onboarding draft", preview: "Here are the mockups for the new onboarding, let me know what you think before…", body: ["Emma,", "Here are the mockups for the new onboarding. We cut the steps from six to four.", "Let me know what you think before Thursday."], time: "Yesterday", unread: false, starred: true, label: "Design" },
+  { id: "m5", from: "Andrew Cole", email: "andrew@halcyon.example", subject: "Problem with the import", preview: "When we import the products CSV, some rows get skipped…", body: ["Hi,", "When we import the products CSV, some rows get skipped without any error.", "Could you help us out?"], time: "Mon", unread: false, starred: false, label: "Support" },
+  { id: "m6", from: "Elena Martin", email: "elena@fenix.example", subject: "December time off", preview: "I updated the calendar with the team's time off for December.", body: ["Hi,", "I updated the calendar with the team's time off for December. Please check that everything is right."], time: "Mon", unread: false, starred: false, label: "Team" },
 ];
 
 function Sender({ name }: { name: string }) {
@@ -65,7 +65,7 @@ function Inbox({ messages: initialMessages = demoMessages, className }: InboxPro
     const removed = messages.find((message) => message.id === messageId);
     setMessages((list) => list.filter((message) => message.id !== messageId));
     setSelected(next?.id ?? null);
-    if (removed) toast("Conversazione archiviata", { action: { label: "Annulla", onClick: () => setMessages((list) => [removed, ...list]) } });
+    if (removed) toast("Conversation archived", { action: { label: "Undo", onClick: () => setMessages((list) => [removed, ...list]) } });
   };
 
   const onListKey = (event: KeyboardEvent<HTMLUListElement>) => {
@@ -92,7 +92,7 @@ function Inbox({ messages: initialMessages = demoMessages, className }: InboxPro
     event.preventDefault();
     if (!reply.trim() || !current) return;
     setReply("");
-    toast.success(`Risposta inviata a ${current.from}`);
+    toast.success(`Reply sent to ${current.from}`);
   };
 
   const list = (
@@ -100,17 +100,17 @@ function Inbox({ messages: initialMessages = demoMessages, className }: InboxPro
       <div className="flex flex-col gap-3 border-b border-border p-3">
         <div className="relative">
           <label htmlFor={`${id}-search`} className="sr-only">
-            Cerca nella posta
+            Search mail
           </label>
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-          <input id={`${id}-search`} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cerca…" className="h-9 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-body-sm outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50" />
+          <input id={`${id}-search`} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search…" className="h-9 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-body-sm outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50" />
         </div>
-        <SegmentedControl value={filter} onValueChange={setFilter} size="sm" aria-label="Filtro" className="w-full">
-          <SegmentedControlItem value="all">Tutte</SegmentedControlItem>
-          <SegmentedControlItem value="unread">Da leggere ({messages.filter((message) => message.unread).length})</SegmentedControlItem>
+        <SegmentedControl value={filter} onValueChange={setFilter} size="sm" aria-label="Filter" className="w-full">
+          <SegmentedControlItem value="all">All</SegmentedControlItem>
+          <SegmentedControlItem value="unread">Unread ({messages.filter((message) => message.unread).length})</SegmentedControlItem>
         </SegmentedControl>
       </div>
-      <ul ref={listRef} role="listbox" aria-label="Conversazioni" aria-activedescendant={selected ? `${id}-${selected}` : undefined} tabIndex={0} onKeyDown={onListKey} className="min-h-0 flex-1 overflow-y-auto p-2 outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/50">
+      <ul ref={listRef} role="listbox" aria-label="Conversations" aria-activedescendant={selected ? `${id}-${selected}` : undefined} tabIndex={0} onKeyDown={onListKey} className="min-h-0 flex-1 overflow-y-auto p-2 outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/50">
         <AnimatePresence initial={false}>
           {visible.map((message) => {
             const active = message.id === selected;
@@ -125,16 +125,16 @@ function Inbox({ messages: initialMessages = demoMessages, className }: InboxPro
                   <span className={cn("truncate text-body-sm", message.unread ? "text-foreground" : "text-muted-foreground")}>{message.subject}</span>
                   <span className="line-clamp-1 text-caption text-muted-foreground">{message.preview}</span>
                 </span>
-                {message.unread && <span className="absolute left-1 top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-primary" aria-label="Da leggere" />}
+                {message.unread && <span className="absolute left-1 top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-primary" aria-label="Unread" />}
               </motion.li>
             );
           })}
         </AnimatePresence>
-        {visible.length === 0 && <li className="px-4 py-10 text-center text-body-sm text-muted-foreground">Nessuna conversazione.</li>}
+        {visible.length === 0 && <li className="px-4 py-10 text-center text-body-sm text-muted-foreground">No conversations.</li>}
       </ul>
       <p className="hidden items-center gap-1.5 border-t border-border px-3 py-2 text-caption text-muted-foreground md:flex">
         <Kbd>↑</Kbd>
-        <Kbd>↓</Kbd> per muoverti, <Kbd>E</Kbd> per archiviare
+        <Kbd>↓</Kbd> to move, <Kbd>E</Kbd> to archive
       </p>
     </div>
   );
@@ -143,17 +143,17 @@ function Inbox({ messages: initialMessages = demoMessages, className }: InboxPro
     <div className="flex h-full min-h-0 flex-col">
       <div className="flex items-center gap-1 border-b border-border p-2">
         {isMobile && (
-          <Button variant="ghost" size="icon-sm" aria-label="Torna alla lista" onClick={() => setMobileReading(false)}>
+          <Button variant="ghost" size="icon-sm" aria-label="Back to list" onClick={() => setMobileReading(false)}>
             <ArrowLeft />
           </Button>
         )}
-        <Button variant="ghost" size="icon-sm" aria-label="Archivia" onClick={() => archive(current.id)}>
+        <Button variant="ghost" size="icon-sm" aria-label="Archive" onClick={() => archive(current.id)}>
           <Archive />
         </Button>
-        <Button variant="ghost" size="icon-sm" aria-label="Elimina" onClick={() => archive(current.id)}>
+        <Button variant="ghost" size="icon-sm" aria-label="Delete" onClick={() => archive(current.id)}>
           <Trash2 />
         </Button>
-        <Button variant="ghost" size="icon-sm" aria-pressed={current.starred} aria-label={current.starred ? "Togli la stella" : "Aggiungi una stella"} onClick={() => setMessages((list) => list.map((message) => (message.id === current.id ? { ...message, starred: !message.starred } : message)))} className="ml-auto">
+        <Button variant="ghost" size="icon-sm" aria-pressed={current.starred} aria-label={current.starred ? "Remove star" : "Add star"} onClick={() => setMessages((list) => list.map((message) => (message.id === current.id ? { ...message, starred: !message.starred } : message)))} className="ml-auto">
           <Star className={cn(current.starred && "fill-fenix-amber-9 text-fenix-amber-9")} />
         </Button>
       </div>
@@ -184,13 +184,13 @@ function Inbox({ messages: initialMessages = demoMessages, className }: InboxPro
           <form onSubmit={send} className="mt-auto flex flex-col gap-2 border-t border-border p-4">
             <label htmlFor={`${id}-reply`} className="flex items-center gap-2 text-footnote text-muted-foreground">
               <Reply className="size-3.5" aria-hidden="true" />
-              Rispondi a {current.from}
+              Reply to {current.from}
             </label>
-            <Textarea id={`${id}-reply`} value={reply} onChange={(event) => setReply(event.target.value)} placeholder="Scrivi la risposta…" className="min-h-24" />
+            <Textarea id={`${id}-reply`} value={reply} onChange={(event) => setReply(event.target.value)} placeholder="Write your reply…" className="min-h-24" />
             <div className="flex justify-end">
               <Button type="submit" size="sm" disabled={!reply.trim()}>
                 <Send />
-                Invia
+                Send
               </Button>
             </div>
           </form>
@@ -203,8 +203,8 @@ function Inbox({ messages: initialMessages = demoMessages, className }: InboxPro
         <EmptyMedia>
           <InboxIcon />
         </EmptyMedia>
-        <EmptyTitle>Nessuna conversazione aperta</EmptyTitle>
-        <EmptyDescription>Scegline una dalla lista.</EmptyDescription>
+        <EmptyTitle>No conversation open</EmptyTitle>
+        <EmptyDescription>Pick one from the list.</EmptyDescription>
       </EmptyHeader>
     </Empty>
   );

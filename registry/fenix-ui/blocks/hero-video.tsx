@@ -26,10 +26,10 @@ function HeroVideo({
   src,
   poster,
   fullVideo,
-  title = "Le tue vendite, raccontate in tempo reale",
-  description = "Guarda cosa succede nel negozio mentre succede: ordini, resi e scorte si aggiornano da soli su ogni dispositivo.",
-  primary = { label: "Richiedi l'accesso", href: "#" },
-  watchLabel = "Guarda il video",
+  title = "Your sales, told in real time",
+  description = "See what's happening in your store as it happens: orders, returns and inventory update on their own on every device.",
+  primary = { label: "Request access", href: "#" },
+  watchLabel = "Watch the video",
   className,
 }: HeroVideoProps) {
   const video = useRef<HTMLVideoElement>(null);
@@ -73,7 +73,7 @@ function HeroVideo({
               </DialogTrigger>
               <DialogContent className="max-w-4xl overflow-hidden p-0">
                 <DialogTitle className="sr-only">{watchLabel}</DialogTitle>
-                <DialogDescription className="sr-only">Video di presentazione del prodotto</DialogDescription>
+                <DialogDescription className="sr-only">Product introduction video</DialogDescription>
                 <video className="aspect-video w-full bg-black" src={fullVideo ?? src} poster={poster} controls autoPlay playsInline />
               </DialogContent>
             </Dialog>

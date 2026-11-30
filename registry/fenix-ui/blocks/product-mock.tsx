@@ -20,9 +20,9 @@ function DashboardBody() {
     <div className="flex flex-1 flex-col gap-4 p-4">
       <div className="grid grid-cols-3 gap-3">
         {[
-          ["Ricavi", "€ 48.290", "+12%"],
-          ["Clienti", "1.133", "+4%"],
-          ["Conversione", "3,8%", "+0,6"],
+          ["Revenue", "$48,290", "+12%"],
+          ["Customers", "1,133", "+4%"],
+          ["Conversion", "3.8%", "+0.6"],
         ].map(([label, value, delta]) => (
           <div key={label} className="min-w-0 rounded-lg border border-border bg-background p-3">
             <p className="truncate text-caption text-muted-foreground">{label}</p>
@@ -32,7 +32,7 @@ function DashboardBody() {
         ))}
       </div>
       <div className="relative flex-1 overflow-hidden rounded-lg border border-border bg-background p-3">
-        <p className="text-caption text-muted-foreground">Ultimi 30 giorni</p>
+        <p className="text-caption text-muted-foreground">Last 30 days</p>
         <svg viewBox="0 0 300 100" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-3/4 w-full">
           <defs>
             <linearGradient id={gradient} x1="0" x2="0" y1="0" y2="1">
@@ -100,7 +100,7 @@ function EditorBody() {
   );
 }
 
-function ProductMock({ variant = "dashboard", className, label = "Anteprima del prodotto" }: ProductMockProps) {
+function ProductMock({ variant = "dashboard", className, label = "Product preview" }: ProductMockProps) {
   return (
     <div role="img" aria-label={label} data-slot="product-mock" className={cn("flex aspect-[16/10] w-full select-none flex-col overflow-hidden rounded-2xl border border-border bg-card text-left shadow-xl", className)}>
       <div className="flex h-9 shrink-0 items-center gap-1.5 border-b border-border px-3">

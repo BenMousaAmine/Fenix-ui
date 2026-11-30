@@ -16,7 +16,7 @@ type RecentlyViewedProps = {
   className?: string;
 };
 
-function RecentlyViewed({ title = "Visti di recente", products = catalog.slice(2, 9), productHref, className }: RecentlyViewedProps) {
+function RecentlyViewed({ title = "Recently viewed", products = catalog.slice(2, 9), productHref, className }: RecentlyViewedProps) {
   const cart = useCartOptional();
   const scroller = useRef<HTMLUListElement>(null);
   const [items, setItems] = useState(() => [...products]);
@@ -31,12 +31,12 @@ function RecentlyViewed({ title = "Visti di recente", products = catalog.slice(2
         <h2 className="text-title-sm">{title}</h2>
         <div className="flex items-center gap-1">
           <Button variant="link" size="sm" onClick={() => setItems([])}>
-            Cancella
+            Clear
           </Button>
-          <Button variant="outline" size="icon-sm" aria-label="Scorri a sinistra" onClick={() => scroll(-1)}>
+          <Button variant="outline" size="icon-sm" aria-label="Scroll left" onClick={() => scroll(-1)}>
             <ChevronLeft />
           </Button>
-          <Button variant="outline" size="icon-sm" aria-label="Scorri a destra" onClick={() => scroll(1)}>
+          <Button variant="outline" size="icon-sm" aria-label="Scroll right" onClick={() => scroll(1)}>
             <ChevronRight />
           </Button>
         </div>

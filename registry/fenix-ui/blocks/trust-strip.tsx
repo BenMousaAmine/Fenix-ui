@@ -14,8 +14,8 @@ const badgeIcons = [ShieldCheck, Lock, Award];
 
 function TrustStrip({
   ratings = [
-    { source: "Recensioni verificate", score: "4,9", reviews: "1.240 recensioni" },
-    { source: "Store delle app", score: "4,8", reviews: "3.500 valutazioni" },
+    { source: "Verified reviews", score: "4.9", reviews: "1,240 reviews" },
+    { source: "App stores", score: "4.8", reviews: "3,500 ratings" },
   ],
   badges = ["SOC 2 Type II", "GDPR", "ISO 27001"],
   className,
@@ -28,7 +28,7 @@ function TrustStrip({
             <div key={rating.source} className="flex items-center gap-3">
               <span className="text-title font-semibold tabular-nums">{rating.score}</span>
               <span className="flex flex-col">
-                <span className="flex gap-0.5 text-fenix-amber-9" aria-label={`${rating.score} su 5`}>
+                <span className="flex gap-0.5 text-fenix-amber-9" aria-label={`${rating.score} out of 5`}>
                   {Array.from({ length: 5 }, (_, index) => (
                     <Star key={index} aria-hidden="true" className="size-3 fill-current" />
                   ))}

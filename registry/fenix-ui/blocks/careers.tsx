@@ -21,28 +21,28 @@ type CareersProps = {
 };
 
 function Careers({
-  eyebrow = "Lavora con noi",
-  title = "Cerchiamo persone curiose",
-  description = "Lavoriamo da remoto in Europa, con uffici a Milano, Lisbona e Berlino per chi li vuole.",
+  eyebrow = "Careers",
+  title = "We're looking for curious people",
+  description = "We work remotely across the US and Europe, with offices in New York, Lisbon and Berlin for anyone who wants them.",
   perks = [
-    { icon: Laptop, title: "Remoto in tutta Europa" },
-    { icon: Palmtree, title: "30 giorni di ferie" },
-    { icon: HeartPulse, title: "Assicurazione sanitaria" },
-    { icon: GraduationCap, title: "€ 1.500 l'anno per la formazione" },
-    { icon: Baby, title: "Congedo genitoriale di 20 settimane" },
+    { icon: Laptop, title: "Remote across the US and Europe" },
+    { icon: Palmtree, title: "30 days of vacation" },
+    { icon: HeartPulse, title: "Health insurance" },
+    { icon: GraduationCap, title: "$1,500 a year for learning" },
+    { icon: Baby, title: "20 weeks of parental leave" },
   ],
   jobs = [
-    { id: "j1", title: "Senior frontend engineer", team: "Ingegneria", location: "Milano o remoto", type: "Tempo pieno", remote: true, href: "#" },
-    { id: "j2", title: "Backend engineer, pagamenti", team: "Ingegneria", location: "Berlino o remoto", type: "Tempo pieno", remote: true, href: "#" },
-    { id: "j3", title: "Product designer", team: "Design", location: "Lisbona", type: "Tempo pieno", remote: false, href: "#" },
-    { id: "j4", title: "Customer success manager", team: "Clienti", location: "Milano", type: "Tempo pieno", remote: false, href: "#" },
-    { id: "j5", title: "Content designer", team: "Design", location: "Remoto", type: "Part time", remote: true, href: "#" },
+    { id: "j1", title: "Senior frontend engineer", team: "Engineering", location: "New York or remote", type: "Full-time", remote: true, href: "#" },
+    { id: "j2", title: "Backend engineer, payments", team: "Engineering", location: "Berlin or remote", type: "Full-time", remote: true, href: "#" },
+    { id: "j3", title: "Product designer", team: "Design", location: "Lisbon", type: "Full-time", remote: false, href: "#" },
+    { id: "j4", title: "Customer success manager", team: "Customers", location: "New York", type: "Full-time", remote: false, href: "#" },
+    { id: "j5", title: "Content designer", team: "Design", location: "Remote", type: "Part-time", remote: true, href: "#" },
   ],
   className,
 }: CareersProps) {
-  const teams = useMemo(() => ["Tutti", ...Array.from(new Set(jobs.map((job) => job.team)))], [jobs]);
-  const [team, setTeam] = useState("Tutti");
-  const visible = jobs.filter((job) => team === "Tutti" || job.team === team);
+  const teams = useMemo(() => ["All", ...Array.from(new Set(jobs.map((job) => job.team)))], [jobs]);
+  const [team, setTeam] = useState("All");
+  const visible = jobs.filter((job) => team === "All" || job.team === team);
 
   return (
     <section data-slot="careers" className={cn("py-20 sm:py-28", className)}>
@@ -57,7 +57,7 @@ function Careers({
           ))}
         </ul>
         <div className="mx-auto mt-14 max-w-3xl">
-          <div role="group" aria-label="Filtra per team" className="flex flex-wrap gap-2">
+          <div role="group" aria-label="Filter by team" className="flex flex-wrap gap-2">
             {teams.map((item) => (
               <button
                 key={item}
@@ -70,7 +70,7 @@ function Careers({
               </button>
             ))}
             <span className="ml-auto self-center text-footnote text-muted-foreground" aria-live="polite">
-              {visible.length} {visible.length === 1 ? "posizione aperta" : "posizioni aperte"}
+              {visible.length} {visible.length === 1 ? "open position" : "open positions"}
             </span>
           </div>
           <motion.ul layout className="mt-6 divide-y divide-border overflow-hidden rounded-3xl border border-border bg-card">
@@ -91,7 +91,7 @@ function Careers({
                         <span>{job.type}</span>
                         {job.remote && (
                           <Badge variant="success" size="sm">
-                            Remoto
+                            Remote
                           </Badge>
                         )}
                       </span>

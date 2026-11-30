@@ -11,30 +11,30 @@ import { spring } from "@/registry/fenix-ui/lib/motion";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/registry/fenix-ui/ui/chart";
 import { SegmentedControl, SegmentedControlItem } from "@/registry/fenix-ui/ui/segmented-control";
 
-type Range = "1S" | "1M" | "6M" | "1A" | "MAX";
+type Range = "1W" | "1M" | "6M" | "1Y" | "MAX";
 
 const ranges: Record<Range, { points: number; drift: number; label: (index: number, total: number) => string }> = {
-  "1S": { points: 7, drift: 0.012, label: (index) => ["lun", "mar", "mer", "gio", "ven", "sab", "dom"][index] ?? "" },
+  "1W": { points: 7, drift: 0.012, label: (index) => ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][index] ?? "" },
   "1M": { points: 30, drift: 0.034, label: (index) => `${index + 1}` },
-  "6M": { points: 26, drift: 0.081, label: (index) => `S${index + 1}` },
-  "1A": { points: 12, drift: 0.142, label: (index) => ["dic", "gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov"][index] ?? "" },
+  "6M": { points: 26, drift: 0.081, label: (index) => `W${index + 1}` },
+  "1Y": { points: 12, drift: 0.142, label: (index) => ["Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"][index] ?? "" },
   MAX: { points: 20, drift: 0.38, label: (index) => `${2022 + Math.floor(index / 4)}` },
 };
 
 const kinds: Record<Holding["kind"], { label: string; color: string }> = {
   etf: { label: "ETF", color: "var(--chart-1)" },
-  azione: { label: "Azioni", color: "var(--chart-2)" },
-  obbligazione: { label: "Obbligazioni", color: "var(--chart-3)" },
+  stock: { label: "Stocks", color: "var(--chart-2)" },
+  bond: { label: "Bonds", color: "var(--chart-3)" },
   crypto: { label: "Crypto", color: "var(--chart-4)" },
 };
 
-const config = { valore: { label: "Valore", color: "var(--chart-1)" } } satisfies ChartConfig;
+const config = { value: { label: "Value", color: "var(--chart-1)" } } satisfies ChartConfig;
 
 type SortKey = "value" | "gain" | "change";
 
 function Portfolio({ holdings = demo, className }: { holdings?: ReadonlyArray<Holding>; className?: string }) {
   const id = useId().replace(/:/g, "");
-  const [range, setRange] = useState<Range>("1A");
+  const [range, setRange] = useState<Range>("1Y");
   const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({ key: "value", desc: true });
 
   const rows = holdings.map((holding) => {
@@ -52,10 +52,10 @@ function Portfolio({ holdings = demo, className }: { holdings?: ReadonlyArray<Ho
       const t = index / Math.max(1, spec.points - 1);
       const wobble = Math.sin(index * 1.9) * 0.011 + Math.cos(index * 0.7) * 0.008;
       const value = index === spec.points - 1 ? total : total * (1 - spec.drift * (1 - t) + wobble * (1 - t * 0.5));
-      return { punto: spec.label(index, spec.points), valore: Math.round(value * 100) / 100 };
+      return { point: spec.label(index, spec.points), value: Math.round(value * 100) / 100 };
     });
   }, [range, total]);
-  const start = series[0]?.valore ?? total;
+  const start = series[0]?.value ?? total;
   const rangeChange = total - start;
 
   const allocation = (Object.keys(kinds) as Array<Holding["kind"]>).map((kind) => ({ kind, value: rows.filter((row) => row.kind === kind).reduce((sum, row) => sum + row.value, 0) })).filter((item) => item.value > 0);
@@ -75,24 +75,24 @@ function Portfolio({ holdings = demo, className }: { holdings?: ReadonlyArray<Ho
   );
 
   return (
-    <section data-slot="portfolio" aria-label="Portafoglio" className={cn("flex flex-col gap-6 rounded-[2rem] border border-border bg-card p-5 sm:p-6", className)}>
+    <section data-slot="portfolio" aria-label="Portfolio" className={cn("flex flex-col gap-6 rounded-[2rem] border border-border bg-card p-5 sm:p-6", className)}>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <p className="text-body-sm text-muted-foreground">Valore del portafoglio</p>
+          <p className="text-body-sm text-muted-foreground">Portfolio value</p>
           <p className="text-display-sm tracking-tight">
             <AnimatedAmount value={total} />
           </p>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-footnote">
             <span className={cn("flex items-center gap-1 tabular-nums", rangeChange >= 0 ? "text-success-text" : "text-danger-text")}>
               {rangeChange >= 0 ? <TrendingUp className="size-3.5" aria-hidden="true" /> : <TrendingDown className="size-3.5" aria-hidden="true" />}
-              {money(rangeChange, "EUR", { sign: true })} ({((rangeChange / start) * 100).toLocaleString("it-IT", { maximumFractionDigits: 1, signDisplay: "always" })}%)
+              {money(rangeChange, "USD", { sign: true })} ({((rangeChange / start) * 100).toLocaleString("en-US", { maximumFractionDigits: 1, signDisplay: "always" })}%)
             </span>
             <span className="text-muted-foreground">
-              Oggi <span className={cn("tabular-nums", day >= 0 ? "text-success-text" : "text-danger-text")}>{money(day, "EUR", { sign: true })}</span>
+              Today <span className={cn("tabular-nums", day >= 0 ? "text-success-text" : "text-danger-text")}>{money(day, "USD", { sign: true })}</span>
             </span>
           </p>
         </div>
-        <SegmentedControl value={range} onValueChange={setRange} size="sm" aria-label="Periodo">
+        <SegmentedControl value={range} onValueChange={setRange} size="sm" aria-label="Time range">
           {(Object.keys(ranges) as Array<Range>).map((key) => (
             <SegmentedControlItem key={key} value={key}>
               {key}
@@ -103,22 +103,22 @@ function Portfolio({ holdings = demo, className }: { holdings?: ReadonlyArray<Ho
       <ChartContainer config={config} className="aspect-auto h-56 w-full">
         <AreaChart data={series} margin={{ left: 0, right: 8, top: 8, bottom: 0 }}>
           <defs>
-            <linearGradient id={`${id}-valore`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="var(--color-valore)" stopOpacity={0.3} />
-              <stop offset="95%" stopColor="var(--color-valore)" stopOpacity={0} />
+            <linearGradient id={`${id}-value`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor="var(--color-value)" stopOpacity={0.3} />
+              <stop offset="95%" stopColor="var(--color-value)" stopOpacity={0} />
             </linearGradient>
           </defs>
-          <XAxis dataKey="punto" tickLine={false} axisLine={false} tickMargin={8} minTickGap={16} />
+          <XAxis dataKey="point" tickLine={false} axisLine={false} tickMargin={8} minTickGap={16} />
           <YAxis hide domain={["dataMin - 500", "dataMax + 500"]} />
           <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" valueFormatter={(value: number) => money(value)} />} />
-          <Area key={range} dataKey="valore" type="monotone" fill={`url(#${id}-valore)`} stroke="var(--color-valore)" strokeWidth={2} />
+          <Area key={range} dataKey="value" type="monotone" fill={`url(#${id}-value)`} stroke="var(--color-value)" strokeWidth={2} />
         </AreaChart>
       </ChartContainer>
       <div className="grid gap-4 sm:grid-cols-3">
         {[
-          { label: "Investito", value: money(invested) },
-          { label: "Guadagno totale", value: money(total - invested, "EUR", { sign: true }), tone: total >= invested ? "text-success-text" : "text-danger-text" },
-          { label: "Rendimento", value: `${(((total - invested) / invested) * 100).toLocaleString("it-IT", { maximumFractionDigits: 1, signDisplay: "always" })}%`, tone: total >= invested ? "text-success-text" : "text-danger-text" },
+          { label: "Invested", value: money(invested) },
+          { label: "Total gain", value: money(total - invested, "USD", { sign: true }), tone: total >= invested ? "text-success-text" : "text-danger-text" },
+          { label: "Return", value: `${(((total - invested) / invested) * 100).toLocaleString("en-US", { maximumFractionDigits: 1, signDisplay: "always" })}%`, tone: total >= invested ? "text-success-text" : "text-danger-text" },
         ].map((stat) => (
           <div key={stat.label} className="rounded-2xl bg-muted/50 p-3">
             <p className="text-caption text-muted-foreground">{stat.label}</p>
@@ -127,7 +127,7 @@ function Portfolio({ holdings = demo, className }: { holdings?: ReadonlyArray<Ho
         ))}
       </div>
       <div className="flex flex-col gap-3">
-        <h3 className="text-body-sm font-medium">Allocazione</h3>
+        <h3 className="text-body-sm font-medium">Allocation</h3>
         <div className="flex h-3 gap-0.5 overflow-hidden rounded-full" role="img" aria-label={allocation.map((item) => `${kinds[item.kind].label} ${Math.round((item.value / total) * 100)}%`).join(", ")}>
           {allocation.map((item, index) => (
             <motion.span key={item.kind} className="h-full first:rounded-l-full last:rounded-r-full" style={{ background: kinds[item.kind].color }} initial={{ width: 0 }} whileInView={{ width: `${(item.value / total) * 100}%` }} viewport={{ once: true }} transition={{ ...spring.smooth, delay: index * 0.06 }} />
@@ -148,11 +148,11 @@ function Portfolio({ holdings = demo, className }: { holdings?: ReadonlyArray<Ho
           <thead className="text-footnote text-muted-foreground">
             <tr className="border-b border-border">
               <th scope="col" className="px-5 py-2 text-left font-medium sm:px-6">
-                Titolo
+                Asset
               </th>
-              {header("value", "Valore")}
-              {header("change", "Oggi")}
-              {header("gain", "Rendimento")}
+              {header("value", "Value")}
+              {header("change", "Today")}
+              {header("gain", "Return")}
             </tr>
           </thead>
           <tbody>
@@ -166,17 +166,17 @@ function Portfolio({ holdings = demo, className }: { holdings?: ReadonlyArray<Ho
                     <span className="flex min-w-0 flex-col">
                       <span className="font-medium">{row.symbol}</span>
                       <span className="truncate text-caption text-muted-foreground">
-                        {row.name} · {row.quantity.toLocaleString("it-IT", { maximumFractionDigits: 4 })} quote
+                        {row.name} · {row.quantity.toLocaleString("en-US", { maximumFractionDigits: 4 })} shares
                       </span>
                     </span>
                   </span>
                 </th>
                 <td className="px-3 py-3 text-right tabular-nums">{money(row.value)}</td>
-                <td className={cn("px-3 py-3 text-right tabular-nums", row.change >= 0 ? "text-success-text" : "text-danger-text")}>{row.change.toLocaleString("it-IT", { maximumFractionDigits: 2, minimumFractionDigits: 2, signDisplay: "always" })}%</td>
+                <td className={cn("px-3 py-3 text-right tabular-nums", row.change >= 0 ? "text-success-text" : "text-danger-text")}>{row.change.toLocaleString("en-US", { maximumFractionDigits: 2, minimumFractionDigits: 2, signDisplay: "always" })}%</td>
                 <td className={cn("px-3 py-3 pr-5 text-right tabular-nums sm:pr-6", row.gain >= 0 ? "text-success-text" : "text-danger-text")}>
                   <span className="flex flex-col items-end">
-                    <span>{row.gainPercent.toLocaleString("it-IT", { maximumFractionDigits: 1, signDisplay: "always" })}%</span>
-                    <span className="text-caption">{money(row.gain, "EUR", { sign: true })}</span>
+                    <span>{row.gainPercent.toLocaleString("en-US", { maximumFractionDigits: 1, signDisplay: "always" })}%</span>
+                    <span className="text-caption">{money(row.gain, "USD", { sign: true })}</span>
                   </span>
                 </td>
               </motion.tr>
@@ -184,7 +184,7 @@ function Portfolio({ holdings = demo, className }: { holdings?: ReadonlyArray<Ho
           </tbody>
         </table>
       </div>
-      <p className="text-caption text-muted-foreground">Dati dimostrativi. I rendimenti passati non sono indicativi di quelli futuri.</p>
+      <p className="text-caption text-muted-foreground">Demo data. Past performance is not indicative of future results.</p>
     </section>
   );
 }

@@ -42,7 +42,7 @@ function Count({ value }: { value: number }) {
 function LikeButton({ liked, count, onToggle }: { liked: boolean; count: number; onToggle: () => void }) {
   const reduce = useReducedMotion();
   return (
-    <button type="button" aria-pressed={liked} aria-label={liked ? "Non mi piace più" : "Mi piace"} onClick={onToggle} className={cn("group/like flex items-center gap-1.5 rounded-full py-1 pr-2 text-footnote outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50", liked ? "text-[oklch(0.62_0.22_15)]" : "text-muted-foreground hover:text-[oklch(0.62_0.22_15)]")}>
+    <button type="button" aria-pressed={liked} aria-label={liked ? "Unlike" : "Like"} onClick={onToggle} className={cn("group/like flex items-center gap-1.5 rounded-full py-1 pr-2 text-footnote outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50", liked ? "text-[oklch(0.62_0.22_15)]" : "text-muted-foreground hover:text-[oklch(0.62_0.22_15)]")}>
       <span className="relative flex size-8 items-center justify-center rounded-full transition-colors group-hover/like:bg-[oklch(0.62_0.22_15/0.1)]">
         <motion.span animate={liked && !reduce ? { scale: [1, 1.35, 0.9, 1] } : { scale: 1 }} transition={{ duration: 0.45 }}>
           <Heart className={cn("size-[18px]", liked && "fill-current")} />
@@ -112,14 +112,14 @@ function FeedPost({ post, onComment, className }: FeedPostProps) {
   const share = async () => {
     try {
       await navigator.clipboard.writeText(`https://fenix.example/${author.handle}/post/${post.id}`);
-      toast.success("Link copiato");
+      toast.success("Link copied");
     } catch {
-      toast.error("Copia non riuscita");
+      toast.error("Couldn't copy");
     }
   };
 
   return (
-    <article data-slot="feed-post" aria-label={`Post di ${author.name}`} className={cn("flex gap-3 px-4 py-4", className)}>
+    <article data-slot="feed-post" aria-label={`Post by ${author.name}`} className={cn("flex gap-3 px-4 py-4", className)}>
       <SocialAvatar user={author} />
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <header className="flex items-center gap-1.5 text-body-sm">
@@ -130,15 +130,15 @@ function FeedPost({ post, onComment, className }: FeedPostProps) {
           </span>
           <time className="shrink-0 text-muted-foreground">{post.time}</time>
           <DropdownMenu>
-            <DropdownMenuTrigger aria-label="Altre azioni" className="ml-auto flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
+            <DropdownMenuTrigger aria-label="More actions" className="ml-auto flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
               <MoreHorizontal className="size-4" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={() => toast(`Non vedrai più i post di @${author.handle}`)}>Silenzia @{author.handle}</DropdownMenuItem>
-              <DropdownMenuItem onClick={() => toast("Ti mostreremo meno post come questo")}>Non mi interessa</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => toast(`You won't see posts from @${author.handle} anymore`)}>Mute @{author.handle}</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => toast("We'll show you fewer posts like this")}>Not interested</DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem variant="destructive" onClick={() => toast("Segnalazione inviata")}>
-                Segnala il post
+              <DropdownMenuItem variant="destructive" onClick={() => toast("Report sent")}>
+                Report post
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -148,13 +148,13 @@ function FeedPost({ post, onComment, className }: FeedPostProps) {
         </p>
         <MediaGrid post={post} onDoubleTap={() => setLiked(true)} />
         <div className="-ml-2 flex items-center justify-between text-footnote text-muted-foreground sm:max-w-md">
-          <button type="button" aria-label="Commenta" onClick={() => onComment?.(post)} className="group/comment flex items-center gap-1.5 rounded-full py-1 pr-2 outline-none transition-colors hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50">
+          <button type="button" aria-label="Comment" onClick={() => onComment?.(post)} className="group/comment flex items-center gap-1.5 rounded-full py-1 pr-2 outline-none transition-colors hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50">
             <span className="flex size-8 items-center justify-center rounded-full group-hover/comment:bg-fenix-blue-3">
               <MessageCircle className="size-[18px]" />
             </span>
             <span className="tabular-nums">{compact(post.comments)}</span>
           </button>
-          <button type="button" aria-pressed={reposted} aria-label={reposted ? "Annulla la ricondivisione" : "Ricondividi"} onClick={() => setReposted((value) => !value)} className={cn("group/repost flex items-center gap-1.5 rounded-full py-1 pr-2 outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50", reposted ? "text-success-text" : "hover:text-success-text")}>
+          <button type="button" aria-pressed={reposted} aria-label={reposted ? "Undo repost" : "Repost"} onClick={() => setReposted((value) => !value)} className={cn("group/repost flex items-center gap-1.5 rounded-full py-1 pr-2 outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50", reposted ? "text-success-text" : "hover:text-success-text")}>
             <span className="flex size-8 items-center justify-center rounded-full group-hover/repost:bg-success-soft">
               <motion.span animate={{ rotate: reposted ? 180 : 0 }} transition={spring.release}>
                 <Repeat2 className="size-[18px]" />
@@ -163,15 +163,15 @@ function FeedPost({ post, onComment, className }: FeedPostProps) {
             <Count value={reposts} />
           </button>
           <LikeButton liked={liked} count={likes} onToggle={() => setLiked((value) => !value)} />
-          <span className="hidden items-center gap-1.5 sm:flex" aria-label={`${compact(post.views)} visualizzazioni`}>
+          <span className="hidden items-center gap-1.5 sm:flex" aria-label={`${compact(post.views)} views`}>
             <BarChart2 className="size-[18px]" aria-hidden="true" />
             <span className="tabular-nums">{compact(post.views)}</span>
           </span>
           <div className="flex items-center">
-            <button type="button" aria-pressed={saved} aria-label={saved ? "Togli dai salvati" : "Salva"} onClick={() => setSaved((value) => !value)} className={cn("flex size-8 items-center justify-center rounded-full outline-none transition-colors hover:bg-fenix-blue-3 hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50", saved && "text-primary")}>
+            <button type="button" aria-pressed={saved} aria-label={saved ? "Remove from saved" : "Save"} onClick={() => setSaved((value) => !value)} className={cn("flex size-8 items-center justify-center rounded-full outline-none transition-colors hover:bg-fenix-blue-3 hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50", saved && "text-primary")}>
               <Bookmark className={cn("size-[18px]", saved && "fill-current")} />
             </button>
-            <button type="button" aria-label="Condividi" onClick={() => void share()} className="flex size-8 items-center justify-center rounded-full outline-none transition-colors hover:bg-fenix-blue-3 hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50">
+            <button type="button" aria-label="Share" onClick={() => void share()} className="flex size-8 items-center justify-center rounded-full outline-none transition-colors hover:bg-fenix-blue-3 hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50">
               <Share className="size-[18px]" />
             </button>
           </div>

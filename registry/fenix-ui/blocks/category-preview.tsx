@@ -14,14 +14,14 @@ type CategoryPreviewProps = {
 };
 
 const defaultCategories: ReadonlyArray<CategoryTile> = [
-  { name: "Abbigliamento", count: 128, icon: "shirt", hue: 70, href: "#" },
-  { name: "Scarpe", count: 54, icon: "shoe", hue: 30, href: "#" },
-  { name: "Accessori", count: 96, icon: "backpack", hue: 160, href: "#" },
-  { name: "Casa", count: 41, icon: "lamp", hue: 50, href: "#" },
-  { name: "Elettronica", count: 23, icon: "headphones", hue: 262, href: "#" },
+  { name: "Clothing", count: 128, icon: "shirt", hue: 70, href: "#" },
+  { name: "Shoes", count: 54, icon: "shoe", hue: 30, href: "#" },
+  { name: "Accessories", count: 96, icon: "backpack", hue: 160, href: "#" },
+  { name: "Home", count: 41, icon: "lamp", hue: 50, href: "#" },
+  { name: "Electronics", count: 23, icon: "headphones", hue: 262, href: "#" },
 ];
 
-function CategoryPreview({ title = "Compra per categoria", description = "Tutto quello che ti serve, diviso per stanza e per stagione.", categories = defaultCategories, className }: CategoryPreviewProps) {
+function CategoryPreview({ title = "Shop by category", description = "Everything you need, organized by room and by season.", categories = defaultCategories, className }: CategoryPreviewProps) {
   return (
     <section data-slot="category-preview" className={cn("py-16", className)}>
       <BlockContainer>
@@ -34,7 +34,7 @@ function CategoryPreview({ title = "Compra per categoria", description = "Tutto 
                 <span className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-2xl bg-background/85 px-4 py-3 backdrop-blur">
                   <span className="flex flex-col">
                     <span className="text-body-sm font-medium">{category.name}</span>
-                    <span className="text-caption text-muted-foreground">{category.count} prodotti</span>
+                    <span className="text-caption text-muted-foreground">{category.count} products</span>
                   </span>
                   <ArrowUpRight className="size-4 transition-transform group-hover/category:-translate-y-0.5 group-hover/category:translate-x-0.5" aria-hidden="true" />
                 </span>

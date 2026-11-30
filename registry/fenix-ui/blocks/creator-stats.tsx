@@ -36,16 +36,16 @@ function Sparkline({ values, up }: { values: ReadonlyArray<number>; up: boolean 
 }
 
 const kpis: ReadonlyArray<{ id: string; label: string; icon: LucideIcon; base: number; change: number; money?: boolean; seed: number }> = [
-  { id: "views", label: "Visualizzazioni", icon: Eye, base: 482000, change: 18.4, seed: 3 },
-  { id: "followers", label: "Nuovi follower", icon: UserPlus, base: 3120, change: 9.1, seed: 7 },
-  { id: "engagement", label: "Interazioni", icon: Heart, base: 41800, change: -3.2, seed: 11 },
-  { id: "revenue", label: "Guadagni", icon: Wallet, base: 1860, change: 12.7, money: true, seed: 13 },
+  { id: "views", label: "Views", icon: Eye, base: 482000, change: 18.4, seed: 3 },
+  { id: "followers", label: "New followers", icon: UserPlus, base: 3120, change: 9.1, seed: 7 },
+  { id: "engagement", label: "Engagement", icon: Heart, base: 41800, change: -3.2, seed: 11 },
+  { id: "revenue", label: "Earnings", icon: Wallet, base: 1860, change: 12.7, money: true, seed: 13 },
 ];
 
 const topPosts = [
-  { seed: 11, title: "Prima neve sulle Grigne", views: 184000, likes: 12800, rate: 7.0 },
-  { seed: 41, title: "Quattro paesi in Liguria", views: 96000, likes: 6100, rate: 6.4 },
-  { seed: 229, title: "Nebbia sulla valle", views: 71000, likes: 3900, rate: 5.5 },
+  { seed: 11, title: "First snow on the Adirondacks", views: 184000, likes: 12800, rate: 7.0 },
+  { seed: 41, title: "Four towns on the coast", views: 96000, likes: 6100, rate: 6.4 },
+  { seed: 229, title: "Fog over the valley", views: 71000, likes: 3900, rate: 5.5 },
 ];
 
 const ages = [
@@ -57,10 +57,10 @@ const ages = [
 ];
 
 const cities = [
-  { label: "Milano", value: 22 },
-  { label: "Roma", value: 14 },
-  { label: "Torino", value: 9 },
-  { label: "Bologna", value: 7 },
+  { label: "New York", value: 22 },
+  { label: "San Francisco", value: 14 },
+  { label: "Chicago", value: 9 },
+  { label: "Austin", value: 7 },
 ];
 
 function CreatorStats({ className }: { className?: string }) {
@@ -68,16 +68,16 @@ function CreatorStats({ className }: { className?: string }) {
   const data = useMemo(() => kpis.map((kpi) => ({ ...kpi, value: Math.round(kpi.base * factor[period]), values: series(kpi.seed + Number(period), period === "7" ? 7 : 14, kpi.change > 0 ? 1.5 : -1) })), [period]);
 
   return (
-    <section data-slot="creator-stats" aria-label="Statistiche del creator" className={cn("flex flex-col gap-5", className)}>
+    <section data-slot="creator-stats" aria-label="Creator stats" className={cn("flex flex-col gap-5", className)}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-title-sm">Statistiche</h2>
-          <p className="text-footnote text-muted-foreground">Rispetto ai {period} giorni precedenti</p>
+          <h2 className="text-title-sm">Stats</h2>
+          <p className="text-footnote text-muted-foreground">Compared to the previous {period} days</p>
         </div>
-        <SegmentedControl value={period} onValueChange={setPeriod} size="sm" aria-label="Periodo">
-          <SegmentedControlItem value="7">7 giorni</SegmentedControlItem>
-          <SegmentedControlItem value="28">28 giorni</SegmentedControlItem>
-          <SegmentedControlItem value="90">90 giorni</SegmentedControlItem>
+        <SegmentedControl value={period} onValueChange={setPeriod} size="sm" aria-label="Period">
+          <SegmentedControlItem value="7">7 days</SegmentedControlItem>
+          <SegmentedControlItem value="28">28 days</SegmentedControlItem>
+          <SegmentedControlItem value="90">90 days</SegmentedControlItem>
         </SegmentedControl>
       </div>
       <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -89,10 +89,10 @@ function CreatorStats({ className }: { className?: string }) {
                 <kpi.icon className="size-4" aria-hidden="true" />
                 {kpi.label}
               </span>
-              <span className="text-title tabular-nums">{kpi.money ? new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(kpi.value) : compact(kpi.value)}</span>
+              <span className="text-title tabular-nums">{kpi.money ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(kpi.value) : compact(kpi.value)}</span>
               <span className={cn("flex items-center gap-1 text-caption tabular-nums", up ? "text-success-text" : "text-danger-text")}>
                 {up ? <TrendingUp className="size-3.5" aria-hidden="true" /> : <TrendingDown className="size-3.5" aria-hidden="true" />}
-                {kpi.change.toLocaleString("it-IT", { signDisplay: "always", maximumFractionDigits: 1 })}%
+                {kpi.change.toLocaleString("en-US", { signDisplay: "always", maximumFractionDigits: 1 })}%
               </span>
               <Sparkline key={period} values={kpi.values} up={up} />
             </li>
@@ -101,7 +101,7 @@ function CreatorStats({ className }: { className?: string }) {
       </ul>
       <div className="grid gap-3 lg:grid-cols-[1.4fr_1fr]">
         <div className="flex flex-col gap-3 rounded-3xl border border-border bg-card p-4">
-          <h3 className="text-body-sm font-medium">Post migliori</h3>
+          <h3 className="text-body-sm font-medium">Top posts</h3>
           <ol className="flex flex-col gap-2">
             {topPosts.map((post, index) => (
               <li key={post.seed} className="flex items-center gap-3">
@@ -112,17 +112,17 @@ function CreatorStats({ className }: { className?: string }) {
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="truncate text-body-sm font-medium">{post.title}</span>
                   <span className="text-caption text-muted-foreground">
-                    {compact(Math.round(post.views * factor[period]))} visualizzazioni · {compact(Math.round(post.likes * factor[period]))} mi piace
+                    {compact(Math.round(post.views * factor[period]))} views · {compact(Math.round(post.likes * factor[period]))} likes
                   </span>
                 </span>
-                <span className="rounded-full bg-success-soft px-2 py-0.5 text-caption font-medium tabular-nums text-success-text">{post.rate.toLocaleString("it-IT")}%</span>
+                <span className="rounded-full bg-success-soft px-2 py-0.5 text-caption font-medium tabular-nums text-success-text">{post.rate.toLocaleString("en-US")}%</span>
               </li>
             ))}
           </ol>
         </div>
         <div className="flex flex-col gap-4 rounded-3xl border border-border bg-card p-4">
-          <h3 className="text-body-sm font-medium">Pubblico</h3>
-          <div className="flex h-28 items-end gap-2" role="img" aria-label={`Età del pubblico: ${ages.map((age) => `${age.label} ${age.value}%`).join(", ")}`}>
+          <h3 className="text-body-sm font-medium">Audience</h3>
+          <div className="flex h-28 items-end gap-2" role="img" aria-label={`Audience age: ${ages.map((age) => `${age.label} ${age.value}%`).join(", ")}`}>
             {ages.map((age, index) => (
               <span key={age.label} className="flex flex-1 flex-col items-center gap-1.5">
                 <span className="text-caption tabular-nums text-muted-foreground">{age.value}%</span>

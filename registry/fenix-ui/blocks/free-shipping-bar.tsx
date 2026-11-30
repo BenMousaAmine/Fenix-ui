@@ -21,10 +21,10 @@ function FreeShippingBar({ subtotal, threshold = 79, className }: FreeShippingBa
       <p className="flex items-center gap-2 text-body-sm">
         {reached ? <PartyPopper className="size-4 text-success-text" aria-hidden="true" /> : <Truck className="size-4 text-muted-foreground" aria-hidden="true" />}
         {reached ? (
-          <span className="font-medium text-success-text">Spedizione gratuita sbloccata!</span>
+          <span className="font-medium text-success-text">You&apos;ve unlocked free shipping!</span>
         ) : (
           <span>
-            Ti mancano <strong className="font-semibold tabular-nums">{price(missing)}</strong> per la spedizione gratuita
+            You&apos;re <strong className="font-semibold tabular-nums">{price(missing)}</strong> away from free shipping
           </span>
         )}
       </p>

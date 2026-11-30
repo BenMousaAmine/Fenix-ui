@@ -55,40 +55,40 @@ function OrderSummary({ lines: provided, discount, shipping = 5.9, threshold = 7
             </li>
           );
         })}
-        {lines.length === 0 && <li className="text-body-sm text-muted-foreground">Nessun prodotto.</li>}
+        {lines.length === 0 && <li className="text-body-sm text-muted-foreground">No products.</li>}
       </ul>
       {children}
       <dl className="flex flex-col gap-2 border-t border-border pt-4 text-body-sm">
         <div className="flex justify-between">
-          <dt className="text-muted-foreground">Subtotale</dt>
+          <dt className="text-muted-foreground">Subtotal</dt>
           <dd className="tabular-nums">{price(totals.subtotal)}</dd>
         </div>
         <AnimatePresence initial={false}>
           {totals.discountValue > 0 && (
             <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring.snappy} className="flex justify-between text-success-text">
-              <dt>Sconto {discount?.code}</dt>
+              <dt>Discount {discount?.code}</dt>
               <dd className="tabular-nums">−{price(totals.discountValue)}</dd>
             </motion.div>
           )}
         </AnimatePresence>
         <div className="flex justify-between">
-          <dt className="text-muted-foreground">Spedizione</dt>
-          <dd className="tabular-nums">{totals.shippingValue === 0 ? <span className="text-success-text">Gratis</span> : price(totals.shippingValue)}</dd>
+          <dt className="text-muted-foreground">Shipping</dt>
+          <dd className="tabular-nums">{totals.shippingValue === 0 ? <span className="text-success-text">Free</span> : price(totals.shippingValue)}</dd>
         </div>
         <div className="flex items-baseline justify-between border-t border-border pt-3">
-          <dt className="text-body font-medium">Totale</dt>
+          <dt className="text-body font-medium">Total</dt>
           <dd className="text-title-sm tabular-nums">{price(totals.total)}</dd>
         </div>
-        <p className="text-right text-caption text-muted-foreground">di cui IVA {price(Math.round(totals.vat * 100) / 100)}</p>
+        <p className="text-right text-caption text-muted-foreground">Includes {price(Math.round(totals.vat * 100) / 100)} in taxes</p>
       </dl>
     </div>
   );
 
   return (
-    <section data-slot="order-summary" aria-label="Riepilogo dell'ordine" className={cn("rounded-3xl border border-border bg-card", className)}>
+    <section data-slot="order-summary" aria-label="Order summary" className={cn("rounded-3xl border border-border bg-card", className)}>
       <button type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)} className="flex w-full items-center justify-between gap-3 p-5 text-left lg:hidden">
         <span className="flex items-center gap-1.5 text-body-sm font-medium text-primary">
-          {open ? "Nascondi" : "Mostra"} il riepilogo
+          {open ? "Hide" : "Show"} order summary
           <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} aria-hidden="true" />
         </span>
         <span className="text-title-sm tabular-nums">{price(totals.total)}</span>
@@ -101,7 +101,7 @@ function OrderSummary({ lines: provided, discount, shipping = 5.9, threshold = 7
         )}
       </AnimatePresence>
       <div className="hidden p-6 lg:block">
-        <h2 className="mb-5 text-title-sm">Riepilogo</h2>
+        <h2 className="mb-5 text-title-sm">Summary</h2>
         {body}
       </div>
     </section>

@@ -51,11 +51,11 @@ function Composer({ me, placeholder, onSend, onCancel, autoFocus = false }: { me
           <div className="flex justify-end gap-2">
             {onCancel && (
               <Button size="xs" variant="ghost" onClick={onCancel}>
-                Annulla
+                Cancel
               </Button>
             )}
             <Button size="xs" disabled={!text.trim()} onClick={send}>
-              Rispondi
+              Reply
             </Button>
           </div>
         )}
@@ -77,7 +77,7 @@ function CommentItem({ node, depth, me, onReply }: { node: Node; depth: number; 
           <div className="w-fit max-w-full rounded-2xl bg-muted px-3.5 py-2">
             <p className="flex items-center gap-1.5 text-footnote">
               <UserName user={author} />
-              {author.id === "u1" && <span className="rounded bg-fenix-blue-3 px-1 text-[10px] font-semibold text-fenix-blue-11">Autrice</span>}
+              {author.id === "u1" && <span className="rounded bg-fenix-blue-3 px-1 text-[10px] font-semibold text-fenix-blue-11">Author</span>}
             </p>
             <p className="text-body-sm">{node.text}</p>
           </div>
@@ -85,12 +85,12 @@ function CommentItem({ node, depth, me, onReply }: { node: Node; depth: number; 
             <span>{node.time}</span>
             <button type="button" aria-pressed={liked} onClick={() => setLiked((value) => !value)} className={cn("flex items-center gap-1 font-medium hover:text-foreground", liked && "text-[oklch(0.62_0.22_15)]")}>
               <Heart className={cn("size-3", liked && "fill-current")} aria-hidden="true" />
-              {liked ? "Ti piace" : "Mi piace"}
+              {liked ? "Liked" : "Like"}
               <span className="tabular-nums">{compact(node.likes + (liked ? 1 : 0))}</span>
             </button>
             {depth < 1 && (
               <button type="button" onClick={() => setReplying(true)} className="font-medium hover:text-foreground">
-                Rispondi
+                Reply
               </button>
             )}
           </div>
@@ -101,7 +101,7 @@ function CommentItem({ node, depth, me, onReply }: { node: Node; depth: number; 
           {node.replies.length > 0 && (
             <button type="button" aria-expanded={!collapsed} onClick={() => setCollapsed((value) => !value)} className="flex w-fit items-center gap-1 text-caption font-medium text-muted-foreground hover:text-foreground">
               <ChevronDown className={cn("size-3.5 transition-transform", collapsed && "-rotate-90")} aria-hidden="true" />
-              {collapsed ? `Mostra ${node.replies.length} risposte` : "Nascondi le risposte"}
+              {collapsed ? `Show ${node.replies.length} ${node.replies.length === 1 ? "reply" : "replies"}` : "Hide replies"}
             </button>
           )}
           <AnimatePresence initial={false}>
@@ -117,7 +117,7 @@ function CommentItem({ node, depth, me, onReply }: { node: Node; depth: number; 
             <Composer
               me={me}
               autoFocus
-              placeholder={`Rispondi a ${author.name.split(" ")[0]}`}
+              placeholder={`Reply to ${author.name.split(" ")[0]}`}
               onCancel={() => setReplying(false)}
               onSend={(text) => {
                 onReply(node.id, text);
@@ -134,28 +134,28 @@ function CommentItem({ node, depth, me, onReply }: { node: Node; depth: number; 
 
 function CommentsThread({ comments = demo, me = users[0] as SocialUser, className }: { comments?: ReadonlyArray<Comment>; me?: SocialUser; className?: string }) {
   const [tree, setTree] = useState<Array<Node>>(() => comments.map(toNode));
-  const [sort, setSort] = useState<"rilevanti" | "recenti">("rilevanti");
+  const [sort, setSort] = useState<"top" | "newest">("top");
   const count = tree.reduce((sum, node) => sum + 1 + node.replies.length, 0);
-  const ordered = sort === "rilevanti" ? [...tree].sort((a, b) => b.likes - a.likes) : [...tree].reverse();
+  const ordered = sort === "top" ? [...tree].sort((a, b) => b.likes - a.likes) : [...tree].reverse();
 
-  const add = (text: string) => setTree((current) => [...current, { id: `new-${(counter += 1)}`, authorId: me.id, time: "ora", text, likes: 0, replies: [] }]);
+  const add = (text: string) => setTree((current) => [...current, { id: `new-${(counter += 1)}`, authorId: me.id, time: "now", text, likes: 0, replies: [] }]);
   const reply = (parentId: string, text: string) => {
-    const insert = (nodes: Array<Node>): Array<Node> => nodes.map((node) => (node.id === parentId ? { ...node, replies: [...node.replies, { id: `new-${(counter += 1)}`, authorId: me.id, time: "ora", text, likes: 0, replies: [] }] } : { ...node, replies: insert(node.replies) }));
+    const insert = (nodes: Array<Node>): Array<Node> => nodes.map((node) => (node.id === parentId ? { ...node, replies: [...node.replies, { id: `new-${(counter += 1)}`, authorId: me.id, time: "now", text, likes: 0, replies: [] }] } : { ...node, replies: insert(node.replies) }));
     setTree((current) => insert(current));
   };
 
   return (
-    <section data-slot="comments-thread" aria-label="Commenti" className={cn("flex flex-col gap-5 rounded-3xl border border-border bg-card p-5", className)}>
+    <section data-slot="comments-thread" aria-label="Comments" className={cn("flex flex-col gap-5 rounded-3xl border border-border bg-card p-5", className)}>
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-body font-medium">
-          {count} commenti
+          {count} {count === 1 ? "comment" : "comments"}
         </h2>
-        <SegmentedControl value={sort} onValueChange={setSort} size="sm" aria-label="Ordina i commenti">
-          <SegmentedControlItem value="rilevanti">Più rilevanti</SegmentedControlItem>
-          <SegmentedControlItem value="recenti">Più recenti</SegmentedControlItem>
+        <SegmentedControl value={sort} onValueChange={setSort} size="sm" aria-label="Sort comments">
+          <SegmentedControlItem value="top">Top</SegmentedControlItem>
+          <SegmentedControlItem value="newest">Newest</SegmentedControlItem>
         </SegmentedControl>
       </div>
-      <Composer me={me} placeholder="Scrivi un commento" onSend={add} />
+      <Composer me={me} placeholder="Write a comment" onSend={add} />
       <ul className="flex flex-col gap-5">
         {ordered.map((node) => (
           <CommentItem key={node.id} node={node} depth={0} me={me} onReply={reply} />

@@ -28,7 +28,7 @@ function UserName({ user, className }: { user: SocialUser; className?: string })
   return (
     <span className={cn("inline-flex min-w-0 items-center gap-1 font-semibold", className)}>
       <span className="truncate">{user.name}</span>
-      {user.verified && <BadgeCheck className="size-4 shrink-0 fill-primary text-primary-foreground" aria-label="Account verificato" />}
+      {user.verified && <BadgeCheck className="size-4 shrink-0 fill-primary text-primary-foreground" aria-label="Verified account" />}
     </span>
   );
 }

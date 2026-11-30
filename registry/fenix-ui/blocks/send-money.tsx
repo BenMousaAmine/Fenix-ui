@@ -73,7 +73,7 @@ function HoldButton({ label, onConfirm, disabled }: { label: string; onConfirm: 
       <motion.span aria-hidden="true" className="absolute inset-y-0 left-0 bg-white/25" initial={false} animate={{ width: holding ? "100%" : "0%" }} transition={holding ? { duration, ease: "linear" } : spring.snappy} />
       <span className="relative flex items-center justify-center gap-2">
         <Fingerprint className="size-5" aria-hidden="true" />
-        {holding ? "Continua a tenere premuto…" : label}
+        {holding ? "Keep holding…" : label}
       </span>
     </button>
   );
@@ -114,14 +114,14 @@ function SendMoney({ contacts = demo, balance = 8432.17, onSend, className }: Se
   };
 
   return (
-    <section data-slot="send-money" aria-label="Invia denaro" className={cn("mx-auto flex w-full max-w-md flex-col overflow-hidden rounded-[2rem] border border-border bg-card", className)}>
+    <section data-slot="send-money" aria-label="Send money" className={cn("mx-auto flex w-full max-w-md flex-col overflow-hidden rounded-[2rem] border border-border bg-card", className)}>
       <div className="flex items-center gap-2 border-b border-border px-4 py-3">
         {step !== "contact" && step !== "done" && (
-          <Button variant="ghost" size="icon-sm" aria-label="Indietro" onClick={() => setStep(step === "review" ? "amount" : "contact")}>
+          <Button variant="ghost" size="icon-sm" aria-label="Back" onClick={() => setStep(step === "review" ? "amount" : "contact")}>
             <ArrowLeft />
           </Button>
         )}
-        <h2 className="text-body font-medium">{step === "contact" ? "A chi vuoi inviare?" : step === "amount" ? "Quanto?" : step === "review" ? "Controlla e conferma" : "Fatto"}</h2>
+        <h2 className="text-body font-medium">{step === "contact" ? "Who are you sending to?" : step === "amount" ? "How much?" : step === "review" ? "Review and confirm" : "Done"}</h2>
       </div>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={step} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={spring.smooth} className="flex flex-col gap-4 p-4">
@@ -129,10 +129,10 @@ function SendMoney({ contacts = demo, balance = 8432.17, onSend, className }: Se
             <>
               <div className="relative">
                 <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-                <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Nome o IBAN" aria-label="Cerca un contatto" className="pl-9" />
+                <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Name or IBAN" aria-label="Search contacts" className="pl-9" />
               </div>
               {!query && (
-                <ul className="flex gap-3 overflow-x-auto pb-1" aria-label="Recenti">
+                <ul className="flex gap-3 overflow-x-auto pb-1" aria-label="Recent">
                   {contacts
                     .filter((item) => item.recent)
                     .map((item) => (
@@ -148,7 +148,7 @@ function SendMoney({ contacts = demo, balance = 8432.17, onSend, className }: Se
                       <span className="flex size-14 items-center justify-center rounded-full border-2 border-dashed border-border">
                         <UserPlus className="size-5" aria-hidden="true" />
                       </span>
-                      Nuovo
+                      New
                     </button>
                   </li>
                 </ul>
@@ -165,7 +165,7 @@ function SendMoney({ contacts = demo, balance = 8432.17, onSend, className }: Se
                     </button>
                   </li>
                 ))}
-                {visible.length === 0 && <li className="py-6 text-center text-body-sm text-muted-foreground">Nessun contatto trovato.</li>}
+                {visible.length === 0 && <li className="py-6 text-center text-body-sm text-muted-foreground">No contacts found.</li>}
               </ul>
             </>
           )}
@@ -182,7 +182,7 @@ function SendMoney({ contacts = demo, balance = 8432.17, onSend, className }: Se
                 id={`${id}-amount`}
                 type="text"
                 inputMode="numeric"
-                aria-label="Importo, in centesimi"
+                aria-label="Amount, in cents"
                 value={digits}
                 onChange={(event) => setDigits(event.target.value.replace(/\D/g, "").replace(/^0+/, "").slice(0, 8))}
                 className="peer sr-only"
@@ -191,7 +191,7 @@ function SendMoney({ contacts = demo, balance = 8432.17, onSend, className }: Se
                 <motion.span key={digits} initial={{ scale: 0.96 }} animate={{ scale: 1 }} transition={spring.snappy} aria-live="polite" className={cn("text-display tabular-nums tracking-tight", over ? "text-danger-text" : amount === 0 && "text-muted-foreground")}>
                   {money(amount)}
                 </motion.span>
-                <span className={cn("text-footnote", over ? "text-danger-text" : "text-muted-foreground")}>{over ? "Saldo insufficiente" : `Disponibili ${money(balance)}`}</span>
+                <span className={cn("text-footnote", over ? "text-danger-text" : "text-muted-foreground")}>{over ? "Insufficient balance" : `${money(balance)} available`}</span>
               </label>
               <div className="grid grid-cols-3 gap-2" aria-hidden="true">
                 {["1", "2", "3", "4", "5", "6", "7", "8", "9", "00", "0", "back"].map((key) => (
@@ -200,9 +200,9 @@ function SendMoney({ contacts = demo, balance = 8432.17, onSend, className }: Se
                   </button>
                 ))}
               </div>
-              <Input value={note} onChange={(event) => setNote(event.target.value)} placeholder="Causale (facoltativa)" aria-label="Causale" maxLength={140} />
+              <Input value={note} onChange={(event) => setNote(event.target.value)} placeholder="Memo (optional)" aria-label="Memo" maxLength={140} />
               <Button size="lg" disabled={amount === 0 || over} onClick={() => setStep("review")}>
-                Continua
+                Continue
               </Button>
             </>
           )}
@@ -210,15 +210,15 @@ function SendMoney({ contacts = demo, balance = 8432.17, onSend, className }: Se
             <>
               <div className="flex flex-col items-center gap-2 py-2 text-center">
                 <Initials contact={contact} className="size-16 text-body" />
-                <p className="text-body-sm text-muted-foreground">Stai inviando a {contact.name}</p>
+                <p className="text-body-sm text-muted-foreground">You&apos;re sending to {contact.name}</p>
                 <p className="text-display-sm tabular-nums tracking-tight">{money(amount)}</p>
               </div>
               <dl className="divide-y divide-border rounded-2xl border border-border text-body-sm">
                 {[
                   ["IBAN", contact.iban],
-                  ["Causale", note || "—"],
-                  ["Commissioni", "Gratis"],
-                  ["Arrivo", "Istantaneo"],
+                  ["Memo", note || "—"],
+                  ["Fees", "Free"],
+                  ["Arrives", "Instantly"],
                 ].map(([label, value]) => (
                   <div key={label} className="flex justify-between gap-4 px-4 py-3">
                     <dt className="text-muted-foreground">{label}</dt>
@@ -226,7 +226,7 @@ function SendMoney({ contacts = demo, balance = 8432.17, onSend, className }: Se
                   </div>
                 ))}
               </dl>
-              <HoldButton label={sending ? "Invio in corso…" : `Tieni premuto per inviare ${money(amount)}`} onConfirm={() => void confirm()} disabled={sending} />
+              <HoldButton label={sending ? "Sending…" : `Hold to send ${money(amount)}`} onConfirm={() => void confirm()} disabled={sending} />
             </>
           )}
           {step === "done" && contact && (
@@ -234,10 +234,10 @@ function SendMoney({ contacts = demo, balance = 8432.17, onSend, className }: Se
               <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={spring.delight} className="flex size-16 items-center justify-center rounded-full bg-success-soft text-success-text">
                 <Check className="size-8" aria-hidden="true" />
               </motion.span>
-              <p className="text-title-sm">{money(amount)} inviati</p>
-              <p className="text-body-sm text-muted-foreground">{contact.name} li riceve subito. Ti mandiamo la ricevuta per email.</p>
+              <p className="text-title-sm">{money(amount)} sent</p>
+              <p className="text-body-sm text-muted-foreground">{contact.name} receives it instantly. We&apos;ll email you the receipt.</p>
               <Button variant="outline" onClick={reset}>
-                Nuovo bonifico
+                New transfer
               </Button>
             </div>
           )}

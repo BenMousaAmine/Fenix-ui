@@ -16,7 +16,7 @@ type ComparisonProps = {
   className?: string;
 };
 
-const labels: Record<Support, string> = { yes: "Incluso", no: "Non incluso", partial: "In parte" };
+const labels: Record<Support, string> = { yes: "Included", no: "Not included", partial: "Partially" };
 
 function Mark({ value }: { value: Support }) {
   if (value === "yes")
@@ -42,18 +42,18 @@ function Mark({ value }: { value: Support }) {
 }
 
 function Comparison({
-  eyebrow = "Confronto",
-  title = "Perché i team passano a Fenix",
-  description = "Lo stesso lavoro, con meno strumenti e meno passaggi a mano.",
-  columns = ["Fenix", "Fogli di calcolo", "Gestionali classici"],
+  eyebrow = "Comparison",
+  title = "Why teams switch to Fenix",
+  description = "The same work, with fewer tools and fewer manual steps.",
+  columns = ["Fenix", "Spreadsheets", "Legacy ERPs"],
   highlight = 0,
   rows = [
-    { feature: "Aggiornamento in tempo reale", values: ["yes", "no", "partial"] },
-    { feature: "Automazioni senza codice", values: ["yes", "no", "partial"] },
-    { feature: "App mobile completa", values: ["yes", "partial", "no"] },
-    { feature: "Ruoli e permessi granulari", values: ["yes", "no", "yes"] },
-    { feature: "Configurazione in un giorno", values: ["yes", "yes", "no"] },
-    { feature: "Prezzo per utente sotto i 20 €", values: ["yes", "yes", "no"] },
+    { feature: "Real-time updates", values: ["yes", "no", "partial"] },
+    { feature: "No-code automations", values: ["yes", "no", "partial"] },
+    { feature: "Full-featured mobile app", values: ["yes", "partial", "no"] },
+    { feature: "Granular roles and permissions", values: ["yes", "no", "yes"] },
+    { feature: "Set up in a day", values: ["yes", "yes", "no"] },
+    { feature: "Under $20 per seat", values: ["yes", "yes", "no"] },
   ],
   className,
 }: ComparisonProps) {
@@ -67,7 +67,7 @@ function Comparison({
             <thead>
               <tr>
                 <th scope="col" className="w-2/5 p-4 text-footnote font-medium text-muted-foreground">
-                  Funzione
+                  Feature
                 </th>
                 {columns.map((column, index) => (
                   <th key={column} scope="col" className={cn("p-4 text-center text-body-sm font-semibold", index === highlight && "rounded-t-2xl bg-fenix-blue-3 text-fenix-blue-11")}>

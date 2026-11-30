@@ -10,7 +10,7 @@ type BrowserMockupProps = {
   contentClassName?: string;
 };
 
-function BrowserMockup({ url = "fenix.example", children, label = "Anteprima nel browser", className, contentClassName }: BrowserMockupProps) {
+function BrowserMockup({ url = "fenix.example", children, label = "Browser preview", className, contentClassName }: BrowserMockupProps) {
   return (
     <figure aria-label={label} data-slot="browser-mockup" className={cn("overflow-hidden rounded-2xl border border-border bg-card shadow-[0_30px_60px_-30px_rgb(0_0_0/0.4)]", className)}>
       <div className="flex items-center gap-3 border-b border-border bg-muted/50 px-3 py-2.5">

@@ -18,13 +18,13 @@ type UpgradeDialogProps = {
   reason?: string;
   seats?: number;
   plans?: ReadonlyArray<Plan>;
-  onUpgrade?: (plan: Plan["id"], billing: "mensile" | "annuale") => Promise<void> | void;
+  onUpgrade?: (plan: Plan["id"], billing: "monthly" | "yearly") => Promise<void> | void;
 };
 
-const euro = (value: number) => new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: value % 1 ? 2 : 0, minimumFractionDigits: value % 1 ? 2 : 0, useGrouping: "always" }).format(value);
+const money = (value: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: value % 1 ? 2 : 0, minimumFractionDigits: value % 1 ? 2 : 0, useGrouping: "always" }).format(value);
 
 function UpgradeDialog({ open, onOpenChange, current = "pro", reason, seats = 12, plans = demo, onUpgrade }: UpgradeDialogProps) {
-  const [billing, setBilling] = useState<"mensile" | "annuale">("annuale");
+  const [billing, setBilling] = useState<"monthly" | "yearly">("yearly");
   const [choice, setChoice] = useState<Plan["id"] | null>(null);
   const [step, setStep] = useState<"plans" | "confirm" | "done">("plans");
   const [loading, setLoading] = useState(false);
@@ -37,8 +37,8 @@ function UpgradeDialog({ open, onOpenChange, current = "pro", reason, seats = 12
     setChoice(null);
   }, [open]);
 
-  const price = (plan: Plan) => (billing === "annuale" ? plan.yearly : plan.monthly);
-  const total = picked ? price(picked) * seats * (billing === "annuale" ? 12 : 1) : 0;
+  const price = (plan: Plan) => (billing === "yearly" ? plan.yearly : plan.monthly);
+  const total = picked ? price(picked) * seats * (billing === "yearly" ? 12 : 1) : 0;
   const credit = current === "free" ? 0 : 86.4;
 
   const confirm = async () => {
@@ -59,16 +59,16 @@ function UpgradeDialog({ open, onOpenChange, current = "pro", reason, seats = 12
             {step === "plans" && (
               <>
                 <div className="flex flex-col gap-1 pr-8">
-                  <DialogTitle className="text-title">Passa a un piano superiore</DialogTitle>
-                  <DialogDescription>{reason ?? "Più spazio, più automazioni e supporto prioritario per tutto il team."}</DialogDescription>
+                  <DialogTitle className="text-title">Upgrade your plan</DialogTitle>
+                  <DialogDescription>{reason ?? "More storage, more automations and priority support for the whole team."}</DialogDescription>
                 </div>
-                <SegmentedControl value={billing} onValueChange={setBilling} size="sm" aria-label="Fatturazione" className="w-fit">
-                  <SegmentedControlItem value="mensile">Mensile</SegmentedControlItem>
-                  <SegmentedControlItem value="annuale">
-                    Annuale <span className="ml-1 rounded-full bg-success-soft px-1.5 text-[10px] font-semibold text-success-text">−17%</span>
+                <SegmentedControl value={billing} onValueChange={setBilling} size="sm" aria-label="Billing" className="w-fit">
+                  <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
+                  <SegmentedControlItem value="yearly">
+                    Yearly <span className="ml-1 rounded-full bg-success-soft px-1.5 text-[10px] font-semibold text-success-text">−17%</span>
                   </SegmentedControlItem>
                 </SegmentedControl>
-                <div role="radiogroup" aria-label="Piani" className="grid gap-3 md:grid-cols-3">
+                <div role="radiogroup" aria-label="Plans" className="grid gap-3 md:grid-cols-3">
                   {plans.map((plan) => {
                     const isCurrent = plan.id === current;
                     const lower = order.indexOf(plan.id) < order.indexOf(current);
@@ -83,18 +83,18 @@ function UpgradeDialog({ open, onOpenChange, current = "pro", reason, seats = 12
                         onClick={() => setChoice(plan.id)}
                         className={cn("relative flex flex-col gap-3 rounded-2xl border p-4 text-left outline-none transition-[border-color,box-shadow] focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed", selected ? "border-primary ring-1 ring-primary" : "border-border hover:border-fenix-gray-8", (isCurrent || lower) && "opacity-60")}
                       >
-                        {plan.popular && !isCurrent && <span className="absolute -top-2.5 right-3 rounded-full bg-primary px-2 py-0.5 text-[10px] font-semibold text-primary-foreground">Il più scelto</span>}
+                        {plan.popular && !isCurrent && <span className="absolute -top-2.5 right-3 rounded-full bg-primary px-2 py-0.5 text-[10px] font-semibold text-primary-foreground">Most popular</span>}
                         <span className="flex items-center justify-between">
                           <span className="text-body font-semibold">{plan.name}</span>
-                          {isCurrent && <span className="rounded-full bg-muted px-2 py-0.5 text-caption">Attuale</span>}
+                          {isCurrent && <span className="rounded-full bg-muted px-2 py-0.5 text-caption">Current</span>}
                         </span>
                         <span className="flex items-baseline gap-1">
                           <AnimatePresence mode="popLayout" initial={false}>
                             <motion.span key={`${plan.id}-${billing}`} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} transition={spring.snappy} className="text-title-lg tabular-nums">
-                              {euro(price(plan))}
+                              {money(price(plan))}
                             </motion.span>
                           </AnimatePresence>
-                          <span className="text-caption text-muted-foreground">/ utente al mese</span>
+                          <span className="text-caption text-muted-foreground">per seat / month</span>
                         </span>
                         <span className="text-footnote text-muted-foreground">{plan.description}</span>
                         <ul className="flex flex-col gap-1.5 text-footnote">
@@ -111,10 +111,10 @@ function UpgradeDialog({ open, onOpenChange, current = "pro", reason, seats = 12
                 </div>
                 <div className="flex justify-end gap-2">
                   <Button variant="ghost" onClick={() => onOpenChange(false)}>
-                    Non ora
+                    Not now
                   </Button>
                   <Button disabled={!picked} onClick={() => setStep("confirm")}>
-                    Continua
+                    Continue
                   </Button>
                 </div>
               </>
@@ -122,42 +122,42 @@ function UpgradeDialog({ open, onOpenChange, current = "pro", reason, seats = 12
             {step === "confirm" && picked && (
               <>
                 <div className="flex flex-col gap-1">
-                  <DialogTitle className="text-title">Conferma il piano {picked.name}</DialogTitle>
-                  <DialogDescription>{credit > 0 ? "Il nuovo piano parte subito. Ti scaliamo i giorni non usati del piano attuale." : "Il nuovo piano parte subito e si rinnova in automatico."}</DialogDescription>
+                  <DialogTitle className="text-title">Confirm the {picked.name} plan</DialogTitle>
+                  <DialogDescription>{credit > 0 ? "Your new plan starts right away. We'll credit the unused days of your current plan." : "Your new plan starts right away and renews automatically."}</DialogDescription>
                 </div>
                 <dl className="flex flex-col gap-2 rounded-2xl border border-border p-4 text-body-sm">
                   <div className="flex justify-between">
-                    <dt className="text-muted-foreground">Piano</dt>
+                    <dt className="text-muted-foreground">Plan</dt>
                     <dd>
                       {picked.name}, {billing}
                     </dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-muted-foreground">Utenti</dt>
+                    <dt className="text-muted-foreground">Seats</dt>
                     <dd className="tabular-nums">
-                      {seats} × {euro(price(picked))}
-                      {billing === "annuale" ? " × 12 mesi" : ""}
+                      {seats} × {money(price(picked))}
+                      {billing === "yearly" ? " × 12 months" : ""}
                     </dd>
                   </div>
                   {credit > 0 && (
                     <div className="flex justify-between">
-                      <dt className="text-muted-foreground">Credito del piano attuale</dt>
-                      <dd className="tabular-nums text-success-text">−{euro(credit)}</dd>
+                      <dt className="text-muted-foreground">Current plan credit</dt>
+                      <dd className="tabular-nums text-success-text">−{money(credit)}</dd>
                     </div>
                   )}
                   <div className="flex justify-between border-t border-border pt-2 font-medium">
-                    <dt>Paghi oggi</dt>
-                    <dd className="tabular-nums">{euro(Math.max(0, Math.round((total - credit) * 100) / 100))}</dd>
+                    <dt>Due today</dt>
+                    <dd className="tabular-nums">{money(Math.max(0, Math.round((total - credit) * 100) / 100))}</dd>
                   </div>
                 </dl>
-                <p className="text-caption text-muted-foreground">Addebito sulla Visa che finisce con 4242. Puoi tornare indietro quando vuoi dalle impostazioni.</p>
+                <p className="text-caption text-muted-foreground">Charged to the Visa ending in 4242. You can switch back anytime in settings.</p>
                 <div className="flex justify-between gap-2">
                   <Button variant="ghost" onClick={() => setStep("plans")}>
                     <ArrowLeft />
-                    Indietro
+                    Back
                   </Button>
                   <Button loading={loading} onClick={() => void confirm()}>
-                    Passa a {picked.name}
+                    Upgrade to {picked.name}
                   </Button>
                 </div>
               </>
@@ -167,9 +167,9 @@ function UpgradeDialog({ open, onOpenChange, current = "pro", reason, seats = 12
                 <motion.span initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={spring.delight} className="flex size-14 items-center justify-center rounded-2xl bg-success-soft text-success-text">
                   <PartyPopper className="size-7" aria-hidden="true" />
                 </motion.span>
-                <DialogTitle className="text-title">Benvenuto nel piano {picked.name}</DialogTitle>
-                <DialogDescription>I nuovi limiti sono già attivi per tutto il workspace.</DialogDescription>
-                <Button onClick={() => onOpenChange(false)}>Torna al lavoro</Button>
+                <DialogTitle className="text-title">Welcome to {picked.name}</DialogTitle>
+                <DialogDescription>Your new limits are already active across the workspace.</DialogDescription>
+                <Button onClick={() => onOpenChange(false)}>Back to work</Button>
               </div>
             )}
           </motion.div>

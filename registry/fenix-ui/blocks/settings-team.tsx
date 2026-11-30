@@ -16,8 +16,8 @@ import { toast } from "@/registry/fenix-ui/ui/toast";
 
 const roles = [
   { value: "Admin", label: "Admin" },
-  { value: "Membro", label: "Membro" },
-  { value: "Ospite", label: "Ospite" },
+  { value: "Member", label: "Member" },
+  { value: "Guest", label: "Guest" },
 ];
 
 type Invite = { id: string; email: string; role: string; sent: string };
@@ -48,40 +48,40 @@ function RoleSelect({ value, onChange, label, disabled }: { value: string; onCha
 function SettingsTeam({ members: initialMembers = demoTeam, seats = 10, className }: SettingsTeamProps) {
   const id = useId();
   const [members, setMembers] = useState(() => [...initialMembers]);
-  const [invites, setInvites] = useState<Array<Invite>>([{ id: "i1", email: "paolo@lumen.example", role: "Membro", sent: "2 giorni fa" }]);
+  const [invites, setInvites] = useState<Array<Invite>>([{ id: "i1", email: "paul@lumen.example", role: "Member", sent: "2 days ago" }]);
   const [email, setEmail] = useState("");
-  const [role, setRole] = useState("Membro");
+  const [role, setRole] = useState("Member");
   const [error, setError] = useState<string | null>(null);
   const used = members.length + invites.length;
 
   const invite = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const value = email.trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return setError("Controlla l'indirizzo email.");
-    if (members.some((member) => member.email === value) || invites.some((item) => item.email === value)) return setError("Questa persona è già nel team o invitata.");
-    if (used >= seats) return setError("Hai finito i posti: aggiungine altri dalla fatturazione.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return setError("Check the email address.");
+    if (members.some((member) => member.email === value) || invites.some((item) => item.email === value)) return setError("This person is already on the team or invited.");
+    if (used >= seats) return setError("You're out of seats. Add more from Billing.");
     setError(null);
-    setInvites((current) => [{ id: `i${Date.now()}`, email: value, role, sent: "adesso" }, ...current]);
+    setInvites((current) => [{ id: `i${Date.now()}`, email: value, role, sent: "just now" }, ...current]);
     setEmail("");
-    toast.success(`Invito inviato a ${value}`);
+    toast.success(`Invite sent to ${value}`);
   };
 
   const remove = (person: Person) => {
     setMembers((current) => current.filter((member) => member.id !== person.id));
-    toast(`${person.name} rimosso dal team`, { action: { label: "Annulla", onClick: () => setMembers((current) => [...current, person]) } });
+    toast(`${person.name} removed from the team`, { action: { label: "Undo", onClick: () => setMembers((current) => [...current, person]) } });
   };
 
   return (
     <div data-slot="settings-team" className={cn("flex flex-col", className)}>
-      <SettingsSection title="Invita persone" description="Ricevono un'email con il link per entrare nel workspace.">
+      <SettingsSection title="Invite people" description="They get an email with a link to join the workspace.">
         <form onSubmit={invite} noValidate className="flex flex-col gap-2">
           <div className="flex flex-col gap-2 sm:flex-row">
             <label htmlFor={`${id}-email`} className="sr-only">
-              Email da invitare
+              Email to invite
             </label>
-            <Input id={`${id}-email`} type="email" placeholder="nome@azienda.it" value={email} onChange={(event) => setEmail(event.target.value)} aria-invalid={error ? true : undefined} aria-describedby={error ? `${id}-error` : undefined} className="flex-1" />
+            <Input id={`${id}-email`} type="email" placeholder="name@company.com" value={email} onChange={(event) => setEmail(event.target.value)} aria-invalid={error ? true : undefined} aria-describedby={error ? `${id}-error` : undefined} className="flex-1" />
             <Select items={roles} value={role} onValueChange={(next) => setRole(String(next))}>
-              <SelectTrigger aria-label="Ruolo dell'invitato" className="sm:w-36">
+              <SelectTrigger aria-label="Invitee role" className="sm:w-36">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -94,7 +94,7 @@ function SettingsTeam({ members: initialMembers = demoTeam, seats = 10, classNam
             </Select>
             <Button type="submit">
               <UserPlus />
-              Invita
+              Invite
             </Button>
           </div>
           {error && (
@@ -103,10 +103,10 @@ function SettingsTeam({ members: initialMembers = demoTeam, seats = 10, classNam
             </p>
           )}
         </form>
-        <Meter label={`${used} di ${seats} posti usati`} value={(used / seats) * 100} />
+        <Meter label={`${used} of ${seats} seats used`} value={(used / seats) * 100} />
       </SettingsSection>
       {invites.length > 0 && (
-        <SettingsSection title="Inviti in attesa">
+        <SettingsSection title="Pending invites">
           <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
             <AnimatePresence initial={false}>
               {invites.map((item) => (
@@ -117,13 +117,13 @@ function SettingsTeam({ members: initialMembers = demoTeam, seats = 10, classNam
                   <span className="flex min-w-0 flex-1 flex-col">
                     <span className="truncate text-body-sm font-medium">{item.email}</span>
                     <span className="text-caption text-muted-foreground">
-                      {item.role} · inviato {item.sent}
+                      {item.role} · sent {item.sent}
                     </span>
                   </span>
-                  <Button variant="ghost" size="icon-sm" aria-label={`Invia di nuovo a ${item.email}`} onClick={() => toast(`Invito inviato di nuovo a ${item.email}`)}>
+                  <Button variant="ghost" size="icon-sm" aria-label={`Resend to ${item.email}`} onClick={() => toast(`Invite resent to ${item.email}`)}>
                     <RotateCw />
                   </Button>
-                  <Button variant="ghost" size="icon-sm" aria-label={`Annulla l'invito a ${item.email}`} onClick={() => setInvites((current) => current.filter((invite) => invite.id !== item.id))}>
+                  <Button variant="ghost" size="icon-sm" aria-label={`Cancel invite to ${item.email}`} onClick={() => setInvites((current) => current.filter((invite) => invite.id !== item.id))}>
                     <X />
                   </Button>
                 </motion.li>
@@ -132,11 +132,11 @@ function SettingsTeam({ members: initialMembers = demoTeam, seats = 10, classNam
           </ul>
         </SettingsSection>
       )}
-      <SettingsSection title="Membri" description={`${members.length} persone nel workspace.`}>
+      <SettingsSection title="Members" description={`${members.length} ${members.length === 1 ? "person" : "people"} in the workspace.`}>
         <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
           <AnimatePresence initial={false}>
             {members.map((member) => {
-              const owner = member.role === "Proprietario";
+              const owner = member.role === "Owner";
               return (
                 <motion.li key={member.id} layout exit={{ opacity: 0, height: 0 }} transition={spring.snappy} className="flex flex-wrap items-center gap-3 px-4 py-3">
                   <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full text-caption font-medium text-white" style={{ background: `oklch(0.6 0.15 ${hueOf(member.name)})` }}>
@@ -147,11 +147,11 @@ function SettingsTeam({ members: initialMembers = demoTeam, seats = 10, classNam
                     <span className="truncate text-caption text-muted-foreground">{member.email}</span>
                   </span>
                   {owner ? (
-                    <Badge variant="soft">Proprietario</Badge>
+                    <Badge variant="soft">Owner</Badge>
                   ) : (
                     <>
-                      <RoleSelect value={member.role} label={`Ruolo di ${member.name}`} onChange={(value) => setMembers((current) => current.map((item) => (item.id === member.id ? { ...item, role: value } : item)))} />
-                      <Button variant="ghost" size="icon-sm" aria-label={`Rimuovi ${member.name}`} onClick={() => remove(member)}>
+                      <RoleSelect value={member.role} label={`Role for ${member.name}`} onChange={(value) => setMembers((current) => current.map((item) => (item.id === member.id ? { ...item, role: value } : item)))} />
+                      <Button variant="ghost" size="icon-sm" aria-label={`Remove ${member.name}`} onClick={() => remove(member)}>
                         <X />
                       </Button>
                     </>

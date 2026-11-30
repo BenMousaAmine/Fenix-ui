@@ -74,22 +74,22 @@ type AppShellProps = {
 
 const defaultNav: ReadonlyArray<NavSection> = [
   {
-    label: "Generale",
+    label: "General",
     items: [
-      { label: "Panoramica", href: "#panoramica", icon: LayoutDashboard },
+      { label: "Overview", href: "#overview", icon: LayoutDashboard },
       { label: "Inbox", href: "#inbox", icon: Inbox, badge: "12" },
-      { label: "Clienti", href: "#clienti", icon: Users, badge: "64" },
-      { label: "Report", href: "#report", icon: BarChart3 },
+      { label: "Customers", href: "#customers", icon: Users, badge: "64" },
+      { label: "Reports", href: "#reports", icon: BarChart3 },
     ],
   },
   {
-    label: "Lavoro",
+    label: "Work",
     items: [
-      { label: "Progetti", href: "#progetti", icon: FolderOpen, items: [{ label: "Lancio autunno", href: "#lancio" }, { label: "Rebrand", href: "#rebrand" }, { label: "App mobile", href: "#app" }] },
-      { label: "Attività", href: "#attivita", icon: CheckSquare },
-      { label: "Documenti", href: "#documenti", icon: FileText },
+      { label: "Projects", href: "#projects", icon: FolderOpen, items: [{ label: "Fall launch", href: "#launch" }, { label: "Rebrand", href: "#rebrand" }, { label: "Mobile app", href: "#app" }] },
+      { label: "Tasks", href: "#tasks", icon: CheckSquare },
+      { label: "Documents", href: "#documents", icon: FileText },
       { label: "Chat", href: "#chat", icon: MessagesSquare },
-      { label: "Impostazioni", href: "#impostazioni", icon: Settings },
+      { label: "Settings", href: "#settings", icon: Settings },
     ],
   },
 ];
@@ -104,11 +104,11 @@ function CloseOnNavigate({ href }: { href?: string }) {
 
 function AppShell({
   children,
-  workspace = { name: "Fenix Studio", plan: "Piano Business" },
-  user = { name: "Giulia Rinaldi", email: "giulia@fenix.example" },
+  workspace = { name: "Fenix Studio", plan: "Business plan" },
+  user = { name: "Emma Carter", email: "emma@fenix.example" },
   nav = defaultNav,
   activeHref,
-  breadcrumbs = [{ label: "Fenix Studio", href: "#" }, { label: "Panoramica" }],
+  breadcrumbs = [{ label: "Fenix Studio", href: "#" }, { label: "Overview" }],
   commands = [],
   storage = 68,
   headerActions,
@@ -195,7 +195,7 @@ function AppShell({
         </SidebarContent>
         <SidebarFooter>
           <div className="px-1 pb-1 group-data-[collapsible=icon]:hidden">
-            <Meter label="Spazio usato" value={storage} />
+            <Meter label="Storage used" value={storage} />
           </div>
           <SidebarMenu>
             <SidebarMenuItem>
@@ -215,16 +215,16 @@ function AppShell({
                   <DropdownMenuLabel>Account</DropdownMenuLabel>
                   <DropdownMenuItem>
                     <User />
-                    Profilo
+                    Profile
                   </DropdownMenuItem>
                   <DropdownMenuItem>
                     <Settings />
-                    Impostazioni
+                    Settings
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem variant="destructive">
                     <LogOut />
-                    Esci
+                    Sign out
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -247,9 +247,9 @@ function AppShell({
             </BreadcrumbList>
           </Breadcrumb>
           <div className="ml-auto flex items-center gap-1.5">
-            <Button variant="outline" size="sm" className="w-56 justify-start text-muted-foreground max-md:w-auto" onClick={() => setCommandOpen(true)} aria-label="Cerca">
+            <Button variant="outline" size="sm" className="w-56 justify-start text-muted-foreground max-md:w-auto" onClick={() => setCommandOpen(true)} aria-label="Search">
               <Search />
-              <span className="max-md:hidden">Cerca…</span>
+              <span className="max-md:hidden">Search…</span>
               <KbdGroup className="ml-auto max-md:hidden">
                 <Kbd>⌘</Kbd>
                 <Kbd>K</Kbd>
@@ -263,10 +263,10 @@ function AppShell({
         <div className="flex min-w-0 flex-1 flex-col">{children}</div>
       </SidebarInset>
       <CommandDialog open={commandOpen} onOpenChange={(next) => setCommandOpen(next)}>
-        <CommandInput placeholder="Cerca pagine o azioni…" />
+        <CommandInput placeholder="Search pages or actions…" />
         <CommandList>
-          <CommandEmpty>Nessun risultato.</CommandEmpty>
-          <CommandGroup heading="Vai a">
+          <CommandEmpty>No results.</CommandEmpty>
+          <CommandGroup heading="Go to">
             {nav.flatMap((section) => section.items).map((item) => (
               <CommandItem key={item.href} onSelect={() => go(item.href)}>
                 <item.icon />
@@ -277,7 +277,7 @@ function AppShell({
           {commands.length > 0 && (
             <>
               <CommandSeparator />
-              <CommandGroup heading="Azioni">
+              <CommandGroup heading="Actions">
                 {commands.map((command) => (
                   <CommandItem
                     key={command.label}
@@ -297,10 +297,10 @@ function AppShell({
           {commands.length === 0 && (
             <>
               <CommandSeparator />
-              <CommandGroup heading="Azioni">
+              <CommandGroup heading="Actions">
                 <CommandItem onSelect={() => setCommandOpen(false)}>
                   <Plus />
-                  Nuovo elemento
+                  New item
                   <CommandShortcut>⌘N</CommandShortcut>
                 </CommandItem>
               </CommandGroup>

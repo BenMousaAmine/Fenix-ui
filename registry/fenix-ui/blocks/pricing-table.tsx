@@ -22,53 +22,53 @@ function Value({ value }: { value: Cell }) {
     return (
       <>
         <Check className="mx-auto size-4 text-primary" aria-hidden="true" />
-        <span className="sr-only">Incluso</span>
+        <span className="sr-only">Included</span>
       </>
     );
   if (value === false)
     return (
       <>
         <Minus className="mx-auto size-4 text-fenix-gray-7" aria-hidden="true" />
-        <span className="sr-only">Non incluso</span>
+        <span className="sr-only">Not included</span>
       </>
     );
   return <span className="text-body-sm">{value}</span>;
 }
 
 function PricingTable({
-  eyebrow = "Confronta i piani",
-  title = "Tutte le funzioni, piano per piano",
-  description = "Ogni piano include aggiornamenti, backup giornalieri e app mobile.",
+  eyebrow = "Compare plans",
+  title = "Every feature, plan by plan",
+  description = "Every plan includes updates, daily backups and the mobile app.",
   plans = [
-    { name: "Starter", price: "Gratis", href: "#" },
-    { name: "Pro", price: "€ 19", href: "#", featured: true },
-    { name: "Enterprise", price: "Su misura", href: "#" },
+    { name: "Starter", price: "Free", href: "#" },
+    { name: "Pro", price: "$19", href: "#", featured: true },
+    { name: "Enterprise", price: "Custom", href: "#" },
   ],
   groups = [
     {
-      title: "Uso",
+      title: "Usage",
       rows: [
-        { feature: "Persone", values: ["3", "Illimitate", "Illimitate"] },
-        { feature: "Ordini al mese", values: ["1.000", "Illimitati", "Illimitati"] },
-        { feature: "Spazio per file", values: ["5 GB", "100 GB", "Su misura"] },
+        { feature: "Members", values: ["3", "Unlimited", "Unlimited"] },
+        { feature: "Orders per month", values: ["1,000", "Unlimited", "Unlimited"] },
+        { feature: "File storage", values: ["5 GB", "100 GB", "Custom"] },
       ],
     },
     {
-      title: "Funzioni",
+      title: "Features",
       rows: [
-        { feature: "Report e dashboard", values: [true, true, true] },
-        { feature: "Automazioni", values: ["5 attive", true, true] },
-        { feature: "Integrazioni premium", values: [false, true, true] },
-        { feature: "API e webhook", values: [false, true, true] },
+        { feature: "Reports and dashboards", values: [true, true, true] },
+        { feature: "Automations", values: ["5 active", true, true] },
+        { feature: "Premium integrations", values: [false, true, true] },
+        { feature: "API and webhooks", values: [false, true, true] },
       ],
     },
     {
-      title: "Sicurezza e supporto",
+      title: "Security and support",
       rows: [
-        { feature: "SSO e SCIM", values: [false, false, true] },
-        { feature: "Registro attività", values: ["7 giorni", "1 anno", "7 anni"] },
-        { feature: "Supporto", values: ["Email", "Chat", "Dedicato"] },
-        { feature: "SLA di disponibilità", values: [false, "99,9%", "99,99%"] },
+        { feature: "SSO and SCIM", values: [false, false, true] },
+        { feature: "Audit log", values: ["7 days", "1 year", "7 years"] },
+        { feature: "Support", values: ["Email", "Chat", "Dedicated"] },
+        { feature: "Uptime SLA", values: [false, "99.9%", "99.99%"] },
       ],
     },
   ],
@@ -89,7 +89,7 @@ function PricingTable({
                     <span className="block text-title-sm">{plan.name}</span>
                     <span className="mt-1 block text-body-sm font-normal text-muted-foreground">{plan.price}</span>
                     <a href={plan.href} className={cn(buttonVariants({ size: "sm", variant: plan.featured ? "primary" : "outline" }), "mt-4 w-full")}>
-                      Scegli {plan.name}
+                      Choose {plan.name}
                     </a>
                   </th>
                 ))}

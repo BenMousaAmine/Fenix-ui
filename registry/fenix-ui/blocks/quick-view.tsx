@@ -58,7 +58,7 @@ function QuickView({ product, onOpenChange, onAdd, detailsHref = "#" }: QuickVie
                 <DialogTitle className="text-title">{product.name}</DialogTitle>
                 <span className="flex items-center gap-1.5 text-footnote text-muted-foreground">
                   <Star className="size-3.5 fill-fenix-amber-9 text-fenix-amber-9" aria-hidden="true" />
-                  {product.rating.toLocaleString("it-IT")} · {product.reviews} recensioni
+                  {product.rating.toLocaleString("en-US")} · {product.reviews} reviews
                 </span>
               </div>
               <p className="flex items-baseline gap-2">
@@ -69,34 +69,34 @@ function QuickView({ product, onOpenChange, onAdd, detailsHref = "#" }: QuickVie
               <ColorSwatches colors={product.colors} value={color} onValueChange={setColor} size="sm" />
               {product.sizes && (
                 <div className="flex flex-col gap-2">
-                  <p className="text-body-sm text-muted-foreground">Taglia</p>
+                  <p className="text-body-sm text-muted-foreground">Size</p>
                   <SizeSelector sizes={product.sizes} value={size} onValueChange={(next) => { setSize(next); setMissingSize(false); }} invalid={missingSize} />
                   {missingSize && (
                     <p role="alert" className="text-footnote text-danger-text">
-                      Scegli una taglia.
+                      Select a size.
                     </p>
                   )}
                 </div>
               )}
               <div className="mt-auto flex gap-2">
                 <div className="flex items-center rounded-xl border border-border">
-                  <Button variant="ghost" size="icon" aria-label="Diminuisci quantità" disabled={quantity <= 1} onClick={() => setQuantity((value) => value - 1)}>
+                  <Button variant="ghost" size="icon" aria-label="Decrease quantity" disabled={quantity <= 1} onClick={() => setQuantity((value) => value - 1)}>
                     <Minus />
                   </Button>
                   <span className="w-8 text-center text-body-sm tabular-nums" aria-live="polite">
                     {quantity}
                   </span>
-                  <Button variant="ghost" size="icon" aria-label="Aumenta quantità" disabled={quantity >= product.stock} onClick={() => setQuantity((value) => value + 1)}>
+                  <Button variant="ghost" size="icon" aria-label="Increase quantity" disabled={quantity >= product.stock} onClick={() => setQuantity((value) => value + 1)}>
                     <Plus />
                   </Button>
                 </div>
                 <Button size="lg" className="flex-1" onClick={add}>
                   <ShoppingBag />
-                  Aggiungi · {price(product.price * quantity)}
+                  Add · {price(product.price * quantity)}
                 </Button>
               </div>
               <a href={detailsHref} className="text-center text-footnote text-muted-foreground underline underline-offset-4 hover:text-foreground">
-                Vedi tutti i dettagli
+                View full details
               </a>
             </div>
           </div>

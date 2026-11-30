@@ -4,7 +4,7 @@ import { useId, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CreditCard, Globe, Mail, MessageSquare, MoreHorizontal, Pencil, RefreshCw, Send, Star, UserRound } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { euro, hueOf, initials, shortDate, team } from "@/registry/fenix-ui/blocks/app-demo-data";
+import { money, hueOf, initials, shortDate, team } from "@/registry/fenix-ui/blocks/app-demo-data";
 import { spring } from "@/registry/fenix-ui/lib/motion";
 import { Badge } from "@/registry/fenix-ui/ui/badge";
 import { Button } from "@/registry/fenix-ui/ui/button";
@@ -17,7 +17,7 @@ import { toast } from "@/registry/fenix-ui/ui/toast";
 
 type TimelineEntry = { id: string; author: string; text: string; time: string; kind: "comment" | "event" };
 
-type Invoice = { id: string; date: string; amount: number; status: "pagata" | "in attesa" };
+type Invoice = { id: string; date: string; amount: number; status: "paid" | "pending" };
 
 type ResourceDetailProps = {
   name?: string;
@@ -30,28 +30,28 @@ type ResourceDetailProps = {
 };
 
 const initialTimeline: ReadonlyArray<TimelineEntry> = [
-  { id: "t1", author: "Sistema", text: "Ha rinnovato il piano Business per 24 posti.", time: "oggi, 09:12", kind: "event" },
-  { id: "t2", author: "Marco Bellini", text: "Ho sentito Laura: vogliono aggiungere il modulo magazzino a gennaio.", time: "ieri, 16:40", kind: "comment" },
-  { id: "t3", author: "Sistema", text: "Pagamento di € 936 ricevuto con carta.", time: "1 nov", kind: "event" },
-  { id: "t4", author: "Sara Conti", text: "Onboarding completato, hanno importato 4.800 prodotti.", time: "12 ott", kind: "comment" },
+  { id: "t1", author: "System", text: "Renewed the Business plan for 24 seats.", time: "today, 9:12 AM", kind: "event" },
+  { id: "t2", author: "Mark Bennett", text: "Spoke with Laura: they want to add the inventory module in January.", time: "yesterday, 4:40 PM", kind: "comment" },
+  { id: "t3", author: "System", text: "Payment of $936 received by card.", time: "Nov 1", kind: "event" },
+  { id: "t4", author: "Sarah Collins", text: "Onboarding complete, they imported 4,800 products.", time: "Oct 12", kind: "comment" },
 ];
 
 const invoices: ReadonlyArray<Invoice> = [
-  { id: "F-2026-118", date: "2026-11-01", amount: 936, status: "pagata" },
-  { id: "F-2026-097", date: "2026-10-01", amount: 936, status: "pagata" },
-  { id: "F-2026-081", date: "2026-09-01", amount: 858, status: "pagata" },
-  { id: "F-2026-063", date: "2026-08-01", amount: 858, status: "in attesa" },
+  { id: "INV-2026-118", date: "2026-11-01", amount: 936, status: "paid" },
+  { id: "INV-2026-097", date: "2026-10-01", amount: 936, status: "paid" },
+  { id: "INV-2026-081", date: "2026-09-01", amount: 858, status: "paid" },
+  { id: "INV-2026-063", date: "2026-08-01", amount: 858, status: "pending" },
 ];
 
 function Avatar({ name, size = "size-8" }: { name: string; size?: string }) {
   return (
-    <span aria-hidden="true" className={cn("flex shrink-0 items-center justify-center rounded-full text-caption font-medium text-white", size)} style={{ background: name === "Sistema" ? "var(--fenix-gray-9)" : `oklch(0.6 0.15 ${hueOf(name)})` }}>
-      {name === "Sistema" ? <RefreshCw className="size-3.5" /> : initials(name)}
+    <span aria-hidden="true" className={cn("flex shrink-0 items-center justify-center rounded-full text-caption font-medium text-white", size)} style={{ background: name === "System" ? "var(--fenix-gray-9)" : `oklch(0.6 0.15 ${hueOf(name)})` }}>
+      {name === "System" ? <RefreshCw className="size-3.5" /> : initials(name)}
     </span>
   );
 }
 
-function ResourceDetail({ name = "Lumen Srl", email = "laura@lumen.example", website = "lumen.example", plan = "Business", since = "2025-03-14", mrr = 936, className }: ResourceDetailProps) {
+function ResourceDetail({ name = "Lumen Inc.", email = "laura@lumen.example", website = "lumen.example", plan = "Business", since = "2025-03-14", mrr = 936, className }: ResourceDetailProps) {
   const id = useId();
   const [timeline, setTimeline] = useState(() => [...initialTimeline]);
   const [comment, setComment] = useState("");
@@ -61,7 +61,7 @@ function ResourceDetail({ name = "Lumen Srl", email = "laura@lumen.example", web
     event.preventDefault();
     const text = comment.trim();
     if (!text) return;
-    setTimeline((current) => [{ id: `c${Date.now()}`, author: team[0]?.name ?? "Tu", text, time: "adesso", kind: "comment" }, ...current]);
+    setTimeline((current) => [{ id: `c${Date.now()}`, author: team[0]?.name ?? "You", text, time: "just now", kind: "comment" }, ...current]);
     setComment("");
   };
 
@@ -75,7 +75,7 @@ function ResourceDetail({ name = "Lumen Srl", email = "laura@lumen.example", web
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-title-lg">{name}</h1>
             <Badge variant="success" dot>
-              Attivo
+              Active
             </Badge>
             <Badge variant="outline">{plan}</Badge>
           </div>
@@ -88,47 +88,47 @@ function ResourceDetail({ name = "Lumen Srl", email = "laura@lumen.example", web
               <Globe className="size-3.5" aria-hidden="true" />
               {website}
             </span>
-            <span>Cliente dal {shortDate(since)}</span>
+            <span>Customer since {shortDate(since)}</span>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" aria-pressed={starred} aria-label={starred ? "Togli dai preferiti" : "Aggiungi ai preferiti"} onClick={() => setStarred((value) => !value)}>
+          <Button variant="ghost" size="icon" aria-pressed={starred} aria-label={starred ? "Remove from favorites" : "Add to favorites"} onClick={() => setStarred((value) => !value)}>
             <Star className={cn(starred && "fill-fenix-amber-9 text-fenix-amber-9")} />
           </Button>
           <Button variant="outline">
             <Pencil />
-            Modifica
+            Edit
           </Button>
           <Button>
             <Mail />
-            Scrivi
+            Email
           </Button>
           <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="outline" size="icon" aria-label="Altre azioni" />}>
+            <DropdownMenuTrigger render={<Button variant="outline" size="icon" aria-label="More actions" />}>
               <MoreHorizontal />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={() => toast("Link copiato")}>Copia link</DropdownMenuItem>
-              <DropdownMenuItem onClick={() => toast("Esportazione avviata")}>Esporta dati</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => toast("Link copied")}>Copy link</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => toast("Export started")}>Export data</DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem variant="destructive">Archivia cliente</DropdownMenuItem>
+              <DropdownMenuItem variant="destructive">Archive customer</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
       </div>
       <div className="grid gap-6 p-4 md:p-6 xl:grid-cols-[1fr_20rem]">
-        <Tabs defaultValue="panoramica" className="min-w-0">
+        <Tabs defaultValue="overview" className="min-w-0">
           <TabsList variant="line">
-            <TabsTrigger value="panoramica">Panoramica</TabsTrigger>
-            <TabsTrigger value="attivita">Attività</TabsTrigger>
-            <TabsTrigger value="fatture">Fatture</TabsTrigger>
+            <TabsTrigger value="overview">Overview</TabsTrigger>
+            <TabsTrigger value="activity">Activity</TabsTrigger>
+            <TabsTrigger value="invoices">Invoices</TabsTrigger>
           </TabsList>
-          <TabsContent value="panoramica" className="flex flex-col gap-4 pt-2">
+          <TabsContent value="overview" className="flex flex-col gap-4 pt-2">
             <div className="grid gap-4 sm:grid-cols-3">
               {[
-                ["Ricavo mensile", euro(mrr)],
-                ["Posti attivi", "24 di 30"],
-                ["Ticket aperti", "2"],
+                ["Monthly revenue", money(mrr)],
+                ["Active seats", "24 of 30"],
+                ["Open tickets", "2"],
               ].map(([label, value]) => (
                 <Card key={label} className="gap-1 py-4">
                   <CardContent className="flex flex-col gap-1">
@@ -140,26 +140,26 @@ function ResourceDetail({ name = "Lumen Srl", email = "laura@lumen.example", web
             </div>
             <Card>
               <CardHeader>
-                <CardTitle>Utilizzo</CardTitle>
-                <CardDescription>Ciclo di fatturazione corrente</CardDescription>
+                <CardTitle>Usage</CardTitle>
+                <CardDescription>Current billing cycle</CardDescription>
               </CardHeader>
               <CardContent className="flex flex-col gap-4">
-                <Meter label="Posti" value={80} />
-                <Meter label="Spazio" value={46} />
-                <Meter label="Chiamate API" value={91} />
+                <Meter label="Seats" value={80} />
+                <Meter label="Storage" value={46} />
+                <Meter label="API calls" value={91} />
               </CardContent>
             </Card>
           </TabsContent>
-          <TabsContent value="attivita" className="flex flex-col gap-5 pt-2">
+          <TabsContent value="activity" className="flex flex-col gap-5 pt-2">
             <form onSubmit={submit} className="flex flex-col gap-2 rounded-2xl border border-border bg-card p-3">
               <label htmlFor={`${id}-comment`} className="sr-only">
-                Aggiungi una nota
+                Add a note
               </label>
-              <Textarea id={`${id}-comment`} value={comment} onChange={(event) => setComment(event.target.value)} placeholder="Aggiungi una nota per il team…" className="min-h-20 border-0 bg-transparent shadow-none focus-visible:ring-0" />
+              <Textarea id={`${id}-comment`} value={comment} onChange={(event) => setComment(event.target.value)} placeholder="Add a note for the team…" className="min-h-20 border-0 bg-transparent shadow-none focus-visible:ring-0" />
               <div className="flex justify-end">
                 <Button type="submit" size="sm" disabled={!comment.trim()}>
                   <Send />
-                  Pubblica
+                  Post
                 </Button>
               </div>
             </form>
@@ -172,7 +172,7 @@ function ResourceDetail({ name = "Lumen Srl", email = "laura@lumen.example", web
                       <span className="flex flex-wrap items-center gap-2 text-footnote">
                         <span className="font-medium">{entry.author}</span>
                         <span className="text-muted-foreground">{entry.time}</span>
-                        {entry.kind === "comment" && <MessageSquare className="size-3.5 text-muted-foreground" aria-label="Commento" />}
+                        {entry.kind === "comment" && <MessageSquare className="size-3.5 text-muted-foreground" aria-label="Comment" />}
                       </span>
                       <p className="text-body-sm">{entry.text}</p>
                     </div>
@@ -181,7 +181,7 @@ function ResourceDetail({ name = "Lumen Srl", email = "laura@lumen.example", web
               </AnimatePresence>
             </ol>
           </TabsContent>
-          <TabsContent value="fatture" className="pt-2">
+          <TabsContent value="invoices" className="pt-2">
             <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
               {invoices.map((invoice) => (
                 <li key={invoice.id} className="flex items-center gap-4 px-4 py-3">
@@ -190,10 +190,10 @@ function ResourceDetail({ name = "Lumen Srl", email = "laura@lumen.example", web
                     <span className="font-mono text-body-sm">{invoice.id}</span>
                     <span className="text-caption text-muted-foreground">{shortDate(invoice.date)}</span>
                   </span>
-                  <Badge variant={invoice.status === "pagata" ? "success" : "warning"} size="sm">
-                    {invoice.status === "pagata" ? "Pagata" : "In attesa"}
+                  <Badge variant={invoice.status === "paid" ? "success" : "warning"} size="sm">
+                    {invoice.status === "paid" ? "Paid" : "Pending"}
                   </Badge>
-                  <span className="w-20 text-right text-body-sm tabular-nums">{euro(invoice.amount)}</span>
+                  <span className="w-20 text-right text-body-sm tabular-nums">{money(invoice.amount)}</span>
                 </li>
               ))}
             </ul>
@@ -203,11 +203,11 @@ function ResourceDetail({ name = "Lumen Srl", email = "laura@lumen.example", web
           <Card className="gap-0 py-0">
             <dl className="divide-y divide-border text-body-sm">
               {[
-                ["Responsabile", team[1]?.name ?? "—"],
-                ["Paese", "Italia"],
-                ["Settore", "E-commerce"],
-                ["Dipendenti", "50–200"],
-                ["Partita IVA", "IT 01234567890"],
+                ["Account owner", team[1]?.name ?? "—"],
+                ["Country", "United States"],
+                ["Industry", "E-commerce"],
+                ["Employees", "50–200"],
+                ["Tax ID", "12-3456789"],
               ].map(([label, value]) => (
                 <div key={label} className="flex items-center justify-between gap-4 px-4 py-3">
                   <dt className="text-muted-foreground">{label}</dt>
@@ -218,15 +218,15 @@ function ResourceDetail({ name = "Lumen Srl", email = "laura@lumen.example", web
           </Card>
           <Card className="gap-3">
             <CardHeader>
-              <CardTitle className="text-body">Contatti</CardTitle>
+              <CardTitle className="text-body">Contacts</CardTitle>
             </CardHeader>
             <CardContent className="flex flex-col gap-3">
-              {["Laura Fontana", "Paolo Ricci"].map((person, index) => (
+              {["Laura Fisher", "Paul Richards"].map((person, index) => (
                 <div key={person} className="flex items-center gap-3">
                   <Avatar name={person} />
                   <span className="flex min-w-0 flex-col">
                     <span className="truncate text-body-sm font-medium">{person}</span>
-                    <span className="truncate text-caption text-muted-foreground">{index === 0 ? "CEO" : "Amministrazione"}</span>
+                    <span className="truncate text-caption text-muted-foreground">{index === 0 ? "CEO" : "Finance"}</span>
                   </span>
                   <UserRound className="ml-auto size-4 text-muted-foreground" aria-hidden="true" />
                 </div>
@@ -234,7 +234,7 @@ function ResourceDetail({ name = "Lumen Srl", email = "laura@lumen.example", web
             </CardContent>
           </Card>
           <div className="flex flex-wrap gap-1.5">
-            {["E-commerce", "Rinnovo a gennaio", "Priorità alta"].map((tag) => (
+            {["E-commerce", "Renews in January", "High priority"].map((tag) => (
               <Badge key={tag} variant="outline">
                 {tag}
               </Badge>

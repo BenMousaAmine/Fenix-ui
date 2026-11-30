@@ -16,11 +16,11 @@ type TickerProps = {
 };
 
 const defaultQuotes: ReadonlyArray<Quote> = [
-  { symbol: "FTSE MIB", price: 34812.4, change: 0.42 },
+  { symbol: "NASDAQ", price: 19218.6, change: 0.42 },
   { symbol: "EUR/USD", price: 1.0842, change: -0.11 },
   { symbol: "BTC", price: 84250, change: 3.12 },
-  { symbol: "ORO", price: 2484.6, change: 0.28 },
-  { symbol: "ENEL", price: 7.42, change: -0.27 },
+  { symbol: "GOLD", price: 2484.6, change: 0.28 },
+  { symbol: "KO", price: 62.4, change: -0.27 },
   { symbol: "ASML", price: 712.6, change: 1.84 },
   { symbol: "S&P 500", price: 5932.1, change: 0.36 },
   { symbol: "BRENT", price: 72.18, change: -1.04 },
@@ -29,7 +29,7 @@ const defaultQuotes: ReadonlyArray<Quote> = [
 
 function format(symbol: string, value: number): string {
   const digits = symbol.includes("/") ? 4 : 2;
-  return value.toLocaleString("it-IT", { maximumFractionDigits: digits, minimumFractionDigits: digits, useGrouping: "always" });
+  return value.toLocaleString("en-US", { maximumFractionDigits: digits, minimumFractionDigits: digits, useGrouping: "always" });
 }
 
 function QuoteItem({ quote }: { quote: Quote }) {
@@ -51,7 +51,7 @@ function QuoteItem({ quote }: { quote: Quote }) {
       <span className="tabular-nums">{format(quote.symbol, quote.price)}</span>
       <span className={cn("flex items-center gap-0.5 tabular-nums", up ? "text-success-text" : "text-danger-text")}>
         {up ? <TrendingUp className="size-3" aria-hidden="true" /> : <TrendingDown className="size-3" aria-hidden="true" />}
-        {quote.change.toLocaleString("it-IT", { maximumFractionDigits: 2, minimumFractionDigits: 2, signDisplay: "always" })}%
+        {quote.change.toLocaleString("en-US", { maximumFractionDigits: 2, minimumFractionDigits: 2, signDisplay: "always" })}%
       </span>
     </span>
   );
@@ -81,12 +81,12 @@ function Ticker({ quotes: initial = defaultQuotes, live = true, interval = 2200,
 
   return (
     <div data-slot="ticker" className={cn("border-y border-border bg-card py-1.5", className)}>
-      <Marquee label="Quotazioni di mercato" duration={40} gap="1.5rem">
+      <Marquee label="Market quotes" duration={40} gap="1.5rem">
         {quotes.map((quote) => (
           <QuoteItem key={quote.symbol} quote={quote} />
         ))}
       </Marquee>
-      <p className="sr-only">Dati dimostrativi, aggiornati ogni pochi secondi.</p>
+      <p className="sr-only">Demo data, updated every few seconds.</p>
     </div>
   );
 }

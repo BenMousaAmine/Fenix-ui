@@ -18,9 +18,9 @@ type InstallCommandProps = {
 };
 
 function InstallCommand({
-  eyebrow = "Per sviluppatori",
-  title = "Installa in trenta secondi",
-  description = "Un comando e hai il client tipizzato, i componenti e la CLI.",
+  eyebrow = "For developers",
+  title = "Install in thirty seconds",
+  description = "One command gets you the typed client, the components and the CLI.",
   managers = [
     { id: "npm", label: "npm", command: "npm install @fenix/sdk" },
     { id: "pnpm", label: "pnpm", command: "pnpm add @fenix/sdk" },
@@ -49,7 +49,7 @@ function InstallCommand({
       <BlockContainer>
         <SectionHeading eyebrow={eyebrow} title={title} description={description} />
         <div className="mx-auto mt-12 max-w-xl overflow-hidden rounded-2xl border border-fenix-gray-12/10 bg-fenix-black text-fenix-white shadow-xl">
-          <div role="tablist" aria-label="Gestore di pacchetti" className="flex items-center gap-1 border-b border-white/10 px-2 pt-2">
+          <div role="tablist" aria-label="Package manager" className="flex items-center gap-1 border-b border-white/10 px-2 pt-2">
             <Terminal className="mx-2 size-4 text-white/50" aria-hidden="true" />
             {managers.map((manager) => (
               <button
@@ -70,7 +70,7 @@ function InstallCommand({
               $
             </span>
             <code className="min-w-0 flex-1 truncate font-mono text-body-sm">{current?.command}</code>
-            <button type="button" onClick={copy} aria-label={copied ? "Copiato" : "Copia il comando"} className="relative flex size-8 items-center justify-center rounded-md text-white/60 outline-none transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-3 focus-visible:ring-white/30">
+            <button type="button" onClick={copy} aria-label={copied ? "Copied" : "Copy command"} className="relative flex size-8 items-center justify-center rounded-md text-white/60 outline-none transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-3 focus-visible:ring-white/30">
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span key={copied ? "done" : "copy"} initial={{ scale: 0.4, opacity: 0, filter: "blur(4px)" }} animate={{ scale: 1, opacity: 1, filter: "blur(0px)" }} exit={{ scale: 0.4, opacity: 0, filter: "blur(4px)" }} transition={spring.snappy}>
                   {copied ? <Check className="size-4 text-fenix-green-9" /> : <Copy className="size-4" />}
@@ -78,7 +78,7 @@ function InstallCommand({
               </AnimatePresence>
             </button>
             <span role="status" className="sr-only">
-              {copied ? "Comando copiato" : ""}
+              {copied ? "Command copied" : ""}
             </span>
           </div>
         </div>

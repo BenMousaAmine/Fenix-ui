@@ -21,30 +21,30 @@ type Item = { id: string; name: string; kind: Kind; size: number; modified: stri
 type Upload = { id: string; name: string; size: number; progress: number };
 
 const kindStyle: Record<Kind, { icon: LucideIcon; color: string; label: string }> = {
-  folder: { icon: Folder, color: "text-fenix-amber-9 bg-fenix-amber-3", label: "Cartella" },
+  folder: { icon: Folder, color: "text-fenix-amber-9 bg-fenix-amber-3", label: "Folder" },
   pdf: { icon: FileText, color: "text-fenix-red-11 bg-fenix-red-3", label: "PDF" },
-  image: { icon: FileImage, color: "text-[oklch(0.55_0.18_300)] bg-[oklch(0.94_0.04_300)] dark:bg-[oklch(0.3_0.08_300)] dark:text-[oklch(0.8_0.12_300)]", label: "Immagine" },
-  sheet: { icon: FileSpreadsheet, color: "text-fenix-green-11 bg-fenix-green-3", label: "Foglio di calcolo" },
-  doc: { icon: FileText, color: "text-fenix-blue-11 bg-fenix-blue-3", label: "Documento" },
+  image: { icon: FileImage, color: "text-[oklch(0.55_0.18_300)] bg-[oklch(0.94_0.04_300)] dark:bg-[oklch(0.3_0.08_300)] dark:text-[oklch(0.8_0.12_300)]", label: "Image" },
+  sheet: { icon: FileSpreadsheet, color: "text-fenix-green-11 bg-fenix-green-3", label: "Spreadsheet" },
+  doc: { icon: FileText, color: "text-fenix-blue-11 bg-fenix-blue-3", label: "Document" },
   video: { icon: FileVideo, color: "text-[oklch(0.55_0.17_20)] bg-[oklch(0.94_0.04_20)] dark:bg-[oklch(0.3_0.08_20)] dark:text-[oklch(0.8_0.12_20)]", label: "Video" },
-  archive: { icon: FileArchive, color: "text-muted-foreground bg-muted", label: "Archivio" },
+  archive: { icon: FileArchive, color: "text-muted-foreground bg-muted", label: "Archive" },
   other: { icon: FileIcon, color: "text-muted-foreground bg-muted", label: "File" },
 };
 
 const seed: ReadonlyArray<Item> = [
-  { id: "f1", name: "Contratti", kind: "folder", size: 0, modified: "oggi", parent: null, owner: "Giulia Rinaldi" },
-  { id: "f2", name: "Marketing", kind: "folder", size: 0, modified: "ieri", parent: null, owner: "Sara Conti" },
-  { id: "f3", name: "Report", kind: "folder", size: 0, modified: "lun", parent: null, owner: "Marco Bellini" },
-  { id: "a1", name: "Piano 2027.pdf", kind: "pdf", size: 2_400_000, modified: "oggi", parent: null, owner: "Giulia Rinaldi" },
-  { id: "a2", name: "Listino prezzi.xlsx", kind: "sheet", size: 340_000, modified: "ieri", parent: null, owner: "Luca Ferri" },
-  { id: "a3", name: "Logo nuovo.png", kind: "image", size: 1_200_000, modified: "3 nov", parent: null, owner: "Sara Conti" },
-  { id: "c1", name: "Contratto Lumen 2027.pdf", kind: "pdf", size: 820_000, modified: "oggi", parent: "f1", owner: "Giulia Rinaldi" },
-  { id: "c2", name: "NDA Orbitly.pdf", kind: "pdf", size: 410_000, modified: "12 ott", parent: "f1", owner: "Marco Bellini" },
-  { id: "m1", name: "Campagna Natale.mp4", kind: "video", size: 48_000_000, modified: "ieri", parent: "f2", owner: "Sara Conti" },
-  { id: "m2", name: "Foto prodotti.zip", kind: "archive", size: 96_000_000, modified: "2 nov", parent: "f2", owner: "Elena Marino" },
-  { id: "m3", name: "Testi newsletter.docx", kind: "doc", size: 64_000, modified: "1 nov", parent: "f2", owner: "Sara Conti" },
-  { id: "r1", name: "Report novembre.pdf", kind: "pdf", size: 1_800_000, modified: "lun", parent: "f3", owner: "Marco Bellini" },
-  { id: "r2", name: "Vendite per canale.xlsx", kind: "sheet", size: 220_000, modified: "lun", parent: "f3", owner: "Marco Bellini" },
+  { id: "f1", name: "Contracts", kind: "folder", size: 0, modified: "today", parent: null, owner: "Emma Carter" },
+  { id: "f2", name: "Marketing", kind: "folder", size: 0, modified: "yesterday", parent: null, owner: "Sarah Collins" },
+  { id: "f3", name: "Reports", kind: "folder", size: 0, modified: "Mon", parent: null, owner: "Mark Bennett" },
+  { id: "a1", name: "2027 plan.pdf", kind: "pdf", size: 2_400_000, modified: "today", parent: null, owner: "Emma Carter" },
+  { id: "a2", name: "Price list.xlsx", kind: "sheet", size: 340_000, modified: "yesterday", parent: null, owner: "Luke Foster" },
+  { id: "a3", name: "New logo.png", kind: "image", size: 1_200_000, modified: "Nov 3", parent: null, owner: "Sarah Collins" },
+  { id: "c1", name: "Lumen contract 2027.pdf", kind: "pdf", size: 820_000, modified: "today", parent: "f1", owner: "Emma Carter" },
+  { id: "c2", name: "Orbitly NDA.pdf", kind: "pdf", size: 410_000, modified: "Oct 12", parent: "f1", owner: "Mark Bennett" },
+  { id: "m1", name: "Holiday campaign.mp4", kind: "video", size: 48_000_000, modified: "yesterday", parent: "f2", owner: "Sarah Collins" },
+  { id: "m2", name: "Product photos.zip", kind: "archive", size: 96_000_000, modified: "Nov 2", parent: "f2", owner: "Elena Martin" },
+  { id: "m3", name: "Newsletter copy.docx", kind: "doc", size: 64_000, modified: "Nov 1", parent: "f2", owner: "Sarah Collins" },
+  { id: "r1", name: "November report.pdf", kind: "pdf", size: 1_800_000, modified: "Mon", parent: "f3", owner: "Mark Bennett" },
+  { id: "r2", name: "Sales by channel.xlsx", kind: "sheet", size: 220_000, modified: "Mon", parent: "f3", owner: "Mark Bennett" },
 ];
 
 function kindOf(name: string): Kind {
@@ -62,7 +62,7 @@ function formatSize(bytes: number): string {
   if (bytes === 0) return "—";
   const units = ["B", "KB", "MB", "GB"];
   const exponent = Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)));
-  return `${(bytes / 1024 ** exponent).toLocaleString("it-IT", { maximumFractionDigits: 1 })} ${units[exponent]}`;
+  return `${(bytes / 1024 ** exponent).toLocaleString("en-US", { maximumFractionDigits: 1 })} ${units[exponent]}`;
 }
 
 function KindIcon({ kind, className }: { kind: Kind; className?: string }) {
@@ -101,7 +101,7 @@ function FileManager({ initialItems = seed, quota = 100 * 1024 ** 3, className }
   const visible = useMemo(() => {
     const text = query.trim().toLowerCase();
     const scope = text ? items.filter((item) => item.name.toLowerCase().includes(text)) : items.filter((item) => item.parent === folder);
-    return [...scope].sort((a, b) => Number(b.kind === "folder") - Number(a.kind === "folder") || a.name.localeCompare(b.name, "it"));
+    return [...scope].sort((a, b) => Number(b.kind === "folder") - Number(a.kind === "folder") || a.name.localeCompare(b.name, "en-US"));
   }, [items, folder, query]);
 
   const used = items.reduce((total, item) => total + item.size, 0) + 46 * 1024 ** 3;
@@ -121,8 +121,8 @@ function FileManager({ initialItems = seed, quota = 100 * 1024 ** 3, className }
     if (finished.length === 0) return;
     const ids = new Set(finished.map((upload) => upload.id));
     setUploads((list) => list.filter((upload) => !ids.has(upload.id)));
-    setItems((current) => [...current.filter((item) => !ids.has(item.id)), ...finished.map((upload) => ({ id: upload.id, name: upload.name, kind: kindOf(upload.name), size: upload.size, modified: "adesso", parent: folder, owner: "Giulia Rinaldi" }))]);
-    toast.success(finished.length === 1 ? `${finished[0]?.name} caricato` : `${finished.length} file caricati`);
+    setItems((current) => [...current.filter((item) => !ids.has(item.id)), ...finished.map((upload) => ({ id: upload.id, name: upload.name, kind: kindOf(upload.name), size: upload.size, modified: "just now", parent: folder, owner: "Emma Carter" }))]);
+    toast.success(finished.length === 1 ? `${finished[0]?.name} uploaded` : `${finished.length} files uploaded`);
   }, [uploads, folder]);
 
   const addFiles = (files: FileList | null) => {
@@ -151,14 +151,14 @@ function FileManager({ initialItems = seed, quota = 100 * 1024 ** 3, className }
 
   const newFolder = () => {
     const folderId = `f${Date.now()}`;
-    setItems((current) => [...current, { id: folderId, name: "Nuova cartella", kind: "folder", size: 0, modified: "adesso", parent: folder, owner: "Giulia Rinaldi" }]);
+    setItems((current) => [...current, { id: folderId, name: "New folder", kind: "folder", size: 0, modified: "just now", parent: folder, owner: "Emma Carter" }]);
     setRenaming(folderId);
   };
 
   const remove = (item: Item) => {
     setItems((current) => current.filter((entry) => entry.id !== item.id && entry.parent !== item.id));
     setPreview(null);
-    toast(`${item.name} spostato nel cestino`, { action: { label: "Annulla", onClick: () => setItems((current) => [...current, item]) } });
+    toast(`${item.name} moved to trash`, { action: { label: "Undo", onClick: () => setItems((current) => [...current, item]) } });
   };
 
   const name = (item: Item) =>
@@ -166,7 +166,7 @@ function FileManager({ initialItems = seed, quota = 100 * 1024 ** 3, className }
       <input
         autoFocus
         defaultValue={item.name}
-        aria-label="Nome della cartella"
+        aria-label="Folder name"
         onClick={(event) => event.stopPropagation()}
         onBlur={(event) => {
           const value = event.target.value.trim() || item.name;
@@ -198,10 +198,10 @@ function FileManager({ initialItems = seed, quota = 100 * 1024 ** 3, className }
             <BreadcrumbItem>
               {folder ? (
                 <button type="button" onClick={() => setFolder(null)} className="text-muted-foreground transition-colors hover:text-foreground">
-                  Tutti i file
+                  All files
                 </button>
               ) : (
-                <BreadcrumbPage className="text-title-sm">Tutti i file</BreadcrumbPage>
+                <BreadcrumbPage className="text-title-sm">All files</BreadcrumbPage>
               )}
             </BreadcrumbItem>
             {path.map((entry, index) => (
@@ -222,35 +222,35 @@ function FileManager({ initialItems = seed, quota = 100 * 1024 ** 3, className }
         </Breadcrumb>
         <div className="relative max-md:w-full">
           <label htmlFor={`${id}-search`} className="sr-only">
-            Cerca file
+            Search files
           </label>
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-          <input id={`${id}-search`} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cerca in tutti i file…" className="h-9 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-body-sm outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:w-56" />
+          <input id={`${id}-search`} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search all files…" className="h-9 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-body-sm outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:w-56" />
         </div>
-        <SegmentedControl value={view} onValueChange={setView} size="sm" aria-label="Vista">
-          <SegmentedControlItem value="grid" aria-label="Griglia">
+        <SegmentedControl value={view} onValueChange={setView} size="sm" aria-label="View">
+          <SegmentedControlItem value="grid" aria-label="Grid">
             <LayoutGrid className="size-4" />
           </SegmentedControlItem>
-          <SegmentedControlItem value="list" aria-label="Lista">
+          <SegmentedControlItem value="list" aria-label="List">
             <List className="size-4" />
           </SegmentedControlItem>
         </SegmentedControl>
         <Button variant="outline" size="sm" onClick={newFolder}>
           <FolderPlus />
-          Nuova cartella
+          New folder
         </Button>
-        <input ref={input} type="file" multiple className="sr-only" aria-label="Carica file" onChange={(event) => { addFiles(event.target.files); event.target.value = ""; }} />
+        <input ref={input} type="file" multiple className="sr-only" aria-label="Upload files" onChange={(event) => { addFiles(event.target.files); event.target.value = ""; }} />
         <Button size="sm" onClick={() => input.current?.click()}>
           <Upload />
-          Carica
+          Upload
         </Button>
       </div>
       <div className="flex-1 p-4 md:p-6">
         {visible.length === 0 ? (
           <button type="button" onClick={() => input.current?.click()} className="flex w-full flex-col items-center gap-3 rounded-3xl border-2 border-dashed border-border px-6 py-20 text-center text-muted-foreground transition-colors hover:border-primary hover:text-foreground">
             <UploadCloud className="size-10" aria-hidden="true" />
-            <span className="text-body font-medium text-foreground">{query ? "Nessun file trovato" : "Questa cartella è vuota"}</span>
-            <span className="text-body-sm">Trascina qui i file o fai clic per caricarli</span>
+            <span className="text-body font-medium text-foreground">{query ? "No files found" : "This folder is empty"}</span>
+            <span className="text-body-sm">Drag files here or click to upload them</span>
           </button>
         ) : view === "grid" ? (
           <motion.ul layout className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6">
@@ -262,7 +262,7 @@ function FileManager({ initialItems = seed, quota = 100 * 1024 ** 3, className }
                     <span className="flex min-w-0 flex-col gap-0.5 px-1">
                       {name(item)}
                       <span className="text-caption text-muted-foreground">
-                        {item.kind === "folder" ? `${items.filter((entry) => entry.parent === item.id).length} elementi` : formatSize(item.size)} · {item.modified}
+                        {item.kind === "folder" ? `${items.filter((entry) => entry.parent === item.id).length} ${items.filter((entry) => entry.parent === item.id).length === 1 ? "item" : "items"}` : formatSize(item.size)} · {item.modified}
                       </span>
                     </span>
                   </div>
@@ -286,7 +286,7 @@ function FileManager({ initialItems = seed, quota = 100 * 1024 ** 3, className }
           </ul>
         )}
         <div className="mt-6 max-w-xs">
-          <Meter label={`${formatSize(used)} di ${formatSize(quota)}`} value={(used / quota) * 100} />
+          <Meter label={`${formatSize(used)} of ${formatSize(quota)}`} value={(used / quota) * 100} />
         </div>
       </div>
       <AnimatePresence>
@@ -295,15 +295,15 @@ function FileManager({ initialItems = seed, quota = 100 * 1024 ** 3, className }
             <motion.span animate={{ y: [0, -6, 0] }} transition={{ duration: 1.2, repeat: Infinity }}>
               <UploadCloud className="size-12" aria-hidden="true" />
             </motion.span>
-            <span className="text-title-sm">Rilascia per caricare {path.at(-1) ? `in ${path.at(-1)?.name}` : "qui"}</span>
+            <span className="text-title-sm">Drop to upload {path.at(-1) ? `to ${path.at(-1)?.name}` : "here"}</span>
           </motion.div>
         )}
       </AnimatePresence>
       <AnimatePresence>
         {uploads.length > 0 && (
-          <motion.section aria-label="Caricamenti in corso" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 16 }} transition={spring.sheet} data-material="frosted-thick" className="fixed bottom-4 right-4 z-30 flex w-80 flex-col gap-3 rounded-2xl p-4 shadow-xl">
+          <motion.section aria-label="Uploads in progress" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 16 }} transition={spring.sheet} data-material="frosted-thick" className="fixed bottom-4 right-4 z-30 flex w-80 flex-col gap-3 rounded-2xl p-4 shadow-xl">
             <p className="text-body-sm font-medium">
-              Carico {uploads.length} {uploads.length === 1 ? "file" : "file"}…
+              Uploading {uploads.length} {uploads.length === 1 ? "file" : "files"}…
             </p>
             {uploads.map((upload) => (
               <div key={upload.id} className="flex flex-col gap-1">
@@ -311,7 +311,7 @@ function FileManager({ initialItems = seed, quota = 100 * 1024 ** 3, className }
                   <span className="truncate">{upload.name}</span>
                   <span className="tabular-nums text-muted-foreground">{Math.round(upload.progress)}%</span>
                 </span>
-                <Progress value={upload.progress} aria-label={`Caricamento di ${upload.name}`} />
+                <Progress value={upload.progress} aria-label={`Uploading ${upload.name}`} />
               </div>
             ))}
           </motion.section>
@@ -328,10 +328,10 @@ function FileManager({ initialItems = seed, quota = 100 * 1024 ** 3, className }
               <KindIcon kind={preview.kind} className="aspect-[4/3] w-full rounded-2xl" />
               <dl className="divide-y divide-border rounded-2xl border border-border text-body-sm">
                 {[
-                  ["Dimensione", formatSize(preview.size)],
-                  ["Modificato", preview.modified],
-                  ["Proprietario", preview.owner],
-                  ["Posizione", path.at(-1)?.name ?? "Tutti i file"],
+                  ["Size", formatSize(preview.size)],
+                  ["Modified", preview.modified],
+                  ["Owner", preview.owner],
+                  ["Location", path.at(-1)?.name ?? "All files"],
                 ].map(([label, value]) => (
                   <div key={label} className="flex justify-between gap-4 px-4 py-2.5">
                     <dt className="text-muted-foreground">{label}</dt>
@@ -341,15 +341,15 @@ function FileManager({ initialItems = seed, quota = 100 * 1024 ** 3, className }
               </dl>
             </div>
             <DrawerFooter className="flex-row border-t border-border">
-              <Button variant="outline" className="flex-1" onClick={() => toast(`Scarico ${preview.name}`)}>
+              <Button variant="outline" className="flex-1" onClick={() => toast(`Downloading ${preview.name}`)}>
                 <Download />
-                Scarica
+                Download
               </Button>
-              <Button variant="outline" className="flex-1" onClick={() => toast("Link di condivisione copiato")}>
+              <Button variant="outline" className="flex-1" onClick={() => toast("Share link copied")}>
                 <Share2 />
-                Condividi
+                Share
               </Button>
-              <Button variant="destructive-soft" size="icon" aria-label={`Elimina ${preview.name}`} onClick={() => remove(preview)}>
+              <Button variant="destructive-soft" size="icon" aria-label={`Delete ${preview.name}`} onClick={() => remove(preview)}>
                 <Trash2 />
               </Button>
             </DrawerFooter>

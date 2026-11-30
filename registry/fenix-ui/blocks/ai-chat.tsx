@@ -28,14 +28,14 @@ type AiChatProps = {
 };
 
 function ThreadList({ threads, active, onSelect, onNew }: { threads: ReadonlyArray<Thread>; active: string | null; onSelect: (id: string) => void; onNew: () => void }) {
-  const groups = ["Oggi", "Ieri", "Ultimi 7 giorni", "Questo mese"] as const;
+  const groups = ["Today", "Yesterday", "Previous 7 days", "This month"] as const;
   return (
     <div className="flex h-full flex-col gap-3 p-3">
       <Button variant="outline" className="justify-start" onClick={onNew}>
         <SquarePen />
-        Nuova chat
+        New chat
       </Button>
-      <nav aria-label="Conversazioni" className="-mx-1 flex flex-1 flex-col gap-4 overflow-y-auto px-1">
+      <nav aria-label="Conversations" className="-mx-1 flex flex-1 flex-col gap-4 overflow-y-auto px-1">
         {groups.map((group) => {
           const items = threads.filter((thread) => thread.group === group);
           if (items.length === 0) return null;
@@ -56,7 +56,7 @@ function ThreadList({ threads, active, onSelect, onNew }: { threads: ReadonlyArr
   );
 }
 
-function AiChat({ conversations = demo, defaultConversation = null, userName = "Giulia", onVoice, className }: AiChatProps) {
+function AiChat({ conversations = demo, defaultConversation = null, userName = "Emma", onVoice, className }: AiChatProps) {
   const [threads, setThreads] = useState<Array<Thread>>(() => conversations.map((item) => ({ ...item, messages: [...item.messages] })));
   const [active, setActive] = useState<string | null>(defaultConversation);
   const [model, setModel] = useState("pro");
@@ -120,7 +120,7 @@ function AiChat({ conversations = demo, defaultConversation = null, userName = "
     const user: Message = { id: nextId("u"), role: "user", text, attachments: attachments.length ? attachments : undefined };
     if (!threadId) {
       threadId = nextId("t");
-      const created: Thread = { id: threadId, title: text.replace(/^\/\S+\s*/, "").slice(0, 42) || "Nuova chat", group: "Oggi", messages: [user] };
+      const created: Thread = { id: threadId, title: text.replace(/^\/\S+\s*/, "").slice(0, 42) || "New chat", group: "Today", messages: [user] };
       setThreads((current) => [created, ...current]);
       setActive(threadId);
     } else {
@@ -137,7 +137,7 @@ function AiChat({ conversations = demo, defaultConversation = null, userName = "
       stream.stop();
       return;
     }
-    patch(pending.threadId, pending.messageId, (message) => ({ ...message, text: "Risposta interrotta.", tools: (message.tools ?? []).map((tool): ToolCall => (tool.status === "running" ? { ...tool, status: "error", output: "Interrotto" } : tool)) }));
+    patch(pending.threadId, pending.messageId, (message) => ({ ...message, text: "Response stopped.", tools: (message.tools ?? []).map((tool): ToolCall => (tool.status === "running" ? { ...tool, status: "error", output: "Stopped" } : tool)) }));
     setPending(null);
   };
 
@@ -165,7 +165,7 @@ function AiChat({ conversations = demo, defaultConversation = null, userName = "
     body = (
       <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-8 px-4 py-10">
         <motion.h2 initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={spring.smooth} className="text-center text-title-lg text-balance">
-          Ciao {userName}, come posso aiutarti?
+          Hi {userName}, how can I help?
         </motion.h2>
         <ul className="grid gap-2 sm:grid-cols-2">
           {suggestions.map((item, index) => {
@@ -196,15 +196,15 @@ function AiChat({ conversations = demo, defaultConversation = null, userName = "
   }
 
   return (
-    <section data-slot="ai-chat" aria-label="Assistente AI" className={cn("grid h-[min(46rem,85vh)] overflow-hidden rounded-3xl border border-border bg-background md:grid-cols-[16rem_1fr]", className)}>
+    <section data-slot="ai-chat" aria-label="AI assistant" className={cn("grid h-[min(46rem,85vh)] overflow-hidden rounded-3xl border border-border bg-background md:grid-cols-[16rem_1fr]", className)}>
       <aside className="hidden border-r border-border bg-muted/30 md:block">{list}</aside>
       <div className="relative flex min-h-0 min-w-0 flex-col">
         <header className="flex items-center gap-2 border-b border-border px-3 py-2">
-          <Button variant="ghost" size="icon-sm" className="md:hidden" aria-label="Conversazioni" onClick={() => setDrawer(true)}>
+          <Button variant="ghost" size="icon-sm" className="md:hidden" aria-label="Conversations" onClick={() => setDrawer(true)}>
             <Menu />
           </Button>
-          <h2 className="truncate text-body-sm font-medium">{thread?.title ?? "Nuova chat"}</h2>
-          <Button variant="ghost" size="icon-sm" className="ml-auto" aria-label="Nuova chat" onClick={() => select(null)}>
+          <h2 className="truncate text-body-sm font-medium">{thread?.title ?? "New chat"}</h2>
+          <Button variant="ghost" size="icon-sm" className="ml-auto" aria-label="New chat" onClick={() => select(null)}>
             <SquarePen />
           </Button>
         </header>
@@ -222,21 +222,21 @@ function AiChat({ conversations = demo, defaultConversation = null, userName = "
         </div>
         <AnimatePresence>
           {!atBottom && (
-            <motion.button initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={spring.snappy} type="button" aria-label="Vai all'ultimo messaggio" onClick={() => setAtBottom(true)} data-material="frosted-thick" className="absolute bottom-28 left-1/2 flex size-9 -translate-x-1/2 items-center justify-center rounded-full shadow-md">
+            <motion.button initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={spring.snappy} type="button" aria-label="Jump to the latest message" onClick={() => setAtBottom(true)} data-material="frosted-thick" className="absolute bottom-28 left-1/2 flex size-9 -translate-x-1/2 items-center justify-center rounded-full shadow-md">
               <ArrowDown className="size-4" />
             </motion.button>
           )}
         </AnimatePresence>
         <div className="mx-auto w-full max-w-3xl px-3 pb-3">
           <PromptInput onSubmit={send} onStop={stop} onVoice={onVoice} generating={pending !== null} model={model} onModelChange={setModel} />
-          <p className="mt-2 text-center text-caption text-muted-foreground">Le risposte possono contenere errori. Controlla le informazioni importanti.</p>
+          <p className="mt-2 text-center text-caption text-muted-foreground">Responses can contain mistakes. Double-check important information.</p>
         </div>
       </div>
       <Drawer open={drawer} onOpenChange={setDrawer} swipeDirection="left">
         <DrawerContent>
           <DrawerHeader className="sr-only">
-            <DrawerTitle>Conversazioni</DrawerTitle>
-            <DrawerDescription>Scegli una conversazione</DrawerDescription>
+            <DrawerTitle>Conversations</DrawerTitle>
+            <DrawerDescription>Choose a conversation</DrawerDescription>
           </DrawerHeader>
           {list}
         </DrawerContent>

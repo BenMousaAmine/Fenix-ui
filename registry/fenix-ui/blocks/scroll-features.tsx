@@ -25,15 +25,15 @@ function MediaFrame({ children, hue }: { children: ReactNode; hue: number }) {
 }
 
 const defaultSteps: ReadonlyArray<ScrollFeature> = [
-  { id: "raccogli", title: "Raccogli i dati da ogni canale", text: "Negozio online, punto vendita e marketplace confluiscono in un'unica tabella, aggiornata ogni minuto.", media: <MediaFrame hue={262}><ProductMock variant="table" /></MediaFrame> },
-  { id: "capisci", title: "Capisci cosa sta succedendo", text: "Grafici e segmenti ti mostrano chi compra, cosa e quando, senza scrivere una formula.", media: <MediaFrame hue={200}><ProductMock variant="dashboard" /></MediaFrame> },
-  { id: "agisci", title: "Agisci prima dei concorrenti", text: "Campagne e promozioni partono da sole quando un cliente cambia comportamento.", media: <MediaFrame hue={320}><ProductMock variant="editor" /></MediaFrame> },
+  { id: "collect", title: "Collect data from every channel", text: "Online store, retail and marketplaces flow into a single table, updated every minute.", media: <MediaFrame hue={262}><ProductMock variant="table" /></MediaFrame> },
+  { id: "understand", title: "Understand what's happening", text: "Charts and segments show you who buys what and when, without writing a single formula.", media: <MediaFrame hue={200}><ProductMock variant="dashboard" /></MediaFrame> },
+  { id: "act", title: "Act before your competitors do", text: "Campaigns and promotions launch on their own when a customer's behavior changes.", media: <MediaFrame hue={320}><ProductMock variant="editor" /></MediaFrame> },
 ];
 
 function ScrollFeatures({
-  eyebrow = "Dal dato all'azione",
-  title = "Tre passi, zero fogli di calcolo",
-  description = "Scorri per vedere come lavora un team che usa Fenix ogni giorno.",
+  eyebrow = "From data to action",
+  title = "Three steps, zero spreadsheets",
+  description = "Scroll to see how a team that uses Fenix every day works.",
   steps = defaultSteps,
   className,
 }: ScrollFeaturesProps) {

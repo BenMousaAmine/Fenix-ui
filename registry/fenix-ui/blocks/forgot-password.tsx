@@ -38,13 +38,13 @@ function ForgotPassword({ onRequest, loginHref = "#", cooldown = 30, className }
       setWait(cooldown);
     } catch {
       setState("idle");
-      setError("Non siamo riusciti a inviare l'email. Riprova tra poco.");
+      setError("We couldn't send the email. Try again in a moment.");
     }
   };
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setError("Scrivi un indirizzo email valido.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setError("Enter a valid email address.");
     setError(null);
     void send();
   };
@@ -57,9 +57,9 @@ function ForgotPassword({ onRequest, loginHref = "#", cooldown = 30, className }
             <span className="flex size-14 items-center justify-center rounded-2xl bg-fenix-blue-3 text-fenix-blue-11">
               <MailCheck className="size-6" aria-hidden="true" />
             </span>
-            <AuthHeading title="Email inviata" description={<>Se <strong className="font-medium text-foreground">{email}</strong> ha un account, riceverai un link per scegliere una nuova password. Controlla anche lo spam.</>} />
+            <AuthHeading title="Email sent" description={<>If <strong className="font-medium text-foreground">{email}</strong> has an account, you&apos;ll get a link to choose a new password. Check your spam folder too.</>} />
             <Button variant="outline" disabled={wait > 0} onClick={() => void send()}>
-              {wait > 0 ? `Invia di nuovo tra ${wait} s` : "Invia di nuovo"}
+              {wait > 0 ? `Resend in ${wait}s` : "Resend"}
             </Button>
           </motion.div>
         ) : (
@@ -67,13 +67,13 @@ function ForgotPassword({ onRequest, loginHref = "#", cooldown = 30, className }
             <span className="flex size-14 items-center justify-center rounded-2xl bg-muted text-foreground">
               <KeyRound className="size-6" aria-hidden="true" />
             </span>
-            <AuthHeading title="Password dimenticata?" description="Scrivi l'email con cui ti sei registrato e ti mandiamo un link per reimpostarla." />
+            <AuthHeading title="Forgot password?" description="Enter the email you signed up with and we'll send you a link to reset it." />
             <form onSubmit={submit} noValidate className="flex flex-col gap-4">
               <div className="flex flex-col gap-1.5">
                 <label htmlFor={`${id}-email`} className="text-body-sm font-medium">
                   Email
                 </label>
-                <Input id={`${id}-email`} type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="nome@azienda.it" aria-invalid={error ? true : undefined} aria-describedby={error ? `${id}-error` : undefined} />
+                <Input id={`${id}-email`} type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="name@company.com" aria-invalid={error ? true : undefined} aria-describedby={error ? `${id}-error` : undefined} />
                 {error && (
                   <p id={`${id}-error`} className="text-footnote text-danger-text">
                     {error}
@@ -81,7 +81,7 @@ function ForgotPassword({ onRequest, loginHref = "#", cooldown = 30, className }
                 )}
               </div>
               <Button type="submit" size="lg" loading={state === "loading"}>
-                Mandami il link
+                Send me the link
               </Button>
             </form>
           </motion.div>
@@ -89,7 +89,7 @@ function ForgotPassword({ onRequest, loginHref = "#", cooldown = 30, className }
       </AnimatePresence>
       <a href={loginHref} className="inline-flex items-center gap-1.5 self-center text-body-sm text-muted-foreground transition-colors hover:text-foreground">
         <ArrowLeft className="size-4" aria-hidden="true" />
-        Torna all&apos;accesso
+        Back to sign in
       </a>
     </div>
   );

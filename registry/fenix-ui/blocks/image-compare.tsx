@@ -14,7 +14,7 @@ type ImageCompareProps = {
   className?: string;
 };
 
-function ImageCompare({ before, after, beforeLabel = "Prima", afterLabel = "Dopo", initial = 50, label = "Confronto prima e dopo", className }: ImageCompareProps) {
+function ImageCompare({ before, after, beforeLabel = "Before", afterLabel = "After", initial = 50, label = "Before and after comparison", className }: ImageCompareProps) {
   const [position, setPosition] = useState(initial);
   const frame = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);

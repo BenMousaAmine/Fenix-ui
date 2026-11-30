@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { BlockContainer, SectionHeading } from "@/registry/fenix-ui/blocks/section-heading";
 import { spring } from "@/registry/fenix-ui/lib/motion";
 
-type ResourceKind = "guida" | "ebook" | "webinar";
+type ResourceKind = "guide" | "ebook" | "webinar";
 
 type Resource = { id: string; kind: ResourceKind; title: string; meta: string; href: string; hue: number };
 
@@ -20,36 +20,36 @@ type ResourcesProps = {
 };
 
 const kinds: Record<ResourceKind, { label: string; icon: typeof BookOpen }> = {
-  guida: { label: "Guida", icon: BookOpen },
+  guide: { label: "Guide", icon: BookOpen },
   ebook: { label: "Ebook", icon: FileText },
   webinar: { label: "Webinar", icon: PlayCircle },
 };
 
 const defaultResources: ReadonlyArray<Resource> = [
-  { id: "a", kind: "guida", title: "Come impostare i primi report in 20 minuti", meta: "8 min di lettura", href: "#", hue: 262 },
-  { id: "b", kind: "ebook", title: "Il manuale delle automazioni per PMI", meta: "42 pagine", href: "#", hue: 30 },
-  { id: "c", kind: "webinar", title: "Prezzi dinamici: cosa funziona davvero", meta: "52 minuti", href: "#", hue: 320 },
-  { id: "d", kind: "guida", title: "Importare i dati da Excel senza errori", meta: "5 min di lettura", href: "#", hue: 160 },
-  { id: "e", kind: "webinar", title: "Dashboard per la direzione, dal vivo", meta: "38 minuti", href: "#", hue: 200 },
-  { id: "f", kind: "ebook", title: "Checklist per il lancio di un e-commerce", meta: "18 pagine", href: "#", hue: 80 },
+  { id: "a", kind: "guide", title: "Set up your first reports in 20 minutes", meta: "8 min read", href: "#", hue: 262 },
+  { id: "b", kind: "ebook", title: "The automation handbook for small businesses", meta: "42 pages", href: "#", hue: 30 },
+  { id: "c", kind: "webinar", title: "Dynamic pricing: what actually works", meta: "52 minutes", href: "#", hue: 320 },
+  { id: "d", kind: "guide", title: "Import data from Excel without errors", meta: "5 min read", href: "#", hue: 160 },
+  { id: "e", kind: "webinar", title: "Executive dashboards, live", meta: "38 minutes", href: "#", hue: 200 },
+  { id: "f", kind: "ebook", title: "Checklist for launching an online store", meta: "18 pages", href: "#", hue: 80 },
 ];
 
 function Resources({
-  eyebrow = "Risorse",
-  title = "Impara dai team che lo fanno ogni giorno",
-  description = "Guide pratiche, ebook gratuiti e webinar registrati.",
+  eyebrow = "Resources",
+  title = "Learn from teams who do it every day",
+  description = "Practical guides, free ebooks and recorded webinars.",
   resources = defaultResources,
   className,
 }: ResourcesProps) {
-  const [filter, setFilter] = useState<ResourceKind | "tutti">("tutti");
-  const visible = useMemo(() => resources.filter((resource) => filter === "tutti" || resource.kind === filter), [resources, filter]);
-  const filters: ReadonlyArray<{ id: ResourceKind | "tutti"; label: string }> = [{ id: "tutti", label: "Tutti" }, ...Object.entries(kinds).map(([id, kind]) => ({ id: id as ResourceKind, label: kind.label }))];
+  const [filter, setFilter] = useState<ResourceKind | "all">("all");
+  const visible = useMemo(() => resources.filter((resource) => filter === "all" || resource.kind === filter), [resources, filter]);
+  const filters: ReadonlyArray<{ id: ResourceKind | "all"; label: string }> = [{ id: "all", label: "All" }, ...Object.entries(kinds).map(([id, kind]) => ({ id: id as ResourceKind, label: kind.label }))];
 
   return (
     <section data-slot="resources" className={cn("py-20 sm:py-28", className)}>
       <BlockContainer>
         <SectionHeading eyebrow={eyebrow} title={title} description={description} />
-        <div role="group" aria-label="Filtra per tipo" className="mt-10 flex flex-wrap justify-center gap-2">
+        <div role="group" aria-label="Filter by type" className="mt-10 flex flex-wrap justify-center gap-2">
           {filters.map((item) => (
             <button
               key={item.id}

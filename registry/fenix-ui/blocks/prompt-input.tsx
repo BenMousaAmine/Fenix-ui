@@ -21,7 +21,7 @@ type PromptInputProps = {
   className?: string;
 };
 
-function PromptInput({ onSubmit, onStop, onVoice, generating = false, placeholder = "Chiedi qualcosa…", model, onModelChange, commands = slashCommands, autoFocus = false, className }: PromptInputProps) {
+function PromptInput({ onSubmit, onStop, onVoice, generating = false, placeholder = "Ask anything…", model, onModelChange, commands = slashCommands, autoFocus = false, className }: PromptInputProps) {
   const id = useId();
   const area = useRef<HTMLTextAreaElement>(null);
   const files = useRef<HTMLInputElement>(null);
@@ -98,7 +98,7 @@ function PromptInput({ onSubmit, onStop, onVoice, generating = false, placeholde
           <motion.ul
             id={`${id}-commands`}
             role="listbox"
-            aria-label="Comandi"
+            aria-label="Commands"
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 6 }}
@@ -127,12 +127,12 @@ function PromptInput({ onSubmit, onStop, onVoice, generating = false, placeholde
         className={cn("flex flex-col gap-2 rounded-3xl border bg-card p-2 shadow-sm transition-[border-color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30", dragging ? "border-primary border-dashed" : "border-border")}
       >
         {attachments.length > 0 && (
-          <ul className="flex flex-wrap gap-2 px-2 pt-1" aria-label="Allegati">
+          <ul className="flex flex-wrap gap-2 px-2 pt-1" aria-label="Attachments">
             {attachments.map((name, index) => (
               <li key={`${name}-${index}`} className="flex items-center gap-2 rounded-xl bg-muted py-1 pl-2 pr-1 text-footnote">
                 <FileText className="size-4 text-muted-foreground" aria-hidden="true" />
                 <span className="max-w-40 truncate">{name}</span>
-                <button type="button" aria-label={`Togli ${name}`} onClick={() => setAttachments((current) => current.filter((_, item) => item !== index))} className="flex size-5 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground">
+                <button type="button" aria-label={`Remove ${name}`} onClick={() => setAttachments((current) => current.filter((_, item) => item !== index))} className="flex size-5 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground">
                   <X className="size-3" />
                 </button>
               </li>
@@ -140,7 +140,7 @@ function PromptInput({ onSubmit, onStop, onVoice, generating = false, placeholde
           </ul>
         )}
         <label htmlFor={`${id}-text`} className="sr-only">
-          Messaggio
+          Message
         </label>
         <textarea
           id={`${id}-text`}
@@ -159,25 +159,25 @@ function PromptInput({ onSubmit, onStop, onVoice, generating = false, placeholde
         />
         <div className="flex items-center gap-1">
           <input ref={files} type="file" multiple className="sr-only" tabIndex={-1} aria-hidden="true" onChange={(event) => { addFiles(event.target.files); event.target.value = ""; }} />
-          <button type="button" aria-label="Allega file" onClick={() => files.current?.click()} className="flex size-9 items-center justify-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
+          <button type="button" aria-label="Attach files" onClick={() => files.current?.click()} className="flex size-9 items-center justify-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
             <Paperclip className="size-4" />
           </button>
           {model && onModelChange && <ModelPicker value={model} onValueChange={onModelChange} />}
           <span className="flex-1 truncate pr-2 text-right text-caption text-muted-foreground">
-            <span className="hidden sm:inline">{value ? "Maiusc + Invio per andare a capo" : "Scrivi / per i comandi"}</span>
+            <span className="hidden sm:inline">{value ? "Shift + Enter for a new line" : "Type / for commands"}</span>
           </span>
           {onVoice && (
-            <button type="button" aria-label="Parla con la voce" onClick={onVoice} className="flex size-9 items-center justify-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
+            <button type="button" aria-label="Use voice" onClick={onVoice} className="flex size-9 items-center justify-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
               <Mic className="size-4" />
             </button>
           )}
           <AnimatePresence mode="popLayout" initial={false}>
             {generating ? (
-              <motion.button key="stop" type="button" aria-label="Ferma la risposta" onClick={onStop} initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }} transition={spring.snappy} className="flex size-9 items-center justify-center rounded-full bg-foreground text-background outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+              <motion.button key="stop" type="button" aria-label="Stop response" onClick={onStop} initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }} transition={spring.snappy} className="flex size-9 items-center justify-center rounded-full bg-foreground text-background outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
                 <Square className="size-3.5 fill-current" />
               </motion.button>
             ) : (
-              <motion.button key="send" type="button" aria-label="Invia" disabled={!value.trim()} onClick={submit} initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }} transition={spring.snappy} className="flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground outline-none transition-opacity focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-40">
+              <motion.button key="send" type="button" aria-label="Send" disabled={!value.trim()} onClick={submit} initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }} transition={spring.snappy} className="flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground outline-none transition-opacity focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-40">
                 <ArrowUp className="size-4" />
               </motion.button>
             )}

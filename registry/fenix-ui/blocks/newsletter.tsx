@@ -18,9 +18,9 @@ type NewsletterProps = {
 };
 
 function Newsletter({
-  title = "Una mail al mese, solo cose utili",
-  description = "Novità del prodotto, guide pratiche e un caso studio. Niente spam, promesso.",
-  note = "Puoi disiscriverti con un clic. Leggi l'informativa sulla privacy.",
+  title = "One email a month, only the useful stuff",
+  description = "Product updates, practical guides and a case study. No spam, promise.",
+  note = "Unsubscribe in one click. Read our privacy policy.",
   onSubscribe,
   className,
 }: NewsletterProps) {
@@ -32,7 +32,7 @@ function Newsletter({
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setError("Controlla l'indirizzo email.");
+      setError("Check your email address.");
       return;
     }
     setError(null);
@@ -43,7 +43,7 @@ function Newsletter({
       setState("done");
     } catch {
       setState("idle");
-      setError("Iscrizione non riuscita, riprova.");
+      setError("Couldn't subscribe, please try again.");
     }
   };
 
@@ -65,7 +65,7 @@ function Newsletter({
               {state === "done" ? (
                 <motion.p key="done" role="status" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={spring.delight} className="flex items-center gap-3 text-body font-medium">
                   <PartyPopper className="size-5 text-primary" aria-hidden="true" />
-                  Fatto! Controlla la posta per confermare l'iscrizione.
+                  Done! Check your inbox to confirm your subscription.
                 </motion.p>
               ) : (
                 <motion.form key="form" exit={{ opacity: 0, y: -8 }} transition={spring.snappy} onSubmit={submit} noValidate className="flex flex-col gap-2">
@@ -73,9 +73,9 @@ function Newsletter({
                     <label htmlFor={`${id}-email`} className="sr-only">
                       Email
                     </label>
-                    <Input id={`${id}-email`} type="email" autoComplete="email" placeholder="nome@azienda.it" value={email} onChange={(event) => setEmail(event.target.value)} aria-invalid={error ? true : undefined} aria-describedby={`${id}-note`} className="h-11" />
+                    <Input id={`${id}-email`} type="email" autoComplete="email" placeholder="name@company.com" value={email} onChange={(event) => setEmail(event.target.value)} aria-invalid={error ? true : undefined} aria-describedby={`${id}-note`} className="h-11" />
                     <Button type="submit" size="lg" loading={state === "loading"}>
-                      Iscriviti
+                      Subscribe
                     </Button>
                   </div>
                   <p id={`${id}-note`} className={cn("text-footnote", error ? "text-danger-text" : "text-muted-foreground")}>

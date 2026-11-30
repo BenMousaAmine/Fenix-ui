@@ -29,21 +29,21 @@ function ProductCard({ product, onQuickView, onAdd, href = "#", className }: Pro
           <ProductArt icon={product.icon} hue={product.hue} tint={selected?.hex} angle={color} className="transition-transform duration-[var(--fenix-duration-smooth)] ease-spring group-hover/product:scale-[1.02] motion-reduce:transform-none" />
         </a>
         {product.badge && (
-          <Badge variant={product.badge === "Saldi" ? "danger" : product.badge === "Ultimi pezzi" ? "warning" : "primary"} size="sm" className="absolute left-3 top-3">
-            {product.badge === "Saldi" ? `−${discount}%` : product.badge}
+          <Badge variant={product.badge === "Sale" ? "danger" : product.badge === "Low stock" ? "warning" : "primary"} size="sm" className="absolute left-3 top-3">
+            {product.badge === "Sale" ? `−${discount}%` : product.badge}
           </Badge>
         )}
         <WishlistButton label={product.name} size="sm" className="absolute right-3 top-3" />
         <div className="absolute inset-x-3 bottom-3 flex gap-2 opacity-0 transition-[opacity,translate] duration-[var(--fenix-duration-snappy)] ease-spring group-focus-within/product:translate-y-0 group-focus-within/product:opacity-100 group-hover/product:translate-y-0 group-hover/product:opacity-100 max-md:opacity-100 md:translate-y-2">
           {onQuickView && (
             <Button size="sm" variant="glass" className="flex-1" onClick={() => onQuickView(product)}>
-              Vista rapida
+              Quick view
             </Button>
           )}
           {onAdd && (
-            <Button size="sm" className={cn(!onQuickView && "flex-1")} onClick={() => onAdd(product, selected?.name)} aria-label={`Aggiungi ${product.name} al carrello`}>
+            <Button size="sm" className={cn(!onQuickView && "flex-1")} onClick={() => onAdd(product, selected?.name)} aria-label={`Add ${product.name} to cart`}>
               <Plus />
-              {!onQuickView && "Aggiungi"}
+              {!onQuickView && "Add"}
             </Button>
           )}
         </div>
@@ -66,10 +66,10 @@ function ProductCard({ product, onQuickView, onAdd, href = "#", className }: Pro
         <div className="flex items-center justify-between gap-2">
           <span className="flex items-center gap-1 text-caption text-muted-foreground">
             <Star className="size-3 fill-fenix-amber-9 text-fenix-amber-9" aria-hidden="true" />
-            <span className="tabular-nums">{product.rating.toLocaleString("it-IT")}</span>
+            <span className="tabular-nums">{product.rating.toLocaleString("en-US")}</span>
             <span>({product.reviews})</span>
           </span>
-          <span className="flex gap-1" role="radiogroup" aria-label="Colore">
+          <span className="flex gap-1" role="radiogroup" aria-label="Color">
             {product.colors.map((option, index) => (
               <button
                 key={option.name}

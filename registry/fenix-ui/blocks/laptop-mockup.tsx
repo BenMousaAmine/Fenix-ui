@@ -14,7 +14,7 @@ type LaptopMockupProps = {
   className?: string;
 };
 
-function LaptopMockup({ children, screenWidth = 1280, interactive = false, tilt = true, label = "Anteprima su laptop", className }: LaptopMockupProps) {
+function LaptopMockup({ children, screenWidth = 1280, interactive = false, tilt = true, label = "Laptop preview", className }: LaptopMockupProps) {
   const motionTilt = useTilt(tilt ? 5 : 0);
   return (
     <figure aria-label={label} className={cn("relative w-full [perspective:2200px]", className)} onPointerMove={motionTilt.onPointerMove} onPointerLeave={motionTilt.onPointerLeave}>

@@ -80,7 +80,7 @@ function Stories({ stories = demo, me = users[0] as SocialUser, duration = 5, cl
   const ordered = [...stories.map((entry, index) => ({ entry, index }))].sort((a, b) => Number(seen.has(a.entry.userId)) - Number(seen.has(b.entry.userId)));
 
   return (
-    <section data-slot="stories" aria-label="Storie" className={cn("flex flex-col gap-3", className)}>
+    <section data-slot="stories" aria-label="Stories" className={cn("flex flex-col gap-3", className)}>
       <ul className="flex gap-4 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
         <li>
           <button type="button" className="flex w-16 flex-col items-center gap-1.5 text-caption">
@@ -90,7 +90,7 @@ function Stories({ stories = demo, me = users[0] as SocialUser, duration = 5, cl
                 +
               </span>
             </span>
-            <span className="w-full truncate text-center">La tua storia</span>
+            <span className="w-full truncate text-center">Your story</span>
           </button>
         </li>
         {ordered.map(({ entry, index }) => {
@@ -98,7 +98,7 @@ function Stories({ stories = demo, me = users[0] as SocialUser, duration = 5, cl
           const unseen = !seen.has(entry.userId);
           return (
             <motion.li key={entry.userId} layout transition={spring.smooth}>
-              <button type="button" onClick={() => { setOpen(index); setItem(0); setProgress(0); }} aria-label={`Storia di ${user.name}${unseen ? ", da vedere" : ""}`} className="flex w-16 flex-col items-center gap-1.5 text-caption outline-none focus-visible:[&>span:first-child]:ring-3 focus-visible:[&>span:first-child]:ring-ring/60">
+              <button type="button" onClick={() => { setOpen(index); setItem(0); setProgress(0); }} aria-label={`${user.name}'s story${unseen ? ", not viewed yet" : ""}`} className="flex w-16 flex-col items-center gap-1.5 text-caption outline-none focus-visible:[&>span:first-child]:ring-3 focus-visible:[&>span:first-child]:ring-ring/60">
                 <SocialAvatar user={user} size="lg" ring={unseen ? "unseen" : "seen"} />
                 <span className={cn("w-full truncate text-center", !unseen && "text-muted-foreground")}>{user.name.split(" ")[0]}</span>
               </button>
@@ -141,10 +141,10 @@ function Stories({ stories = demo, me = users[0] as SocialUser, duration = 5, cl
                 <SocialAvatar user={findUser(story.userId)} size="sm" />
                 <DialogTitle className="text-body-sm font-semibold">{findUser(story.userId).name}</DialogTitle>
                 <DialogDescription className="text-caption text-white/70">2 h</DialogDescription>
-                <button type="button" aria-label={paused ? "Riprendi" : "Pausa"} onClick={() => setPaused((value) => !value)} className="ml-auto flex size-8 items-center justify-center rounded-full hover:bg-white/15">
+                <button type="button" aria-label={paused ? "Resume" : "Pause"} onClick={() => setPaused((value) => !value)} className="ml-auto flex size-8 items-center justify-center rounded-full hover:bg-white/15">
                   {paused ? <Play className="size-4" /> : <Pause className="size-4" />}
                 </button>
-                <button type="button" aria-label="Chiudi" onClick={() => setOpen(null)} className="flex size-8 items-center justify-center rounded-full hover:bg-white/15">
+                <button type="button" aria-label="Close" onClick={() => setOpen(null)} className="flex size-8 items-center justify-center rounded-full hover:bg-white/15">
                   <X className="size-5" />
                 </button>
               </div>
@@ -160,14 +160,14 @@ function Stories({ stories = demo, me = users[0] as SocialUser, duration = 5, cl
                   setReply("");
                 }}
               >
-                <input value={reply} onChange={(event) => setReply(event.target.value)} aria-label="Rispondi alla storia" placeholder="Rispondi…" className="h-11 flex-1 rounded-full border border-white/40 bg-transparent px-4 text-body-sm text-white outline-none placeholder:text-white/70 focus-visible:border-white" />
-                <button type="button" aria-pressed={liked} aria-label="Mi piace" onClick={() => setLiked((value) => !value)} className="flex size-11 items-center justify-center rounded-full hover:bg-white/15">
+                <input value={reply} onChange={(event) => setReply(event.target.value)} aria-label="Reply to story" placeholder="Reply…" className="h-11 flex-1 rounded-full border border-white/40 bg-transparent px-4 text-body-sm text-white outline-none placeholder:text-white/70 focus-visible:border-white" />
+                <button type="button" aria-pressed={liked} aria-label="Like" onClick={() => setLiked((value) => !value)} className="flex size-11 items-center justify-center rounded-full hover:bg-white/15">
                   <motion.span animate={liked && !reduce ? { scale: [1, 1.4, 1] } : { scale: 1 }}>
                     <Heart className={cn("size-6", liked && "fill-[oklch(0.65_0.24_15)] text-[oklch(0.65_0.24_15)]")} />
                   </motion.span>
                 </button>
                 {reply && (
-                  <button type="submit" aria-label="Invia" className="flex size-11 items-center justify-center rounded-full hover:bg-white/15">
+                  <button type="submit" aria-label="Send" className="flex size-11 items-center justify-center rounded-full hover:bg-white/15">
                     <Send className="size-5" />
                   </button>
                 )}

@@ -33,8 +33,8 @@ function TestimonialsCarousel({ testimonials = demoTestimonials.slice(0, 5), int
   return (
     <section
       data-slot="testimonials-carousel"
-      aria-roledescription="carosello"
-      aria-label="Testimonianze"
+      aria-roledescription="carousel"
+      aria-label="Testimonials"
       className={cn("py-20 sm:py-28", className)}
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
@@ -60,7 +60,7 @@ function TestimonialsCarousel({ testimonials = demoTestimonials.slice(0, 5), int
                 transition={spring.smooth}
                 className="col-start-1 row-start-1 flex flex-col items-center gap-8"
                 aria-roledescription="slide"
-                aria-label={`${index + 1} di ${count}`}
+                aria-label={`${index + 1} of ${count}`}
               >
                 <blockquote className="text-balance text-title-lg sm:text-display-sm">&ldquo;{current.quote}&rdquo;</blockquote>
                 <figcaption className="flex flex-col">
@@ -74,7 +74,7 @@ function TestimonialsCarousel({ testimonials = demoTestimonials.slice(0, 5), int
           </AnimatePresence>
         </div>
         <div className="mt-10 flex items-center gap-4">
-          <Button variant="outline" size="icon" onClick={() => go(-1)} aria-label="Testimonianza precedente">
+          <Button variant="outline" size="icon" onClick={() => go(-1)} aria-label="Previous testimonial">
             <ChevronLeft />
           </Button>
           <div className="flex gap-1.5">
@@ -82,7 +82,7 @@ function TestimonialsCarousel({ testimonials = demoTestimonials.slice(0, 5), int
               <button
                 key={testimonial.name}
                 type="button"
-                aria-label={`Vai alla testimonianza ${dot + 1}`}
+                aria-label={`Go to testimonial ${dot + 1}`}
                 aria-current={dot === index ? "true" : undefined}
                 onClick={() => setState([dot, dot > index ? 1 : -1])}
                 className="relative h-1.5 w-6 overflow-hidden rounded-full bg-fenix-gray-5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
@@ -99,7 +99,7 @@ function TestimonialsCarousel({ testimonials = demoTestimonials.slice(0, 5), int
               </button>
             ))}
           </div>
-          <Button variant="outline" size="icon" onClick={() => go(1)} aria-label="Testimonianza successiva">
+          <Button variant="outline" size="icon" onClick={() => go(1)} aria-label="Next testimonial">
             <ChevronRight />
           </Button>
         </div>

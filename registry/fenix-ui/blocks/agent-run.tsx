@@ -22,16 +22,16 @@ type AgentRunProps = {
 };
 
 const results = [
-  { name: "Pipeline", price: "15 € / utente", score: 4.6, note: "Più semplice da adottare" },
-  { name: "Nuvola CRM", price: "22 € / utente", score: 4.4, note: "Automazioni migliori" },
-  { name: "Contatto", price: "9 € / utente", score: 4.1, note: "Il più economico" },
+  { name: "Pipeline", price: "$15 / seat", score: 4.6, note: "Easiest to adopt" },
+  { name: "Nimbus CRM", price: "$22 / seat", score: 4.4, note: "Best automations" },
+  { name: "Contactly", price: "$9 / seat", score: 4.1, note: "Cheapest" },
 ];
 
 function clock(seconds: number): string {
   return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
 }
 
-function AgentRun({ goal = "Confronta 5 CRM per un team commerciale di 12 persone e consigliami il migliore", plan = agentPlan, speed = 1, className }: AgentRunProps) {
+function AgentRun({ goal = "Compare 5 CRMs for a 12-person sales team and recommend the best one", plan = agentPlan, speed = 1, className }: AgentRunProps) {
   const [status, setStatus] = useState<Status>("idle");
   const [index, setIndex] = useState(0);
   const [progress, setProgress] = useState(0);
@@ -63,7 +63,7 @@ function AgentRun({ goal = "Confronta 5 CRM per un team commerciale di 12 person
     const next = plan[index + 1];
     setIndex(index + 1);
     setProgress(0);
-    if (next) setLog((current) => [...current, { time: elapsedRef.current, text: next.tool ? `→ ${next.title} con ${next.tool}` : `→ ${next.title}` }]);
+    if (next) setLog((current) => [...current, { time: elapsedRef.current, text: next.tool ? `→ ${next.title} with ${next.tool}` : `→ ${next.title}` }]);
   }, [progress, index, plan, status]);
 
   useEffect(() => {
@@ -76,7 +76,7 @@ function AgentRun({ goal = "Confronta 5 CRM per un team commerciale di 12 person
     setElapsed(0);
     setIndex(0);
     setProgress(0);
-    setLog([{ time: 0, text: `→ ${plan[0]?.title ?? "Avvio"}` }]);
+    setLog([{ time: 0, text: `→ ${plan[0]?.title ?? "Starting"}` }]);
     setStatus("running");
   };
 
@@ -84,26 +84,26 @@ function AgentRun({ goal = "Confronta 5 CRM per un team commerciale di 12 person
   const done = plan.slice(0, index).reduce((sum, step) => sum + step.seconds, 0) + Math.min(progress, plan[index]?.seconds ?? 0);
   const percent = status === "done" ? 100 : status === "idle" ? 0 : (done / total) * 100;
   const badge: Record<Status, { label: string; variant: "secondary" | "soft" | "warning" | "danger" | "success" }> = {
-    idle: { label: "Pronto", variant: "secondary" },
-    running: { label: "Al lavoro", variant: "soft" },
-    paused: { label: "In pausa", variant: "warning" },
-    stopped: { label: "Fermato", variant: "danger" },
-    done: { label: "Completato", variant: "success" },
+    idle: { label: "Ready", variant: "secondary" },
+    running: { label: "Working", variant: "soft" },
+    paused: { label: "Paused", variant: "warning" },
+    stopped: { label: "Stopped", variant: "danger" },
+    done: { label: "Done", variant: "success" },
   };
 
   return (
-    <section data-slot="agent-run" aria-label="Agente" className={cn("flex flex-col gap-5 rounded-[2rem] border border-border bg-card p-5 sm:p-6", className)}>
+    <section data-slot="agent-run" aria-label="Agent" className={cn("flex flex-col gap-5 rounded-[2rem] border border-border bg-card p-5 sm:p-6", className)}>
       <div className="flex flex-wrap items-start gap-4">
         <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-fenix-blue-9 to-[oklch(0.6_0.2_300)] text-white">
           <Bot className="size-5" aria-hidden="true" />
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-body font-medium">Agente di ricerca</h2>
+            <h2 className="text-body font-medium">Research agent</h2>
             <Badge variant={badge[status].variant} size="sm" dot>
               {badge[status].label}
             </Badge>
-            <span className="font-mono text-caption tabular-nums text-muted-foreground" aria-label={`Tempo trascorso ${Math.floor(elapsed)} secondi`}>
+            <span className="font-mono text-caption tabular-nums text-muted-foreground" aria-label={`Elapsed time ${Math.floor(elapsed)} seconds`}>
               {clock(elapsed)}
             </span>
           </div>
@@ -113,23 +113,23 @@ function AgentRun({ goal = "Confronta 5 CRM per un team commerciale di 12 person
           {status === "idle" || status === "stopped" || status === "done" ? (
             <Button onClick={start}>
               {status === "idle" ? <Play /> : <RotateCcw />}
-              {status === "idle" ? "Avvia" : "Rifai"}
+              {status === "idle" ? "Start" : "Run again"}
             </Button>
           ) : (
             <>
               <Button variant="outline" onClick={() => setStatus(status === "paused" ? "running" : "paused")}>
                 {status === "paused" ? <Play /> : <Pause />}
-                {status === "paused" ? "Riprendi" : "Pausa"}
+                {status === "paused" ? "Resume" : "Pause"}
               </Button>
               <Button variant="destructive-soft" onClick={() => setStatus("stopped")}>
                 <Square />
-                Ferma
+                Stop
               </Button>
             </>
           )}
         </div>
       </div>
-      <Progress value={percent} aria-label="Avanzamento dell'agente" />
+      <Progress value={percent} aria-label="Agent progress" />
       <div className="grid gap-5 lg:grid-cols-[1fr_18rem]">
         <ol className="flex flex-col">
           {plan.map((step, stepIndex) => {
@@ -138,7 +138,7 @@ function AgentRun({ goal = "Confronta 5 CRM per un team commerciale di 12 person
               <li key={step.id} className="relative flex gap-3 pb-4 last:pb-0">
                 {stepIndex < plan.length - 1 && <span aria-hidden="true" className={cn("absolute left-3 top-7 h-[calc(100%-1.5rem)] w-px", state === "done" ? "bg-primary" : "bg-border")} />}
                 <span className={cn("relative flex size-6 shrink-0 items-center justify-center rounded-full", state === "done" ? "bg-primary text-primary-foreground" : state === "active" ? "bg-fenix-blue-3 text-primary" : "bg-muted text-muted-foreground")}>
-                  {state === "done" ? <Check className="size-3.5" aria-hidden="true" /> : state === "active" && status === "running" ? <Spinner className="size-3.5" label="In corso" /> : <Circle className="size-2 fill-current" aria-hidden="true" />}
+                  {state === "done" ? <Check className="size-3.5" aria-hidden="true" /> : state === "active" && status === "running" ? <Spinner className="size-3.5" label="In progress" /> : <Circle className="size-2 fill-current" aria-hidden="true" />}
                 </span>
                 <div className="flex min-w-0 flex-col pt-0.5">
                   <span className={cn("text-body-sm", state === "pending" ? "text-muted-foreground" : "font-medium")}>{step.title}</span>
@@ -156,16 +156,16 @@ function AgentRun({ goal = "Confronta 5 CRM per un team commerciale di 12 person
           })}
         </ol>
         <div className="flex min-h-48 flex-col overflow-hidden rounded-2xl bg-fenix-gray-12 text-fenix-gray-1 dark:bg-black dark:text-fenix-gray-12">
-          <p className="border-b border-white/10 px-3 py-2 text-caption text-white/60">Registro</p>
+          <p className="border-b border-white/10 px-3 py-2 text-caption text-white/60">Log</p>
           <ol ref={logRef} className="flex max-h-56 flex-1 flex-col gap-1 overflow-y-auto p-3 font-mono text-caption" aria-live="polite">
-            {log.length === 0 && <li className="text-white/50">In attesa di avvio…</li>}
+            {log.length === 0 && <li className="text-white/50">Waiting to start…</li>}
             {log.map((entry, entryIndex) => (
               <li key={entryIndex} className="flex gap-2">
                 <span className="shrink-0 tabular-nums text-white/40">{clock(entry.time)}</span>
                 <span className="text-white/85">{entry.text}</span>
               </li>
             ))}
-            {status === "stopped" && <li className="text-[oklch(0.75_0.15_25)]">■ Fermato dall&apos;utente</li>}
+            {status === "stopped" && <li className="text-[oklch(0.75_0.15_25)]">■ Stopped by the user</li>}
           </ol>
         </div>
       </div>
@@ -173,10 +173,10 @@ function AgentRun({ goal = "Confronta 5 CRM per un team commerciale di 12 person
         {status === "done" && (
           <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={spring.smooth} className="flex flex-col gap-3 rounded-2xl border border-border bg-muted/40 p-4">
             <div className="flex items-center justify-between gap-3">
-              <h3 className="text-body-sm font-medium">Il mio consiglio: Pipeline</h3>
+              <h3 className="text-body-sm font-medium">My recommendation: Pipeline</h3>
               <Button variant="outline" size="sm">
                 <FileSpreadsheet />
-                Apri il confronto
+                Open the comparison
               </Button>
             </div>
             <ul className="grid gap-2 sm:grid-cols-3">
@@ -185,7 +185,7 @@ function AgentRun({ goal = "Confronta 5 CRM per un team commerciale di 12 person
                   <span className="text-body-sm font-medium">{item.name}</span>
                   <span className="text-caption text-muted-foreground">{item.price}</span>
                   <span className="text-caption">
-                    {item.score.toLocaleString("it-IT")} / 5 · {item.note}
+                    {item.score.toLocaleString("en-US")} / 5 · {item.note}
                   </span>
                 </li>
               ))}

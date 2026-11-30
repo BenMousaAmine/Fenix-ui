@@ -9,12 +9,12 @@ export type TerminalLine = { type: "command" | "output" | "success" | "error"; t
 
 const demo: ReadonlyArray<TerminalLine> = [
   { type: "command", text: "npx shadcn add @fenix-ui/glass-dock" },
-  { type: "output", text: "Controllo il registro…" },
-  { type: "output", text: "Installo motion, glass-surface, use-glass-filter" },
-  { type: "success", text: "Creati 4 file in components/" },
+  { type: "output", text: "Checking registry…" },
+  { type: "output", text: "Installing motion, glass-surface, use-glass-filter" },
+  { type: "success", text: "Created 4 files in components/" },
   { type: "command", text: "npm run dev" },
-  { type: "output", text: "▲ Next.js pronto su http://localhost:3000" },
-  { type: "success", text: "Compilato in 412 ms" },
+  { type: "output", text: "▲ Next.js ready on http://localhost:3000" },
+  { type: "success", text: "Compiled in 412 ms" },
 ];
 
 type TerminalProps = {
@@ -71,7 +71,7 @@ function Terminal({ lines = demo, title = "zsh — fenix", speed = 28, className
         <span className="mx-auto font-mono text-caption text-white/50">{title}</span>
         <button
           type="button"
-          aria-label="Riproduci di nuovo"
+          aria-label="Replay"
           onClick={() => {
             setShown(0);
             setTyped(0);
@@ -82,7 +82,7 @@ function Terminal({ lines = demo, title = "zsh — fenix", speed = 28, className
           <RotateCcw className="size-3.5" />
         </button>
       </div>
-      <pre className="min-h-56 overflow-x-auto p-4 font-mono text-footnote leading-relaxed" aria-label="Uscita del terminale">
+      <pre className="min-h-56 overflow-x-auto p-4 font-mono text-footnote leading-relaxed" aria-label="Terminal output">
         <span className="sr-only">{lines.map((line) => (line.type === "command" ? `$ ${line.text}` : line.text)).join("\n")}</span>
         <span aria-hidden="true">
           {lines.slice(0, visible).map((line, index) => {

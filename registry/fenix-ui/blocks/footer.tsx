@@ -18,17 +18,17 @@ type FooterProps = {
 };
 
 const defaultColumns: ReadonlyArray<FooterColumn> = [
-  { title: "Prodotto", links: [{ label: "Funzioni", href: "#" }, { label: "Prezzi", href: "#" }, { label: "Integrazioni", href: "#" }, { label: "Changelog", href: "#", badge: "Nuovo" }, { label: "Roadmap", href: "#" }] },
-  { title: "Azienda", links: [{ label: "Chi siamo", href: "#" }, { label: "Lavora con noi", href: "#", badge: "5" }, { label: "Stampa", href: "#" }, { label: "Contatti", href: "#" }] },
-  { title: "Risorse", links: [{ label: "Documentazione", href: "#" }, { label: "Guide", href: "#" }, { label: "Blog", href: "#" }, { label: "Centro assistenza", href: "#" }, { label: "Stato dei servizi", href: "#" }] },
-  { title: "Legale", links: [{ label: "Privacy", href: "#" }, { label: "Termini", href: "#" }, { label: "Cookie", href: "#" }, { label: "Sicurezza", href: "#" }] },
+  { title: "Product", links: [{ label: "Features", href: "#" }, { label: "Pricing", href: "#" }, { label: "Integrations", href: "#" }, { label: "Changelog", href: "#", badge: "New" }, { label: "Roadmap", href: "#" }] },
+  { title: "Company", links: [{ label: "About", href: "#" }, { label: "Careers", href: "#", badge: "5" }, { label: "Press", href: "#" }, { label: "Contact", href: "#" }] },
+  { title: "Resources", links: [{ label: "Documentation", href: "#" }, { label: "Guides", href: "#" }, { label: "Blog", href: "#" }, { label: "Help center", href: "#" }, { label: "System status", href: "#" }] },
+  { title: "Legal", links: [{ label: "Privacy", href: "#" }, { label: "Terms", href: "#" }, { label: "Cookies", href: "#" }, { label: "Security", href: "#" }] },
 ];
 
 function Footer({
   brand = "Fenix",
-  tagline = "Il gestionale per chi vende, dal primo ordine al centesimo negozio.",
+  tagline = "The operating system for sellers, from your first order to your hundredth store.",
   columns = defaultColumns,
-  legal = "Fenix Srl · P. IVA 00000000000",
+  legal = "Fenix Inc. · Tax ID 00-0000000",
   bigWordmark = true,
   className,
 }: FooterProps) {
@@ -55,20 +55,20 @@ function Footer({
             <p className="max-w-xs text-body-sm text-muted-foreground">{tagline}</p>
             <form onSubmit={submit} noValidate className="flex max-w-sm flex-col gap-2">
               <label htmlFor={`${id}-email`} className="text-footnote font-medium">
-                Ricevi le novità
+                Get product updates
               </label>
               <div className="flex gap-2">
-                <Input id={`${id}-email`} type="email" autoComplete="email" placeholder="nome@azienda.it" value={email} onChange={(event) => setEmail(event.target.value)} disabled={done} />
-                <button type="submit" disabled={done} aria-label={done ? "Iscritto" : "Iscriviti"} className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground outline-none transition-colors hover:bg-fenix-blue-10 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:bg-success-soft disabled:text-success-text">
+                <Input id={`${id}-email`} type="email" autoComplete="email" placeholder="name@company.com" value={email} onChange={(event) => setEmail(event.target.value)} disabled={done} />
+                <button type="submit" disabled={done} aria-label={done ? "Subscribed" : "Subscribe"} className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground outline-none transition-colors hover:bg-fenix-blue-10 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:bg-success-soft disabled:text-success-text">
                   {done ? <Check className="size-4" /> : <ArrowRight className="size-4" />}
                 </button>
               </div>
               <span role="status" className="text-caption text-muted-foreground">
-                {done ? "Iscritto, a presto!" : ""}
+                {done ? "Subscribed, talk soon!" : ""}
               </span>
             </form>
           </div>
-          <nav aria-label="Link del sito" className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+          <nav aria-label="Site links" className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             {columns.map((column) => (
               <div key={column.title} className="flex flex-col gap-3">
                 <h2 className="text-footnote font-semibold">{column.title}</h2>
@@ -93,16 +93,16 @@ function Footer({
           <div className="flex items-center gap-4">
             <span className="inline-flex items-center gap-1.5">
               <span className="size-2 rounded-full bg-fenix-green-9" aria-hidden="true" />
-              Tutti i servizi funzionano
+              All systems operational
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Globe className="size-4" aria-hidden="true" />
-              Italiano
+              English
             </span>
-            <a href="#" aria-label="Feed RSS" className="transition-colors hover:text-foreground">
+            <a href="#" aria-label="RSS feed" className="transition-colors hover:text-foreground">
               <Rss className="size-4" />
             </a>
-            <a href="#" aria-label="Scrivici" className="transition-colors hover:text-foreground">
+            <a href="#" aria-label="Message us" className="transition-colors hover:text-foreground">
               <AtSign className="size-4" />
             </a>
           </div>

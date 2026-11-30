@@ -17,7 +17,7 @@ type DocumentEditorProps = {
   className?: string;
 };
 
-const defaultContent = `<h2>Obiettivi del trimestre</h2><p>Questo documento raccoglie le priorità del team per i prossimi tre mesi. <strong>Commenta direttamente qui</strong> se qualcosa non ti torna.</p><ul><li><p>Portare il tasso di conversione al 4%</p></li><li><p>Lanciare il modulo magazzino</p></li><li><p>Ridurre i tempi di risposta del supporto sotto i 10 minuti</p></li></ul><blockquote><p>Meno cose, fatte meglio.</p></blockquote><p>Prossimo aggiornamento: lunedì.</p>`;
+const defaultContent = `<h2>Quarterly goals</h2><p>This document collects the team's priorities for the next three months. <strong>Comment right here</strong> if something doesn't add up.</p><ul><li><p>Bring the conversion rate to 4%</p></li><li><p>Launch the inventory module</p></li><li><p>Cut support response times below 10 minutes</p></li></ul><blockquote><p>Fewer things, done better.</p></blockquote><p>Next update: Monday.</p>`;
 
 function ToolButton({ label, shortcut, active, disabled, onClick, children }: { label: string; shortcut?: string; active?: boolean; disabled?: boolean; onClick: () => void; children: ReactNode }) {
   return (
@@ -53,60 +53,60 @@ function EditorToolbar({ editor }: { editor: Editor }) {
   });
   const chain = () => editor.chain().focus();
   return (
-    <Toolbar aria-label="Formattazione" className="flex-wrap">
+    <Toolbar aria-label="Formatting" className="flex-wrap">
       <ToolbarGroup>
-        <ToolButton label="Annulla" shortcut="⌘Z" disabled={!state.canUndo} onClick={() => chain().undo().run()}>
+        <ToolButton label="Undo" shortcut="⌘Z" disabled={!state.canUndo} onClick={() => chain().undo().run()}>
           <Undo2 />
         </ToolButton>
-        <ToolButton label="Ripeti" shortcut="⇧⌘Z" disabled={!state.canRedo} onClick={() => chain().redo().run()}>
+        <ToolButton label="Redo" shortcut="⇧⌘Z" disabled={!state.canRedo} onClick={() => chain().redo().run()}>
           <Redo2 />
         </ToolButton>
       </ToolbarGroup>
       <ToolbarSeparator />
       <ToolbarGroup>
-        <ToolButton label="Titolo 1" active={state.h1} onClick={() => chain().toggleHeading({ level: 1 }).run()}>
+        <ToolButton label="Heading 1" active={state.h1} onClick={() => chain().toggleHeading({ level: 1 }).run()}>
           <Heading1 />
         </ToolButton>
-        <ToolButton label="Titolo 2" active={state.h2} onClick={() => chain().toggleHeading({ level: 2 }).run()}>
+        <ToolButton label="Heading 2" active={state.h2} onClick={() => chain().toggleHeading({ level: 2 }).run()}>
           <Heading2 />
         </ToolButton>
-        <ToolButton label="Titolo 3" active={state.h3} onClick={() => chain().toggleHeading({ level: 3 }).run()}>
+        <ToolButton label="Heading 3" active={state.h3} onClick={() => chain().toggleHeading({ level: 3 }).run()}>
           <Heading3 />
         </ToolButton>
       </ToolbarGroup>
       <ToolbarSeparator />
       <ToolbarGroup>
-        <ToolButton label="Grassetto" shortcut="⌘B" active={state.bold} onClick={() => chain().toggleBold().run()}>
+        <ToolButton label="Bold" shortcut="⌘B" active={state.bold} onClick={() => chain().toggleBold().run()}>
           <Bold />
         </ToolButton>
-        <ToolButton label="Corsivo" shortcut="⌘I" active={state.italic} onClick={() => chain().toggleItalic().run()}>
+        <ToolButton label="Italic" shortcut="⌘I" active={state.italic} onClick={() => chain().toggleItalic().run()}>
           <Italic />
         </ToolButton>
-        <ToolButton label="Sottolineato" shortcut="⌘U" active={state.underline} onClick={() => chain().toggleUnderline().run()}>
+        <ToolButton label="Underline" shortcut="⌘U" active={state.underline} onClick={() => chain().toggleUnderline().run()}>
           <Underline />
         </ToolButton>
-        <ToolButton label="Barrato" active={state.strike} onClick={() => chain().toggleStrike().run()}>
+        <ToolButton label="Strikethrough" active={state.strike} onClick={() => chain().toggleStrike().run()}>
           <Strikethrough />
         </ToolButton>
-        <ToolButton label="Codice" active={state.code} onClick={() => chain().toggleCode().run()}>
+        <ToolButton label="Code" active={state.code} onClick={() => chain().toggleCode().run()}>
           <Code />
         </ToolButton>
       </ToolbarGroup>
       <ToolbarSeparator />
       <ToolbarGroup>
-        <ToolButton label="Elenco puntato" active={state.bullet} onClick={() => chain().toggleBulletList().run()}>
+        <ToolButton label="Bulleted list" active={state.bullet} onClick={() => chain().toggleBulletList().run()}>
           <List />
         </ToolButton>
-        <ToolButton label="Elenco numerato" active={state.ordered} onClick={() => chain().toggleOrderedList().run()}>
+        <ToolButton label="Numbered list" active={state.ordered} onClick={() => chain().toggleOrderedList().run()}>
           <ListOrdered />
         </ToolButton>
-        <ToolButton label="Citazione" active={state.quote} onClick={() => chain().toggleBlockquote().run()}>
+        <ToolButton label="Quote" active={state.quote} onClick={() => chain().toggleBlockquote().run()}>
           <Quote />
         </ToolButton>
-        <ToolButton label="Blocco di codice" active={state.codeBlock} onClick={() => chain().toggleCodeBlock().run()}>
+        <ToolButton label="Code block" active={state.codeBlock} onClick={() => chain().toggleCodeBlock().run()}>
           <SquareCode />
         </ToolButton>
-        <ToolButton label="Separatore" onClick={() => chain().setHorizontalRule().run()}>
+        <ToolButton label="Divider" onClick={() => chain().setHorizontalRule().run()}>
           <Minus />
         </ToolButton>
       </ToolbarGroup>
@@ -114,7 +114,7 @@ function EditorToolbar({ editor }: { editor: Editor }) {
   );
 }
 
-function DocumentEditor({ initialTitle = "Piano del primo trimestre", initialContent = defaultContent, placeholder = "Scrivi qualcosa, oppure usa i titoli per dare struttura…", onSave, className }: DocumentEditorProps) {
+function DocumentEditor({ initialTitle = "Q1 plan", initialContent = defaultContent, placeholder = "Write something, or use headings to add structure…", onSave, className }: DocumentEditorProps) {
   const id = useId();
   const [title, setTitle] = useState(initialTitle);
   const [status, setStatus] = useState<"saved" | "saving" | "dirty">("saved");
@@ -124,7 +124,7 @@ function DocumentEditor({ initialTitle = "Piano del primo trimestre", initialCon
     extensions: [StarterKit, Placeholder.configure({ placeholder })],
     content: initialContent,
     immediatelyRender: false,
-    editorProps: { attributes: { "aria-label": "Contenuto del documento", "aria-multiline": "true", role: "textbox" } },
+    editorProps: { attributes: { "aria-label": "Document content", "aria-multiline": "true", role: "textbox" } },
     onUpdate: () => {
       setStatus("dirty");
       setRevision((value) => value + 1);
@@ -150,12 +150,12 @@ function DocumentEditor({ initialTitle = "Piano del primo trimestre", initialCon
         {editor ? <EditorToolbar editor={editor} /> : <div className="h-10" />}
         <span className="ml-auto flex items-center gap-1.5 text-caption text-muted-foreground" role="status" aria-live="polite">
           {status === "saving" ? <Loader2 className="size-3.5 animate-spin" aria-hidden="true" /> : status === "saved" ? <Check className="size-3.5 text-success-text" aria-hidden="true" /> : null}
-          {status === "saving" ? "Salvo…" : status === "saved" ? "Salvato" : "Modifiche non salvate"} · {words} parole
+          {status === "saving" ? "Saving…" : status === "saved" ? "Saved" : "Unsaved changes"} · {words} {words === 1 ? "word" : "words"}
         </span>
       </div>
       <div className="mx-auto w-full max-w-3xl px-4 py-10 md:px-6">
         <label htmlFor={`${id}-title`} className="sr-only">
-          Titolo del documento
+          Document title
         </label>
         <input
           id={`${id}-title`}
@@ -165,7 +165,7 @@ function DocumentEditor({ initialTitle = "Piano del primo trimestre", initialCon
             setStatus("dirty");
             setRevision((value) => value + 1);
           }}
-          placeholder="Senza titolo"
+          placeholder="Untitled"
           className="w-full bg-transparent text-display-sm tracking-tight outline-none placeholder:text-muted-foreground"
         />
         <EditorContent

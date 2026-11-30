@@ -22,7 +22,7 @@ function secret(): string {
 }
 
 function StatusCode({ code }: { code: number | "…" }) {
-  if (code === "…") return <Badge variant="secondary" size="sm">In corso</Badge>;
+  if (code === "…") return <Badge variant="secondary" size="sm">Sending</Badge>;
   return (
     <Badge variant={code < 300 ? "success" : code < 500 ? "warning" : "danger"} size="sm" className="font-mono">
       {code}
@@ -34,10 +34,10 @@ function CreateEndpoint({ open, onOpenChange, onCreate }: { open: boolean; onOpe
   const id = useId();
   const [url, setUrl] = useState("");
   const [description, setDescription] = useState("");
-  const [events, setEvents] = useState<ReadonlySet<string>>(new Set(["ordine.creato"]));
+  const [events, setEvents] = useState<ReadonlySet<string>>(new Set(["order.created"]));
   const [touched, setTouched] = useState(false);
-  const urlError = !/^https:\/\/[^\s/$.?#].[^\s]*$/i.test(url) ? "Serve un indirizzo che inizi con https://" : null;
-  const eventsError = events.size === 0 ? "Scegli almeno un evento." : null;
+  const urlError = !/^https:\/\/[^\s/$.?#].[^\s]*$/i.test(url) ? "Enter a URL that starts with https://" : null;
+  const eventsError = events.size === 0 ? "Choose at least one event." : null;
   const groups = Array.from(new Set(webhookEvents.map((event) => event.group)));
 
   const toggle = (value: string) =>
@@ -52,7 +52,7 @@ function CreateEndpoint({ open, onOpenChange, onCreate }: { open: boolean; onOpe
     event.preventDefault();
     setTouched(true);
     if (urlError || eventsError) return;
-    onCreate({ id: `we${(sequence += 1)}`, url, description: description || "Nuovo endpoint", events: [...events], enabled: true, secret: secret(), successRate: 100 });
+    onCreate({ id: `we${(sequence += 1)}`, url, description: description || "New endpoint", events: [...events], enabled: true, secret: secret(), successRate: 100 });
     setUrl("");
     setDescription("");
     setTouched(false);
@@ -61,14 +61,14 @@ function CreateEndpoint({ open, onOpenChange, onCreate }: { open: boolean; onOpe
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
-        <DialogTitle>Nuovo endpoint</DialogTitle>
-        <DialogDescription>Ti mandiamo una richiesta POST firmata ogni volta che succede uno degli eventi scelti.</DialogDescription>
+        <DialogTitle>New endpoint</DialogTitle>
+        <DialogDescription>We send a signed POST request every time one of the selected events happens.</DialogDescription>
         <form onSubmit={submit} noValidate className="flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">
             <label htmlFor={`${id}-url`} className="text-body-sm font-medium">
-              URL dell&apos;endpoint
+              Endpoint URL
             </label>
-            <Input id={`${id}-url`} type="url" inputMode="url" value={url} onChange={(event) => setUrl(event.target.value)} placeholder="https://api.tuosito.example/webhooks" aria-invalid={touched && urlError ? true : undefined} aria-describedby={touched && urlError ? `${id}-url-error` : undefined} className="font-mono" />
+            <Input id={`${id}-url`} type="url" inputMode="url" value={url} onChange={(event) => setUrl(event.target.value)} placeholder="https://api.yoursite.example/webhooks" aria-invalid={touched && urlError ? true : undefined} aria-describedby={touched && urlError ? `${id}-url-error` : undefined} className="font-mono" />
             {touched && urlError && (
               <p id={`${id}-url-error`} className="text-footnote text-danger-text">
                 {urlError}
@@ -77,15 +77,15 @@ function CreateEndpoint({ open, onOpenChange, onCreate }: { open: boolean; onOpe
           </div>
           <div className="flex flex-col gap-1.5">
             <label htmlFor={`${id}-description`} className="text-body-sm font-medium">
-              Descrizione <span className="font-normal text-muted-foreground">(facoltativa)</span>
+              Description <span className="font-normal text-muted-foreground">(optional)</span>
             </label>
-            <Input id={`${id}-description`} value={description} onChange={(event) => setDescription(event.target.value)} placeholder="Es. Sincronizzazione magazzino" />
+            <Input id={`${id}-description`} value={description} onChange={(event) => setDescription(event.target.value)} placeholder="E.g. Inventory sync" />
           </div>
           <fieldset className="flex flex-col gap-3">
             <legend className="mb-1 flex w-full items-center justify-between text-body-sm font-medium">
-              Eventi
+              Events
               <button type="button" onClick={() => setEvents(events.size === webhookEvents.length ? new Set() : new Set(webhookEvents.map((event) => event.value)))} className="text-footnote font-normal text-primary hover:underline">
-                {events.size === webhookEvents.length ? "Togli tutti" : "Seleziona tutti"}
+                {events.size === webhookEvents.length ? "Clear all" : "Select all"}
               </button>
             </legend>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -107,9 +107,9 @@ function CreateEndpoint({ open, onOpenChange, onCreate }: { open: boolean; onOpe
           </fieldset>
           <div className="flex justify-end gap-2">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-              Annulla
+              Cancel
             </Button>
-            <Button type="submit">Crea endpoint</Button>
+            <Button type="submit">Create endpoint</Button>
           </div>
         </form>
       </DialogContent>
@@ -142,26 +142,26 @@ function Webhooks({ className }: { className?: string }) {
   const retry = (delivery: Delivery) => {
     setDeliveries((current) => current.map((item) => (item.id === delivery.id ? { ...item, pending: true } : item)));
     window.setTimeout(() => {
-      setDeliveries((current) => current.map((item) => (item.id === delivery.id ? { ...item, pending: false, status: 200, duration: 164, attempt: item.attempt + 1, time: "adesso" } : item)));
-      toast.success(`Evento ${delivery.event} consegnato`);
+      setDeliveries((current) => current.map((item) => (item.id === delivery.id ? { ...item, pending: false, status: 200, duration: 164, attempt: item.attempt + 1, time: "just now" } : item)));
+      toast.success(`Event ${delivery.event} delivered`);
     }, 1100);
   };
 
   const sendTest = () => {
     if (!endpoint) return;
     const id = `d${(sequence += 1)}`;
-    setDeliveries((current) => [{ id, endpointId: endpoint.id, event: endpoint.events[0] ?? "test", status: 0, duration: 0, time: "adesso", attempt: 1, pending: true }, ...current]);
+    setDeliveries((current) => [{ id, endpointId: endpoint.id, event: endpoint.events[0] ?? "test", status: 0, duration: 0, time: "just now", attempt: 1, pending: true }, ...current]);
     window.setTimeout(() => setDeliveries((current) => current.map((item) => (item.id === id ? { ...item, pending: false, status: endpoint.successRate > 90 ? 200 : 500, duration: 131 } : item))), 900);
   };
 
   return (
-    <section data-slot="webhooks" aria-label="Webhook" className={cn("relative grid grid-cols-1 overflow-hidden rounded-3xl border border-border bg-card lg:grid-cols-[20rem_1fr]", className)}>
+    <section data-slot="webhooks" aria-label="Webhooks" className={cn("relative grid grid-cols-1 overflow-hidden rounded-3xl border border-border bg-card lg:grid-cols-[20rem_1fr]", className)}>
       <div className="flex flex-col border-b border-border lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between gap-2 p-4">
-          <h2 className="text-body font-medium">Endpoint</h2>
+          <h2 className="text-body font-medium">Endpoints</h2>
           <Button size="sm" onClick={() => setCreating(true)}>
             <Plus />
-            Aggiungi
+            Add
           </Button>
         </div>
         <ul className="flex flex-col gap-1 px-2 pb-2">
@@ -174,10 +174,10 @@ function Webhooks({ className }: { className?: string }) {
                     <span className="truncate font-mono text-caption text-muted-foreground">{item.url.replace("https://", "")}</span>
                     <span className="flex items-center gap-2 text-caption text-muted-foreground">
                       <span className={cn("size-1.5 rounded-full", !item.enabled ? "bg-fenix-gray-7" : item.successRate >= 95 ? "bg-fenix-green-9" : "bg-fenix-amber-9")} aria-hidden="true" />
-                      {item.enabled ? `${item.successRate.toLocaleString("it-IT")}% consegnati` : "Disattivato"} · {item.events.length} eventi
+                      {item.enabled ? `${item.successRate.toLocaleString("en-US")}% delivered` : "Disabled"} · {item.events.length} {item.events.length === 1 ? "event" : "events"}
                     </span>
                   </button>
-                  <Switch checked={item.enabled} aria-label={`${item.enabled ? "Disattiva" : "Attiva"} ${item.description}`} onCheckedChange={(enabled) => setEndpoints((current) => current.map((entry) => (entry.id === item.id ? { ...entry, enabled } : entry)))} />
+                  <Switch checked={item.enabled} aria-label={`${item.enabled ? "Disable" : "Enable"} ${item.description}`} onCheckedChange={(enabled) => setEndpoints((current) => current.map((entry) => (entry.id === item.id ? { ...entry, enabled } : entry)))} />
                 </div>
               </motion.li>
             ))}
@@ -196,28 +196,28 @@ function Webhooks({ className }: { className?: string }) {
             </div>
             <Button variant="outline" size="sm" disabled={!endpoint.enabled} onClick={sendTest}>
               <Send />
-              Invia evento di prova
+              Send test event
             </Button>
           </div>
           {fresh === endpoint.id && (
             <p role="status" className="rounded-2xl bg-success-soft p-3 text-footnote text-success-text">
-              Endpoint creato. Copia ora il segreto di firma: per sicurezza poi lo vedrai solo mascherato.
+              Endpoint created. Copy the signing secret now: for security, it will only be shown masked after this.
             </p>
           )}
           <div className="flex flex-col gap-1.5">
-            <span className="text-footnote font-medium text-muted-foreground">Segreto di firma</span>
+            <span className="text-footnote font-medium text-muted-foreground">Signing secret</span>
             <div className="flex items-center gap-2 rounded-xl border border-border bg-muted/40 px-3 py-2">
               <code className="flex-1 truncate font-mono text-footnote">{reveal || fresh === endpoint.id ? endpoint.secret : `whsec_${"•".repeat(20)}`}</code>
-              <button type="button" aria-label={reveal ? "Nascondi il segreto" : "Mostra il segreto"} onClick={() => setReveal((value) => !value)} className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground">
+              <button type="button" aria-label={reveal ? "Hide secret" : "Show secret"} onClick={() => setReveal((value) => !value)} className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground">
                 {reveal ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
               </button>
-              <button type="button" aria-label={copied ? "Copiato" : "Copia il segreto"} onClick={() => void copySecret()} className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground">
+              <button type="button" aria-label={copied ? "Copied" : "Copy secret"} onClick={() => void copySecret()} className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground">
                 {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
               </button>
             </div>
           </div>
           <div className="flex flex-col gap-1.5">
-            <span className="text-footnote font-medium text-muted-foreground">Eventi</span>
+            <span className="text-footnote font-medium text-muted-foreground">Events</span>
             <ul className="flex flex-wrap gap-1.5">
               {endpoint.events.map((event) => (
                 <li key={event} className="rounded-lg bg-muted px-2 py-0.5 font-mono text-caption">
@@ -227,20 +227,20 @@ function Webhooks({ className }: { className?: string }) {
             </ul>
           </div>
           <div className="flex flex-col gap-2">
-            <h4 className="text-footnote font-medium text-muted-foreground">Consegne recenti</h4>
+            <h4 className="text-footnote font-medium text-muted-foreground">Recent deliveries</h4>
             {rows.length === 0 ? (
-              <p className="rounded-2xl border border-dashed border-border p-6 text-center text-footnote text-muted-foreground">Ancora nessuna consegna. Prova a inviare un evento di prova.</p>
+              <p className="rounded-2xl border border-dashed border-border p-6 text-center text-footnote text-muted-foreground">No deliveries yet. Try sending a test event.</p>
             ) : (
               <div className="relative overflow-x-auto rounded-2xl border border-border">
                 <table className="w-full min-w-[32rem] text-left text-footnote">
                   <thead className="bg-muted/50 text-caption text-muted-foreground">
                     <tr>
-                      <th scope="col" className="px-3 py-2 font-medium">Stato</th>
-                      <th scope="col" className="px-3 py-2 font-medium">Evento</th>
-                      <th scope="col" className="px-3 py-2 font-medium">Durata</th>
-                      <th scope="col" className="px-3 py-2 font-medium">Ora</th>
+                      <th scope="col" className="px-3 py-2 font-medium">Status</th>
+                      <th scope="col" className="px-3 py-2 font-medium">Event</th>
+                      <th scope="col" className="px-3 py-2 font-medium">Duration</th>
+                      <th scope="col" className="px-3 py-2 font-medium">Time</th>
                       <th scope="col" className="px-3 py-2">
-                        <span className="sr-only">Azioni</span>
+                        <span className="sr-only">Actions</span>
                       </th>
                     </tr>
                   </thead>
@@ -251,16 +251,16 @@ function Webhooks({ className }: { className?: string }) {
                           <StatusCode code={delivery.pending ? "…" : delivery.status} />
                         </td>
                         <td className="px-3 py-2 font-mono">{delivery.event}</td>
-                        <td className="px-3 py-2 tabular-nums text-muted-foreground">{delivery.pending ? "—" : `${delivery.duration.toLocaleString("it-IT", { useGrouping: "always" })} ms`}</td>
+                        <td className="px-3 py-2 tabular-nums text-muted-foreground">{delivery.pending ? "—" : `${delivery.duration.toLocaleString("en-US", { useGrouping: "always" })} ms`}</td>
                         <td className="px-3 py-2 tabular-nums text-muted-foreground">
                           {delivery.time}
-                          {delivery.attempt > 1 && <span className="ml-1.5">· tentativo {delivery.attempt}</span>}
+                          {delivery.attempt > 1 && <span className="ml-1.5">· attempt {delivery.attempt}</span>}
                         </td>
                         <td className="px-3 py-2 text-right">
                           {!delivery.pending && delivery.status >= 300 && (
                             <Button variant="ghost" size="xs" onClick={() => retry(delivery)}>
                               <RefreshCw />
-                              Riprova
+                              Retry
                             </Button>
                           )}
                         </td>

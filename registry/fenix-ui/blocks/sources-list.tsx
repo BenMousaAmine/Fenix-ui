@@ -11,7 +11,7 @@ function SourcesList({ sources, max = 3, className }: { sources: ReadonlyArray<S
   const hidden = sources.length - visible.length;
   return (
     <div data-slot="sources-list" className={cn("flex flex-col gap-2", className)}>
-      <p className="text-caption font-medium text-muted-foreground">Fonti</p>
+      <p className="text-caption font-medium text-muted-foreground">Sources</p>
       <ul className="grid gap-2 sm:grid-cols-3">
         {visible.map((source) => (
           <li key={source.id}>
@@ -30,7 +30,7 @@ function SourcesList({ sources, max = 3, className }: { sources: ReadonlyArray<S
       </ul>
       {hidden > 0 && (
         <button type="button" onClick={() => setAll(true)} className="w-fit text-caption text-muted-foreground underline underline-offset-4 hover:text-foreground">
-          Mostra altre {hidden} fonti
+          Show {hidden} more {hidden === 1 ? "source" : "sources"}
         </button>
       )}
     </div>

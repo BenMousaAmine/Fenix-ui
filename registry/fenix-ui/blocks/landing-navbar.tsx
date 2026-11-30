@@ -30,34 +30,34 @@ type LandingNavbarProps = {
 
 const defaultLinks: ReadonlyArray<NavEntry> = [
   {
-    label: "Prodotto",
+    label: "Product",
     href: "#",
     items: [
-      { title: "Analisi", text: "KPI e report in tempo reale", href: "#", icon: BarChart3 },
-      { title: "Automazioni", text: "Flussi senza scrivere codice", href: "#", icon: Workflow },
-      { title: "Pagamenti", text: "Incassi, rimborsi e fatture", href: "#", icon: CreditCard },
-      { title: "Assistente AI", text: "Risposte dai tuoi dati", href: "#", icon: Sparkles },
+      { title: "Analytics", text: "Real-time KPIs and reports", href: "#", icon: BarChart3 },
+      { title: "Automations", text: "Workflows without writing code", href: "#", icon: Workflow },
+      { title: "Payments", text: "Payments, refunds and invoices", href: "#", icon: CreditCard },
+      { title: "AI assistant", text: "Answers from your data", href: "#", icon: Sparkles },
     ],
   },
   {
-    label: "Risorse",
+    label: "Resources",
     href: "#",
     items: [
-      { title: "Documentazione", text: "Guide e riferimento API", href: "#", icon: BookOpen },
-      { title: "Blog", text: "Storie e novità del team", href: "#", icon: Newspaper },
-      { title: "Changelog", text: "Cosa è uscito questa settimana", href: "#", icon: Zap },
-      { title: "Supporto", text: "Parla con una persona", href: "#", icon: LifeBuoy },
+      { title: "Documentation", text: "Guides and API reference", href: "#", icon: BookOpen },
+      { title: "Blog", text: "Stories and news from the team", href: "#", icon: Newspaper },
+      { title: "Changelog", text: "What shipped this week", href: "#", icon: Zap },
+      { title: "Support", text: "Talk to a human", href: "#", icon: LifeBuoy },
     ],
   },
-  { label: "Clienti", href: "#" },
-  { label: "Prezzi", href: "#" },
+  { label: "Customers", href: "#" },
+  { label: "Pricing", href: "#" },
 ];
 
 function LandingNavbar({
   brand = "Fenix",
   links = defaultLinks,
-  signIn = { label: "Accedi", href: "#" },
-  cta = { label: "Inizia gratis", href: "#" },
+  signIn = { label: "Sign in", href: "#" },
+  cta = { label: "Get started for free", href: "#" },
   material = "frosted",
   position = "sticky",
   className,

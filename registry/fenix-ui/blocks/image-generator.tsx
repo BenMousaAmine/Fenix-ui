@@ -13,12 +13,12 @@ import { Textarea } from "@/registry/fenix-ui/ui/textarea";
 import { toast } from "@/registry/fenix-ui/ui/toast";
 
 type Ratio = "1:1" | "4:3" | "16:9" | "9:16";
-type Style = "Fotografico" | "Illustrazione" | "3D" | "Acquerello";
+type Style = "Photo" | "Illustration" | "3D" | "Watercolor";
 type Image = { id: string; seed: number; style: Style; ratio: Ratio; prompt: string };
 type Batch = { id: string; prompt: string; images: Array<Image>; ready: boolean };
 
 const ratios: Record<Ratio, string> = { "1:1": "aspect-square", "4:3": "aspect-[4/3]", "16:9": "aspect-video", "9:16": "aspect-[9/16]" };
-const styles: ReadonlyArray<Style> = ["Fotografico", "Illustrazione", "3D", "Acquerello"];
+const styles: ReadonlyArray<Style> = ["Photo", "Illustration", "3D", "Watercolor"];
 
 function random(seed: number) {
   let value = seed || 1;
@@ -32,7 +32,7 @@ function Art({ image, className }: { image: Image; className?: string }) {
   const id = useId().replace(/:/g, "");
   const next = random(image.seed);
   const base = Math.round(next() * 360);
-  const blobs = Array.from({ length: image.style === "Illustrazione" ? 4 : 6 }, () => ({ x: Math.round(next() * 100), y: Math.round(next() * 100), r: Math.round(18 + next() * 34), hue: Math.round((base + next() * 140) % 360) }));
+  const blobs = Array.from({ length: image.style === "Illustration" ? 4 : 6 }, () => ({ x: Math.round(next() * 100), y: Math.round(next() * 100), r: Math.round(18 + next() * 34), hue: Math.round((base + next() * 140) % 360) }));
   return (
     <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label={image.prompt} className={cn("size-full", className)}>
       <defs>
@@ -41,7 +41,7 @@ function Art({ image, className }: { image: Image; className?: string }) {
           <stop offset="1" stopColor={`oklch(0.42 0.12 ${(base + 60) % 360})`} />
         </linearGradient>
         <filter id={`${id}-soft`}>
-          <feGaussianBlur stdDeviation={image.style === "Illustrazione" ? 0 : image.style === "3D" ? 1.5 : 6} />
+          <feGaussianBlur stdDeviation={image.style === "Illustration" ? 0 : image.style === "3D" ? 1.5 : 6} />
         </filter>
         <filter id={`${id}-paper`}>
           <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={image.seed % 100} />
@@ -60,11 +60,11 @@ function Art({ image, className }: { image: Image; className?: string }) {
         ))}
       </defs>
       <rect width="100" height="100" fill={`url(#${id}-bg)`} />
-      <g filter={`url(#${id}-soft)`} opacity={image.style === "Acquerello" ? 0.8 : 1}>
-        {blobs.map((blob, index) => (image.style === "Illustrazione" ? <rect key={index} x={blob.x - blob.r / 2} y={blob.y - blob.r / 2} width={blob.r} height={blob.r} rx={blob.r / 4} transform={`rotate(${blob.hue % 45} ${blob.x} ${blob.y})`} fill={`oklch(0.7 0.16 ${blob.hue})`} /> : <circle key={index} cx={blob.x} cy={blob.y} r={blob.r / 2} fill={image.style === "3D" ? `url(#${id}-b${index})` : `oklch(0.72 0.15 ${blob.hue})`} />))}
+      <g filter={`url(#${id}-soft)`} opacity={image.style === "Watercolor" ? 0.8 : 1}>
+        {blobs.map((blob, index) => (image.style === "Illustration" ? <rect key={index} x={blob.x - blob.r / 2} y={blob.y - blob.r / 2} width={blob.r} height={blob.r} rx={blob.r / 4} transform={`rotate(${blob.hue % 45} ${blob.x} ${blob.y})`} fill={`oklch(0.7 0.16 ${blob.hue})`} /> : <circle key={index} cx={blob.x} cy={blob.y} r={blob.r / 2} fill={image.style === "3D" ? `url(#${id}-b${index})` : `oklch(0.72 0.15 ${blob.hue})`} />))}
       </g>
-      {image.style === "Acquerello" && <rect width="100" height="100" filter={`url(#${id}-paper)`} fill="white" />}
-      {image.style === "Fotografico" && <rect width="100" height="100" fill={`url(#${id}-vignette)`} />}
+      {image.style === "Watercolor" && <rect width="100" height="100" filter={`url(#${id}-paper)`} fill="white" />}
+      {image.style === "Photo" && <rect width="100" height="100" fill={`url(#${id}-vignette)`} />}
     </svg>
   );
 }
@@ -79,16 +79,16 @@ function Tile({ image, ready, onOpen, onVary }: { image: Image; ready: boolean; 
         <span className="absolute inset-0 flex items-center justify-center">
           <span data-material="frosted-thin" className="flex items-center gap-1.5 rounded-full px-3 py-1 text-caption font-medium">
             <Sparkles className="size-3.5 motion-safe:animate-pulse" aria-hidden="true" />
-            Genero…
+            Generating…
           </span>
         </span>
       )}
       {ready && (
         <div className="absolute inset-x-2 bottom-2 flex justify-end gap-1 opacity-0 transition-opacity focus-within:opacity-100 group-hover/tile:opacity-100 pointer-coarse:opacity-100">
           {[
-            { label: "Ingrandisci", icon: Maximize2, run: onOpen },
-            { label: "Variazioni", icon: Shuffle, run: onVary },
-            { label: "Scarica", icon: Download, run: () => toast.success("Immagine scaricata") },
+            { label: "Enlarge", icon: Maximize2, run: onOpen },
+            { label: "Variations", icon: Shuffle, run: onVary },
+            { label: "Download", icon: Download, run: () => toast.success("Image downloaded") },
           ].map((action) => (
             <button key={action.label} type="button" aria-label={action.label} onClick={action.run} data-material="frosted-thick" className="flex size-8 items-center justify-center rounded-lg">
               <action.icon className="size-4" />
@@ -100,11 +100,11 @@ function Tile({ image, ready, onOpen, onVary }: { image: Image; ready: boolean; 
   );
 }
 
-function ImageGenerator({ defaultPrompt = "Un faro sulla scogliera al tramonto, nebbia leggera", className }: { defaultPrompt?: string; className?: string }) {
+function ImageGenerator({ defaultPrompt = "A lighthouse on a cliff at sunset, light fog", className }: { defaultPrompt?: string; className?: string }) {
   const id = useId();
   const [prompt, setPrompt] = useState(defaultPrompt);
   const [ratio, setRatio] = useState<Ratio>("1:1");
-  const [style, setStyle] = useState<Style>("Fotografico");
+  const [style, setStyle] = useState<Style>("Photo");
   const [count, setCount] = useState(4);
   const [batches, setBatches] = useState<Array<Batch>>([]);
   const [open, setOpen] = useState<Image | null>(null);
@@ -129,11 +129,11 @@ function ImageGenerator({ defaultPrompt = "Un faro sulla scogliera al tramonto, 
   };
 
   return (
-    <section data-slot="image-generator" aria-label="Generatore di immagini" className={cn("grid gap-6 rounded-[2rem] border border-border bg-card p-5 lg:grid-cols-[20rem_1fr]", className)}>
+    <section data-slot="image-generator" aria-label="Image generator" className={cn("grid gap-6 rounded-[2rem] border border-border bg-card p-5 lg:grid-cols-[20rem_1fr]", className)}>
       <form onSubmit={submit} className="flex flex-col gap-5">
         <div className="flex flex-col gap-1.5">
           <label htmlFor={`${id}-prompt`} className="text-body-sm font-medium">
-            Descrivi l&apos;immagine
+            Describe the image
           </label>
           <Textarea
             id={`${id}-prompt`}
@@ -146,7 +146,7 @@ function ImageGenerator({ defaultPrompt = "Un faro sulla scogliera al tramonto, 
           />
         </div>
         <fieldset className="flex flex-col gap-2">
-          <legend className="mb-2 text-body-sm font-medium">Stile</legend>
+          <legend className="mb-2 text-body-sm font-medium">Style</legend>
           <div className="grid grid-cols-2 gap-2">
             {styles.map((item) => (
               <button key={item} type="button" aria-pressed={style === item} onClick={() => setStyle(item)} className="flex items-center gap-2 overflow-hidden rounded-xl border border-border p-1.5 pr-2 text-left text-footnote transition-colors aria-pressed:border-primary aria-pressed:bg-fenix-blue-3/40">
@@ -159,8 +159,8 @@ function ImageGenerator({ defaultPrompt = "Un faro sulla scogliera al tramonto, 
           </div>
         </fieldset>
         <div className="flex flex-col gap-2">
-          <span className="text-body-sm font-medium">Formato</span>
-          <SegmentedControl value={ratio} onValueChange={setRatio} size="sm" aria-label="Formato">
+          <span className="text-body-sm font-medium">Aspect ratio</span>
+          <SegmentedControl value={ratio} onValueChange={setRatio} size="sm" aria-label="Aspect ratio">
             {(Object.keys(ratios) as Array<Ratio>).map((item) => (
               <SegmentedControlItem key={item} value={item}>
                 {item}
@@ -169,8 +169,8 @@ function ImageGenerator({ defaultPrompt = "Un faro sulla scogliera al tramonto, 
           </SegmentedControl>
         </div>
         <div className="flex flex-col gap-2">
-          <span className="text-body-sm font-medium">Quante</span>
-          <SegmentedControl value={String(count)} onValueChange={(value) => setCount(Number(value))} size="sm" aria-label="Numero di immagini">
+          <span className="text-body-sm font-medium">How many</span>
+          <SegmentedControl value={String(count)} onValueChange={(value) => setCount(Number(value))} size="sm" aria-label="Number of images">
             {["1", "2", "4"].map((item) => (
               <SegmentedControlItem key={item} value={item}>
                 {item}
@@ -180,15 +180,15 @@ function ImageGenerator({ defaultPrompt = "Un faro sulla scogliera al tramonto, 
         </div>
         <Button type="submit" size="lg" loading={busy} disabled={!prompt.trim()}>
           <Wand2 />
-          Genera
+          Generate
         </Button>
       </form>
       <div className="flex min-w-0 flex-col gap-6" aria-live="polite">
         {batches.length === 0 && (
           <div className="flex min-h-72 flex-1 flex-col items-center justify-center gap-2 rounded-3xl border-2 border-dashed border-border p-6 text-center">
             <Sparkles className="size-6 text-muted-foreground" aria-hidden="true" />
-            <p className="text-body-sm font-medium">Le immagini compariranno qui</p>
-            <p className="text-footnote text-muted-foreground">Scrivi una descrizione e premi Genera, oppure Cmd + Invio.</p>
+            <p className="text-body-sm font-medium">Your images will appear here</p>
+            <p className="text-footnote text-muted-foreground">Write a description and press Generate, or Cmd + Enter.</p>
           </div>
         )}
         <AnimatePresence initial={false}>
@@ -213,7 +213,7 @@ function ImageGenerator({ defaultPrompt = "Un faro sulla scogliera al tramonto, 
             <div className="flex flex-col gap-1 p-4">
               <DialogTitle className="text-body-sm">{open.prompt}</DialogTitle>
               <DialogDescription className="text-caption">
-                {open.style} · {open.ratio} · seme {open.seed}
+                {open.style} · {open.ratio} · seed {open.seed}
               </DialogDescription>
             </div>
           </DialogContent>

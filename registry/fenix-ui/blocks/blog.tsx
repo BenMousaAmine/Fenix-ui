@@ -17,10 +17,10 @@ type BlogProps = {
 };
 
 const defaultPosts: ReadonlyArray<Post> = [
-  { slug: "a", title: "Perché abbiamo riscritto il motore delle tabelle", excerpt: "Come siamo passati da 2 secondi a 80 millisecondi su un milione di righe, e cosa abbiamo imparato.", category: "Ingegneria", date: "18 novembre 2026", dateTime: "2026-11-18", author: "Chiara Romano", minutes: 9, hue: 262 },
-  { slug: "b", title: "Cinque automazioni che ogni negozio dovrebbe attivare", excerpt: "Dalle scorte ai clienti dormienti, i flussi che fanno risparmiare più tempo.", category: "Guide", date: "11 novembre 2026", dateTime: "2026-11-11", author: "Luca Ferri", minutes: 6, hue: 30 },
-  { slug: "c", title: "Il nuovo design dell'app mobile", excerpt: "Materiali in vetro, gesti più naturali e metà dei tocchi per le azioni frequenti.", category: "Design", date: "4 novembre 2026", dateTime: "2026-11-04", author: "Sara Conti", minutes: 5, hue: 320 },
-  { slug: "d", title: "Come Lumen ha aperto tre negozi in un anno", excerpt: "Il caso di un'azienda che è cresciuta senza aumentare l'amministrazione.", category: "Clienti", date: "28 ottobre 2026", dateTime: "2026-10-28", author: "Giulia Rinaldi", minutes: 7, hue: 160 },
+  { slug: "a", title: "Why we rewrote our table engine", excerpt: "How we went from 2 seconds to 80 milliseconds on a million rows, and what we learned.", category: "Engineering", date: "November 18, 2026", dateTime: "2026-11-18", author: "Claire Robinson", minutes: 9, hue: 262 },
+  { slug: "b", title: "Five automations every store should turn on", excerpt: "From inventory to dormant customers, the workflows that save the most time.", category: "Guides", date: "November 11, 2026", dateTime: "2026-11-11", author: "Luke Foster", minutes: 6, hue: 30 },
+  { slug: "c", title: "The new mobile app design", excerpt: "Glass materials, more natural gestures and half the taps for frequent actions.", category: "Design", date: "November 4, 2026", dateTime: "2026-11-04", author: "Sarah Collins", minutes: 5, hue: 320 },
+  { slug: "d", title: "How Lumen opened three stores in a year", excerpt: "The story of a company that grew without growing its admin work.", category: "Customers", date: "October 28, 2026", dateTime: "2026-10-28", author: "Emma Carter", minutes: 7, hue: 160 },
 ];
 
 function Cover({ hue, className }: { hue: number; className?: string }) {
@@ -29,8 +29,8 @@ function Cover({ hue, className }: { hue: number; className?: string }) {
 
 function Blog({
   eyebrow = "Blog",
-  title = "Storie dal team e dai clienti",
-  description = "Guide, dietro le quinte e casi reali.",
+  title = "Stories from our team and customers",
+  description = "Guides, behind the scenes and real-world case studies.",
   posts = defaultPosts,
   allHref = "#",
   postHref = (post) => `#${post.slug}`,
@@ -43,7 +43,7 @@ function Blog({
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <SectionHeading eyebrow={eyebrow} title={title} description={description} align="start" />
           <a href={allHref} className={buttonVariants({ variant: "outline" })}>
-            Tutti gli articoli
+            All articles
             <ArrowRight />
           </a>
         </div>
@@ -60,7 +60,7 @@ function Blog({
               <h3 className="text-title-lg text-balance group-hover/post:underline group-hover/post:underline-offset-4">{featured.title}</h3>
               <p className="text-body text-muted-foreground">{featured.excerpt}</p>
               <p className="text-footnote text-muted-foreground">
-                {featured.author} · {featured.minutes} min di lettura
+                {featured.author} · {featured.minutes} min read
               </p>
             </div>
           </a>

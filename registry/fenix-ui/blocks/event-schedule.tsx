@@ -10,7 +10,7 @@ import { Avatar, AvatarFallback, AvatarGroup } from "@/registry/fenix-ui/ui/avat
 import { buttonVariants } from "@/registry/fenix-ui/ui/button";
 import { SegmentedControl, SegmentedControlItem } from "@/registry/fenix-ui/ui/segmented-control";
 
-type Session = { time: string; title: string; room: string; track: "Prodotto" | "Design" | "Tecnica" | "Pausa"; speakers: ReadonlyArray<string> };
+type Session = { time: string; title: string; room: string; track: "Product" | "Design" | "Engineering" | "Break"; speakers: ReadonlyArray<string> };
 
 type EventDay = { id: string; label: string; date: string; sessions: ReadonlyArray<Session> };
 
@@ -24,40 +24,40 @@ type EventScheduleProps = {
 };
 
 const trackTone: Record<Session["track"], string> = {
-  Prodotto: "bg-info-soft text-info-text",
+  Product: "bg-info-soft text-info-text",
   Design: "bg-[oklch(0.94_0.05_320)] text-[oklch(0.45_0.15_320)] dark:bg-[oklch(0.3_0.08_320)] dark:text-[oklch(0.85_0.1_320)]",
-  Tecnica: "bg-success-soft text-success-text",
-  Pausa: "bg-muted text-muted-foreground",
+  Engineering: "bg-success-soft text-success-text",
+  Break: "bg-muted text-muted-foreground",
 };
 
 const defaultDays: ReadonlyArray<EventDay> = [
   {
     id: "d1",
-    label: "Giorno 1",
-    date: "12 marzo",
+    label: "Day 1",
+    date: "March 12",
     sessions: [
-      { time: "09:30", title: "Apertura: il futuro degli strumenti di lavoro", room: "Sala grande", track: "Prodotto", speakers: ["GR", "LM"] },
-      { time: "10:30", title: "Design system che scalano a 100 persone", room: "Sala 2", track: "Design", speakers: ["AS"] },
-      { time: "11:30", title: "Pausa caffè", room: "Terrazza", track: "Pausa", speakers: [] },
-      { time: "12:00", title: "Realtime senza dolore con i CRDT", room: "Sala 3", track: "Tecnica", speakers: ["FB", "CT"] },
+      { time: "9:30 AM", title: "Keynote: the future of work tools", room: "Main hall", track: "Product", speakers: ["EC", "LM"] },
+      { time: "10:30 AM", title: "Design systems that scale to 100 people", room: "Room 2", track: "Design", speakers: ["AS"] },
+      { time: "11:30 AM", title: "Coffee break", room: "Rooftop", track: "Break", speakers: [] },
+      { time: "12:00 PM", title: "Painless real-time with CRDTs", room: "Room 3", track: "Engineering", speakers: ["FB", "CT"] },
     ],
   },
   {
     id: "d2",
-    label: "Giorno 2",
-    date: "13 marzo",
+    label: "Day 2",
+    date: "March 13",
     sessions: [
-      { time: "09:30", title: "Dalla ricerca utenti alla roadmap", room: "Sala grande", track: "Prodotto", speakers: ["EL"] },
-      { time: "10:30", title: "Motion design per interfacce", room: "Sala 2", track: "Design", speakers: ["MR", "SB"] },
-      { time: "12:00", title: "Edge computing in pratica", room: "Sala 3", track: "Tecnica", speakers: ["TP"] },
+      { time: "9:30 AM", title: "From user research to roadmap", room: "Main hall", track: "Product", speakers: ["EL"] },
+      { time: "10:30 AM", title: "Motion design for interfaces", room: "Room 2", track: "Design", speakers: ["MR", "SB"] },
+      { time: "12:00 PM", title: "Edge computing in practice", room: "Room 3", track: "Engineering", speakers: ["TP"] },
     ],
   },
 ];
 
 function EventSchedule({
-  eyebrow = "Programma",
-  title = "Due giorni, tre sale, ventiquattro talk",
-  description = "Milano, Superstudio. Il programma può cambiare: lo aggiorniamo qui in tempo reale.",
+  eyebrow = "Schedule",
+  title = "Two days, three rooms, twenty-four talks",
+  description = "New York, Pier 17. The schedule may change: we update it here in real time.",
   days = defaultDays,
   calendarHref = "#",
   className,
@@ -70,7 +70,7 @@ function EventSchedule({
       <BlockContainer>
         <SectionHeading eyebrow={eyebrow} title={title} description={description} />
         <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-          <SegmentedControl value={active} onValueChange={setActive} aria-label="Giorno">
+          <SegmentedControl value={active} onValueChange={setActive} aria-label="Day">
             {days.map((day) => (
               <SegmentedControlItem key={day.id} value={day.id}>
                 {day.label} · {day.date}
@@ -79,7 +79,7 @@ function EventSchedule({
           </SegmentedControl>
           <a href={calendarHref} className={buttonVariants({ variant: "ghost", size: "sm" })}>
             <CalendarPlus />
-            Aggiungi al calendario
+            Add to calendar
           </a>
         </div>
         <div className="mx-auto mt-10 max-w-3xl">
@@ -100,7 +100,7 @@ function EventSchedule({
                       </span>
                     </div>
                     {session.speakers.length > 0 && (
-                      <AvatarGroup aria-label={`Relatori: ${session.speakers.join(", ")}`}>
+                      <AvatarGroup aria-label={`Speakers: ${session.speakers.join(", ")}`}>
                         {session.speakers.map((initials, index) => (
                           <Avatar key={initials} size="sm" className="ring-2 ring-card">
                             <AvatarFallback className="text-white" style={{ background: `oklch(0.6 0.15 ${(index * 90 + initials.charCodeAt(0) * 7) % 360})` }}>

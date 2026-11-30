@@ -11,7 +11,7 @@ import { Switch } from "@/registry/fenix-ui/ui/switch";
 
 type Phase = "idle" | "listening" | "thinking" | "speaking" | "ended";
 
-const labels: Record<Phase, string> = { idle: "Pronto", listening: "Ti ascolto…", thinking: "Ci penso…", speaking: "Sto parlando", ended: "Conversazione finita" };
+const labels: Record<Phase, string> = { idle: "Ready", listening: "Listening…", thinking: "Thinking…", speaking: "Speaking", ended: "Conversation ended" };
 
 type VoiceModeProps = {
   script?: ReadonlyArray<{ role: "user" | "assistant"; text: string }>;
@@ -118,7 +118,7 @@ function VoiceMode({ script = voiceScript, onEnd, className }: VoiceModeProps) {
       analyser.current = node;
       setRealMic(true);
     } catch {
-      setMicError("Non riesco ad accedere al microfono. Controlla i permessi del browser.");
+      setMicError("Can't access the microphone. Check your browser permissions.");
       setRealMic(false);
     }
   };
@@ -139,7 +139,7 @@ function VoiceMode({ script = voiceScript, onEnd, className }: VoiceModeProps) {
   const transcript = script.slice(0, active || phase === "ended" ? turn + 1 : 0).map((item, index) => (index === turn && active ? { ...item, text: item.text.slice(0, phase === "thinking" ? 0 : typed) } : item));
 
   return (
-    <section data-slot="voice-mode" aria-label="Modalità voce" className={cn("relative isolate flex flex-col items-center gap-8 overflow-hidden rounded-[2rem] border border-border bg-fenix-gray-1 px-6 py-10", className)}>
+    <section data-slot="voice-mode" aria-label="Voice mode" className={cn("relative isolate flex flex-col items-center gap-8 overflow-hidden rounded-[2rem] border border-border bg-fenix-gray-1 px-6 py-10", className)}>
       <div className="relative flex size-56 items-center justify-center">
         <motion.span aria-hidden="true" style={{ scale, opacity: glow }} className="absolute inset-0 rounded-full bg-[radial-gradient(closest-side,oklch(0.7_0.2_262/0.55),transparent)] blur-2xl" />
         <motion.div aria-hidden="true" style={{ scale }} className="relative size-40 overflow-hidden rounded-full shadow-[inset_0_-12px_40px_rgb(0_0_0/0.25)]">
@@ -149,9 +149,9 @@ function VoiceMode({ script = voiceScript, onEnd, className }: VoiceModeProps) {
         </motion.div>
       </div>
       <p className="text-body font-medium" role="status" aria-live="polite">
-        {muted && phase === "listening" ? "Microfono disattivato" : labels[phase]}
+        {muted && phase === "listening" ? "Microphone muted" : labels[phase]}
       </p>
-      <ol className="flex min-h-36 w-full max-w-md flex-col gap-2" aria-label="Trascrizione">
+      <ol className="flex min-h-36 w-full max-w-md flex-col gap-2" aria-label="Transcript">
         <AnimatePresence initial={false}>
           {transcript.map((item, index) =>
             item.text ? (
@@ -165,26 +165,26 @@ function VoiceMode({ script = voiceScript, onEnd, className }: VoiceModeProps) {
       <div className="flex items-center gap-3">
         {active ? (
           <>
-            <Button variant={muted ? "primary" : "outline"} size="icon-lg" aria-pressed={muted} aria-label={muted ? "Riattiva il microfono" : "Disattiva il microfono"} onClick={() => setMuted((value) => !value)} className="rounded-full">
+            <Button variant={muted ? "primary" : "outline"} size="icon-lg" aria-pressed={muted} aria-label={muted ? "Unmute microphone" : "Mute microphone"} onClick={() => setMuted((value) => !value)} className="rounded-full">
               {muted ? <MicOff /> : <Mic />}
             </Button>
-            <Button variant="destructive" size="icon-lg" aria-label="Termina" onClick={end} className="rounded-full">
+            <Button variant="destructive" size="icon-lg" aria-label="End" onClick={end} className="rounded-full">
               <PhoneOff />
             </Button>
           </>
         ) : (
           <Button size="lg" onClick={start} className="rounded-full">
             <Play />
-            {phase === "ended" ? "Ricomincia" : "Inizia a parlare"}
+            {phase === "ended" ? "Start over" : "Start talking"}
           </Button>
         )}
       </div>
       <div className="flex flex-col items-center gap-1.5">
         <label className="flex items-center gap-2 text-footnote text-muted-foreground">
           <Switch checked={realMic} onCheckedChange={(checked) => void toggleMic(checked)} />
-          Usa il mio microfono per l&apos;animazione
+          Use my microphone for the animation
         </label>
-        {micError ? <p className="text-caption text-danger-text">{micError}</p> : <p className="text-caption text-muted-foreground">La trascrizione è dimostrativa. Nessun audio viene registrato.</p>}
+        {micError ? <p className="text-caption text-danger-text">{micError}</p> : <p className="text-caption text-muted-foreground">The transcript is a demo. No audio is recorded.</p>}
       </div>
     </section>
   );

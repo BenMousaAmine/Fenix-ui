@@ -19,16 +19,16 @@ type CommunityProps = {
 
 function Community({
   eyebrow = "Community",
-  title = "Costruito in pubblico, insieme a te",
-  description = "Migliaia di sviluppatori condividono plugin, temi e soluzioni. Unisciti alla conversazione.",
+  title = "Built in public, together with you",
+  description = "Thousands of developers share plugins, themes and solutions. Join the conversation.",
   stats = [
-    { icon: Star, value: "24,8k", label: "stelle sul repository" },
-    { icon: MessagesSquare, value: "12.400", label: "membri nella chat" },
-    { icon: GitPullRequest, value: "640", label: "persone hanno contribuito" },
-    { icon: CalendarDays, value: "Ogni mese", label: "incontri online aperti" },
+    { icon: Star, value: "24.8k", label: "stars on the repository" },
+    { icon: MessagesSquare, value: "12,400", label: "members in the chat" },
+    { icon: GitPullRequest, value: "640", label: "people have contributed" },
+    { icon: CalendarDays, value: "Monthly", label: "open online meetups" },
   ],
-  primary = { label: "Entra nella chat", href: "#" },
-  secondary = { label: "Contribuisci al codice", href: "#" },
+  primary = { label: "Join the chat", href: "#" },
+  secondary = { label: "Contribute code", href: "#" },
   contributors = 48,
   className,
 }: CommunityProps) {
@@ -54,7 +54,7 @@ function Community({
             </div>
           ))}
         </dl>
-        <div className="mt-10 flex flex-wrap justify-center gap-1.5" role="img" aria-label={`${contributors} volti della community`}>
+        <div className="mt-10 flex flex-wrap justify-center gap-1.5" role="img" aria-label={`${contributors} faces from the community`}>
           {Array.from({ length: contributors }, (_, index) => (
             <span
               key={index}

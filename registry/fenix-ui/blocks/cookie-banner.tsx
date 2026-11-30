@@ -24,9 +24,9 @@ type CookieBannerProps = {
 };
 
 const defaultCategories: ReadonlyArray<ConsentCategory> = [
-  { id: "necessary", title: "Necessari", text: "Servono al funzionamento del sito, come login e carrello.", required: true },
-  { id: "analytics", title: "Statistiche", text: "Ci aiutano a capire quali pagine sono utili, in forma anonima." },
-  { id: "marketing", title: "Marketing", text: "Mostrano offerte pertinenti su altri siti." },
+  { id: "necessary", title: "Necessary", text: "Needed for the site to work, like sign-in and your cart.", required: true },
+  { id: "analytics", title: "Analytics", text: "Help us understand which pages are useful, anonymously." },
+  { id: "marketing", title: "Marketing", text: "Show relevant offers on other sites." },
 ];
 
 function CookieBanner({ categories = defaultCategories, storageKey = "fenix-consent", placement = "fixed", policyHref = "#", forceOpen = 0, onChange, className }: CookieBannerProps) {
@@ -65,7 +65,7 @@ function CookieBanner({ categories = defaultCategories, storageKey = "fenix-cons
         {visible && (
           <motion.div
             role="region"
-            aria-label="Consenso ai cookie"
+            aria-label="Cookie consent"
             data-slot="cookie-banner"
             initial={{ opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -79,21 +79,21 @@ function CookieBanner({ categories = defaultCategories, storageKey = "fenix-cons
                 <Cookie className="size-5" aria-hidden="true" />
               </span>
               <p className="text-body-sm">
-                Usiamo i cookie per far funzionare il sito e, se vuoi, per statistiche e marketing.{" "}
+                We use cookies to run the site and, if you agree, for analytics and marketing.{" "}
                 <a href={policyHref} className="font-medium underline underline-offset-4">
-                  Informativa
+                  Cookie policy
                 </a>
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
               <Button size="sm" onClick={() => save(all(true))} className="flex-1">
-                Accetta tutti
+                Accept all
               </Button>
               <Button size="sm" variant="outline" onClick={() => save(all(false))} className="flex-1">
-                Rifiuta
+                Decline
               </Button>
               <Button size="sm" variant="ghost" onClick={() => setCustomize(true)} className="w-full">
-                Personalizza
+                Customize
               </Button>
             </div>
           </motion.div>
@@ -102,8 +102,8 @@ function CookieBanner({ categories = defaultCategories, storageKey = "fenix-cons
       <Dialog open={customize} onOpenChange={setCustomize}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Preferenze sui cookie</DialogTitle>
-            <DialogDescription>Scegli cosa attivare. Puoi cambiare idea quando vuoi dal link in fondo alla pagina.</DialogDescription>
+            <DialogTitle>Cookie preferences</DialogTitle>
+            <DialogDescription>Choose what to turn on. You can change your mind anytime from the link at the bottom of the page.</DialogDescription>
           </DialogHeader>
           <ul className="flex flex-col divide-y divide-border">
             {categories.map((category) => (
@@ -111,7 +111,7 @@ function CookieBanner({ categories = defaultCategories, storageKey = "fenix-cons
                 <span className="flex flex-col gap-1">
                   <span id={`${id}-${category.id}`} className="text-body-sm font-medium">
                     {category.title}
-                    {category.required && <span className="ml-2 text-caption text-muted-foreground">sempre attivi</span>}
+                    {category.required && <span className="ml-2 text-caption text-muted-foreground">always on</span>}
                   </span>
                   <span className="text-footnote text-muted-foreground">{category.text}</span>
                 </span>
@@ -126,9 +126,9 @@ function CookieBanner({ categories = defaultCategories, storageKey = "fenix-cons
           </ul>
           <DialogFooter>
             <Button variant="outline" onClick={() => save(all(false))}>
-              Rifiuta tutti
+              Decline all
             </Button>
-            <Button onClick={() => save(consent)}>Salva le scelte</Button>
+            <Button onClick={() => save(consent)}>Save preferences</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

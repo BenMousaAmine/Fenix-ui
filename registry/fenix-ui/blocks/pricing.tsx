@@ -38,39 +38,39 @@ const defaultPlans: ReadonlyArray<Plan> = [
   {
     id: "starter",
     name: "Starter",
-    description: "Per chi inizia e vuole ordine subito.",
+    description: "For getting started and organized from day one.",
     monthly: 0,
     yearly: 0,
-    cta: { label: "Inizia gratis", href: "#" },
-    features: ["Fino a 3 persone", "1.000 ordini al mese", "Report di base", "Supporto via email"],
+    cta: { label: "Get started for free", href: "#" },
+    features: ["Up to 3 people", "1,000 orders per month", "Basic reports", "Email support"],
   },
   {
     id: "pro",
     name: "Pro",
-    description: "Per team che crescono e automatizzano.",
+    description: "For teams that grow and automate.",
     monthly: 24,
     yearly: 19,
-    cta: { label: "Prova Pro per 14 giorni", href: "#" },
-    features: ["Persone illimitate", "Ordini illimitati", "Automazioni avanzate", "Integrazioni premium", "Supporto in chat in italiano"],
+    cta: { label: "Try Pro for 14 days", href: "#" },
+    features: ["Unlimited people", "Unlimited orders", "Advanced automations", "Premium integrations", "Live chat support"],
     featured: true,
   },
   {
     id: "enterprise",
     name: "Enterprise",
-    description: "Per aziende con requisiti specifici.",
+    description: "For companies with specific requirements.",
     monthly: null,
     yearly: null,
-    priceLabel: "Su misura",
-    cta: { label: "Parla con le vendite", href: "#" },
-    features: ["SSO e SCIM", "Contratto e SLA dedicati", "Dati in regione a scelta", "Account manager"],
+    priceLabel: "Custom",
+    cta: { label: "Talk to sales", href: "#" },
+    features: ["SSO and SCIM", "Dedicated contract and SLA", "Data residency of your choice", "Account manager"],
   },
 ];
 
 function Price({ value, label }: { value: number | null; label?: string }) {
-  if (value === null || value === 0) return <span className="text-display-sm tracking-tight">{value === 0 ? "Gratis" : label}</span>;
+  if (value === null || value === 0) return <span className="text-display-sm tracking-tight">{value === 0 ? "Free" : label}</span>;
   return (
     <span className="flex items-baseline gap-1">
-      <span className="text-display-sm tracking-tight">€</span>
+      <span className="text-display-sm tracking-tight">$</span>
       <span className="relative inline-flex overflow-hidden">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span key={value} className="text-display-sm tabular-nums tracking-tight" initial={{ y: "-60%", opacity: 0, filter: "blur(4px)" }} animate={{ y: 0, opacity: 1, filter: "blur(0px)" }} exit={{ y: "60%", opacity: 0, filter: "blur(4px)" }} transition={spring.snappy}>
@@ -78,17 +78,17 @@ function Price({ value, label }: { value: number | null; label?: string }) {
           </motion.span>
         </AnimatePresence>
       </span>
-      <span className="text-body-sm text-muted-foreground">/persona al mese</span>
+      <span className="text-body-sm text-muted-foreground">/seat per month</span>
     </span>
   );
 }
 
 function Pricing({
-  eyebrow = "Prezzi",
-  title = "Semplice da scegliere, facile da cambiare",
-  description = "Inizia gratis, passa a Pro quando serve. Puoi cambiare piano in qualsiasi momento.",
+  eyebrow = "Pricing",
+  title = "Simple to choose, easy to change",
+  description = "Start for free, move to Pro when you need it. You can change plans at any time.",
   plans = defaultPlans,
-  yearlyNote = "Risparmi il 20%",
+  yearlyNote = "Save 20%",
   className,
 }: PricingProps) {
   const [billing, setBilling] = useState<Billing>("yearly");
@@ -97,9 +97,9 @@ function Pricing({
       <BlockContainer>
         <SectionHeading eyebrow={eyebrow} title={title} description={description} />
         <div className="mt-10 flex items-center justify-center gap-3">
-          <SegmentedControl value={billing} onValueChange={setBilling} aria-label="Periodo di fatturazione">
-            <SegmentedControlItem value="monthly">Mensile</SegmentedControlItem>
-            <SegmentedControlItem value="yearly">Annuale</SegmentedControlItem>
+          <SegmentedControl value={billing} onValueChange={setBilling} aria-label="Billing period">
+            <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
+            <SegmentedControlItem value="yearly">Yearly</SegmentedControlItem>
           </SegmentedControl>
           <Badge variant="success">{yearlyNote}</Badge>
         </div>
@@ -110,7 +110,7 @@ function Pricing({
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between">
                   <h3 className="text-title-sm">{plan.name}</h3>
-                  {plan.featured && <Badge variant="primary">Il più scelto</Badge>}
+                  {plan.featured && <Badge variant="primary">Most popular</Badge>}
                 </div>
                 <p className="text-body-sm text-muted-foreground">{plan.description}</p>
               </div>

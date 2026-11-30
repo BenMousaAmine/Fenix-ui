@@ -18,10 +18,10 @@ type PageHeaderProps = {
 };
 
 function PageHeader({
-  breadcrumbs = [{ label: "Home", href: "#" }, { label: "Azienda", href: "#" }, { label: "Chi siamo" }],
-  eyebrow = "Chi siamo",
-  title = "Costruiamo strumenti per chi lavora davvero",
-  description = "Siamo 48 persone tra Milano, Lisbona e Berlino. Dal 2019 aiutiamo i piccoli team a lavorare come quelli grandi.",
+  breadcrumbs = [{ label: "Home", href: "#" }, { label: "Company", href: "#" }, { label: "About" }],
+  eyebrow = "About",
+  title = "We build tools for people who do real work",
+  description = "We're 48 people across New York, Lisbon and Berlin. Since 2019 we've helped small teams work like big ones.",
   meta,
   actions,
   align = "start",

@@ -20,7 +20,7 @@ type VerifyCodeProps = {
   className?: string;
 };
 
-function VerifyCode({ email = "giulia@fenix.example", length = 6, onVerify, onResend, cooldown = 30, demoCode = "246810", className }: VerifyCodeProps) {
+function VerifyCode({ email = "emma@fenix.example", length = 6, onVerify, onResend, cooldown = 30, demoCode = "246810", className }: VerifyCodeProps) {
   const [value, setValue] = useState("");
   const [state, setState] = useState<"idle" | "checking" | "error" | "done">("idle");
   const [wait, setWait] = useState(cooldown);
@@ -57,25 +57,25 @@ function VerifyCode({ email = "giulia@fenix.example", length = 6, onVerify, onRe
             <motion.span initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ ...spring.delight, delay: 0.1 }} className="flex size-14 items-center justify-center rounded-2xl bg-success-soft text-success-text">
               <CheckCircle2 className="size-7" aria-hidden="true" />
             </motion.span>
-            <AuthHeading title="Verifica completata" description="Ti stiamo portando al tuo workspace…" />
+            <AuthHeading title="Verification complete" description="Taking you to your workspace…" />
           </motion.div>
         ) : (
           <motion.div key="form" exit={{ opacity: 0 }} className="flex flex-col gap-6">
             <span className="flex size-14 items-center justify-center rounded-2xl bg-fenix-blue-3 text-fenix-blue-11">
               <ShieldCheck className="size-6" aria-hidden="true" />
             </span>
-            <AuthHeading title="Inserisci il codice" description={<>Abbiamo mandato un codice di {length} cifre a <strong className="font-medium text-foreground">{email}</strong>.</>} />
+            <AuthHeading title="Enter the code" description={<>We sent a {length}-digit code to <strong className="font-medium text-foreground">{email}</strong>.</>} />
             <motion.div key={attempt} animate={state === "error" ? { x: [0, -10, 10, -6, 6, 0] } : { x: 0 }} transition={{ duration: 0.4 }} className="flex flex-col gap-3">
-              <OtpInput length={length} value={value} onValueChange={(next) => { setValue(next); if (state === "error") setState("idle"); }} onValueComplete={(code) => void verify(code)} disabled={state === "checking"} aria-label={`Codice a ${length} cifre`} aria-invalid={state === "error" || undefined} />
+              <OtpInput length={length} value={value} onValueChange={(next) => { setValue(next); if (state === "error") setState("idle"); }} onValueComplete={(code) => void verify(code)} disabled={state === "checking"} aria-label={`${length}-digit code`} aria-invalid={state === "error" || undefined} />
               <p role={state === "error" ? "alert" : undefined} className={cn("flex min-h-5 items-center gap-2 text-footnote", state === "error" ? "text-danger-text" : "text-muted-foreground")}>
                 {state === "checking" && <Spinner className="size-3.5" />}
-                {state === "checking" ? "Verifico…" : state === "error" ? "Codice non valido, riprova." : demoCode ? `Nella demo il codice è ${demoCode}.` : "Il codice scade tra 10 minuti."}
+                {state === "checking" ? "Verifying…" : state === "error" ? "Invalid code, try again." : demoCode ? `In this demo the code is ${demoCode}.` : "The code expires in 10 minutes."}
               </p>
             </motion.div>
             <p className="text-body-sm text-muted-foreground">
-              Non è arrivato?{" "}
+              Didn't get it?{" "}
               <Button variant="link" size="sm" disabled={wait > 0} onClick={() => void resend()} className="h-auto p-0 align-baseline">
-                {wait > 0 ? `Invia di nuovo tra ${wait} s` : "Invia un nuovo codice"}
+                {wait > 0 ? `Resend in ${wait} s` : "Send a new code"}
               </Button>
             </p>
           </motion.div>

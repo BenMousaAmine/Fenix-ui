@@ -90,18 +90,18 @@ function ChatMessage({ message, streaming = false, thinking = false, busy = fals
         {done && message.sources && message.sources.length > 0 && <SourcesList sources={message.sources} />}
         {done && message.text && (
           <div className="-ml-1.5 flex items-center gap-0.5">
-            <Action label={copied ? "Copiato" : "Copia"} onClick={() => void copy()}>
+            <Action label={copied ? "Copied" : "Copy"} onClick={() => void copy()}>
               {copied ? <Check /> : <Copy />}
             </Action>
             {onRegenerate && (
-              <Action label="Rigenera" onClick={onRegenerate}>
+              <Action label="Regenerate" onClick={onRegenerate}>
                 <RefreshCw />
               </Action>
             )}
-            <Action label="Risposta utile" pressed={feedback === "up"} onClick={() => setFeedback(feedback === "up" ? null : "up")}>
+            <Action label="Good response" pressed={feedback === "up"} onClick={() => setFeedback(feedback === "up" ? null : "up")}>
               <ThumbsUp className={cn(feedback === "up" && "fill-current")} />
             </Action>
-            <Action label="Risposta da migliorare" pressed={feedback === "down"} onClick={() => setFeedback(feedback === "down" ? null : "down")}>
+            <Action label="Bad response" pressed={feedback === "down"} onClick={() => setFeedback(feedback === "down" ? null : "down")}>
               <ThumbsDown className={cn(feedback === "down" && "fill-current")} />
             </Action>
           </div>

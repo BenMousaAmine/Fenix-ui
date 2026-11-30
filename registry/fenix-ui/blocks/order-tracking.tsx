@@ -24,21 +24,21 @@ type OrderTrackingProps = {
 };
 
 const defaultSteps: ReadonlyArray<Step> = [
-  { id: "ordered", label: "Ordinato", icon: ShoppingBag, date: "24 nov" },
-  { id: "packed", label: "Preparato", icon: Package, date: "25 nov" },
-  { id: "shipped", label: "Spedito", icon: Truck, date: "25 nov" },
-  { id: "out", label: "In consegna", icon: MapPin },
-  { id: "delivered", label: "Consegnato", icon: Home },
+  { id: "ordered", label: "Ordered", icon: ShoppingBag, date: "Nov 24" },
+  { id: "packed", label: "Packed", icon: Package, date: "Nov 25" },
+  { id: "shipped", label: "Shipped", icon: Truck, date: "Nov 25" },
+  { id: "out", label: "Out for delivery", icon: MapPin },
+  { id: "delivered", label: "Delivered", icon: Home },
 ];
 
 const defaultEvents: ReadonlyArray<TrackingEvent> = [
-  { time: "27 nov, 07:42", place: "Milano, centro di smistamento", text: "Il pacco è partito verso il tuo indirizzo." },
-  { time: "26 nov, 22:10", place: "Bologna, hub", text: "In transito." },
-  { time: "25 nov, 18:05", place: "Firenze, magazzino Fenix", text: "Consegnato al corriere." },
-  { time: "25 nov, 11:30", place: "Firenze, magazzino Fenix", text: "Ordine preparato e imballato." },
+  { time: "Nov 27, 7:42 AM", place: "New York, sorting center", text: "Your package is on its way to your address." },
+  { time: "Nov 26, 10:10 PM", place: "Austin, hub", text: "In transit." },
+  { time: "Nov 25, 6:05 PM", place: "Boston, Fenix warehouse", text: "Handed over to the carrier." },
+  { time: "Nov 25, 11:30 AM", place: "Boston, Fenix warehouse", text: "Order picked and packed." },
 ];
 
-function OrderTracking({ orderId = "FX-10482", eta = "oggi, entro le 18", current = 3, carrier = "Corriere Espresso", trackingNumber = "1Z 999 AA1 0123 4567 84", steps = defaultSteps, events = defaultEvents, className }: OrderTrackingProps) {
+function OrderTracking({ orderId = "FX-10482", eta = "today, by 6 PM", current = 3, carrier = "Express Courier", trackingNumber = "1Z 999 AA1 0123 4567 84", steps = defaultSteps, events = defaultEvents, className }: OrderTrackingProps) {
   const [copied, setCopied] = useState(false);
   const progress = current / (steps.length - 1);
 
@@ -53,12 +53,12 @@ function OrderTracking({ orderId = "FX-10482", eta = "oggi, entro le 18", curren
   };
 
   return (
-    <section data-slot="order-tracking" aria-label={`Spedizione dell'ordine ${orderId}`} className={cn("flex flex-col gap-6 rounded-3xl border border-border bg-card p-6", className)}>
+    <section data-slot="order-tracking" aria-label={`Shipment for order ${orderId}`} className={cn("flex flex-col gap-6 rounded-3xl border border-border bg-card p-6", className)}>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-footnote text-muted-foreground">Ordine {orderId}</p>
+          <p className="text-footnote text-muted-foreground">Order {orderId}</p>
           <h2 className="mt-1 text-title">
-            Arriva <span className="text-primary">{eta}</span>
+            Arriving <span className="text-primary">{eta}</span>
           </h2>
         </div>
         <div className="flex items-center gap-2 rounded-xl bg-muted px-3 py-2 text-footnote">
@@ -67,12 +67,12 @@ function OrderTracking({ orderId = "FX-10482", eta = "oggi, entro le 18", curren
             <span className="text-muted-foreground">{carrier}</span>
             <span className="font-mono">{trackingNumber}</span>
           </span>
-          <Button variant="ghost" size="icon-xs" aria-label={copied ? "Copiato" : "Copia il numero di spedizione"} onClick={copy}>
+          <Button variant="ghost" size="icon-xs" aria-label={copied ? "Copied" : "Copy tracking number"} onClick={copy}>
             {copied ? <Check /> : <Copy />}
           </Button>
         </div>
       </div>
-      <ol className="relative grid" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }} aria-label="Stato della spedizione">
+      <ol className="relative grid" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }} aria-label="Shipment status">
         <span aria-hidden="true" className="absolute left-[10%] right-[10%] top-5 h-1 rounded-full bg-fenix-gray-5" />
         <motion.span aria-hidden="true" className="absolute left-[10%] top-5 h-1 rounded-full bg-primary" initial={{ width: 0 }} animate={{ width: `${progress * 80}%` }} transition={{ ...spring.smooth, delay: 0.2 }} />
         {steps.map((step, index) => {
@@ -86,13 +86,13 @@ function OrderTracking({ orderId = "FX-10482", eta = "oggi, entro le 18", curren
               </span>
               <span className={cn("text-caption sm:text-footnote", active ? "font-semibold text-foreground" : done ? "text-foreground" : "text-muted-foreground")}>{step.label}</span>
               {step.date && <span className="hidden text-caption text-muted-foreground sm:block">{step.date}</span>}
-              <span className="sr-only">{done ? "completato" : active ? "in corso" : "da fare"}</span>
+              <span className="sr-only">{done ? "completed" : active ? "in progress" : "to do"}</span>
             </li>
           );
         })}
       </ol>
       <div className="border-t border-border pt-5">
-        <h3 className="text-body-sm font-medium">Aggiornamenti</h3>
+        <h3 className="text-body-sm font-medium">Updates</h3>
         <ol className="mt-4 flex flex-col gap-4 border-l border-border pl-5">
           {events.map((event, index) => (
             <li key={event.time} className="relative">

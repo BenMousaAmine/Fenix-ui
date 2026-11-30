@@ -14,7 +14,7 @@ type AuthLayoutProps = {
 function AuthLayout({
   children,
   brand = "Fenix",
-  quote = { text: "In una settimana abbiamo tolto quattro fogli di calcolo e due app dalla routine del team.", author: "Giulia Rinaldi", role: "Operations manager, Lumen" },
+  quote = { text: "In one week we cut four spreadsheets and two apps out of the team's routine.", author: "Emma Carter", role: "Operations manager, Lumen" },
   side = "right",
   className,
 }: AuthLayoutProps) {
@@ -30,7 +30,7 @@ function AuthLayout({
         <div className="flex flex-1 items-center justify-center py-12">
           <div className="w-full max-w-sm">{children}</div>
         </div>
-        <p className="text-caption text-muted-foreground">© {new Date().getFullYear()} {brand}. Proteggiamo i tuoi dati con cifratura e server in Europa.</p>
+        <p className="text-caption text-muted-foreground">© {new Date().getFullYear()} {brand}. We protect your data with encryption and servers in the US.</p>
       </div>
       <ShaderBackground shader="grain-blob" colors={["#2b6bff", "#7c5cff", "#22b8cf"]} background="#05060d" className="hidden flex-col justify-end p-10 text-fenix-white lg:flex">
         <div aria-hidden="true" className="absolute inset-0 -z-[5] bg-[linear-gradient(to_top,rgb(0_0_0/0.7),transparent_60%)]" />
@@ -54,7 +54,7 @@ function AuthHeading({ title, description }: { title: string; description?: Reac
   );
 }
 
-function AuthDivider({ label = "oppure" }: { label?: string }) {
+function AuthDivider({ label = "or" }: { label?: string }) {
   return (
     <div className="flex items-center gap-3 text-caption text-muted-foreground" role="separator">
       <span className="h-px flex-1 bg-border" />

@@ -17,9 +17,9 @@ type TestimonialsWallProps = {
 };
 
 function TestimonialsWall({
-  eyebrow = "Testimonianze",
-  title = "Amato da chi lo usa ogni giorno",
-  description = "Più di 2.000 recensioni con una media di 4,9 su 5.",
+  eyebrow = "Testimonials",
+  title = "Loved by the people who use it every day",
+  description = "More than 2,000 reviews with an average of 4.9 out of 5.",
   testimonials = demoTestimonials,
   collapsedHeight = "40rem",
   className,
@@ -40,7 +40,7 @@ function TestimonialsWall({
           {!expanded && (
             <div className="absolute inset-x-0 bottom-0 flex h-48 items-end justify-center bg-linear-to-t from-background via-background/80 to-transparent pb-2">
               <Button variant="outline" onClick={() => setExpanded(true)} aria-controls="testimonials-wall-list" aria-expanded={false}>
-                Mostra tutte
+                Show all
                 <ChevronDown />
               </Button>
             </div>

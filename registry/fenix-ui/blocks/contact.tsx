@@ -27,20 +27,20 @@ type ContactProps = {
 };
 
 function Contact({
-  eyebrow = "Contatti",
-  title = "Parliamone",
-  description = "Scrivici per una domanda, una demo o una collaborazione. Rispondiamo entro un giorno lavorativo.",
+  eyebrow = "Contact",
+  title = "Let's talk",
+  description = "Message us with a question, a demo request or a partnership idea. We reply within one business day.",
   channels = [
-    { icon: Mail, label: "Email", value: "ciao@fenix.example", href: "mailto:ciao@fenix.example" },
-    { icon: Phone, label: "Telefono", value: "+39 02 0000 0000", href: "tel:+390200000000" },
+    { icon: Mail, label: "Email", value: "hello@fenix.example", href: "mailto:hello@fenix.example" },
+    { icon: Phone, label: "Phone", value: "+1 (212) 555-0100", href: "tel:+12125550100" },
   ],
   topics = [
-    { value: "vendite", label: "Vendite e prezzi" },
-    { value: "supporto", label: "Supporto tecnico" },
-    { value: "partner", label: "Partnership" },
-    { value: "stampa", label: "Stampa" },
+    { value: "sales", label: "Sales and pricing" },
+    { value: "support", label: "Technical support" },
+    { value: "partner", label: "Partnerships" },
+    { value: "press", label: "Press" },
   ],
-  address = "Via dell'Esempio 12, 20100 Milano",
+  address = "123 Market Street, New York, NY 10001",
   onSend,
   className,
 }: ContactProps) {
@@ -82,7 +82,7 @@ function Contact({
               </li>
             ))}
           </ul>
-          <div className="relative isolate flex h-56 items-center justify-center overflow-hidden rounded-3xl border border-border bg-muted" role="img" aria-label={`Mappa: ${address}`}>
+          <div className="relative isolate flex h-56 items-center justify-center overflow-hidden rounded-3xl border border-border bg-muted" role="img" aria-label={`Map: ${address}`}>
             <Pattern variant="grid" size={28} fade="radial" />
             <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(115deg,transparent_45%,color-mix(in_oklch,var(--fenix-blue-9)_18%,transparent)_45%,color-mix(in_oklch,var(--fenix-blue-9)_18%,transparent)_52%,transparent_52%)]" />
             <span className="flex flex-col items-center gap-2">
@@ -99,10 +99,10 @@ function Contact({
             {state === "done" ? (
               <motion.div key="done" role="status" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={spring.delight} className="flex min-h-96 flex-col items-center justify-center gap-3 text-center">
                 <CheckCircle2 className="size-10 text-success-text" aria-hidden="true" />
-                <h3 className="text-title">Messaggio inviato</h3>
-                <p className="max-w-xs text-body-sm text-muted-foreground">Grazie! Ti rispondiamo entro un giorno lavorativo.</p>
+                <h3 className="text-title">Message sent</h3>
+                <p className="max-w-xs text-body-sm text-muted-foreground">Thanks! We&apos;ll get back to you within one business day.</p>
                 <Button variant="outline" onClick={() => setState("idle")} className="mt-2">
-                  Scrivi un altro messaggio
+                  Send another message
                 </Button>
               </motion.div>
             ) : (
@@ -110,7 +110,7 @@ function Contact({
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div className="flex flex-col gap-1.5">
                     <label htmlFor={`${id}-name`} className="text-body-sm font-medium">
-                      Nome
+                      Name
                     </label>
                     <Input id={`${id}-name`} name="name" autoComplete="name" required />
                   </div>
@@ -123,7 +123,7 @@ function Contact({
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <span id={`${id}-topic`} className="text-body-sm font-medium">
-                    Argomento
+                    Topic
                   </span>
                   <Select items={topics} value={topic} onValueChange={(value) => setTopic(value as string | null)}>
                     <SelectTrigger aria-labelledby={`${id}-topic`} className="w-full">
@@ -140,14 +140,14 @@ function Contact({
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor={`${id}-message`} className="text-body-sm font-medium">
-                    Messaggio
+                    Message
                   </label>
-                  <Textarea id={`${id}-message`} name="message" required minLength={10} placeholder="Raccontaci di cosa hai bisogno" className="min-h-32" />
+                  <Textarea id={`${id}-message`} name="message" required minLength={10} placeholder="Tell us what you need" className="min-h-32" />
                 </div>
                 <Button type="submit" size="lg" loading={state === "loading"}>
-                  Invia il messaggio
+                  Send message
                 </Button>
-                <p className="text-caption text-muted-foreground">Inviando accetti che i tuoi dati siano usati solo per risponderti.</p>
+                <p className="text-caption text-muted-foreground">By sending, you agree that your data will only be used to reply to you.</p>
               </motion.form>
             )}
           </AnimatePresence>

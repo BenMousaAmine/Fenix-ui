@@ -19,20 +19,20 @@ type OnboardingWizardProps = {
 };
 
 const sizes: ReadonlyArray<{ value: string; label: string; icon: LucideIcon }> = [
-  { value: "solo", label: "Solo io", icon: User },
-  { value: "2-10", label: "2–10 persone", icon: Users },
-  { value: "11-50", label: "11–50 persone", icon: Building },
-  { value: "50+", label: "Più di 50", icon: Building },
+  { value: "solo", label: "Just me", icon: User },
+  { value: "2-10", label: "2–10 people", icon: Users },
+  { value: "11-50", label: "11–50 people", icon: Building },
+  { value: "50+", label: "More than 50", icon: Building },
 ];
 
 const goals: ReadonlyArray<{ value: string; label: string; icon: LucideIcon }> = [
-  { value: "vendite", label: "Vendere online", icon: ShoppingBag },
-  { value: "report", label: "Capire i numeri", icon: BarChart3 },
-  { value: "marketing", label: "Fare marketing", icon: Megaphone },
-  { value: "operazioni", label: "Organizzare il lavoro", icon: Wrench },
+  { value: "sales", label: "Sell online", icon: ShoppingBag },
+  { value: "report", label: "Understand the numbers", icon: BarChart3 },
+  { value: "marketing", label: "Do marketing", icon: Megaphone },
+  { value: "operations", label: "Organize work", icon: Wrench },
 ];
 
-const steps = ["Workspace", "Team", "Obiettivi", "Inviti"];
+const steps = ["Workspace", "Team", "Goals", "Invites"];
 
 function slugify(value: string): string {
   return value
@@ -75,11 +75,11 @@ function OnboardingWizard({ onComplete, className }: OnboardingWizardProps) {
         <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between text-footnote">
             <span className="font-medium">
-              Passo {step + 1} di {steps.length} · {steps[step]}
+              Step {step + 1} of {steps.length} · {steps[step]}
             </span>
             <span className="text-muted-foreground">{Math.round(((step + 1) / steps.length) * 100)}%</span>
           </div>
-          <Progress value={((step + 1) / steps.length) * 100} aria-label="Avanzamento" />
+          <Progress value={((step + 1) / steps.length) * 100} aria-label="Progress" />
         </div>
       )}
       <div className="relative min-h-80 overflow-hidden">
@@ -97,18 +97,18 @@ function OnboardingWizard({ onComplete, className }: OnboardingWizardProps) {
             {step === 0 && (
               <>
                 <div>
-                  <h1 className="text-title-lg">Come si chiama il tuo workspace?</h1>
-                  <p className="mt-1 text-body-sm text-muted-foreground">Di solito è il nome dell&apos;azienda o del team.</p>
+                  <h1 className="text-title-lg">What should we call your workspace?</h1>
+                  <p className="mt-1 text-body-sm text-muted-foreground">Usually it&apos;s the name of your company or team.</p>
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor={`${id}-workspace`} className="text-body-sm font-medium">
-                    Nome
+                    Name
                   </label>
-                  <Input id={`${id}-workspace`} autoFocus value={answers.workspace} onChange={(event) => setAnswers({ ...answers, workspace: event.target.value, slug: slugTouched ? answers.slug : slugify(event.target.value) })} placeholder="Bottega Bellini" />
+                  <Input id={`${id}-workspace`} autoFocus value={answers.workspace} onChange={(event) => setAnswers({ ...answers, workspace: event.target.value, slug: slugTouched ? answers.slug : slugify(event.target.value) })} placeholder="Atelier Bennett" />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor={`${id}-slug`} className="text-body-sm font-medium">
-                    Indirizzo
+                    URL
                   </label>
                   <div className="flex">
                     <span className="flex items-center rounded-l-lg border border-r-0 border-border bg-muted px-3 text-body-sm text-muted-foreground">fenix.app/</span>
@@ -120,10 +120,10 @@ function OnboardingWizard({ onComplete, className }: OnboardingWizardProps) {
             {step === 1 && (
               <>
                 <div>
-                  <h1 className="text-title-lg">Quante persone useranno Fenix?</h1>
-                  <p className="mt-1 text-body-sm text-muted-foreground">Ci serve per suggerirti il piano giusto.</p>
+                  <h1 className="text-title-lg">How many people will use Fenix?</h1>
+                  <p className="mt-1 text-body-sm text-muted-foreground">This helps us suggest the right plan.</p>
                 </div>
-                <div role="radiogroup" aria-label="Dimensione del team" className="grid grid-cols-2 gap-3">
+                <div role="radiogroup" aria-label="Team size" className="grid grid-cols-2 gap-3">
                   {sizes.map((option) => {
                     const selected = answers.size === option.value;
                     return (
@@ -146,10 +146,10 @@ function OnboardingWizard({ onComplete, className }: OnboardingWizardProps) {
             {step === 2 && (
               <>
                 <div>
-                  <h1 className="text-title-lg">Cosa vuoi fare per primo?</h1>
-                  <p className="mt-1 text-body-sm text-muted-foreground">Puoi sceglierne più di uno.</p>
+                  <h1 className="text-title-lg">What do you want to do first?</h1>
+                  <p className="mt-1 text-body-sm text-muted-foreground">You can pick more than one.</p>
                 </div>
-                <div className="flex flex-wrap gap-2" role="group" aria-label="Obiettivi">
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Goals">
                   {goals.map((goal) => {
                     const selected = answers.goals.includes(goal.value);
                     return (
@@ -171,16 +171,16 @@ function OnboardingWizard({ onComplete, className }: OnboardingWizardProps) {
             {step === 3 && (
               <>
                 <div>
-                  <h1 className="text-title-lg">Invita il tuo team</h1>
-                  <p className="mt-1 text-body-sm text-muted-foreground">Puoi farlo anche dopo dalle impostazioni.</p>
+                  <h1 className="text-title-lg">Invite your team</h1>
+                  <p className="mt-1 text-body-sm text-muted-foreground">You can also do this later from settings.</p>
                 </div>
                 <div className="flex gap-2">
                   <label htmlFor={`${id}-invite`} className="sr-only">
-                    Email del collega
+                    Teammate email
                   </label>
-                  <Input id={`${id}-invite`} type="email" value={email} onChange={(event) => setEmail(event.target.value)} onKeyDown={(event) => event.key === "Enter" && (event.preventDefault(), addInvite())} placeholder="collega@azienda.it" />
+                  <Input id={`${id}-invite`} type="email" value={email} onChange={(event) => setEmail(event.target.value)} onKeyDown={(event) => event.key === "Enter" && (event.preventDefault(), addInvite())} placeholder="teammate@company.com" />
                   <Button variant="outline" onClick={addInvite}>
-                    Aggiungi
+                    Add
                   </Button>
                 </div>
                 <ul className="flex flex-wrap gap-2">
@@ -188,7 +188,7 @@ function OnboardingWizard({ onComplete, className }: OnboardingWizardProps) {
                     {answers.invites.map((invite) => (
                       <motion.li key={invite} initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }} transition={spring.snappy} className="inline-flex items-center gap-1.5 rounded-full bg-muted py-1 pl-3 pr-1 text-body-sm">
                         {invite}
-                        <button type="button" aria-label={`Rimuovi ${invite}`} onClick={() => setAnswers({ ...answers, invites: answers.invites.filter((item) => item !== invite) })} className="flex size-6 items-center justify-center rounded-full hover:bg-background">
+                        <button type="button" aria-label={`Remove ${invite}`} onClick={() => setAnswers({ ...answers, invites: answers.invites.filter((item) => item !== invite) })} className="flex size-6 items-center justify-center rounded-full hover:bg-background">
                           <X className="size-3.5" />
                         </button>
                       </motion.li>
@@ -202,12 +202,12 @@ function OnboardingWizard({ onComplete, className }: OnboardingWizardProps) {
                 <motion.span initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ ...spring.delight, delay: 0.1 }} className="flex size-16 items-center justify-center rounded-3xl bg-fenix-blue-3 text-fenix-blue-11">
                   <PartyPopper className="size-7" aria-hidden="true" />
                 </motion.span>
-                <h1 className="text-title-lg">{answers.workspace || "Il tuo workspace"} è pronto</h1>
+                <h1 className="text-title-lg">{answers.workspace || "Your workspace"} is ready</h1>
                 <p className="max-w-sm text-body-sm text-muted-foreground">
-                  {answers.invites.length > 0 ? `Abbiamo invitato ${answers.invites.length} ${answers.invites.length === 1 ? "persona" : "persone"}. ` : ""}Ti abbiamo preparato una checklist per i primi passi.
+                  {answers.invites.length > 0 ? `We invited ${answers.invites.length} ${answers.invites.length === 1 ? "person" : "people"}. ` : ""}We put together a checklist to help you get started.
                 </p>
                 <Button size="lg">
-                  Vai al workspace
+                  Go to workspace
                   <ArrowRight />
                 </Button>
               </div>
@@ -219,16 +219,16 @@ function OnboardingWizard({ onComplete, className }: OnboardingWizardProps) {
         <div className="flex items-center justify-between">
           <Button variant="ghost" onClick={() => go(step - 1)} disabled={step === 0}>
             <ArrowLeft />
-            Indietro
+            Back
           </Button>
           <div className="flex gap-2">
             {step === 3 && (
               <Button variant="ghost" onClick={() => go(step + 1)}>
-                Salta
+                Skip
               </Button>
             )}
             <Button onClick={() => go(step + 1)} disabled={!canContinue}>
-              {step === 3 ? "Fine" : "Continua"}
+              {step === 3 ? "Finish" : "Continue"}
               <ArrowRight />
             </Button>
           </div>

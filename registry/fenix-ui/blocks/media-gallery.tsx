@@ -31,11 +31,11 @@ function MediaGallery({ items = gallery, className }: { items?: ReadonlyArray<Me
   };
 
   return (
-    <section data-slot="media-gallery" aria-label="Galleria" className={cn("flex flex-col gap-3", className)}>
+    <section data-slot="media-gallery" aria-label="Gallery" className={cn("flex flex-col gap-3", className)}>
       <ul className="columns-2 gap-2 sm:columns-3 [&>li]:mb-2">
         {items.map((item, itemIndex) => (
           <li key={item.seed} className="break-inside-avoid">
-            <button type="button" onClick={() => { setIndex(itemIndex); setZoom(false); }} aria-label={`Apri ${item.label}`} className={cn("group/item relative block w-full overflow-hidden rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-ring/60", ratio[item.ratio ?? "square"])}>
+            <button type="button" onClick={() => { setIndex(itemIndex); setZoom(false); }} aria-label={`Open ${item.label}`} className={cn("group/item relative block w-full overflow-hidden rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-ring/60", ratio[item.ratio ?? "square"])}>
               <span className="block size-full transition-transform duration-[var(--fenix-duration-smooth)] ease-spring group-hover/item:scale-105 motion-reduce:transform-none">
                 <MediaPlaceholder seed={item.seed} />
               </span>
@@ -58,12 +58,12 @@ function MediaGallery({ items = gallery, className }: { items?: ReadonlyArray<Me
             <div className="flex items-center gap-3 px-4 py-3">
               <DialogTitle className="truncate text-body-sm font-medium">{current.label}</DialogTitle>
               <DialogDescription className="text-caption tabular-nums text-white/60">
-                {index + 1} di {items.length}
+                {index + 1} of {items.length}
               </DialogDescription>
-              <button type="button" aria-pressed={zoom} aria-label={zoom ? "Rimpicciolisci" : "Ingrandisci"} onClick={() => setZoom((value) => !value)} className="ml-auto flex size-9 items-center justify-center rounded-full hover:bg-white/15">
+              <button type="button" aria-pressed={zoom} aria-label={zoom ? "Zoom out" : "Zoom in"} onClick={() => setZoom((value) => !value)} className="ml-auto flex size-9 items-center justify-center rounded-full hover:bg-white/15">
                 {zoom ? <ZoomOut className="size-5" /> : <ZoomIn className="size-5" />}
               </button>
-              <button type="button" aria-label="Chiudi" onClick={() => setIndex(null)} className="flex size-9 items-center justify-center rounded-full hover:bg-white/15">
+              <button type="button" aria-label="Close" onClick={() => setIndex(null)} className="flex size-9 items-center justify-center rounded-full hover:bg-white/15">
                 <X className="size-5" />
               </button>
             </div>
@@ -89,14 +89,14 @@ function MediaGallery({ items = gallery, className }: { items?: ReadonlyArray<Me
                   </motion.div>
                 </motion.div>
               </AnimatePresence>
-              <button type="button" aria-label="Precedente" onClick={() => go(-1)} className="absolute left-3 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 backdrop-blur hover:bg-black/70">
+              <button type="button" aria-label="Previous" onClick={() => go(-1)} className="absolute left-3 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 backdrop-blur hover:bg-black/70">
                 <ChevronLeft className="size-6" />
               </button>
-              <button type="button" aria-label="Successiva" onClick={() => go(1)} className="absolute right-3 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 backdrop-blur hover:bg-black/70">
+              <button type="button" aria-label="Next" onClick={() => go(1)} className="absolute right-3 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 backdrop-blur hover:bg-black/70">
                 <ChevronRight className="size-6" />
               </button>
             </div>
-            <ul className="flex justify-center gap-1.5 overflow-x-auto px-4 py-3 [scrollbar-width:none]" aria-label="Miniature">
+            <ul className="flex justify-center gap-1.5 overflow-x-auto px-4 py-3 [scrollbar-width:none]" aria-label="Thumbnails">
               {items.map((item, itemIndex) => (
                 <li key={item.seed}>
                   <button type="button" aria-label={item.label} aria-current={itemIndex === index ? "true" : undefined} onClick={() => { setDirection(itemIndex > index ? 1 : -1); setIndex(itemIndex); setZoom(false); }} className={cn("block size-12 overflow-hidden rounded-lg transition-opacity", itemIndex === index ? "ring-2 ring-white" : "opacity-50 hover:opacity-100")}>

@@ -17,18 +17,18 @@ type ExperienceProps = {
 };
 
 function Experience({
-  eyebrow = "Esperienza",
-  title = "Dieci anni a progettare prodotti digitali",
-  description = "Ho lavorato con startup e aziende quotate, sempre tra design e codice.",
+  eyebrow = "Experience",
+  title = "Ten years designing digital products",
+  description = "I've worked with startups and public companies, always between design and code.",
   roles = [
-    { period: "2023 — oggi", title: "Head of Design", company: "Lumen", text: "Guido un team di 9 persone sul design system e sull'app mobile.", tags: ["Design system", "Leadership", "iOS"], current: true },
-    { period: "2020 — 2023", title: "Senior Product Designer", company: "Orbitly", text: "Ho ridisegnato il flusso di pagamento, +18% di conversioni.", tags: ["Fintech", "Ricerca utenti"] },
-    { period: "2017 — 2020", title: "Designer e sviluppatore front-end", company: "Studio Vela", text: "Siti e prodotti per clienti nel retail e nella moda.", tags: ["React", "Brand"] },
+    { period: "2023 — present", title: "Head of Design", company: "Lumen", text: "I lead a team of 9 on the design system and the mobile app.", tags: ["Design system", "Leadership", "iOS"], current: true },
+    { period: "2020 — 2023", title: "Senior Product Designer", company: "Orbitly", text: "Redesigned the checkout flow, +18% conversions.", tags: ["Fintech", "User research"] },
+    { period: "2017 — 2020", title: "Designer and front-end developer", company: "Vela Studio", text: "Websites and products for retail and fashion clients.", tags: ["React", "Brand"] },
   ],
   skills = [
-    { title: "Design", skills: ["Interaction design", "Prototipazione", "Motion", "Ricerca"] },
-    { title: "Sviluppo", skills: ["React", "TypeScript", "CSS", "SwiftUI"] },
-    { title: "Strumenti", skills: ["Figma", "Framer", "Linear", "Notion"] },
+    { title: "Design", skills: ["Interaction design", "Prototyping", "Motion", "Research"] },
+    { title: "Development", skills: ["React", "TypeScript", "CSS", "SwiftUI"] },
+    { title: "Tools", skills: ["Figma", "Framer", "Linear", "Notion"] },
   ],
   className,
 }: ExperienceProps) {

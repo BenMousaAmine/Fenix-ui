@@ -12,8 +12,8 @@ import { toast } from "@/registry/fenix-ui/ui/toast";
 
 const channels = [
   { id: "email", label: "Email" },
-  { id: "push", label: "Telefono" },
-  { id: "app", label: "Nell'app" },
+  { id: "push", label: "Phone" },
+  { id: "app", label: "In app" },
 ] as const;
 
 type Channel = (typeof channels)[number]["id"];
@@ -22,25 +22,25 @@ type EventRow = { id: string; label: string; description: string; locked?: Reado
 
 const events: ReadonlyArray<{ group: string; rows: ReadonlyArray<EventRow> }> = [
   {
-    group: "Collaborazione",
+    group: "Collaboration",
     rows: [
-      { id: "mention", label: "Menzioni", description: "Quando qualcuno ti cita con @" },
-      { id: "comment", label: "Commenti", description: "Sulle schede che segui" },
-      { id: "assign", label: "Assegnazioni", description: "Quando ti assegnano un cliente o un'attività" },
+      { id: "mention", label: "Mentions", description: "When someone @mentions you" },
+      { id: "comment", label: "Comments", description: "On records you follow" },
+      { id: "assign", label: "Assignments", description: "When you're assigned a customer or a task" },
     ],
   },
   {
-    group: "Pagamenti",
+    group: "Payments",
     rows: [
-      { id: "paid", label: "Pagamento ricevuto", description: "Ogni incasso andato a buon fine" },
-      { id: "failed", label: "Pagamento fallito", description: "Sempre via email per sicurezza", locked: ["email"] },
+      { id: "paid", label: "Payment received", description: "Every successful payment" },
+      { id: "failed", label: "Payment failed", description: "Always by email, for security", locked: ["email"] },
     ],
   },
   {
-    group: "Report",
+    group: "Reports",
     rows: [
-      { id: "weekly", label: "Riepilogo settimanale", description: "Ogni lunedì alle 8" },
-      { id: "product", label: "Novità del prodotto", description: "Una volta al mese" },
+      { id: "weekly", label: "Weekly summary", description: "Every Monday at 8 AM" },
+      { id: "product", label: "Product updates", description: "Once a month" },
     ],
   },
 ];
@@ -59,10 +59,10 @@ const initialMatrix: Matrix = {
 
 type Settings = { matrix: Matrix; digest: string; quiet: boolean; from: string; to: string };
 
-const hours = Array.from({ length: 24 }, (_, hour) => ({ value: `${String(hour).padStart(2, "0")}:00`, label: `${String(hour).padStart(2, "0")}:00` }));
+const hours = Array.from({ length: 24 }, (_, hour) => ({ value: `${String(hour).padStart(2, "0")}:00`, label: `${hour % 12 || 12}:00 ${hour < 12 ? "AM" : "PM"}` }));
 
 function SettingsNotifications({ className }: { className?: string }) {
-  const initial: Settings = { matrix: initialMatrix, digest: "subito", quiet: true, from: "20:00", to: "08:00" };
+  const initial: Settings = { matrix: initialMatrix, digest: "instant", quiet: true, from: "20:00", to: "08:00" };
   const [saved, setSaved] = useState(initial);
   const [settings, setSettings] = useState(initial);
   const [saving, setSaving] = useState(false);
@@ -76,18 +76,18 @@ function SettingsNotifications({ className }: { className?: string }) {
     await new Promise((resolve) => setTimeout(resolve, 500));
     setSaved(settings);
     setSaving(false);
-    toast.success("Preferenze salvate");
+    toast.success("Preferences saved");
   };
 
   return (
     <div data-slot="settings-notifications" className={cn("flex flex-col", className)}>
-      <SettingsSection title="Cosa ti avvisiamo e dove" description="Scegli per ogni evento i canali che preferisci.">
+      <SettingsSection title="What we notify you about, and where" description="Choose your preferred channels for each event.">
         <div className="overflow-x-auto rounded-2xl border border-border bg-card">
           <table className="w-full min-w-[32rem] text-left">
             <thead>
               <tr className="border-b border-border">
                 <th scope="col" className="px-4 py-3 text-footnote font-medium text-muted-foreground">
-                  Evento
+                  Event
                 </th>
                 {channels.map((channel) => (
                   <th key={channel.id} scope="col" className="w-24 px-2 py-3 text-center text-footnote font-medium text-muted-foreground">
@@ -120,7 +120,7 @@ function SettingsNotifications({ className }: { className?: string }) {
                               disabled={locked}
                               onCheckedChange={(checked) => toggle(row.id, channel.id, checked === true)}
                             />
-                            {locked && <Lock className="size-3 text-muted-foreground" aria-label="Sempre attivo" />}
+                            {locked && <Lock className="size-3 text-muted-foreground" aria-label="Always on" />}
                           </span>
                         </td>
                       );
@@ -132,12 +132,12 @@ function SettingsNotifications({ className }: { className?: string }) {
           </table>
         </div>
       </SettingsSection>
-      <SettingsSection title="Frequenza delle email" description="Raggruppiamo le email per non riempirti la casella.">
-        <RadioGroup value={settings.digest} onValueChange={(value) => setSettings({ ...settings, digest: String(value) })} aria-label="Frequenza delle email">
+      <SettingsSection title="Email frequency" description="We bundle emails so we don't flood your inbox.">
+        <RadioGroup value={settings.digest} onValueChange={(value) => setSettings({ ...settings, digest: String(value) })} aria-label="Email frequency">
           {[
-            { value: "subito", label: "Subito", text: "Una email per ogni evento" },
-            { value: "ora", label: "Ogni ora", text: "Un riepilogo ogni ora, se c'è qualcosa" },
-            { value: "giorno", label: "Una volta al giorno", text: "Alle 18, con tutto quello che è successo" },
+            { value: "instant", label: "Instantly", text: "One email for every event" },
+            { value: "hourly", label: "Hourly", text: "An hourly summary, if there's anything new" },
+            { value: "daily", label: "Once a day", text: "At 6 PM, with everything that happened" },
           ].map((option) => (
             <label key={option.value} className="flex cursor-pointer items-start gap-3">
               <RadioGroupItem value={option.value} className="mt-0.5" />
@@ -149,19 +149,19 @@ function SettingsNotifications({ className }: { className?: string }) {
           ))}
         </RadioGroup>
       </SettingsSection>
-      <SettingsSection title="Non disturbare" description="Niente notifiche sul telefono in queste ore.">
+      <SettingsSection title="Do not disturb" description="No phone notifications during these hours.">
         <label className="flex items-center gap-3 text-body-sm font-medium">
           <Switch checked={settings.quiet} onCheckedChange={(quiet) => setSettings({ ...settings, quiet })} />
-          Attiva la fascia silenziosa
+          Turn on quiet hours
         </label>
         {settings.quiet && (
           <div className="flex flex-wrap items-center gap-2 text-body-sm">
-            dalle
+            from
             {(["from", "to"] as const).map((key, index) => (
               <span key={key} className="flex items-center gap-2">
-                {index === 1 && "alle"}
+                {index === 1 && "to"}
                 <Select items={hours} value={settings[key]} onValueChange={(value) => setSettings({ ...settings, [key]: String(value) })}>
-                  <SelectTrigger size="sm" aria-label={key === "from" ? "Inizio" : "Fine"} className="w-24">
+                  <SelectTrigger size="sm" aria-label={key === "from" ? "Start" : "End"} className="w-24">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

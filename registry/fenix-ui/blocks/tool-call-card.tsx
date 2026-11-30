@@ -10,7 +10,7 @@ import { Spinner } from "@/registry/fenix-ui/ui/spinner";
 
 function ToolCallCard({ call, className }: { call: ToolCall; className?: string }) {
   const [open, setOpen] = useState(false);
-  const status = call.status === "running" ? "In corso" : call.status === "done" ? "Fatto" : "Errore";
+  const status = call.status === "running" ? "Running" : call.status === "done" ? "Done" : "Error";
   return (
     <div data-slot="tool-call-card" className={cn("overflow-hidden rounded-2xl border border-border bg-card", className)}>
       <button type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)} className="flex w-full items-center gap-3 px-3 py-2 text-left outline-none transition-colors hover:bg-accent/50 focus-visible:bg-accent/50">
@@ -24,7 +24,7 @@ function ToolCallCard({ call, className }: { call: ToolCall; className?: string 
         <span className={cn("flex items-center gap-1.5 text-caption", call.status === "done" ? "text-success-text" : call.status === "error" ? "text-danger-text" : "text-muted-foreground")} aria-live="polite">
           {call.status === "running" ? <Spinner className="size-3.5" /> : call.status === "done" ? <Check className="size-3.5" aria-hidden="true" /> : <X className="size-3.5" aria-hidden="true" />}
           {status}
-          {call.status === "done" && <span className="tabular-nums text-muted-foreground">· {call.duration.toLocaleString("it-IT")} s</span>}
+          {call.status === "done" && <span className="tabular-nums text-muted-foreground">· {call.duration.toLocaleString("en-US")} s</span>}
         </span>
         <ChevronDown className={cn("size-3.5 text-muted-foreground transition-transform", open && "rotate-180")} aria-hidden="true" />
       </button>
@@ -37,7 +37,7 @@ function ToolCallCard({ call, className }: { call: ToolCall; className?: string 
                 <pre className="overflow-x-auto rounded-lg bg-muted p-2 font-mono">{JSON.stringify(call.input, null, 2)}</pre>
               </div>
               <div className="flex min-w-0 flex-col gap-1">
-                <span className="font-medium text-muted-foreground">Risultato</span>
+                <span className="font-medium text-muted-foreground">Output</span>
                 <pre className="overflow-x-auto whitespace-pre-wrap rounded-lg bg-muted p-2 font-mono">{call.status === "running" ? "…" : call.output}</pre>
               </div>
             </div>

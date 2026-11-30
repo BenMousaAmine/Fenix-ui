@@ -19,10 +19,10 @@ type RecentPurchasesProps = {
 };
 
 const defaultPurchases: ReadonlyArray<Purchase> = [
-  { name: "Marco", city: "Milano", productId: "p2", ago: "2 minuti fa" },
-  { name: "Giulia", city: "Torino", productId: "p6", ago: "5 minuti fa" },
-  { name: "Luca", city: "Bari", productId: "p1", ago: "8 minuti fa" },
-  { name: "Sara", city: "Bologna", productId: "p7", ago: "12 minuti fa" },
+  { name: "Mark", city: "New York", productId: "p2", ago: "2 min ago" },
+  { name: "Emma", city: "Chicago", productId: "p6", ago: "5 min ago" },
+  { name: "Luke", city: "San Diego", productId: "p1", ago: "8 min ago" },
+  { name: "Sarah", city: "Austin", productId: "p7", ago: "12 min ago" },
 ];
 
 function RecentPurchases({ purchases = defaultPurchases, interval = 9000, visibleFor = 5000, placement = "fixed", className }: RecentPurchasesProps) {
@@ -71,12 +71,12 @@ function RecentPurchases({ purchases = defaultPurchases, interval = 9000, visibl
           <ProductArt icon={product.icon} hue={product.hue} className="size-14 shrink-0 rounded-xl" />
           <p className="text-footnote">
             <strong className="font-medium">
-              {purchase.name} da {purchase.city}
+              {purchase.name} from {purchase.city}
             </strong>{" "}
-            ha comprato <span className="font-medium">{product.name}</span>
+            bought <span className="font-medium">{product.name}</span>
             <span className="block text-caption text-muted-foreground">{purchase.ago}</span>
           </p>
-          <button type="button" aria-label="Chiudi" onClick={() => setDismissed(true)} className="absolute right-2 top-2 flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground">
+          <button type="button" aria-label="Close" onClick={() => setDismissed(true)} className="absolute right-2 top-2 flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground">
             <X className="size-3.5" />
           </button>
         </motion.div>

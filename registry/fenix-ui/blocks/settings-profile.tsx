@@ -21,9 +21,9 @@ const languages = [
 ];
 
 const timezones = [
-  { value: "Europe/Rome", label: "Roma (CET)" },
-  { value: "Europe/Lisbon", label: "Lisbona (WET)" },
-  { value: "Europe/London", label: "Londra (GMT)" },
+  { value: "Europe/Rome", label: "Rome (CET)" },
+  { value: "Europe/Lisbon", label: "Lisbon (WET)" },
+  { value: "Europe/London", label: "London (GMT)" },
   { value: "America/New_York", label: "New York (EST)" },
 ];
 
@@ -33,7 +33,7 @@ type SettingsProfileProps = {
   className?: string;
 };
 
-function SettingsProfile({ initial = { name: "Giulia Rinaldi", username: "giulia", bio: "Operations manager. Mi occupo di processi, numeri e caffè.", language: "it", timezone: "Europe/Rome" }, email = "giulia@fenix.example", className }: SettingsProfileProps) {
+function SettingsProfile({ initial = { name: "Emma Carter", username: "emma", bio: "Operations manager. I take care of processes, numbers and coffee.", language: "en", timezone: "America/New_York" }, email = "emma@fenix.example", className }: SettingsProfileProps) {
   const id = useId();
   const fileInput = useRef<HTMLInputElement>(null);
   const [saved, setSaved] = useState(initial);
@@ -53,15 +53,15 @@ function SettingsProfile({ initial = { name: "Giulia Rinaldi", username: "giulia
     await new Promise((resolve) => setTimeout(resolve, 600));
     setSaved(profile);
     setSaving(false);
-    toast.success("Profilo aggiornato");
+    toast.success("Profile updated");
   };
 
   return (
     <div data-slot="settings-profile" className={cn("flex flex-col", className)}>
-      <SettingsSection title="Foto" description="Si vede nei commenti, nelle menzioni e nella chat.">
+      <SettingsSection title="Photo" description="Shown in comments, mentions and chat.">
         <div className="flex items-center gap-4">
           <span className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full text-title text-white" style={{ background: `oklch(0.6 0.15 ${hueOf(profile.name)})` }}>
-            {avatar ? <img src={avatar} alt="Anteprima della foto" className="size-full object-cover" /> : initials(profile.name)}
+            {avatar ? <img src={avatar} alt="Photo preview" className="size-full object-cover" /> : initials(profile.name)}
           </span>
           <div className="flex flex-wrap gap-2">
             <input
@@ -69,12 +69,12 @@ function SettingsProfile({ initial = { name: "Giulia Rinaldi", username: "giulia
               type="file"
               accept="image/png,image/jpeg,image/webp"
               className="sr-only"
-              aria-label="Carica una foto"
+              aria-label="Upload a photo"
               onChange={(event) => {
                 const file = event.target.files?.[0];
                 if (!file) return;
                 if (file.size > 2 * 1024 * 1024) {
-                  toast.error("La foto deve pesare meno di 2 MB");
+                  toast.error("The photo must be smaller than 2 MB");
                   return;
                 }
                 setAvatar(URL.createObjectURL(file));
@@ -82,29 +82,29 @@ function SettingsProfile({ initial = { name: "Giulia Rinaldi", username: "giulia
             />
             <Button variant="outline" size="sm" onClick={() => fileInput.current?.click()}>
               <Camera />
-              Cambia foto
+              Change photo
             </Button>
             {avatar && (
               <Button variant="ghost" size="sm" onClick={() => setAvatar(null)}>
                 <Trash2 />
-                Rimuovi
+                Remove
               </Button>
             )}
-            <p className="w-full text-caption text-muted-foreground">PNG, JPG o WebP, massimo 2 MB.</p>
+            <p className="w-full text-caption text-muted-foreground">PNG, JPG or WebP, up to 2 MB.</p>
           </div>
         </div>
       </SettingsSection>
-      <SettingsSection title="Informazioni personali">
+      <SettingsSection title="Personal information">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5">
             <label htmlFor={`${id}-name`} className="text-body-sm font-medium">
-              Nome e cognome
+              Full name
             </label>
             <Input id={`${id}-name`} autoComplete="name" value={profile.name} onChange={(event) => setProfile({ ...profile, name: event.target.value })} />
           </div>
           <div className="flex flex-col gap-1.5">
             <label htmlFor={`${id}-username`} className="text-body-sm font-medium">
-              Nome utente
+              Username
             </label>
             <div className="flex">
               <span className="flex items-center rounded-l-lg border border-r-0 border-border bg-muted px-3 text-body-sm text-muted-foreground">fenix.app/</span>
@@ -118,14 +118,14 @@ function SettingsProfile({ initial = { name: "Giulia Rinaldi", username: "giulia
               />
             </div>
             <p id={`${id}-username-help`} className={cn("text-caption", usernameValid ? "text-muted-foreground" : "text-danger-text")}>
-              Da 3 a 20 caratteri: lettere minuscole, numeri e trattini.
+              3 to 20 characters: lowercase letters, numbers and hyphens.
             </p>
           </div>
           <div className="flex flex-col gap-1.5 sm:col-span-2">
             <span className="text-body-sm font-medium">Email</span>
             <div className="flex items-center justify-between gap-3 rounded-lg border border-border px-3 py-2 text-body-sm">
               {email}
-              <span className="text-caption text-muted-foreground">Si cambia in Account</span>
+              <span className="text-caption text-muted-foreground">Change it in Account</span>
             </div>
           </div>
           <div className="flex flex-col gap-1.5 sm:col-span-2">
@@ -139,11 +139,11 @@ function SettingsProfile({ initial = { name: "Giulia Rinaldi", username: "giulia
           </div>
         </div>
       </SettingsSection>
-      <SettingsSection title="Preferenze" description="Lingua dell'interfaccia e fuso orario per date e notifiche.">
+      <SettingsSection title="Preferences" description="Interface language and time zone for dates and notifications.">
         <div className="grid gap-4 sm:grid-cols-2">
           {[
-            { key: "language" as const, label: "Lingua", items: languages },
-            { key: "timezone" as const, label: "Fuso orario", items: timezones },
+            { key: "language" as const, label: "Language", items: languages },
+            { key: "timezone" as const, label: "Time zone", items: timezones },
           ].map((entry) => (
             <div key={entry.key} className="flex flex-col gap-1.5">
               <span id={`${id}-${entry.key}`} className="text-body-sm font-medium">

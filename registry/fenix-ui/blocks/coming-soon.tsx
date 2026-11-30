@@ -47,8 +47,8 @@ function Digit({ value, label }: { value: number; label: string }) {
 
 function ComingSoon({
   brand = "Fenix",
-  title = "Qualcosa di nuovo sta arrivando",
-  description = "Stiamo preparando la nuova versione. Lascia la tua email e sarai tra i primi a provarla.",
+  title = "Something new is on the way",
+  description = "We're getting the new version ready. Leave your email and you'll be among the first to try it.",
   launch,
   onJoin,
   className,
@@ -89,18 +89,18 @@ function ComingSoon({
       </span>
       <h1 className="mt-10 max-w-3xl text-balance text-display-lg tracking-tight">{title}</h1>
       <p className="mt-6 max-w-xl text-pretty text-body-lg text-white/75">{description}</p>
-      <div className="mt-12 flex gap-3 sm:gap-4" role="timer" aria-label={parts ? `Mancano ${parts.days} giorni, ${parts.hours} ore e ${parts.minutes} minuti` : "Conto alla rovescia"}>
-        <Digit value={parts?.days ?? 0} label="giorni" />
-        <Digit value={parts?.hours ?? 0} label="ore" />
-        <Digit value={parts?.minutes ?? 0} label="minuti" />
-        <Digit value={parts?.seconds ?? 0} label="secondi" />
+      <div className="mt-12 flex gap-3 sm:gap-4" role="timer" aria-label={parts ? `${parts.days} ${parts.days === 1 ? "day" : "days"}, ${parts.hours} ${parts.hours === 1 ? "hour" : "hours"} and ${parts.minutes} ${parts.minutes === 1 ? "minute" : "minutes"} left` : "Countdown"}>
+        <Digit value={parts?.days ?? 0} label="days" />
+        <Digit value={parts?.hours ?? 0} label="hours" />
+        <Digit value={parts?.minutes ?? 0} label="minutes" />
+        <Digit value={parts?.seconds ?? 0} label="seconds" />
       </div>
       <div className="mt-12 w-full max-w-md">
         <AnimatePresence mode="wait" initial={false}>
           {state === "done" ? (
             <motion.p key="done" role="status" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={spring.delight} className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-body-sm backdrop-blur">
               <Check className="size-4" aria-hidden="true" />
-              Perfetto, ti scriviamo il giorno del lancio.
+              Perfect, we&apos;ll email you on launch day.
             </motion.p>
           ) : (
             <motion.form key="form" exit={{ opacity: 0 }} onSubmit={submit} noValidate data-material="liquid-regular" className="flex gap-2 rounded-2xl border-solid p-1.5">
@@ -113,11 +113,11 @@ function ComingSoon({
                 autoComplete="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                placeholder="nome@esempio.it"
+                placeholder="name@example.com"
                 className="h-11 min-w-0 flex-1 bg-transparent px-3 text-body text-white outline-none placeholder:text-white/50"
               />
               <Button type="submit" size="lg" loading={state === "loading"} className="bg-white text-black hover:bg-white/90">
-                Avvisami
+                Notify me
               </Button>
             </motion.form>
           )}

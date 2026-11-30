@@ -28,7 +28,7 @@ type SizeSelectorProps = {
 
 function SizeSelector({ sizes, value, onValueChange, unavailable = [], lowStock = [], invalid = false, className }: SizeSelectorProps) {
   return (
-    <div role="radiogroup" aria-label="Taglia" aria-invalid={invalid || undefined} className={cn("grid grid-cols-[repeat(auto-fill,minmax(3.25rem,1fr))] gap-2", className)}>
+    <div role="radiogroup" aria-label="Size" aria-invalid={invalid || undefined} className={cn("grid grid-cols-[repeat(auto-fill,minmax(3.25rem,1fr))] gap-2", className)}>
       {sizes.map((size) => {
         const selected = size === value;
         const disabled = unavailable.includes(size);
@@ -38,7 +38,7 @@ function SizeSelector({ sizes, value, onValueChange, unavailable = [], lowStock 
             type="button"
             role="radio"
             aria-checked={selected}
-            aria-label={disabled ? `${size}, esaurita` : lowStock.includes(size) ? `${size}, ultimi pezzi` : size}
+            aria-label={disabled ? `${size}, sold out` : lowStock.includes(size) ? `${size}, only a few left` : size}
             disabled={disabled}
             onClick={() => onValueChange(size)}
             className={cn(
@@ -61,9 +61,9 @@ type SizeGuideProps = {
   className?: string;
 };
 
-function SizeGuide({ rows = defaultRows, triggerLabel = "Guida alle taglie", className }: SizeGuideProps) {
+function SizeGuide({ rows = defaultRows, triggerLabel = "Size guide", className }: SizeGuideProps) {
   const [unit, setUnit] = useState<"cm" | "in">("cm");
-  const format = (value: number) => (unit === "cm" ? String(value) : (value / 2.54).toLocaleString("it-IT", { maximumFractionDigits: 1 }));
+  const format = (value: number) => (unit === "cm" ? String(value) : (value / 2.54).toLocaleString("en-US", { maximumFractionDigits: 1 }));
   return (
     <Drawer swipeDirection="right">
       <DrawerTrigger className={cn("inline-flex items-center gap-1.5 text-body-sm text-muted-foreground underline underline-offset-4 outline-none hover:text-foreground focus-visible:text-foreground", className)}>
@@ -72,29 +72,29 @@ function SizeGuide({ rows = defaultRows, triggerLabel = "Guida alle taglie", cla
       </DrawerTrigger>
       <DrawerContent className="sm:[--drawer-content-width:28rem]">
         <DrawerHeader>
-          <DrawerTitle>Guida alle taglie</DrawerTitle>
-          <DrawerDescription>Misure del corpo, non del capo. Se sei tra due taglie scegli quella più grande.</DrawerDescription>
+          <DrawerTitle>Size guide</DrawerTitle>
+          <DrawerDescription>Body measurements, not garment measurements. If you&apos;re between sizes, choose the larger one.</DrawerDescription>
         </DrawerHeader>
         <div className="flex flex-col gap-5 overflow-y-auto px-4 pb-6">
-          <SegmentedControl value={unit} onValueChange={setUnit} size="sm" aria-label="Unità di misura" className="w-fit">
-            <SegmentedControlItem value="cm">Centimetri</SegmentedControlItem>
-            <SegmentedControlItem value="in">Pollici</SegmentedControlItem>
+          <SegmentedControl value={unit} onValueChange={setUnit} size="sm" aria-label="Unit of measurement" className="w-fit">
+            <SegmentedControlItem value="cm">Centimeters</SegmentedControlItem>
+            <SegmentedControlItem value="in">Inches</SegmentedControlItem>
           </SegmentedControl>
           <div className="overflow-hidden rounded-2xl border border-border">
             <table className="w-full text-left text-body-sm">
               <thead className="bg-muted text-footnote text-muted-foreground">
                 <tr>
                   <th scope="col" className="px-4 py-2.5 font-medium">
-                    Taglia
+                    Size
                   </th>
                   <th scope="col" className="px-4 py-2.5 font-medium">
-                    Petto
+                    Chest
                   </th>
                   <th scope="col" className="px-4 py-2.5 font-medium">
-                    Vita
+                    Waist
                   </th>
                   <th scope="col" className="px-4 py-2.5 font-medium">
-                    Fianchi
+                    Hips
                   </th>
                 </tr>
               </thead>
@@ -113,8 +113,8 @@ function SizeGuide({ rows = defaultRows, triggerLabel = "Guida alle taglie", cla
             </table>
           </div>
           <div className="flex flex-col gap-2 rounded-2xl bg-muted/60 p-4 text-body-sm">
-            <p className="font-medium">Come prendere le misure</p>
-            <p className="text-muted-foreground">Petto: nel punto più ampio, sotto le ascelle. Vita: nel punto più stretto. Fianchi: nel punto più ampio, a piedi uniti.</p>
+            <p className="font-medium">How to measure</p>
+            <p className="text-muted-foreground">Chest: at the fullest point, under your arms. Waist: at the narrowest point. Hips: at the fullest point, with feet together.</p>
           </div>
         </div>
       </DrawerContent>

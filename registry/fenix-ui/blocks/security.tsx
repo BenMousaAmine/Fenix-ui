@@ -18,24 +18,24 @@ type SecurityProps = {
 };
 
 function Security({
-  eyebrow = "Sicurezza",
-  title = "I tuoi dati, protetti come in banca",
-  description = "Controlli verificati ogni anno da enti indipendenti e infrastruttura ospitata in Europa.",
+  eyebrow = "Security",
+  title = "Bank-grade protection for your data",
+  description = "Controls audited every year by independent firms, on infrastructure hosted in Europe.",
   certifications = [
-    { name: "SOC 2 Type II", detail: "Verifica annuale" },
-    { name: "ISO 27001", detail: "Certificato" },
-    { name: "GDPR", detail: "Conforme" },
-    { name: "PCI DSS", detail: "Livello 1" },
+    { name: "SOC 2 Type II", detail: "Annual audit" },
+    { name: "ISO 27001", detail: "Certified" },
+    { name: "GDPR", detail: "Compliant" },
+    { name: "PCI DSS", detail: "Level 1" },
   ],
   features = [
-    { icon: FileLock2, title: "Cifratura ovunque", text: "AES-256 a riposo e TLS 1.3 in transito." },
-    { icon: KeyRound, title: "SSO e SCIM", text: "Accesso con il provider aziendale e utenti sincronizzati." },
-    { icon: History, title: "Registro attività", text: "Ogni azione tracciata e conservata per 7 anni." },
-    { icon: MapPin, title: "Dati in Europa", text: "Server a Francoforte e Milano, nessun trasferimento extra UE." },
-    { icon: Fingerprint, title: "Accesso a due fattori", text: "Obbligatorio per ruoli amministrativi." },
-    { icon: ShieldCheck, title: "Test di intrusione", text: "Ogni trimestre da una società indipendente." },
+    { icon: FileLock2, title: "Encryption everywhere", text: "AES-256 at rest and TLS 1.3 in transit." },
+    { icon: KeyRound, title: "SSO and SCIM", text: "Sign in with your company identity provider and keep users in sync." },
+    { icon: History, title: "Audit log", text: "Every action tracked and retained for 7 years." },
+    { icon: MapPin, title: "Data in Europe", text: "Servers in Frankfurt and Dublin, no transfers outside the EU." },
+    { icon: Fingerprint, title: "Two-factor authentication", text: "Required for admin roles." },
+    { icon: ShieldCheck, title: "Penetration testing", text: "Every quarter, by an independent firm." },
   ],
-  cta = { label: "Visita il trust center", href: "#" },
+  cta = { label: "Visit the trust center", href: "#" },
   className,
 }: SecurityProps) {
   return (

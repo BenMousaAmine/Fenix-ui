@@ -29,7 +29,7 @@ function TrialBanner({ daysLeft = 5, totalDays = 14, variant = "bar", className 
   const [visible, setVisible] = useState(true);
   const [open, setOpen] = useState(false);
   const urgent = daysLeft <= 3;
-  const text = daysLeft === 1 ? "Ultimo giorno di prova" : `Ti restano ${daysLeft} giorni di prova del piano Pro`;
+  const text = daysLeft === 1 ? "Last day of your trial" : `${daysLeft} days left in your Pro trial`;
 
   return (
     <>
@@ -37,21 +37,21 @@ function TrialBanner({ daysLeft = 5, totalDays = 14, variant = "bar", className 
         {visible && (
           <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring.smooth} className="overflow-hidden">
             {variant === "bar" ? (
-              <div data-slot="trial-banner" role="region" aria-label="Prova gratuita" className={cn("flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 text-body-sm", urgent ? "bg-warning-soft text-warning-text" : "bg-fenix-blue-3 text-fenix-blue-11", className)}>
+              <div data-slot="trial-banner" role="region" aria-label="Free trial" className={cn("flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 text-body-sm", urgent ? "bg-warning-soft text-warning-text" : "bg-fenix-blue-3 text-fenix-blue-11", className)}>
                 <Sparkles className="size-4 shrink-0" aria-hidden="true" />
                 <p className="flex-1">
-                  <strong className="font-semibold">{text}.</strong> Scegli un piano per non perdere webhook, automazioni e cronologia.
+                  <strong className="font-semibold">{text}.</strong> Choose a plan to keep webhooks, automations and history.
                 </p>
                 <Button size="sm" onClick={() => setOpen(true)}>
-                  Scegli un piano
+                  Choose a plan
                 </Button>
-                <button type="button" aria-label="Chiudi l'avviso" onClick={() => setVisible(false)} className="flex size-7 items-center justify-center rounded-md hover:bg-black/5 dark:hover:bg-white/10">
+                <button type="button" aria-label="Dismiss" onClick={() => setVisible(false)} className="flex size-7 items-center justify-center rounded-md hover:bg-black/5 dark:hover:bg-white/10">
                   <X className="size-4" />
                 </button>
               </div>
             ) : (
-              <div data-slot="trial-banner" role="region" aria-label="Prova gratuita" className={cn("relative flex flex-col gap-3 rounded-2xl border border-border bg-card p-4", className)}>
-                <button type="button" aria-label="Chiudi l'avviso" onClick={() => setVisible(false)} className="absolute right-2 top-2 flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground">
+              <div data-slot="trial-banner" role="region" aria-label="Free trial" className={cn("relative flex flex-col gap-3 rounded-2xl border border-border bg-card p-4", className)}>
+                <button type="button" aria-label="Dismiss" onClick={() => setVisible(false)} className="absolute right-2 top-2 flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground">
                   <X className="size-3.5" />
                 </button>
                 <div className="flex items-center gap-3">
@@ -60,19 +60,19 @@ function TrialBanner({ daysLeft = 5, totalDays = 14, variant = "bar", className 
                     <span className="absolute text-footnote font-semibold tabular-nums">{daysLeft}</span>
                   </span>
                   <p className="pr-6 text-footnote">
-                    <strong className="block text-body-sm font-semibold">{daysLeft === 1 ? "Ultimo giorno" : `${daysLeft} giorni rimasti`}</strong>
-                    della prova del piano Pro
+                    <strong className="block text-body-sm font-semibold">{daysLeft === 1 ? "Last day" : `${daysLeft} days left`}</strong>
+                    in your Pro trial
                   </p>
                 </div>
                 <Button size="sm" onClick={() => setOpen(true)}>
-                  Scegli un piano
+                  Choose a plan
                 </Button>
               </div>
             )}
           </motion.div>
         )}
       </AnimatePresence>
-      <UpgradeDialog open={open} onOpenChange={setOpen} current="free" reason={`${text}. Dopo la prova tornerai al piano Free.`} />
+      <UpgradeDialog open={open} onOpenChange={setOpen} current="free" reason={`${text}. When your trial ends, you'll move to the Free plan.`} />
     </>
   );
 }

@@ -11,11 +11,11 @@ import { Button } from "@/registry/fenix-ui/ui/button";
 type Store = { id: string; name: string; city: string; address: string; phone: string; hours: string; open: boolean; distance: number; x: number; y: number; services: ReadonlyArray<string> };
 
 const defaultStores: ReadonlyArray<Store> = [
-  { id: "s1", name: "Fenix Brera", city: "Milano", address: "Via dell'Esempio 12", phone: "+39 02 0000 0001", hours: "10:00–20:00", open: true, distance: 1.2, x: 32, y: 30, services: ["Ritiro in negozio", "Sartoria"] },
-  { id: "s2", name: "Fenix Navigli", city: "Milano", address: "Corso di Prova 8", phone: "+39 02 0000 0002", hours: "10:00–19:30", open: true, distance: 2.8, x: 44, y: 52, services: ["Ritiro in negozio"] },
-  { id: "s3", name: "Fenix Torino Centro", city: "Torino", address: "Piazza Campione 3", phone: "+39 011 000 0003", hours: "10:00–19:00", open: false, distance: 126, x: 14, y: 62, services: ["Ritiro in negozio", "Resi"] },
-  { id: "s4", name: "Fenix Bologna", city: "Bologna", address: "Via Modello 21", phone: "+39 051 000 0004", hours: "9:30–19:30", open: true, distance: 201, x: 62, y: 78, services: ["Resi"] },
-  { id: "s5", name: "Fenix Verona", city: "Verona", address: "Via Dimostrazione 5", phone: "+39 045 000 0005", hours: "10:00–19:00", open: true, distance: 145, x: 72, y: 34, services: ["Ritiro in negozio", "Sartoria", "Resi"] },
+  { id: "s1", name: "Fenix SoHo", city: "New York", address: "123 Market Street", phone: "+1 (212) 555-0101", hours: "10 AM–8 PM", open: true, distance: 1.2, x: 32, y: 30, services: ["In-store pickup", "Alterations"] },
+  { id: "s2", name: "Fenix Chelsea", city: "New York", address: "8 Hudson Avenue", phone: "+1 (212) 555-0102", hours: "10 AM–7:30 PM", open: true, distance: 2.8, x: 44, y: 52, services: ["In-store pickup"] },
+  { id: "s3", name: "Fenix Chicago Loop", city: "Chicago", address: "3 Sample Plaza", phone: "+1 (312) 555-0103", hours: "10 AM–7 PM", open: false, distance: 126, x: 14, y: 62, services: ["In-store pickup", "Returns"] },
+  { id: "s4", name: "Fenix Austin", city: "Austin", address: "21 Model Street", phone: "+1 (512) 555-0104", hours: "9:30 AM–7:30 PM", open: true, distance: 201, x: 62, y: 78, services: ["Returns"] },
+  { id: "s5", name: "Fenix Denver", city: "Denver", address: "5 Demo Avenue", phone: "+1 (303) 555-0105", hours: "10 AM–7 PM", open: true, distance: 145, x: 72, y: 34, services: ["In-store pickup", "Alterations", "Returns"] },
 ];
 
 function StoreLocator({ stores = defaultStores, className }: { stores?: ReadonlyArray<Store>; className?: string }) {
@@ -26,24 +26,24 @@ function StoreLocator({ stores = defaultStores, className }: { stores?: Readonly
   const visible = useMemo(() => stores.filter((store) => (!openOnly || store.open) && `${store.name} ${store.city} ${store.address}`.toLowerCase().includes(query.trim().toLowerCase())).sort((a, b) => a.distance - b.distance), [stores, query, openOnly]);
 
   return (
-    <section data-slot="store-locator" aria-label="Trova un negozio" className={cn("grid overflow-hidden rounded-3xl border border-border bg-card lg:grid-cols-[22rem_1fr]", className)}>
+    <section data-slot="store-locator" aria-label="Find a store" className={cn("grid overflow-hidden rounded-3xl border border-border bg-card lg:grid-cols-[22rem_1fr]", className)}>
       <div className="flex max-h-[36rem] flex-col border-b border-border lg:border-b-0 lg:border-r">
         <div className="flex flex-col gap-3 border-b border-border p-4">
-          <h2 className="text-title-sm">Trova un negozio</h2>
+          <h2 className="text-title-sm">Find a store</h2>
           <div className="relative">
             <label htmlFor={`${id}-q`} className="sr-only">
-              Città o indirizzo
+              City or address
             </label>
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-            <input id={`${id}-q`} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Città o indirizzo" className="h-10 w-full rounded-xl border border-border bg-background pl-9 pr-3 text-body-sm outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50" />
+            <input id={`${id}-q`} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="City or address" className="h-10 w-full rounded-xl border border-border bg-background pl-9 pr-3 text-body-sm outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50" />
           </div>
           <div className="flex items-center justify-between">
             <button type="button" aria-pressed={openOnly} onClick={() => setOpenOnly((value) => !value)} className="rounded-full border border-border px-3 py-1 text-footnote transition-colors aria-pressed:border-primary aria-pressed:bg-fenix-blue-3 aria-pressed:text-fenix-blue-11">
-              Aperti ora
+              Open now
             </button>
             <Button variant="ghost" size="sm">
               <Navigation />
-              Vicino a me
+              Near me
             </Button>
           </div>
         </div>
@@ -53,14 +53,14 @@ function StoreLocator({ stores = defaultStores, className }: { stores?: Readonly
               <button type="button" aria-pressed={selected === store.id} onClick={() => setSelected(store.id)} className="flex w-full flex-col gap-1.5 rounded-2xl p-3 text-left outline-none transition-colors hover:bg-accent/50 aria-pressed:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50">
                 <span className="flex items-center justify-between gap-2">
                   <span className="text-body-sm font-medium">{store.name}</span>
-                  <span className="text-caption tabular-nums text-muted-foreground">{store.distance.toLocaleString("it-IT")} km</span>
+                  <span className="text-caption tabular-nums text-muted-foreground">{store.distance.toLocaleString("en-US")} km</span>
                 </span>
                 <span className="text-footnote text-muted-foreground">
                   {store.address}, {store.city}
                 </span>
                 <span className="flex flex-wrap items-center gap-2 text-caption">
                   <Badge variant={store.open ? "success" : "secondary"} size="sm" dot>
-                    {store.open ? "Aperto" : "Chiuso"}
+                    {store.open ? "Open" : "Closed"}
                   </Badge>
                   <span className="inline-flex items-center gap-1 text-muted-foreground">
                     <Clock className="size-3" aria-hidden="true" />
@@ -70,10 +70,10 @@ function StoreLocator({ stores = defaultStores, className }: { stores?: Readonly
               </button>
             </li>
           ))}
-          {visible.length === 0 && <li className="p-6 text-center text-body-sm text-muted-foreground">Nessun negozio trovato.</li>}
+          {visible.length === 0 && <li className="p-6 text-center text-body-sm text-muted-foreground">No stores found.</li>}
         </ul>
       </div>
-      <div className="relative min-h-80 overflow-hidden bg-muted" role="img" aria-label={`Mappa con ${visible.length} negozi`}>
+      <div className="relative min-h-80 overflow-hidden bg-muted" role="img" aria-label={`Map with ${visible.length} ${visible.length === 1 ? "store" : "stores"}`}>
         <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full text-fenix-gray-6">
           <path d="M0 40 C 20 35, 30 50, 50 45 S 80 30, 100 38" fill="none" stroke="currentColor" strokeWidth="1.2" />
           <path d="M10 100 C 20 70, 40 60, 55 40 S 70 10, 75 0" fill="none" stroke="currentColor" strokeWidth="0.8" />
@@ -117,9 +117,9 @@ function StoreLocator({ stores = defaultStores, className }: { stores?: Readonly
               <span className="mt-1 flex gap-2">
                 <Button size="sm" className="flex-1">
                   <Navigation />
-                  Indicazioni
+                  Directions
                 </Button>
-                <Button size="sm" variant="outline" aria-label={`Chiama ${store.name}`}>
+                <Button size="sm" variant="outline" aria-label={`Call ${store.name}`}>
                   <Phone />
                 </Button>
               </span>

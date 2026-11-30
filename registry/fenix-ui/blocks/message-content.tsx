@@ -61,7 +61,7 @@ function Citation({ source }: { source: Source }) {
         href={source.url}
         target="_blank"
         rel="noreferrer"
-        aria-label={`Fonte ${source.id}: ${source.title}`}
+        aria-label={`Source ${source.id}: ${source.title}`}
         className="mx-0.5 inline-flex h-4.5 min-w-4.5 -translate-y-px items-center justify-center rounded-full bg-fenix-blue-3 px-1 align-middle text-[10px] font-semibold text-fenix-blue-11 no-underline transition-colors hover:bg-primary hover:text-primary-foreground"
       >
         {source.id}
@@ -100,10 +100,10 @@ function CodeBlock({ lang, code }: { lang: string; code: string }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-border bg-fenix-gray-2">
       <div className="flex items-center justify-between border-b border-border px-4 py-1.5 text-caption text-muted-foreground">
-        <span className="font-mono">{lang || "testo"}</span>
+        <span className="font-mono">{lang || "text"}</span>
         <button type="button" onClick={() => void copy()} className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 transition-colors hover:bg-accent hover:text-foreground">
           {copied ? <Check className="size-3.5" aria-hidden="true" /> : <Copy className="size-3.5" aria-hidden="true" />}
-          {copied ? "Copiato" : "Copia"}
+          {copied ? "Copied" : "Copy"}
         </button>
       </div>
       <pre className="overflow-x-auto p-4 text-footnote leading-relaxed">

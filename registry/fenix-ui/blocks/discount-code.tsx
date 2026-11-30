@@ -18,8 +18,8 @@ type DiscountCodeProps = {
 };
 
 const demoCodes: Record<string, Discount> = {
-  BENVENUTO15: { code: "BENVENUTO15", label: "−15% sul totale", percent: 15 },
-  SPEDIZIONE: { code: "SPEDIZIONE", label: "Spedizione gratuita", freeShipping: true },
+  WELCOME15: { code: "WELCOME15", label: "−15% off your order", percent: 15 },
+  FREESHIP: { code: "FREESHIP", label: "Free shipping", freeShipping: true },
 };
 
 function DiscountCode({ validate, value, onChange, className }: DiscountCodeProps) {
@@ -61,14 +61,14 @@ function DiscountCode({ validate, value, onChange, className }: DiscountCodeProp
               <span className="font-mono text-body-sm font-semibold text-success-text">{applied.code}</span>
               <span className="text-caption text-success-text/80">{applied.label}</span>
             </span>
-            <Button variant="ghost" size="icon-sm" aria-label={`Rimuovi il codice ${applied.code}`} onClick={() => set(null)}>
+            <Button variant="ghost" size="icon-sm" aria-label={`Remove code ${applied.code}`} onClick={() => set(null)}>
               <X />
             </Button>
           </motion.div>
         ) : (
           <motion.form key="form" onSubmit={submit} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col gap-1.5">
             <label htmlFor={`${id}-code`} className="text-body-sm font-medium">
-              Codice sconto
+              Discount code
             </label>
             <motion.div key={attempt} animate={state === "error" ? { x: [0, -8, 8, -4, 4, 0] } : { x: 0 }} transition={{ duration: 0.4 }} className="flex gap-2">
               <Input
@@ -78,19 +78,19 @@ function DiscountCode({ validate, value, onChange, className }: DiscountCodeProp
                   setCode(event.target.value);
                   if (state === "error") setState("idle");
                 }}
-                placeholder="Es. BENVENUTO15"
+                placeholder="e.g. WELCOME15"
                 autoComplete="off"
                 aria-invalid={state === "error" || undefined}
                 aria-describedby={state === "error" ? `${id}-error` : undefined}
                 className="font-mono uppercase placeholder:normal-case"
               />
               <Button type="submit" variant="outline" loading={state === "loading"} disabled={!code.trim()}>
-                Applica
+                Apply
               </Button>
             </motion.div>
             {state === "error" && (
               <p id={`${id}-error`} role="alert" className="text-footnote text-danger-text">
-                Codice non valido o scaduto.
+                This code is invalid or expired.
               </p>
             )}
           </motion.form>

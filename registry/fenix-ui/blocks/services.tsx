@@ -16,17 +16,17 @@ type ServicesProps = {
 };
 
 const defaultServices: ReadonlyArray<Service> = [
-  { icon: PenTool, title: "Brand e identità", text: "Nome, logo, palette e linee guida pronte da consegnare.", price: "da € 4.800", duration: "3–4 settimane", deliverables: ["Logo e varianti", "Palette e tipografia", "Manuale del brand"] },
-  { icon: Code2, title: "Sito e prodotto", text: "Design e sviluppo di siti, landing e app web veloci.", price: "da € 9.500", duration: "6–8 settimane", deliverables: ["Design in Figma", "Sviluppo Next.js", "SEO e analytics"], featured: true },
-  { icon: Megaphone, title: "Lancio e crescita", text: "Campagne, contenuti e test per portare i primi clienti.", price: "da € 2.400 /mese", duration: "minimo 3 mesi", deliverables: ["Piano editoriale", "Campagne a pagamento", "Report mensile"] },
+  { icon: PenTool, title: "Brand and identity", text: "Name, logo, palette and guidelines ready to hand off.", price: "from $4,800", duration: "3–4 weeks", deliverables: ["Logo and variants", "Palette and typography", "Brand guidelines"] },
+  { icon: Code2, title: "Website and product", text: "Design and development of fast websites, landing pages and web apps.", price: "from $9,500", duration: "6–8 weeks", deliverables: ["Design in Figma", "Next.js development", "SEO and analytics"], featured: true },
+  { icon: Megaphone, title: "Launch and growth", text: "Campaigns, content and experiments to land your first customers.", price: "from $2,400/month", duration: "3-month minimum", deliverables: ["Content plan", "Paid campaigns", "Monthly report"] },
 ];
 
 function Services({
-  eyebrow = "Servizi",
-  title = "Cosa possiamo fare per te",
-  description = "Tre pacchetti chiari, con tempi e prezzi già definiti. Possiamo anche combinarli.",
+  eyebrow = "Services",
+  title = "What we can do for you",
+  description = "Three clear packages with set timelines and prices. We can also combine them.",
   services = defaultServices,
-  cta = { label: "Richiedi un preventivo", href: "#" },
+  cta = { label: "Request a quote", href: "#" },
   className,
 }: ServicesProps) {
   return (

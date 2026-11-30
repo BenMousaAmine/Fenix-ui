@@ -14,7 +14,7 @@ type PhoneMockupProps = {
   className?: string;
 };
 
-function PhoneMockup({ children, screenWidth = 390, interactive = false, tilt = true, label = "Anteprima su telefono", className }: PhoneMockupProps) {
+function PhoneMockup({ children, screenWidth = 390, interactive = false, tilt = true, label = "Phone preview", className }: PhoneMockupProps) {
   const motionTilt = useTilt(tilt ? 8 : 0);
   return (
     <figure aria-label={label} className={cn("relative mx-auto w-full max-w-[20rem] [perspective:1600px]", className)} onPointerMove={motionTilt.onPointerMove} onPointerLeave={motionTilt.onPointerLeave}>

@@ -38,7 +38,7 @@ function ReasoningPanel({ steps, seconds, thinking = false, defaultOpen = false,
     };
   }, [thinking, steps.length, defaultOpen]);
 
-  const label = thinking ? `Sto ragionando… ${elapsed} s` : `Ha ragionato per ${seconds ?? elapsed} s`;
+  const label = thinking ? `Thinking… ${elapsed}s` : `Thought for ${seconds ?? elapsed}s`;
 
   return (
     <div data-slot="reasoning-panel" className={cn("flex flex-col", className)}>

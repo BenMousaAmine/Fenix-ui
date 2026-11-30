@@ -25,43 +25,43 @@ type ArticlePageProps = {
 
 const defaultSections: ReadonlyArray<ArticleSection> = [
   {
-    id: "problema",
-    title: "Il problema",
+    id: "problem",
+    title: "The problem",
     body: (
       <>
-        <p>Le nostre tabelle andavano benissimo fino a centomila righe. Poi i clienti più grandi hanno iniziato a importare anni di ordini, e ogni filtro richiedeva due secondi.</p>
-        <p>Due secondi sembrano pochi, ma in una giornata di lavoro diventano minuti persi e soprattutto concentrazione spezzata.</p>
+        <p>Our tables worked great up to a hundred thousand rows. Then our largest customers started importing years of orders, and every filter took two seconds.</p>
+        <p>Two seconds doesn&apos;t sound like much, but over a workday it adds up to lost minutes and, above all, broken focus.</p>
       </>
     ),
   },
   {
-    id: "misure",
-    title: "Prima abbiamo misurato",
+    id: "measure",
+    title: "First, we measured",
     body: (
       <>
-        <p>Abbiamo registrato le interazioni reali di cinquanta team per due settimane. Il 70% del tempo se ne andava in tre operazioni: filtrare, ordinare e scorrere.</p>
-        <blockquote>Ottimizzare senza misurare è come dimagrire senza bilancia: ti sembra di fare progressi, finché non ti pesi.</blockquote>
+        <p>We recorded real interactions from fifty teams over two weeks. 70% of the time went into three operations: filtering, sorting and scrolling.</p>
+        <blockquote>Optimizing without measuring is like dieting without a scale: you feel like you&apos;re making progress until you step on one.</blockquote>
       </>
     ),
   },
   {
-    id: "soluzione",
-    title: "La soluzione",
+    id: "solution",
+    title: "The solution",
     body: (
       <>
-        <p>Abbiamo spostato filtri e ordinamenti in un worker dedicato, con indici costruiti in background, e disegnato solo le righe visibili.</p>
+        <p>We moved filtering and sorting into a dedicated worker, with indexes built in the background, and rendered only the visible rows.</p>
         <ul>
-          <li>Indici incrementali aggiornati a ogni modifica</li>
-          <li>Rendering virtualizzato con altezza delle righe stimata</li>
-          <li>Risultati parziali mostrati dopo 16 millisecondi</li>
+          <li>Incremental indexes updated on every change</li>
+          <li>Virtualized rendering with estimated row heights</li>
+          <li>Partial results shown after 16 milliseconds</li>
         </ul>
       </>
     ),
   },
   {
-    id: "risultati",
-    title: "I risultati",
-    body: <p>Oggi un filtro su un milione di righe risponde in 80 millisecondi. Il dato più bello però è un altro: le richieste al supporto sulla lentezza sono scese del 94%.</p>,
+    id: "results",
+    title: "The results",
+    body: <p>Today a filter on a million rows responds in 80 milliseconds. But the best number is a different one: support requests about slowness dropped by 94%.</p>,
   },
 ];
 
@@ -73,17 +73,17 @@ function ReadingProgress() {
 }
 
 function ArticlePage({
-  category = "Ingegneria",
-  title = "Perché abbiamo riscritto il motore delle tabelle",
-  excerpt = "Come siamo passati da 2 secondi a 80 millisecondi su un milione di righe, e cosa abbiamo imparato lungo la strada.",
-  author = { name: "Chiara Romano", role: "Ingegnera" },
-  date = { label: "18 novembre 2026", value: "2026-11-18" },
+  category = "Engineering",
+  title = "Why we rewrote our table engine",
+  excerpt = "How we went from 2 seconds to 80 milliseconds on a million rows, and what we learned along the way.",
+  author = { name: "Claire Robinson", role: "Engineer" },
+  date = { label: "November 18, 2026", value: "2026-11-18" },
   minutes = 9,
   sections = defaultSections,
   related = [
-    { title: "Cinque automazioni che ogni negozio dovrebbe attivare", href: "#", category: "Guide", hue: 30 },
-    { title: "Il nuovo design dell'app mobile", href: "#", category: "Design", hue: 320 },
-    { title: "Come Lumen ha aperto tre negozi in un anno", href: "#", category: "Clienti", hue: 160 },
+    { title: "Five automations every store should turn on", href: "#", category: "Guides", hue: 30 },
+    { title: "The new mobile app design", href: "#", category: "Design", hue: 320 },
+    { title: "How Lumen opened three stores in a year", href: "#", category: "Customers", hue: 160 },
   ],
   className,
 }: ArticlePageProps) {
@@ -152,21 +152,21 @@ function ArticlePage({
           </span>
           <span className="ml-auto inline-flex items-center gap-1.5 text-footnote text-muted-foreground">
             <Clock className="size-4" aria-hidden="true" />
-            {minutes} min di lettura
+            {minutes} min read
           </span>
           <Button variant="outline" size="sm" onClick={share}>
             {copied ? <Check /> : <Link2 />}
-            {copied ? "Link copiato" : "Copia link"}
+            {copied ? "Link copied" : "Copy link"}
           </Button>
         </div>
       </BlockContainer>
       <BlockContainer className="mt-10 max-w-5xl">
-        <div role="img" aria-label="Copertina dell'articolo" className="aspect-[2/1] rounded-3xl [background:radial-gradient(70%_90%_at_15%_10%,oklch(0.8_0.13_262),transparent),radial-gradient(60%_80%_at_90%_90%,oklch(0.6_0.18_300),transparent),oklch(0.55_0.15_250)]" />
+        <div role="img" aria-label="Article cover" className="aspect-[2/1] rounded-3xl [background:radial-gradient(70%_90%_at_15%_10%,oklch(0.8_0.13_262),transparent),radial-gradient(60%_80%_at_90%_90%,oklch(0.6_0.18_300),transparent),oklch(0.55_0.15_250)]" />
       </BlockContainer>
       <BlockContainer className="mt-14 grid max-w-5xl gap-12 lg:grid-cols-[12rem_1fr]">
-        <nav aria-label="In questo articolo" className="hidden lg:block">
+        <nav aria-label="In this article" className="hidden lg:block">
           <div className="sticky top-24 flex flex-col gap-1 border-l border-border">
-            <p className="mb-2 pl-4 text-caption font-medium uppercase tracking-wider text-muted-foreground">In questo articolo</p>
+            <p className="mb-2 pl-4 text-caption font-medium uppercase tracking-wider text-muted-foreground">In this article</p>
             {sections.map((section) => (
               <a
                 key={section.id}
@@ -189,7 +189,7 @@ function ArticlePage({
         </div>
       </BlockContainer>
       <BlockContainer className="mt-24 max-w-5xl">
-        <h2 className="text-title">Leggi anche</h2>
+        <h2 className="text-title">Read next</h2>
         <div className="mt-6 grid gap-6 md:grid-cols-3">
           {related.map((post) => (
             <a key={post.title} href={post.href} className="group/related flex flex-col gap-3 rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">

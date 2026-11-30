@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import { ArrowDownRight, ArrowUpRight, Download, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { activity as demoActivity, euro, generateCustomers, hueOf, initials, type ActivityItem } from "@/registry/fenix-ui/blocks/app-demo-data";
+import { activity as demoActivity, money, generateCustomers, hueOf, initials, type ActivityItem } from "@/registry/fenix-ui/blocks/app-demo-data";
 import { AppPageHeader } from "@/registry/fenix-ui/blocks/app-page-header";
 import { Badge } from "@/registry/fenix-ui/ui/badge";
 import { Button } from "@/registry/fenix-ui/ui/button";
@@ -22,24 +22,24 @@ type DashboardOverviewProps = {
   className?: string;
 };
 
-const months = ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"];
-const revenue = months.map((mese, index) => ({ mese, ricavi: 24000 + index * 1500 + ((index * 7919) % 4000), costi: 15000 + index * 600 + ((index * 3301) % 2500) }));
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const revenue = months.map((month, index) => ({ month, revenue: 24000 + index * 1500 + ((index * 7919) % 4000), costs: 15000 + index * 600 + ((index * 3301) % 2500) }));
 const channels = [
-  { canale: "Ricerca", clienti: 182 },
-  { canale: "Social", clienti: 124 },
-  { canale: "Referral", clienti: 96 },
-  { canale: "Email", clienti: 71 },
-  { canale: "Diretto", clienti: 58 },
+  { channel: "Search", customers: 182 },
+  { channel: "Social", customers: 124 },
+  { channel: "Referral", customers: 96 },
+  { channel: "Email", customers: 71 },
+  { channel: "Direct", customers: 58 },
 ];
 
-const revenueConfig = { ricavi: { label: "Ricavi", color: "var(--chart-1)" }, costi: { label: "Costi", color: "var(--chart-2)" } } satisfies ChartConfig;
-const channelConfig = { clienti: { label: "Nuovi clienti", color: "var(--chart-1)" } } satisfies ChartConfig;
+const revenueConfig = { revenue: { label: "Revenue", color: "var(--chart-1)" }, costs: { label: "Costs", color: "var(--chart-2)" } } satisfies ChartConfig;
+const channelConfig = { customers: { label: "New customers", color: "var(--chart-1)" } } satisfies ChartConfig;
 
 const defaultKpis: ReadonlyArray<Kpi> = [
-  { title: "Ricavi del mese", value: euro(41820), delta: "+9,3%", positive: true, series: [8, 10, 9, 12, 11, 14, 16] },
-  { title: "Clienti attivi", value: "1.133", delta: "+4,1%", positive: true, series: [10, 11, 11, 12, 13, 13, 14] },
-  { title: "Ricavo per cliente", value: euro(36.9, 2), delta: "+2,4%", positive: true, series: [9, 9, 10, 10, 11, 10, 12] },
-  { title: "Abbandono", value: "1,9%", delta: "+0,2 pt", positive: false, series: [5, 4, 5, 6, 5, 7, 8] },
+  { title: "Monthly revenue", value: money(41820), delta: "+9.3%", positive: true, series: [8, 10, 9, 12, 11, 14, 16] },
+  { title: "Active customers", value: "1,133", delta: "+4.1%", positive: true, series: [10, 11, 11, 12, 13, 13, 14] },
+  { title: "Revenue per customer", value: money(36.9, 2), delta: "+2.4%", positive: true, series: [9, 9, 10, 10, 11, 10, 12] },
+  { title: "Churn", value: "1.9%", delta: "+0.2 pt", positive: false, series: [5, 4, 5, 6, 5, 7, 8] },
 ];
 
 function Sparkline({ series, positive }: { series: ReadonlyArray<number>; positive: boolean }) {
@@ -53,7 +53,7 @@ function Sparkline({ series, positive }: { series: ReadonlyArray<number>; positi
   );
 }
 
-function DashboardOverview({ title = "Panoramica", description = "Novembre 2026 · aggiornato 2 minuti fa", kpis = defaultKpis, activity = demoActivity, className }: DashboardOverviewProps) {
+function DashboardOverview({ title = "Overview", description = "November 2026 · updated 2 minutes ago", kpis = defaultKpis, activity = demoActivity, className }: DashboardOverviewProps) {
   const id = useId().replace(/:/g, "");
   const [range, setRange] = useState<"12m" | "6m">("12m");
   const top = generateCustomers(40)
@@ -70,11 +70,11 @@ function DashboardOverview({ title = "Panoramica", description = "Novembre 2026 
           <>
             <Button variant="outline">
               <Download />
-              Esporta
+              Export
             </Button>
             <Button>
               <Plus />
-              Nuovo cliente
+              New customer
             </Button>
           </>
         }
@@ -102,12 +102,12 @@ function DashboardOverview({ title = "Panoramica", description = "Novembre 2026 
         <div className="grid gap-4 xl:grid-cols-3">
           <Card className="xl:col-span-2">
             <CardHeader>
-              <CardTitle>Ricavi e costi</CardTitle>
-              <CardDescription>{range === "12m" ? "Ultimi 12 mesi" : "Ultimi 6 mesi"}</CardDescription>
+              <CardTitle>Revenue and costs</CardTitle>
+              <CardDescription>{range === "12m" ? "Last 12 months" : "Last 6 months"}</CardDescription>
               <CardAction>
-                <SegmentedControl value={range} onValueChange={setRange} size="sm" aria-label="Periodo">
-                  <SegmentedControlItem value="6m">6 mesi</SegmentedControlItem>
-                  <SegmentedControlItem value="12m">12 mesi</SegmentedControlItem>
+                <SegmentedControl value={range} onValueChange={setRange} size="sm" aria-label="Period">
+                  <SegmentedControlItem value="6m">6 months</SegmentedControlItem>
+                  <SegmentedControlItem value="12m">12 months</SegmentedControlItem>
                 </SegmentedControl>
               </CardAction>
             </CardHeader>
@@ -115,38 +115,38 @@ function DashboardOverview({ title = "Panoramica", description = "Novembre 2026 
               <ChartContainer config={revenueConfig} className="aspect-auto h-72 w-full">
                 <AreaChart data={data} margin={{ left: 4, right: 12, top: 8 }}>
                   <defs>
-                    <linearGradient id={`${id}-ricavi`} x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="var(--color-ricavi)" stopOpacity={0.35} />
-                      <stop offset="95%" stopColor="var(--color-ricavi)" stopOpacity={0} />
+                    <linearGradient id={`${id}-revenue`} x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="var(--color-revenue)" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="var(--color-revenue)" stopOpacity={0} />
                     </linearGradient>
-                    <linearGradient id={`${id}-costi`} x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="var(--color-costi)" stopOpacity={0.25} />
-                      <stop offset="95%" stopColor="var(--color-costi)" stopOpacity={0} />
+                    <linearGradient id={`${id}-costs`} x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="var(--color-costs)" stopOpacity={0.25} />
+                      <stop offset="95%" stopColor="var(--color-costs)" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid vertical={false} />
-                  <XAxis dataKey="mese" tickLine={false} axisLine={false} tickMargin={8} />
+                  <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />
                   <YAxis tickLine={false} axisLine={false} width={44} tickFormatter={(value: number) => `${Math.round(value / 1000)}k`} />
-                  <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" valueFormatter={(value: number) => euro(value)} />} />
-                  <Area dataKey="costi" type="natural" fill={`url(#${id}-costi)`} stroke="var(--color-costi)" strokeWidth={2} />
-                  <Area dataKey="ricavi" type="natural" fill={`url(#${id}-ricavi)`} stroke="var(--color-ricavi)" strokeWidth={2} />
+                  <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" valueFormatter={(value: number) => money(value)} />} />
+                  <Area dataKey="costs" type="natural" fill={`url(#${id}-costs)`} stroke="var(--color-costs)" strokeWidth={2} />
+                  <Area dataKey="revenue" type="natural" fill={`url(#${id}-revenue)`} stroke="var(--color-revenue)" strokeWidth={2} />
                 </AreaChart>
               </ChartContainer>
             </CardContent>
           </Card>
           <Card>
             <CardHeader>
-              <CardTitle>Nuovi clienti per canale</CardTitle>
-              <CardDescription>Novembre</CardDescription>
+              <CardTitle>New customers by channel</CardTitle>
+              <CardDescription>November</CardDescription>
             </CardHeader>
             <CardContent>
               <ChartContainer config={channelConfig} className="aspect-auto h-72 w-full">
                 <BarChart data={channels} layout="vertical" margin={{ left: 4, right: 16 }}>
                   <CartesianGrid horizontal={false} />
                   <XAxis type="number" hide />
-                  <YAxis type="category" dataKey="canale" tickLine={false} axisLine={false} width={64} />
+                  <YAxis type="category" dataKey="channel" tickLine={false} axisLine={false} width={64} />
                   <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
-                  <Bar dataKey="clienti" fill="var(--color-clienti)" radius={6} maxBarSize={28} />
+                  <Bar dataKey="customers" fill="var(--color-customers)" radius={6} maxBarSize={28} />
                 </BarChart>
               </ChartContainer>
             </CardContent>
@@ -155,8 +155,8 @@ function DashboardOverview({ title = "Panoramica", description = "Novembre 2026 
         <div className="grid gap-4 lg:grid-cols-2">
           <Card>
             <CardHeader>
-              <CardTitle>Clienti principali</CardTitle>
-              <CardDescription>Per ricavo mensile</CardDescription>
+              <CardTitle>Top customers</CardTitle>
+              <CardDescription>By monthly revenue</CardDescription>
             </CardHeader>
             <CardContent>
               <ul className="flex flex-col divide-y divide-border">
@@ -168,10 +168,10 @@ function DashboardOverview({ title = "Panoramica", description = "Novembre 2026 
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="truncate text-body-sm font-medium">{customer.company}</span>
                       <span className="truncate text-caption text-muted-foreground">
-                        {customer.plan} · {customer.seats} posti
+                        {customer.plan} · {customer.seats} seats
                       </span>
                     </span>
-                    <span className="text-body-sm tabular-nums">{euro(customer.mrr)}</span>
+                    <span className="text-body-sm tabular-nums">{money(customer.mrr)}</span>
                   </li>
                 ))}
               </ul>
@@ -179,8 +179,8 @@ function DashboardOverview({ title = "Panoramica", description = "Novembre 2026 
           </Card>
           <Card>
             <CardHeader>
-              <CardTitle>Attività recente</CardTitle>
-              <CardDescription>Il tuo team, in tempo reale</CardDescription>
+              <CardTitle>Recent activity</CardTitle>
+              <CardDescription>Your team, in real time</CardDescription>
             </CardHeader>
             <CardContent>
               <ol className="relative flex flex-col gap-5 border-l border-border pl-5">

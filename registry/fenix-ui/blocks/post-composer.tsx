@@ -12,12 +12,12 @@ import { Button } from "@/registry/fenix-ui/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/fenix-ui/ui/select";
 
 const audiences = [
-  { value: "tutti", label: "Tutti" },
-  { value: "follower", label: "Solo follower" },
-  { value: "amici", label: "Amici stretti" },
+  { value: "everyone", label: "Everyone" },
+  { value: "followers", label: "Followers only" },
+  { value: "friends", label: "Close friends" },
 ];
 
-const audienceIcon = { tutti: Globe2, follower: Users, amici: Lock } as const;
+const audienceIcon = { everyone: Globe2, followers: Users, friends: Lock } as const;
 
 type PostComposerProps = {
   user?: SocialUser;
@@ -32,7 +32,7 @@ function Ring({ used, limit }: { used: number; limit: number }) {
   const circumference = 2 * Math.PI * 9;
   const tone = left < 0 ? "text-danger-text" : left <= 20 ? "text-warning-text" : "text-primary";
   return (
-    <span className="flex items-center gap-1.5" aria-live="polite" aria-label={left < 0 ? `${-left} caratteri di troppo` : `${left} caratteri rimasti`}>
+    <span className="flex items-center gap-1.5" aria-live="polite" aria-label={left < 0 ? `${-left} characters over the limit` : `${left} characters left`}>
       <svg viewBox="0 0 24 24" className={cn("size-6 -rotate-90", tone)} aria-hidden="true">
         <circle cx="12" cy="12" r="9" fill="none" stroke="var(--border)" strokeWidth="2.5" />
         <motion.circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeDasharray={circumference} animate={{ strokeDashoffset: circumference * (1 - ratio) }} transition={spring.snappy} />
@@ -46,7 +46,7 @@ function PostComposer({ user = users[0] as SocialUser, limit = 280, onPublish, c
   const id = useId();
   const [text, setText] = useState("");
   const [media, setMedia] = useState<Array<Media>>([]);
-  const [audience, setAudience] = useState("tutti");
+  const [audience, setAudience] = useState("everyone");
   const [scheduled, setScheduled] = useState(false);
   const [focused, setFocused] = useState(false);
   const used = Array.from(text).length;
@@ -66,7 +66,7 @@ function PostComposer({ user = users[0] as SocialUser, limit = 280, onPublish, c
       <SocialAvatar user={user} />
       <div className="flex min-w-0 flex-1 flex-col gap-3">
         <label htmlFor={`${id}-text`} className="sr-only">
-          Scrivi un post
+          Write a post
         </label>
         <textarea
           id={`${id}-text`}
@@ -77,16 +77,16 @@ function PostComposer({ user = users[0] as SocialUser, limit = 280, onPublish, c
             if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) publish();
           }}
           rows={focused || text ? 3 : 1}
-          placeholder="Cosa succede?"
+          placeholder="What's happening?"
           className="w-full resize-none bg-transparent pt-2 text-title-sm outline-none placeholder:text-muted-foreground"
         />
         <AnimatePresence initial={false}>
           {media.length > 0 && (
-            <motion.ul initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring.smooth} className={cn("grid gap-2 overflow-hidden", media.length > 1 ? "grid-cols-2" : "grid-cols-1")} aria-label="Immagini allegate">
+            <motion.ul initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring.smooth} className={cn("grid gap-2 overflow-hidden", media.length > 1 ? "grid-cols-2" : "grid-cols-1")} aria-label="Attached images">
               {media.map((item) => (
                 <motion.li key={item.seed} layout className="relative aspect-video overflow-hidden rounded-2xl">
                   <MediaPlaceholder seed={item.seed} label={item.label} />
-                  <button type="button" aria-label="Togli l'immagine" onClick={() => setMedia((list) => list.filter((entry) => entry.seed !== item.seed))} className="absolute right-2 top-2 flex size-8 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur hover:bg-black/80">
+                  <button type="button" aria-label="Remove image" onClick={() => setMedia((list) => list.filter((entry) => entry.seed !== item.seed))} className="absolute right-2 top-2 flex size-8 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur hover:bg-black/80">
                     <X className="size-4" />
                   </button>
                 </motion.li>
@@ -96,7 +96,7 @@ function PostComposer({ user = users[0] as SocialUser, limit = 280, onPublish, c
         </AnimatePresence>
         {(focused || text || media.length > 0) && (
           <Select items={audiences} value={audience} onValueChange={(value) => setAudience(String(value))}>
-            <SelectTrigger size="sm" aria-label="Chi può vederlo" className="w-fit min-w-0 rounded-full border-primary/40 text-primary">
+            <SelectTrigger size="sm" aria-label="Who can see this" className="w-fit min-w-0 rounded-full border-primary/40 text-primary">
               <AudienceIcon className="size-3.5" aria-hidden="true" />
               <SelectValue />
             </SelectTrigger>
@@ -110,17 +110,17 @@ function PostComposer({ user = users[0] as SocialUser, limit = 280, onPublish, c
           </Select>
         )}
         <div className="flex items-center gap-1 border-t border-border pt-3">
-          <button type="button" aria-label="Aggiungi un'immagine" disabled={media.length >= 4} onClick={() => setMedia((list) => [...list, { seed: 400 + list.length * 13 + used, label: `Foto ${list.length + 1}` }])} className="flex size-9 items-center justify-center rounded-full text-primary outline-none transition-colors hover:bg-fenix-blue-3 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-40">
+          <button type="button" aria-label="Add an image" disabled={media.length >= 4} onClick={() => setMedia((list) => [...list, { seed: 400 + list.length * 13 + used, label: `Photo ${list.length + 1}` }])} className="flex size-9 items-center justify-center rounded-full text-primary outline-none transition-colors hover:bg-fenix-blue-3 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-40">
             <ImagePlus className="size-[18px]" />
           </button>
-          <button type="button" aria-pressed={scheduled} aria-label="Programma" onClick={() => setScheduled((value) => !value)} className={cn("flex h-9 items-center gap-1.5 rounded-full px-2.5 text-footnote outline-none transition-colors hover:bg-fenix-blue-3 focus-visible:ring-3 focus-visible:ring-ring/50", scheduled ? "bg-fenix-blue-3 text-fenix-blue-11" : "text-primary")}>
+          <button type="button" aria-pressed={scheduled} aria-label="Schedule" onClick={() => setScheduled((value) => !value)} className={cn("flex h-9 items-center gap-1.5 rounded-full px-2.5 text-footnote outline-none transition-colors hover:bg-fenix-blue-3 focus-visible:ring-3 focus-visible:ring-ring/50", scheduled ? "bg-fenix-blue-3 text-fenix-blue-11" : "text-primary")}>
             <CalendarClock className="size-[18px]" aria-hidden="true" />
-            {scheduled && "Domani, 9:00"}
+            {scheduled && "Tomorrow, 9:00 AM"}
           </button>
           <span className="ml-auto flex items-center gap-3">
             {used > 0 && <Ring used={used} limit={limit} />}
             <Button size="sm" className="rounded-full" disabled={!valid} onClick={publish}>
-              {scheduled ? "Programma" : "Pubblica"}
+              {scheduled ? "Schedule" : "Post"}
             </Button>
           </span>
         </div>

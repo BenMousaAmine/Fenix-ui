@@ -17,16 +17,16 @@ type ReviewsSummaryProps = {
 };
 
 const defaultReviews: ReadonlyArray<Review> = [
-  { id: "r1", author: "Giulia R.", rating: 5, title: "Perfetta per la pioggia di Milano", text: "L'ho usata tutto ottobre: non passa una goccia e non fa sudare. Taglia giusta.", date: "12 nov 2026", verified: true, helpful: 24, fit: "Veste giusto" },
-  { id: "r2", author: "Marco B.", rating: 4, title: "Bella ma serve un po' di rodaggio", text: "Il tessuto è rigido i primi giorni, poi si ammorbidisce. Le tasche sono comodissime.", date: "3 nov 2026", verified: true, helpful: 11, fit: "Veste giusto" },
-  { id: "r3", author: "Sara C.", rating: 5, title: "Qualità altissima", text: "Cuciture perfette e colore oliva bellissimo, ancora più bello dal vivo.", date: "28 ott 2026", verified: true, helpful: 8, fit: "Veste un po' grande" },
-  { id: "r4", author: "Luca F.", rating: 3, title: "Manica un po' corta", text: "Prodotto ben fatto, ma per le mie braccia lunghe la manica è al limite.", date: "20 ott 2026", verified: false, helpful: 5, fit: "Veste piccolo" },
-  { id: "r5", author: "Elena M.", rating: 2, title: "Il cappuccio si stacca facilmente", text: "I bottoni del cappuccio sono deboli. Il resto va bene.", date: "11 ott 2026", verified: true, helpful: 3 },
+  { id: "r1", author: "Emma C.", rating: 5, title: "Perfect for New York rain", text: "I wore it all October: not a drop gets through and it doesn't make you sweat. Fits perfectly.", date: "Nov 12, 2026", verified: true, helpful: 24, fit: "True to size" },
+  { id: "r2", author: "Mark B.", rating: 4, title: "Great, but needs some breaking in", text: "The fabric is stiff for the first few days, then it softens. The pockets are super handy.", date: "Nov 3, 2026", verified: true, helpful: 11, fit: "True to size" },
+  { id: "r3", author: "Sarah C.", rating: 5, title: "Top quality", text: "Perfect stitching and a gorgeous olive color, even nicer in person.", date: "Oct 28, 2026", verified: true, helpful: 8, fit: "Runs a bit large" },
+  { id: "r4", author: "Luke F.", rating: 3, title: "Sleeves a bit short", text: "Well made, but with my long arms the sleeves are borderline.", date: "Oct 20, 2026", verified: false, helpful: 5, fit: "Runs small" },
+  { id: "r5", author: "Elena M.", rating: 2, title: "The hood comes off too easily", text: "The hood buttons are weak. Everything else is fine.", date: "Oct 11, 2026", verified: true, helpful: 3 },
 ];
 
 function Stars({ value, className }: { value: number; className?: string }) {
   return (
-    <span className={cn("flex gap-0.5", className)} aria-label={`${value.toLocaleString("it-IT")} su 5`}>
+    <span className={cn("flex gap-0.5", className)} aria-label={`${value.toLocaleString("en-US")} out of 5`}>
       {Array.from({ length: 5 }, (_, index) => {
         const fill = Math.max(0, Math.min(1, value - index));
         return (
@@ -42,7 +42,7 @@ function Stars({ value, className }: { value: number; className?: string }) {
   );
 }
 
-function ReviewsSummary({ distribution = [141, 48, 15, 6, 4], reviews = defaultReviews, topics = [{ label: "Qualità", score: 4.8 }, { label: "Vestibilità", score: 4.4 }, { label: "Impermeabilità", score: 4.9 }, { label: "Prezzo", score: 4.1 }], className }: ReviewsSummaryProps) {
+function ReviewsSummary({ distribution = [141, 48, 15, 6, 4], reviews = defaultReviews, topics = [{ label: "Quality", score: 4.8 }, { label: "Fit", score: 4.4 }, { label: "Waterproofing", score: 4.9 }, { label: "Price", score: 4.1 }], className }: ReviewsSummaryProps) {
   const [filter, setFilter] = useState<number | null>(null);
   const [helpful, setHelpful] = useState<ReadonlySet<string>>(new Set());
   const total = distribution.reduce((sum, count) => sum + count, 0);
@@ -50,16 +50,16 @@ function ReviewsSummary({ distribution = [141, 48, 15, 6, 4], reviews = defaultR
   const visible = useMemo(() => reviews.filter((review) => filter === null || review.rating === filter), [reviews, filter]);
 
   return (
-    <section data-slot="reviews-summary" aria-label="Recensioni" className={cn("grid gap-10 lg:grid-cols-[20rem_1fr]", className)}>
+    <section data-slot="reviews-summary" aria-label="Reviews" className={cn("grid gap-10 lg:grid-cols-[20rem_1fr]", className)}>
       <div className="flex flex-col gap-6">
         <div className="flex items-end gap-4">
-          <span className="text-display-sm tabular-nums tracking-tight">{average.toLocaleString("it-IT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })}</span>
+          <span className="text-display-sm tabular-nums tracking-tight">{average.toLocaleString("en-US", { maximumFractionDigits: 1, minimumFractionDigits: 1 })}</span>
           <div className="flex flex-col gap-1 pb-2">
             <Stars value={average} />
-            <span className="text-footnote text-muted-foreground">{total} recensioni</span>
+            <span className="text-footnote text-muted-foreground">{total} reviews</span>
           </div>
         </div>
-        <div className="flex flex-col gap-1.5" role="group" aria-label="Filtra per stelle">
+        <div className="flex flex-col gap-1.5" role="group" aria-label="Filter by rating">
           {distribution.map((count, index) => {
             const stars = 5 - index;
             const active = filter === stars;
@@ -87,23 +87,23 @@ function ReviewsSummary({ distribution = [141, 48, 15, 6, 4], reviews = defaultR
           {topics.map((topic) => (
             <div key={topic.label} className="rounded-xl bg-muted/60 p-3">
               <dt className="text-caption text-muted-foreground">{topic.label}</dt>
-              <dd className="text-body-sm font-semibold tabular-nums">{topic.score.toLocaleString("it-IT")} / 5</dd>
+              <dd className="text-body-sm font-semibold tabular-nums">{topic.score.toLocaleString("en-US")} / 5</dd>
             </div>
           ))}
         </dl>
         <Button variant="outline">
           <PenLine />
-          Scrivi una recensione
+          Write a review
         </Button>
       </div>
       <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between">
           <p className="text-body-sm text-muted-foreground" aria-live="polite">
-            {filter ? `${visible.length} recensioni da ${filter} stelle` : `Le recensioni più utili`}
+            {filter ? `${visible.length} ${filter}-star ${visible.length === 1 ? "review" : "reviews"}` : `Most helpful reviews`}
           </p>
           {filter && (
             <Button variant="link" size="sm" onClick={() => setFilter(null)}>
-              Mostra tutte
+              Show all
             </Button>
           )}
         </div>
@@ -123,7 +123,7 @@ function ReviewsSummary({ distribution = [141, 48, 15, 6, 4], reviews = defaultR
                     {review.verified && (
                       <span className="inline-flex items-center gap-1 text-success-text">
                         <BadgeCheck className="size-3.5" aria-hidden="true" />
-                        Acquisto verificato
+                        Verified purchase
                       </span>
                     )}
                     {review.fit && <span>{review.fit}</span>}
@@ -135,7 +135,7 @@ function ReviewsSummary({ distribution = [141, 48, 15, 6, 4], reviews = defaultR
                       className="ml-auto inline-flex items-center gap-1 rounded-full border border-border px-2 py-0.5 transition-colors hover:text-foreground aria-pressed:border-primary aria-pressed:text-primary"
                     >
                       <ThumbsUp className="size-3" aria-hidden="true" />
-                      Utile ({review.helpful + (voted ? 1 : 0)})
+                      Helpful ({review.helpful + (voted ? 1 : 0)})
                     </button>
                   </div>
                 </motion.li>

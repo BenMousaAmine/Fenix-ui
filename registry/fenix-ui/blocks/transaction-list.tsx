@@ -13,15 +13,15 @@ import { Button } from "@/registry/fenix-ui/ui/button";
 import { SegmentedControl, SegmentedControlItem } from "@/registry/fenix-ui/ui/segmented-control";
 
 const icons: Record<Category, LucideIcon> = {
-  spesa: ShoppingCart,
-  ristoranti: Coffee,
-  trasporti: Bus,
-  casa: Home,
-  svago: Clapperboard,
-  salute: HeartPulse,
-  abbonamenti: Repeat,
-  stipendio: Wallet,
-  trasferimento: ArrowDownLeft,
+  groceries: ShoppingCart,
+  dining: Coffee,
+  transport: Bus,
+  home: Home,
+  entertainment: Clapperboard,
+  health: HeartPulse,
+  subscriptions: Repeat,
+  salary: Wallet,
+  transfer: ArrowDownLeft,
 };
 
 function CategoryIcon({ category, className }: { category: Category; className?: string }) {
@@ -41,14 +41,14 @@ type TransactionListProps = {
   className?: string;
 };
 
-function TransactionList({ transactions = demo, title = "Movimenti", limit, className }: TransactionListProps) {
+function TransactionList({ transactions = demo, title = "Transactions", limit, className }: TransactionListProps) {
   const [query, setQuery] = useState("");
-  const [kind, setKind] = useState<"tutti" | "entrate" | "uscite">("tutti");
+  const [kind, setKind] = useState<"all" | "income" | "spending">("all");
   const [open, setOpen] = useState<Transaction | null>(null);
 
   const groups = useMemo(() => {
     const filtered = transactions
-      .filter((transaction) => (kind === "tutti" ? true : kind === "entrate" ? transaction.amount > 0 : transaction.amount < 0))
+      .filter((transaction) => (kind === "all" ? true : kind === "income" ? transaction.amount > 0 : transaction.amount < 0))
       .filter((transaction) => `${transaction.merchant} ${categories[transaction.category].label} ${transaction.note ?? ""}`.toLowerCase().includes(query.trim().toLowerCase()))
       .slice(0, limit);
     const map = new Map<string, Array<Transaction>>();
@@ -63,26 +63,26 @@ function TransactionList({ transactions = demo, title = "Movimenti", limit, clas
     <section data-slot="transaction-list" aria-label={title} className={cn("flex flex-col gap-4 rounded-3xl border border-border bg-card p-5", className)}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-title-sm">{title}</h2>
-        <SegmentedControl value={kind} onValueChange={setKind} size="sm" aria-label="Tipo di movimento">
-          <SegmentedControlItem value="tutti">Tutti</SegmentedControlItem>
-          <SegmentedControlItem value="entrate">Entrate</SegmentedControlItem>
-          <SegmentedControlItem value="uscite">Uscite</SegmentedControlItem>
+        <SegmentedControl value={kind} onValueChange={setKind} size="sm" aria-label="Transaction type">
+          <SegmentedControlItem value="all">All</SegmentedControlItem>
+          <SegmentedControlItem value="income">Income</SegmentedControlItem>
+          <SegmentedControlItem value="spending">Spending</SegmentedControlItem>
         </SegmentedControl>
       </div>
       <div className="relative">
         <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cerca un movimento" aria-label="Cerca un movimento" className="h-10 w-full rounded-xl border border-border bg-background pl-9 pr-3 text-body-sm outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50" />
+        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search transactions" aria-label="Search transactions" className="h-10 w-full rounded-xl border border-border bg-background pl-9 pr-3 text-body-sm outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50" />
       </div>
       <div className="flex flex-col gap-4" aria-live="polite">
-        {groups.length === 0 && <p className="py-8 text-center text-body-sm text-muted-foreground">Nessun movimento trovato.</p>}
+        {groups.length === 0 && <p className="py-8 text-center text-body-sm text-muted-foreground">No transactions found.</p>}
         <AnimatePresence initial={false} mode="popLayout">
           {groups.map(([day, items]) => {
-            const total = items.reduce((sum, item) => sum + (item.status === "rifiutata" ? 0 : item.amount), 0);
+            const total = items.reduce((sum, item) => sum + (item.status === "declined" ? 0 : item.amount), 0);
             return (
               <motion.div key={day} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={spring.snappy}>
                 <div className="flex items-baseline justify-between px-1 pb-1.5 text-footnote text-muted-foreground">
                   <h3 className="font-medium capitalize">{dayLabel(day)}</h3>
-                  <span className="tabular-nums">{money(total, "EUR", { sign: true })}</span>
+                  <span className="tabular-nums">{money(total, "USD", { sign: true })}</span>
                 </div>
                 <ul className="flex flex-col">
                   {items.map((transaction) => (
@@ -96,10 +96,10 @@ function TransactionList({ transactions = demo, title = "Movimenti", limit, clas
                           </span>
                         </span>
                         <span className="flex flex-col items-end gap-0.5">
-                          <span className={cn("text-body-sm font-medium tabular-nums", transaction.amount > 0 && "text-success-text", transaction.status === "rifiutata" && "text-muted-foreground line-through")}>{money(transaction.amount, "EUR", { sign: true })}</span>
-                          {transaction.status !== "completata" && (
-                            <Badge variant={transaction.status === "rifiutata" ? "danger" : "warning"} size="sm">
-                              {transaction.status === "rifiutata" ? "Rifiutata" : "In sospeso"}
+                          <span className={cn("text-body-sm font-medium tabular-nums", transaction.amount > 0 && "text-success-text", transaction.status === "declined" && "text-muted-foreground line-through")}>{money(transaction.amount, "USD", { sign: true })}</span>
+                          {transaction.status !== "completed" && (
+                            <Badge variant={transaction.status === "declined" ? "danger" : "warning"} size="sm">
+                              {transaction.status === "declined" ? "Declined" : "Pending"}
                             </Badge>
                           )}
                         </span>
@@ -119,15 +119,15 @@ function TransactionList({ transactions = demo, title = "Movimenti", limit, clas
               <DrawerHeader className="items-center text-center">
                 <CategoryIcon category={open.category} className="size-14" />
                 <DrawerTitle className="mt-2">{open.merchant}</DrawerTitle>
-                <DrawerDescription className={cn("text-display-sm tabular-nums tracking-tight text-foreground", open.amount > 0 && "text-success-text")}>{money(open.amount, "EUR", { sign: true })}</DrawerDescription>
+                <DrawerDescription className={cn("text-display-sm tabular-nums tracking-tight text-foreground", open.amount > 0 && "text-success-text")}>{money(open.amount, "USD", { sign: true })}</DrawerDescription>
               </DrawerHeader>
               <dl className="mx-4 mb-4 divide-y divide-border rounded-2xl border border-border text-body-sm">
                 {[
-                  ["Stato", open.status],
-                  ["Data", `${dayLabel(open.date)}, ${timeLabel(open.date)}`],
-                  ["Categoria", categories[open.category].label],
-                  ["Metodo", open.method],
-                  ...(open.note ? [["Causale", open.note]] : []),
+                  ["Status", open.status],
+                  ["Date", `${dayLabel(open.date)}, ${timeLabel(open.date)}`],
+                  ["Category", categories[open.category].label],
+                  ["Method", open.method],
+                  ...(open.note ? [["Reference", open.note]] : []),
                 ].map(([label, value]) => (
                   <div key={label} className="flex justify-between gap-4 px-4 py-3">
                     <dt className="text-muted-foreground">{label}</dt>
@@ -137,10 +137,10 @@ function TransactionList({ transactions = demo, title = "Movimenti", limit, clas
               </dl>
               <div className="flex gap-2 px-4 pb-6">
                 <Button variant="outline" className="flex-1">
-                  Dividi la spesa
+                  Split expense
                 </Button>
                 <Button variant="outline" className="flex-1">
-                  Segnala un problema
+                  Report a problem
                 </Button>
               </div>
             </>

@@ -16,11 +16,11 @@ type CtaProps = {
 };
 
 function Cta({
-  title = "Pronto a lavorare meglio da lunedì?",
-  description = "Crea il tuo spazio in due minuti. Ti aiutiamo noi a importare i dati.",
-  primary = { label: "Inizia gratis", href: "#" },
-  secondary = { label: "Prenota una demo", href: "#" },
-  note = "Nessuna carta di credito richiesta · Disdici quando vuoi",
+  title = "Ready to work better starting Monday?",
+  description = "Set up your workspace in two minutes. We'll help you import your data.",
+  primary = { label: "Get started for free", href: "#" },
+  secondary = { label: "Book a demo", href: "#" },
+  note = "No credit card required · Cancel anytime",
   className,
 }: CtaProps) {
   return (

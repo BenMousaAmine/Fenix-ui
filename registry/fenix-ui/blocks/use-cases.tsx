@@ -25,52 +25,52 @@ const defaultSectors: ReadonlyArray<Sector> = [
     id: "ecommerce",
     label: "E-commerce",
     icon: ShoppingBag,
-    headline: "Vendi su più canali senza perdere il conto",
+    headline: "Sell on every channel without losing track",
     cases: [
-      { title: "Scorte sincronizzate", text: "Shopify, Amazon e negozio fisico leggono lo stesso magazzino.", metric: "0 ordini annullati" },
-      { title: "Clienti fedeli", text: "Segmenti automatici per chi non compra da 60 giorni.", metric: "+22% riacquisti" },
-      { title: "Resi veloci", text: "Etichetta e rimborso partono dalla stessa schermata.", metric: "−40% tempo per reso" },
+      { title: "Synced inventory", text: "Shopify, Amazon and your physical store read from the same warehouse.", metric: "0 canceled orders" },
+      { title: "Loyal customers", text: "Automatic segments for anyone who hasn't bought in 60 days.", metric: "+22% repeat purchases" },
+      { title: "Fast returns", text: "Labels and refunds start from the same screen.", metric: "−40% time per return" },
     ],
   },
   {
-    id: "agenzie",
-    label: "Agenzie",
+    id: "agencies",
+    label: "Agencies",
     icon: Briefcase,
-    headline: "Ogni cliente, ogni ora, ogni margine",
+    headline: "Every client, every hour, every margin",
     cases: [
-      { title: "Timesheet automatici", text: "Le ore si registrano dal calendario e dalle attività.", metric: "−3 h a settimana" },
-      { title: "Margini per progetto", text: "Vedi subito quali clienti rendono davvero.", metric: "+15% margine" },
-      { title: "Report per il cliente", text: "Un link sempre aggiornato invece del PDF del venerdì.", metric: "1 clic" },
+      { title: "Automatic timesheets", text: "Hours are logged from your calendar and tasks.", metric: "−3 h a week" },
+      { title: "Margins by project", text: "See right away which clients are actually profitable.", metric: "+15% margin" },
+      { title: "Client reports", text: "A link that is always up to date instead of the Friday PDF.", metric: "1 click" },
     ],
   },
   {
     id: "retail",
-    label: "Negozi",
+    label: "Retail",
     icon: Store,
-    headline: "La cassa e il gestionale finalmente insieme",
+    headline: "Your register and your back office, finally together",
     cases: [
-      { title: "Vendite per turno", text: "Scopri quali orari e quali commessi vendono di più.", metric: "+9% scontrino medio" },
-      { title: "Riordini automatici", text: "Gli ordini ai fornitori partono sotto soglia.", metric: "0 scaffali vuoti" },
-      { title: "Fidelity", text: "Punti e promozioni senza tessere di plastica.", metric: "+31% iscritti" },
+      { title: "Sales by shift", text: "Find out which hours and which staff sell the most.", metric: "+9% average basket" },
+      { title: "Automatic reorders", text: "Supplier orders go out when stock drops below a threshold.", metric: "0 empty shelves" },
+      { title: "Loyalty", text: "Points and promotions without plastic cards.", metric: "+31% members" },
     ],
   },
   {
-    id: "aziende",
-    label: "PMI",
+    id: "smb",
+    label: "Small business",
     icon: Building2,
-    headline: "Un gestionale che cresce con te",
+    headline: "Business software that grows with you",
     cases: [
-      { title: "Approvazioni", text: "Spese e acquisti approvati dal telefono.", metric: "2 min per richiesta" },
-      { title: "Fatture", text: "Emissione, invio allo SDI e solleciti automatici.", metric: "−18 giorni d'incasso" },
-      { title: "Cruscotto della direzione", text: "I numeri che contano su una pagina sola.", metric: "1 schermata" },
+      { title: "Approvals", text: "Approve expenses and purchases from your phone.", metric: "2 min per request" },
+      { title: "Invoices", text: "Issuing, sending and automatic payment reminders.", metric: "−18 days to get paid" },
+      { title: "Executive dashboard", text: "The numbers that matter on a single page.", metric: "1 screen" },
     ],
   },
 ];
 
 function UseCases({
-  eyebrow = "Per il tuo settore",
-  title = "Lo stesso strumento, adattato a come lavori",
-  description = "Scegli il tuo settore e guarda cosa fanno ogni giorno aziende simili alla tua.",
+  eyebrow = "For your industry",
+  title = "The same tool, shaped around how you work",
+  description = "Pick your industry and see what businesses like yours do with it every day.",
   sectors = defaultSectors,
   className,
 }: UseCasesProps) {
@@ -81,7 +81,7 @@ function UseCases({
     <section data-slot="use-cases" className={cn("py-20 sm:py-28", className)}>
       <BlockContainer>
         <SectionHeading eyebrow={eyebrow} title={title} description={description} />
-        <div role="tablist" aria-label="Settori" className="mt-12 flex flex-wrap justify-center gap-2">
+        <div role="tablist" aria-label="Industries" className="mt-12 flex flex-wrap justify-center gap-2">
           {sectors.map((sector) => (
             <button
               key={sector.id}

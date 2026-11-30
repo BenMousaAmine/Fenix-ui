@@ -24,9 +24,9 @@ type HeroWaitlistProps = {
 const hues = [262, 200, 320, 160];
 
 function HeroWaitlist({
-  badge = "In arrivo a marzo",
-  title = "L'assistente che risponde ai tuoi clienti mentre lavori",
-  description = "Lascia la tua email: ti avvisiamo appena apriamo gli accessi e i primi 500 iscritti hanno tre mesi gratis.",
+  badge = "Coming in March",
+  title = "The assistant that answers your customers while you work",
+  description = "Leave your email: we'll let you know as soon as we open access, and the first 500 sign-ups get three months free.",
   count = 1283,
   onJoin,
   className,
@@ -39,7 +39,7 @@ function HeroWaitlist({
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setError("Scrivi un indirizzo email valido.");
+      setError("Enter a valid email address.");
       return;
     }
     setError(null);
@@ -50,7 +50,7 @@ function HeroWaitlist({
       setState("done");
     } catch {
       setState("idle");
-      setError("Non siamo riusciti a iscriverti. Riprova tra poco.");
+      setError("We couldn't sign you up. Try again in a moment.");
     }
   };
 
@@ -88,8 +88,8 @@ function HeroWaitlist({
                   <Check className="size-4" />
                 </motion.span>
                 <span className="flex flex-col">
-                  <span className="text-body font-medium">Sei in lista!</span>
-                  <span className="text-footnote text-muted-foreground">Sei il numero {(count + 1).toLocaleString("it-IT", { useGrouping: "always" })}. Ti scriviamo a {email}.</span>
+                  <span className="text-body font-medium">You&apos;re on the list!</span>
+                  <span className="text-footnote text-muted-foreground">You&apos;re number {(count + 1).toLocaleString("en-US", { useGrouping: "always" })}. We&apos;ll email you at {email}.</span>
                 </span>
               </motion.div>
             ) : (
@@ -102,7 +102,7 @@ function HeroWaitlist({
                     id={`${id}-email`}
                     type="email"
                     autoComplete="email"
-                    placeholder="nome@azienda.it"
+                    placeholder="name@company.com"
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
                     aria-invalid={error ? true : undefined}
@@ -110,7 +110,7 @@ function HeroWaitlist({
                     className="h-11 border-0 bg-transparent shadow-none focus-visible:ring-0"
                   />
                   <Button type="submit" size="lg" loading={state === "loading"} className="shrink-0">
-                    Entra in lista
+                    Join the waitlist
                     <ArrowRight />
                   </Button>
                 </div>
@@ -134,7 +134,7 @@ function HeroWaitlist({
             ))}
           </AvatarGroup>
           <span>
-            Già <strong className="font-medium text-foreground tabular-nums">{(state === "done" ? count + 1 : count).toLocaleString("it-IT", { useGrouping: "always" })}</strong> persone in lista
+            <strong className="font-medium text-foreground tabular-nums">{(state === "done" ? count + 1 : count).toLocaleString("en-US", { useGrouping: "always" })}</strong> people already on the list
           </span>
         </Reveal>
       </BlockContainer>

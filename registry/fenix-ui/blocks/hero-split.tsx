@@ -19,12 +19,12 @@ type HeroSplitProps = {
 };
 
 function HeroSplit({
-  eyebrow = "Per team operativi",
-  title = "Tutto il lavoro del team, in un posto solo",
-  description = "Pianifica, assegna e segui ogni attività. Fenix collega email, calendario e documenti, così nessuno deve più chiedere a che punto siamo.",
-  bullets = ["Configurazione in 10 minuti", "Importa da Excel e Notion", "Dati ospitati in Europa"],
-  primary = { label: "Inizia gratis", href: "#" },
-  secondary = { label: "Parla con noi", href: "#" },
+  eyebrow = "For operations teams",
+  title = "All of your team's work, in one place",
+  description = "Plan, assign and track every task. Fenix connects email, calendar and docs, so nobody has to ask where things stand anymore.",
+  bullets = ["Set up in 10 minutes", "Import from Excel and Notion", "Data hosted in the US"],
+  primary = { label: "Get started for free", href: "#" },
+  secondary = { label: "Talk to us", href: "#" },
   media,
   className,
 }: HeroSplitProps) {

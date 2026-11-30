@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import { BlockContainer, SectionHeading } from "@/registry/fenix-ui/blocks/section-heading";
 import { Badge } from "@/registry/fenix-ui/ui/badge";
 
-type ChangeKind = "nuovo" | "migliorato" | "corretto";
+type ChangeKind = "new" | "improved" | "fixed";
 
 type Release = { version: string; date: string; dateTime: string; title: string; text: string; changes: ReadonlyArray<{ kind: ChangeKind; text: string }>; hue?: number };
 
@@ -15,49 +15,49 @@ type ChangelogProps = {
 };
 
 const kindBadge: Record<ChangeKind, { label: string; variant: "success" | "soft" | "warning" }> = {
-  nuovo: { label: "Nuovo", variant: "success" },
-  migliorato: { label: "Migliorato", variant: "soft" },
-  corretto: { label: "Corretto", variant: "warning" },
+  new: { label: "New", variant: "success" },
+  improved: { label: "Improved", variant: "soft" },
+  fixed: { label: "Fixed", variant: "warning" },
 };
 
 function Changelog({
   eyebrow = "Changelog",
-  title = "Cosa è cambiato",
-  description = "Rilasciamo ogni settimana. Qui trovi tutto, in ordine.",
+  title = "What's changed",
+  description = "We ship every week. Here's everything, in order.",
   releases = [
     {
       version: "2.4",
-      date: "20 novembre 2026",
+      date: "November 20, 2026",
       dateTime: "2026-11-20",
-      title: "Assistente AI in beta",
-      text: "Fai domande sui tuoi dati in linguaggio naturale e ricevi grafici pronti da condividere.",
+      title: "AI assistant in beta",
+      text: "Ask questions about your data in plain language and get charts ready to share.",
       hue: 262,
       changes: [
-        { kind: "nuovo", text: "Domande in linguaggio naturale su ordini e clienti" },
-        { kind: "migliorato", text: "Grafici fino a 3 volte più veloci da caricare" },
-        { kind: "corretto", text: "Esportazione CSV con caratteri accentati" },
+        { kind: "new", text: "Plain-language questions about orders and customers" },
+        { kind: "improved", text: "Charts load up to 3 times faster" },
+        { kind: "fixed", text: "CSV export with accented characters" },
       ],
     },
     {
       version: "2.3",
-      date: "6 novembre 2026",
+      date: "November 6, 2026",
       dateTime: "2026-11-06",
-      title: "Modalità offline per iOS e Android",
-      text: "L'app mobile salva le modifiche senza rete e le sincronizza appena torni online.",
+      title: "Offline mode for iOS and Android",
+      text: "The mobile app saves your changes without a connection and syncs them as soon as you're back online.",
       changes: [
-        { kind: "nuovo", text: "Modifiche offline con risoluzione dei conflitti" },
-        { kind: "migliorato", text: "Avvio dell'app in meno di un secondo" },
+        { kind: "new", text: "Offline edits with conflict resolution" },
+        { kind: "improved", text: "App launches in under a second" },
       ],
     },
     {
       version: "2.2",
-      date: "23 ottobre 2026",
+      date: "October 23, 2026",
       dateTime: "2026-10-23",
-      title: "Report programmati",
-      text: "Scegli giorno e ora: i report arrivano via email a chi vuoi, già in PDF.",
+      title: "Scheduled reports",
+      text: "Pick a day and time: reports land in the inbox of anyone you choose, already as PDFs.",
       changes: [
-        { kind: "nuovo", text: "Invio programmato dei report" },
-        { kind: "corretto", text: "Fuso orario nei report settimanali" },
+        { kind: "new", text: "Scheduled report delivery" },
+        { kind: "fixed", text: "Time zone in weekly reports" },
       ],
     },
   ],
@@ -83,7 +83,7 @@ function Changelog({
                 {release.hue !== undefined && (
                   <div
                     role="img"
-                    aria-label={`Anteprima di ${release.title}`}
+                    aria-label={`Preview of ${release.title}`}
                     className="aspect-[16/8] rounded-2xl border border-border"
                     style={{ background: `radial-gradient(70% 90% at 20% 0%, oklch(0.8 0.12 ${release.hue} / 0.8), transparent), radial-gradient(60% 80% at 90% 100%, oklch(0.6 0.16 ${release.hue + 60} / 0.7), transparent), var(--muted)` }}
                   />

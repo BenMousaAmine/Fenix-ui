@@ -43,7 +43,7 @@ function WorkspaceSwitcher({ workspaces = demo, value, onValueChange, onCreate, 
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="truncate text-body-sm font-semibold">{current.name}</span>
               <span className="truncate text-caption text-muted-foreground">
-                Piano {current.plan} · {current.members} {current.members === 1 ? "membro" : "membri"}
+                {current.plan} plan · {current.members} {current.members === 1 ? "member" : "members"}
               </span>
             </span>
             <ChevronsUpDown className="size-4 text-muted-foreground" aria-hidden="true" />
@@ -52,7 +52,7 @@ function WorkspaceSwitcher({ workspaces = demo, value, onValueChange, onCreate, 
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-72">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Workspace</DropdownMenuLabel>
+          <DropdownMenuLabel>Workspaces</DropdownMenuLabel>
           {workspaces.map((workspace, index) => (
             <DropdownMenuItem key={workspace.id} onClick={() => choose(workspace.id)} className="gap-2.5 py-1.5">
               <WorkspaceMark workspace={workspace} className="size-7 rounded-md" />
@@ -61,18 +61,18 @@ function WorkspaceSwitcher({ workspaces = demo, value, onValueChange, onCreate, 
                 <span className="text-caption text-muted-foreground">{workspace.role}</span>
               </span>
               <span className={cn("rounded-full px-1.5 py-px text-[10px] font-semibold", planTone[workspace.plan])}>{workspace.plan}</span>
-              {workspace.id === current.id ? <Check className="size-4 text-primary" aria-label="Attivo" /> : <DropdownMenuShortcut>⌘{index + 1}</DropdownMenuShortcut>}
+              {workspace.id === current.id ? <Check className="size-4 text-primary" aria-label="Active" /> : <DropdownMenuShortcut>⌘{index + 1}</DropdownMenuShortcut>}
             </DropdownMenuItem>
           ))}
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem className="gap-2.5">
           <Settings className="size-4" aria-hidden="true" />
-          Impostazioni del workspace
+          Workspace settings
         </DropdownMenuItem>
         <DropdownMenuItem onClick={onCreate} className="gap-2.5">
           <Plus className="size-4" aria-hidden="true" />
-          Crea un workspace
+          Create workspace
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

@@ -15,15 +15,15 @@ type HowItWorksProps = {
 };
 
 const defaultSteps: ReadonlyArray<Step> = [
-  { icon: UserPlus, title: "Crea il tuo spazio", text: "Registrati con l'email di lavoro e invita il team in un clic." },
-  { icon: PlugZap, title: "Collega i tuoi strumenti", text: "Importa clienti e ordini da Excel, Shopify o dal tuo gestionale." },
-  { icon: Rocket, title: "Lascia lavorare Fenix", text: "Report, promemoria e automazioni partono da soli dal primo giorno." },
+  { icon: UserPlus, title: "Create your workspace", text: "Sign up with your work email and invite your team in one click." },
+  { icon: PlugZap, title: "Connect your tools", text: "Import customers and orders from Excel, Shopify or your ERP." },
+  { icon: Rocket, title: "Let Fenix do the work", text: "Reports, reminders and automations run on their own from day one." },
 ];
 
 function HowItWorks({
-  eyebrow = "Come si inizia",
-  title = "Operativo in tre passi",
-  description = "Nessun consulente, nessuna installazione. La maggior parte dei team è pronta prima di pranzo.",
+  eyebrow = "Getting started",
+  title = "Up and running in three steps",
+  description = "No consultants, no installation. Most teams are ready before lunch.",
   steps = defaultSteps,
   className,
 }: HowItWorksProps) {

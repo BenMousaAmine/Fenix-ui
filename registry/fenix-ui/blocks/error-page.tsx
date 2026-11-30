@@ -6,10 +6,10 @@ import { Button, buttonVariants } from "@/registry/fenix-ui/ui/button";
 export type ErrorKind = "404" | "500" | "offline" | "maintenance";
 
 const copy: Record<ErrorKind, { code: string; title: string; text: string; icon: ReactNode }> = {
-  "404": { code: "404", title: "Questa pagina non c'è", text: "Forse il link è vecchio o l'indirizzo ha un errore di battitura. Cerca quello che ti serve o torna alla home.", icon: <Search /> },
-  "500": { code: "500", title: "Qualcosa si è rotto da noi", text: "Non è colpa tua. Il team è già stato avvisato: riprova tra qualche istante.", icon: <RotateCcw /> },
-  offline: { code: "Offline", title: "Sei senza connessione", text: "Controlla il Wi-Fi o i dati. Le modifiche che fai adesso verranno salvate appena torni online.", icon: <WifiOff /> },
-  maintenance: { code: "Pausa", title: "Manutenzione in corso", text: "Stiamo aggiornando il servizio per renderlo più veloce. Torniamo online entro le 10:30.", icon: <Wrench /> },
+  "404": { code: "404", title: "This page doesn't exist", text: "The link may be old or the address may have a typo. Search for what you need or go back home.", icon: <Search /> },
+  "500": { code: "500", title: "Something broke on our end", text: "It's not your fault. The team has already been notified: try again in a moment.", icon: <RotateCcw /> },
+  offline: { code: "Offline", title: "You're offline", text: "Check your Wi-Fi or cellular data. Changes you make now will be saved as soon as you're back online.", icon: <WifiOff /> },
+  maintenance: { code: "Paused", title: "Maintenance in progress", text: "We're updating the service to make it faster. We'll be back online by 10:30 AM.", icon: <Wrench /> },
 };
 
 type ErrorPageProps = {
@@ -38,16 +38,16 @@ function ErrorPage({ kind = "404", homeHref = "/", statusHref, onRetry, classNam
         {(kind === "500" || kind === "offline") && onRetry ? (
           <Button onClick={onRetry}>
             <RotateCcw />
-            Riprova
+            Try again
           </Button>
         ) : null}
         <a href={homeHref} className={buttonVariants({ variant: kind === "404" || kind === "maintenance" ? "primary" : "outline" })}>
           <ArrowLeft />
-          Torna alla home
+          Back to home
         </a>
         {statusHref && (
           <a href={statusHref} className={buttonVariants({ variant: "ghost" })}>
-            Stato del servizio
+            Service status
           </a>
         )}
       </div>

@@ -8,16 +8,16 @@ import { cn } from "@/lib/utils";
 export type MapPlace = { lat: number; lng: number; label: string };
 export type MapRoute = { from: MapPlace; to: MapPlace };
 
-const milano = { lat: 45.46, lng: 9.19, label: "Milano" };
+const newYork = { lat: 40.71, lng: -74.0, label: "New York" };
 
 const demoRoutes: ReadonlyArray<MapRoute> = [
-  { from: milano, to: { lat: 40.71, lng: -74.0, label: "New York" } },
-  { from: milano, to: { lat: -23.55, lng: -46.63, label: "San Paolo" } },
-  { from: milano, to: { lat: 25.2, lng: 55.27, label: "Dubai" } },
-  { from: milano, to: { lat: 1.35, lng: 103.82, label: "Singapore" } },
-  { from: milano, to: { lat: 35.68, lng: 139.69, label: "Tokyo" } },
-  { from: milano, to: { lat: -33.87, lng: 151.21, label: "Sydney" } },
-  { from: milano, to: { lat: 6.52, lng: 3.38, label: "Lagos" } },
+  { from: newYork, to: { lat: 51.51, lng: -0.13, label: "London" } },
+  { from: newYork, to: { lat: -23.55, lng: -46.63, label: "São Paulo" } },
+  { from: newYork, to: { lat: 25.2, lng: 55.27, label: "Dubai" } },
+  { from: newYork, to: { lat: 1.35, lng: 103.82, label: "Singapore" } },
+  { from: newYork, to: { lat: 35.68, lng: 139.69, label: "Tokyo" } },
+  { from: newYork, to: { lat: -33.87, lng: 151.21, label: "Sydney" } },
+  { from: newYork, to: { lat: 6.52, lng: 3.38, label: "Lagos" } },
 ];
 
 const HEIGHT = 50;
@@ -37,7 +37,7 @@ type WorldMapProps = {
   className?: string;
 };
 
-function WorldMap({ routes = demoRoutes, label = "Mappa delle sedi e dei collegamenti", className }: WorldMapProps) {
+function WorldMap({ routes = demoRoutes, label = "Map of offices and connections", className }: WorldMapProps) {
   const ref = useRef<SVGSVGElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.3 });
   const reduce = useReducedMotion();

@@ -19,7 +19,7 @@ type MultiStepLoaderProps = {
   className?: string;
 };
 
-function MultiStepLoader({ steps, current, stepDuration = 1100, running = true, overlay = false, onComplete, onCancel, title = "Preparo tutto", className }: MultiStepLoaderProps) {
+function MultiStepLoader({ steps, current, stepDuration = 1100, running = true, overlay = false, onComplete, onCancel, title = "Getting everything ready", className }: MultiStepLoaderProps) {
   const [auto, setAuto] = useState(0);
   const reduce = useReducedMotion();
   const index = current ?? auto;
@@ -50,9 +50,9 @@ function MultiStepLoader({ steps, current, stepDuration = 1100, running = true, 
       className={cn("flex w-full max-w-sm flex-col gap-4 rounded-3xl p-5", !overlay && "border border-border bg-card shadow-sm", overlay && "shadow-2xl", className)}
     >
       <div className="flex items-center justify-between gap-3">
-        <p className="text-body font-semibold">{done ? "Tutto pronto" : title}</p>
+        <p className="text-body font-semibold">{done ? "All set" : title}</p>
         {onCancel && !done && (
-          <button type="button" aria-label="Annulla" onClick={onCancel} className="rounded-full p-1 text-muted-foreground outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50">
+          <button type="button" aria-label="Cancel" onClick={onCancel} className="rounded-full p-1 text-muted-foreground outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50">
             <X className="size-4" />
           </button>
         )}

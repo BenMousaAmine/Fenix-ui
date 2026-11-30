@@ -23,7 +23,7 @@ function pad(value: number): string {
   return String(value).padStart(2, "0");
 }
 
-function PromoPopup({ trigger = "exit", delayMs = 8000, open: controlledOpen, onOpenChange, discount = "15%", code = "BENVENUTO15", expiresInMinutes = 15, storageKey = "fenix-promo" }: PromoPopupProps) {
+function PromoPopup({ trigger = "exit", delayMs = 8000, open: controlledOpen, onOpenChange, discount = "15%", code = "WELCOME15", expiresInMinutes = 15, storageKey = "fenix-promo" }: PromoPopupProps) {
   const id = useId();
   const [internalOpen, setInternalOpen] = useState(false);
   const open = controlledOpen ?? internalOpen;
@@ -94,26 +94,26 @@ function PromoPopup({ trigger = "exit", delayMs = 8000, open: controlledOpen, on
           <motion.span initial={{ rotate: -12, scale: 0.8 }} animate={{ rotate: 0, scale: 1 }} transition={spring.delight} className="flex size-14 items-center justify-center rounded-2xl bg-white/15 backdrop-blur">
             <Gift className="size-7" aria-hidden="true" />
           </motion.span>
-          <DialogTitle className="mt-2 text-display-sm tracking-tight">−{discount} sul primo ordine</DialogTitle>
-          <DialogDescription className="text-body-sm text-white/75">Lascia la tua email e ricevi subito il codice.</DialogDescription>
-          <p className="mt-2 font-mono text-footnote tabular-nums text-white/80" aria-label={`L'offerta scade tra ${Math.floor(remaining / 60)} minuti`}>
-            Scade tra {pad(Math.floor(remaining / 60))}:{pad(remaining % 60)}
+          <DialogTitle className="mt-2 text-display-sm tracking-tight">−{discount} on your first order</DialogTitle>
+          <DialogDescription className="text-body-sm text-white/75">Leave your email and get your code right away.</DialogDescription>
+          <p className="mt-2 font-mono text-footnote tabular-nums text-white/80" aria-label={`Offer expires in ${Math.floor(remaining / 60)} minutes`}>
+            Expires in {pad(Math.floor(remaining / 60))}:{pad(remaining % 60)}
           </p>
         </div>
         <div className="p-6">
           <AnimatePresence mode="wait" initial={false}>
             {revealed ? (
               <motion.div key="code" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={spring.delight} className="flex flex-col gap-3">
-                <p className="text-center text-body-sm text-muted-foreground">Ecco il tuo codice, valido per 7 giorni:</p>
+                <p className="text-center text-body-sm text-muted-foreground">Here&apos;s your code, valid for 7 days:</p>
                 <button type="button" onClick={copy} className="flex items-center justify-between rounded-2xl border-2 border-dashed border-primary bg-fenix-blue-3/50 px-5 py-4 font-mono text-title-sm tracking-widest outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
                   {code}
                   <span className="flex items-center gap-1.5 font-sans text-footnote tracking-normal text-primary">
                     {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-                    {copied ? "Copiato" : "Copia"}
+                    {copied ? "Copied" : "Copy"}
                   </span>
                 </button>
                 <Button size="lg" onClick={() => setOpen(false)}>
-                  Continua lo shopping
+                  Continue shopping
                 </Button>
               </motion.div>
             ) : (
@@ -121,12 +121,12 @@ function PromoPopup({ trigger = "exit", delayMs = 8000, open: controlledOpen, on
                 <label htmlFor={`${id}-email`} className="sr-only">
                   Email
                 </label>
-                <Input id={`${id}-email`} type="email" autoComplete="email" placeholder="nome@esempio.it" value={email} onChange={(event) => setEmail(event.target.value)} className="h-11" />
+                <Input id={`${id}-email`} type="email" autoComplete="email" placeholder="name@example.com" value={email} onChange={(event) => setEmail(event.target.value)} className="h-11" />
                 <Button type="submit" size="lg">
-                  Mostra il codice
+                  Show my code
                 </Button>
                 <Button type="button" variant="ghost" size="sm" onClick={() => setOpen(false)}>
-                  No grazie, pago prezzo pieno
+                  No thanks, I&apos;ll pay full price
                 </Button>
               </motion.form>
             )}

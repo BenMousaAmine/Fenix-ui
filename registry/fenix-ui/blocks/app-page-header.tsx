@@ -32,7 +32,7 @@ function AppPageHeader({ title, description, meta, actions, tabs, activeTab, ren
         {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
       </div>
       {tabs && (
-        <nav aria-label="Sezioni della pagina" className="-mb-px flex gap-1 overflow-x-auto [scrollbar-width:none]">
+        <nav aria-label="Page sections" className="-mb-px flex gap-1 overflow-x-auto [scrollbar-width:none]">
           {tabs.map((tab) => {
             const active = tab.href === activeTab;
             return (

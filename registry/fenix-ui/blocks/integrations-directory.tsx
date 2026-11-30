@@ -20,31 +20,31 @@ type IntegrationsDirectoryProps = {
   className?: string;
 };
 
-const categoriesFor = ["Pagamenti", "E-commerce", "Comunicazione", "Contabilità", "Analisi"];
+const categoriesFor = ["Payments", "E-commerce", "Communication", "Accounting", "Analytics"];
 
 const defaultIntegrations: ReadonlyArray<Integration> = demoBrands.map((brand, index) => ({
   id: brand.name.toLowerCase(),
   brand,
-  category: categoriesFor[index % categoriesFor.length] ?? "Altro",
-  text: `Sincronizza ${brand.name} con Fenix in tempo reale, nei due sensi.`,
-  features: ["Sincronizzazione ogni minuto", "Mappatura dei campi guidata", "Storico delle importazioni"],
+  category: categoriesFor[index % categoriesFor.length] ?? "Other",
+  text: `Sync ${brand.name} with Fenix in real time, both ways.`,
+  features: ["Syncs every minute", "Guided field mapping", "Import history"],
   popular: index < 3,
   hue: (index * 37 + 200) % 360,
 }));
 
 function IntegrationsDirectory({
-  title = "Integrazioni",
-  description = "Collega Fenix agli strumenti che usi già. Ogni integrazione si attiva in un clic.",
+  title = "Integrations",
+  description = "Connect Fenix to the tools you already use. Every integration turns on in one click.",
   integrations = defaultIntegrations,
   className,
 }: IntegrationsDirectoryProps) {
   const id = useId();
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("Tutte");
+  const [category, setCategory] = useState("All");
   const [selected, setSelected] = useState<Integration | null>(null);
   const [connected, setConnected] = useState<ReadonlySet<string>>(new Set());
-  const categories = useMemo(() => ["Tutte", ...Array.from(new Set(integrations.map((item) => item.category)))], [integrations]);
-  const visible = integrations.filter((item) => (category === "Tutte" || item.category === category) && `${item.brand.name} ${item.category}`.toLowerCase().includes(query.trim().toLowerCase()));
+  const categories = useMemo(() => ["All", ...Array.from(new Set(integrations.map((item) => item.category)))], [integrations]);
+  const visible = integrations.filter((item) => (category === "All" || item.category === category) && `${item.brand.name} ${item.category}`.toLowerCase().includes(query.trim().toLowerCase()));
 
   const toggle = (item: Integration) =>
     setConnected((current) => {
@@ -63,7 +63,7 @@ function IntegrationsDirectory({
           <aside className="flex flex-col gap-6">
             <div className="relative">
               <label htmlFor={`${id}-search`} className="sr-only">
-                Cerca un'integrazione
+                Search integrations
               </label>
               <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
               <input
@@ -71,11 +71,11 @@ function IntegrationsDirectory({
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Cerca…"
+                placeholder="Search…"
                 className="h-10 w-full rounded-xl border border-border bg-card pl-9 pr-3 text-body-sm outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
               />
             </div>
-            <nav aria-label="Categorie" className="flex gap-1 overflow-x-auto lg:flex-col [scrollbar-width:none]">
+            <nav aria-label="Categories" className="flex gap-1 overflow-x-auto lg:flex-col [scrollbar-width:none]">
               {categories.map((item) => (
                 <button
                   key={item}
@@ -91,7 +91,7 @@ function IntegrationsDirectory({
           </aside>
           <div>
             <p className="text-footnote text-muted-foreground" aria-live="polite">
-              {visible.length} integrazioni
+              {visible.length} {visible.length === 1 ? "integration" : "integrations"}
             </p>
             <motion.ul layout className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               <AnimatePresence initial={false} mode="popLayout">
@@ -111,12 +111,12 @@ function IntegrationsDirectory({
                         {connected.has(item.id) ? (
                           <Badge variant="success" size="sm">
                             <Check />
-                            Collegata
+                            Connected
                           </Badge>
                         ) : (
                           item.popular && (
                             <Badge variant="soft" size="sm">
-                              Popolare
+                              Popular
                             </Badge>
                           )
                         )}
@@ -156,10 +156,10 @@ function IntegrationsDirectory({
             </ul>
             <DialogFooter>
               <Button variant="outline" onClick={() => setSelected(null)}>
-                Chiudi
+                Close
               </Button>
               <Button variant={connected.has(selected.id) ? "destructive-soft" : "primary"} onClick={() => toggle(selected)}>
-                {connected.has(selected.id) ? "Scollega" : `Collega ${selected.brand.name}`}
+                {connected.has(selected.id) ? "Disconnect" : `Connect ${selected.brand.name}`}
               </Button>
             </DialogFooter>
           </DialogContent>

@@ -18,11 +18,11 @@ type OnboardingChecklistProps = {
 };
 
 const defaultTasks: ReadonlyArray<ChecklistTask> = [
-  { id: "profile", title: "Completa il profilo", text: "Aggiungi foto e ruolo, così il team ti riconosce.", action: "Apri il profilo", minutes: 1 },
-  { id: "import", title: "Importa i clienti", text: "Carica un file CSV o collega il negozio online.", action: "Importa", minutes: 3 },
-  { id: "invite", title: "Invita il team", text: "Lavorare insieme è il punto di Fenix.", action: "Invita", minutes: 1 },
-  { id: "automation", title: "Crea la prima automazione", text: "Per esempio un avviso quando le scorte finiscono.", action: "Crea", minutes: 2 },
-  { id: "report", title: "Programma un report", text: "Ricevi i numeri della settimana ogni lunedì.", action: "Programma", minutes: 1 },
+  { id: "profile", title: "Complete your profile", text: "Add a photo and your role so the team knows who you are.", action: "Open profile", minutes: 1 },
+  { id: "import", title: "Import your customers", text: "Upload a CSV file or connect your online store.", action: "Import", minutes: 3 },
+  { id: "invite", title: "Invite your team", text: "Working together is what Fenix is all about.", action: "Invite", minutes: 1 },
+  { id: "automation", title: "Create your first automation", text: "For example, an alert when stock runs low.", action: "Create", minutes: 2 },
+  { id: "report", title: "Schedule a report", text: "Get the week's numbers every Monday.", action: "Schedule", minutes: 1 },
 ];
 
 function ProgressRing({ value }: { value: number }) {
@@ -54,19 +54,19 @@ function OnboardingChecklist({ tasks = defaultTasks, initialDone = ["profile"], 
   if (dismissed) return null;
 
   return (
-    <section data-slot="onboarding-checklist" aria-label="Primi passi" className={cn("w-full max-w-md overflow-hidden rounded-3xl border border-border bg-card shadow-sm", className)}>
+    <section data-slot="onboarding-checklist" aria-label="Getting started" className={cn("w-full max-w-md overflow-hidden rounded-3xl border border-border bg-card shadow-sm", className)}>
       <div className="flex items-center gap-4 p-5">
         <div className="relative">
           <ProgressRing value={progress} />
           <span className="absolute inset-0 flex items-center justify-center text-caption font-semibold tabular-nums">{Math.round(progress * 100)}%</span>
         </div>
         <div className="flex min-w-0 flex-1 flex-col">
-          <h2 className="text-body font-medium">{progress === 1 ? "Tutto pronto!" : "Primi passi con Fenix"}</h2>
+          <h2 className="text-body font-medium">{progress === 1 ? "All set!" : "Getting started with Fenix"}</h2>
           <p className="text-footnote text-muted-foreground">
-            {done.size} di {tasks.length} completati
+            {done.size} of {tasks.length} completed
           </p>
         </div>
-        <Button variant="ghost" size="icon-sm" aria-label="Nascondi la checklist" onClick={() => setDismissed(true)}>
+        <Button variant="ghost" size="icon-sm" aria-label="Hide checklist" onClick={() => setDismissed(true)}>
           <X />
         </Button>
       </div>
@@ -83,7 +83,7 @@ function OnboardingChecklist({ tasks = defaultTasks, initialDone = ["profile"], 
                 <span className={cn("flex-1 text-body-sm", isDone ? "text-muted-foreground line-through decoration-fenix-gray-7" : "font-medium")}>{task.title}</span>
                 <span className="text-caption text-muted-foreground">{task.minutes} min</span>
                 <ChevronDown className={cn("size-4 text-muted-foreground transition-transform duration-[var(--fenix-duration-snappy)]", isOpen && "rotate-180")} aria-hidden="true" />
-                <span className="sr-only">{isDone ? "completato" : "da fare"}</span>
+                <span className="sr-only">{isDone ? "completed" : "to do"}</span>
               </button>
               <AnimatePresence initial={false}>
                 {isOpen && (

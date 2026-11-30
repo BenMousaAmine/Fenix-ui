@@ -21,7 +21,7 @@ function MiniCart({ checkoutHref = "#", threshold = 79, className }: MiniCartPro
   const cart = useCart();
   return (
     <>
-      <Button variant="outline" size="icon" onClick={() => cart.setOpen(true)} aria-label={cart.count === 0 ? "Carrello vuoto" : cart.count === 1 ? "Carrello, 1 articolo" : `Carrello, ${cart.count} articoli`} className={cn("relative", className)}>
+      <Button variant="outline" size="icon" onClick={() => cart.setOpen(true)} aria-label={cart.count === 0 ? "Cart is empty" : cart.count === 1 ? "Cart, 1 item" : `Cart, ${cart.count} items`} className={cn("relative", className)}>
         <ShoppingBag />
         <AnimatePresence>
           {cart.count > 0 && (
@@ -34,16 +34,16 @@ function MiniCart({ checkoutHref = "#", threshold = 79, className }: MiniCartPro
       <Drawer open={cart.open} onOpenChange={cart.setOpen} swipeDirection="right">
         <DrawerContent className="sm:[--drawer-content-width:26rem]">
           <DrawerHeader>
-            <DrawerTitle>Carrello {cart.count > 0 && <span className="text-muted-foreground">({cart.count})</span>}</DrawerTitle>
-            <DrawerDescription className="sr-only">Prodotti nel carrello</DrawerDescription>
+            <DrawerTitle>Cart {cart.count > 0 && <span className="text-muted-foreground">({cart.count})</span>}</DrawerTitle>
+            <DrawerDescription className="sr-only">Products in your cart</DrawerDescription>
           </DrawerHeader>
           {cart.lines.length === 0 ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
               <ShoppingBag className="size-10 text-muted-foreground" aria-hidden="true" />
-              <p className="text-body font-medium">Il carrello è vuoto</p>
-              <p className="text-body-sm text-muted-foreground">Aggiungi qualcosa che ti piace.</p>
+              <p className="text-body font-medium">Your cart is empty</p>
+              <p className="text-body-sm text-muted-foreground">Add something you love.</p>
               <Button variant="outline" onClick={() => cart.setOpen(false)}>
-                Continua lo shopping
+                Continue shopping
               </Button>
             </div>
           ) : (
@@ -65,18 +65,18 @@ function MiniCart({ checkoutHref = "#", threshold = 79, className }: MiniCartPro
                             <span className="truncate text-body-sm font-medium">{product.name}</span>
                             <span className="text-body-sm tabular-nums">{price(product.price * line.quantity)}</span>
                           </div>
-                          <span className="text-caption text-muted-foreground">{[line.color, line.size && `Taglia ${line.size}`].filter(Boolean).join(" · ")}</span>
+                          <span className="text-caption text-muted-foreground">{[line.color, line.size && `Size ${line.size}`].filter(Boolean).join(" · ")}</span>
                           <div className="mt-auto flex items-center justify-between">
                             <div className="flex items-center rounded-lg border border-border">
-                              <Button variant="ghost" size="icon-xs" aria-label={`Diminuisci ${product.name}`} onClick={() => cart.setQuantity(line.key, line.quantity - 1)}>
+                              <Button variant="ghost" size="icon-xs" aria-label={`Decrease ${product.name}`} onClick={() => cart.setQuantity(line.key, line.quantity - 1)}>
                                 <Minus />
                               </Button>
                               <span className="w-6 text-center text-caption tabular-nums">{line.quantity}</span>
-                              <Button variant="ghost" size="icon-xs" aria-label={`Aumenta ${product.name}`} disabled={line.quantity >= product.stock} onClick={() => cart.setQuantity(line.key, line.quantity + 1)}>
+                              <Button variant="ghost" size="icon-xs" aria-label={`Increase ${product.name}`} disabled={line.quantity >= product.stock} onClick={() => cart.setQuantity(line.key, line.quantity + 1)}>
                                 <Plus />
                               </Button>
                             </div>
-                            <Button variant="ghost" size="icon-xs" aria-label={`Rimuovi ${product.name}`} onClick={() => cart.remove(line.key)} className="hover:text-danger-text">
+                            <Button variant="ghost" size="icon-xs" aria-label={`Remove ${product.name}`} onClick={() => cart.remove(line.key)} className="hover:text-danger-text">
                               <Trash2 />
                             </Button>
                           </div>
@@ -88,12 +88,12 @@ function MiniCart({ checkoutHref = "#", threshold = 79, className }: MiniCartPro
               </ul>
               <DrawerFooter className="border-t border-border">
                 <div className="flex items-baseline justify-between">
-                  <span className="text-body-sm text-muted-foreground">Subtotale</span>
+                  <span className="text-body-sm text-muted-foreground">Subtotal</span>
                   <span className="text-title-sm tabular-nums">{price(cart.subtotal)}</span>
                 </div>
-                <p className="text-caption text-muted-foreground">Spedizione e sconti calcolati al checkout.</p>
+                <p className="text-caption text-muted-foreground">Shipping and discounts calculated at checkout.</p>
                 <a href={checkoutHref} onClick={() => cart.setOpen(false)} className={cn(buttonVariants({ size: "lg" }), "w-full")}>
-                  Vai al checkout
+                  Go to checkout
                 </a>
               </DrawerFooter>
             </>

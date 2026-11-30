@@ -15,15 +15,15 @@ import { RadioGroup, RadioGroupItem } from "@/registry/fenix-ui/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/fenix-ui/ui/select";
 import { toast } from "@/registry/fenix-ui/ui/toast";
 
-type Scope = "lettura" | "scrittura";
+type Scope = "read" | "write";
 
 type ApiKey = { id: string; name: string; prefix: string; scope: Scope; created: string; lastUsed: string; expires: string };
 
 const expiries = [
-  { value: "30", label: "Tra 30 giorni" },
-  { value: "90", label: "Tra 90 giorni" },
-  { value: "365", label: "Tra un anno" },
-  { value: "0", label: "Mai" },
+  { value: "30", label: "In 30 days" },
+  { value: "90", label: "In 90 days" },
+  { value: "365", label: "In 1 year" },
+  { value: "0", label: "Never" },
 ];
 
 function generateKey(): string {
@@ -35,12 +35,12 @@ function generateKey(): string {
 function SettingsApiKeys({ className }: { className?: string }) {
   const id = useId();
   const [keys, setKeys] = useState<Array<ApiKey>>([
-    { id: "k1", name: "Sito e-commerce", prefix: "fx_test_8f2a", scope: "scrittura", created: "12 mar 2026", lastUsed: "2 min fa", expires: "Mai" },
-    { id: "k2", name: "Report su Excel", prefix: "fx_test_c41d", scope: "lettura", created: "4 set 2026", lastUsed: "ieri", expires: "4 dic 2026" },
+    { id: "k1", name: "Online store", prefix: "fx_test_8f2a", scope: "write", created: "Mar 12, 2026", lastUsed: "2 min ago", expires: "Never" },
+    { id: "k2", name: "Excel reports", prefix: "fx_test_c41d", scope: "read", created: "Sep 4, 2026", lastUsed: "yesterday", expires: "Dec 4, 2026" },
   ]);
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
-  const [scope, setScope] = useState<Scope>("lettura");
+  const [scope, setScope] = useState<Scope>("read");
   const [expiry, setExpiry] = useState("90");
   const [created, setCreated] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -48,7 +48,7 @@ function SettingsApiKeys({ className }: { className?: string }) {
 
   const reset = () => {
     setName("");
-    setScope("lettura");
+    setScope("read");
     setExpiry("90");
     setCreated(null);
     setCopied(false);
@@ -59,8 +59,8 @@ function SettingsApiKeys({ className }: { className?: string }) {
     if (name.trim().length < 2) return;
     const secret = generateKey();
     const days = Number(expiry);
-    const expires = days === 0 ? "Mai" : new Date(Date.now() + days * 86_400_000).toLocaleDateString("it-IT", { day: "numeric", month: "short", year: "numeric" });
-    setKeys((current) => [{ id: `k${Date.now()}`, name: name.trim(), prefix: secret.slice(0, 12), scope, created: "oggi", lastUsed: "mai", expires }, ...current]);
+    const expires = days === 0 ? "Never" : new Date(Date.now() + days * 86_400_000).toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" });
+    setKeys((current) => [{ id: `k${Date.now()}`, name: name.trim(), prefix: secret.slice(0, 12), scope, created: "today", lastUsed: "never", expires }, ...current]);
     setCreated(secret);
   };
 
@@ -76,7 +76,7 @@ function SettingsApiKeys({ className }: { className?: string }) {
 
   return (
     <div data-slot="settings-api-keys" className={cn("flex flex-col", className)}>
-      <SettingsSection title="Chiavi API" description="Servono per collegare i tuoi sistemi a Fenix. Trattale come password.">
+      <SettingsSection title="API keys" description="Use them to connect your systems to Fenix. Treat them like passwords.">
         <div className="flex justify-end">
           <Button
             onClick={() => {
@@ -85,7 +85,7 @@ function SettingsApiKeys({ className }: { className?: string }) {
             }}
           >
             <Plus />
-            Crea chiave
+            Create key
           </Button>
         </div>
         <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
@@ -96,22 +96,22 @@ function SettingsApiKeys({ className }: { className?: string }) {
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <span className="flex flex-wrap items-center gap-2 text-body-sm font-medium">
                     {key.name}
-                    <Badge variant={key.scope === "scrittura" ? "warning" : "secondary"} size="sm">
-                      {key.scope === "scrittura" ? "Lettura e scrittura" : "Sola lettura"}
+                    <Badge variant={key.scope === "write" ? "warning" : "secondary"} size="sm">
+                      {key.scope === "write" ? "Read and write" : "Read only"}
                     </Badge>
                   </span>
                   <span className="font-mono text-caption text-muted-foreground">{key.prefix}••••••••</span>
                   <span className="text-caption text-muted-foreground">
-                    Creata {key.created} · usata {key.lastUsed} · scade {key.expires === "Mai" ? "mai" : key.expires}
+                    Created {key.created} · last used {key.lastUsed} · expires {key.expires === "Never" ? "never" : key.expires}
                   </span>
                 </span>
                 <Button variant="ghost" size="sm" className="hover:text-danger-text" onClick={() => setRevoke(key)}>
-                  Revoca
+                  Revoke
                 </Button>
               </motion.li>
             ))}
           </AnimatePresence>
-          {keys.length === 0 && <li className="px-4 py-10 text-center text-body-sm text-muted-foreground">Nessuna chiave. Creane una per iniziare.</li>}
+          {keys.length === 0 && <li className="px-4 py-10 text-center text-body-sm text-muted-foreground">No keys yet. Create one to get started.</li>}
         </ul>
       </SettingsSection>
       <Dialog open={open} onOpenChange={setOpen}>
@@ -119,59 +119,59 @@ function SettingsApiKeys({ className }: { className?: string }) {
           {created ? (
             <>
               <DialogHeader>
-                <DialogTitle>Chiave creata</DialogTitle>
-                <DialogDescription>Copiala adesso: per sicurezza non la mostreremo più.</DialogDescription>
+                <DialogTitle>Key created</DialogTitle>
+                <DialogDescription>Copy it now. For security, we won&apos;t show it again.</DialogDescription>
               </DialogHeader>
               <div className="flex flex-col gap-3">
                 <div className="flex items-center gap-2 rounded-xl border border-border bg-muted p-3">
                   <code className="min-w-0 flex-1 break-all font-mono text-footnote">{created}</code>
-                  <Button variant="outline" size="icon-sm" onClick={copy} aria-label={copied ? "Copiata" : "Copia la chiave"}>
+                  <Button variant="outline" size="icon-sm" onClick={copy} aria-label={copied ? "Copied" : "Copy key"}>
                     {copied ? <Check /> : <Copy />}
                   </Button>
                 </div>
                 <p className="flex items-start gap-2 rounded-xl bg-warning-soft p-3 text-footnote text-warning-text">
                   <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                  Non condividerla e non salvarla nel codice. Se la perdi, revocala e creane una nuova.
+                  Don&apos;t share it or store it in your code. If you lose it, revoke it and create a new one.
                 </p>
               </div>
               <DialogFooter>
-                <Button onClick={() => setOpen(false)}>Ho salvato la chiave</Button>
+                <Button onClick={() => setOpen(false)}>I&apos;ve saved the key</Button>
               </DialogFooter>
             </>
           ) : (
             <form onSubmit={create} className="flex flex-col gap-5">
               <DialogHeader>
-                <DialogTitle>Nuova chiave API</DialogTitle>
-                <DialogDescription>Dalle un nome che ti ricordi dove la usi.</DialogDescription>
+                <DialogTitle>New API key</DialogTitle>
+                <DialogDescription>Give it a name that reminds you where it&apos;s used.</DialogDescription>
               </DialogHeader>
               <div className="flex flex-col gap-1.5">
                 <label htmlFor={`${id}-name`} className="text-body-sm font-medium">
-                  Nome
+                  Name
                 </label>
-                <Input id={`${id}-name`} value={name} onChange={(event) => setName(event.target.value)} placeholder="Integrazione magazzino" autoComplete="off" />
+                <Input id={`${id}-name`} value={name} onChange={(event) => setName(event.target.value)} placeholder="Warehouse integration" autoComplete="off" />
               </div>
               <div className="flex flex-col gap-2">
-                <span className="text-body-sm font-medium">Permessi</span>
-                <RadioGroup value={scope} onValueChange={(value) => setScope(value as Scope)} aria-label="Permessi">
+                <span className="text-body-sm font-medium">Permissions</span>
+                <RadioGroup value={scope} onValueChange={(value) => setScope(value as Scope)} aria-label="Permissions">
                   <label className="flex items-start gap-3">
-                    <RadioGroupItem value="lettura" className="mt-0.5" />
+                    <RadioGroupItem value="read" className="mt-0.5" />
                     <span className="flex flex-col">
-                      <span className="text-body-sm">Sola lettura</span>
-                      <span className="text-caption text-muted-foreground">Può leggere clienti, ordini e report</span>
+                      <span className="text-body-sm">Read only</span>
+                      <span className="text-caption text-muted-foreground">Can read customers, orders and reports</span>
                     </span>
                   </label>
                   <label className="flex items-start gap-3">
-                    <RadioGroupItem value="scrittura" className="mt-0.5" />
+                    <RadioGroupItem value="write" className="mt-0.5" />
                     <span className="flex flex-col">
-                      <span className="text-body-sm">Lettura e scrittura</span>
-                      <span className="text-caption text-muted-foreground">Può anche creare e modificare dati</span>
+                      <span className="text-body-sm">Read and write</span>
+                      <span className="text-caption text-muted-foreground">Can also create and edit data</span>
                     </span>
                   </label>
                 </RadioGroup>
               </div>
               <div className="flex flex-col gap-1.5">
                 <span id={`${id}-expiry`} className="text-body-sm font-medium">
-                  Scadenza
+                  Expiration
                 </span>
                 <Select items={expiries} value={expiry} onValueChange={(value) => setExpiry(String(value))}>
                   <SelectTrigger aria-labelledby={`${id}-expiry`} className="w-full">
@@ -188,10 +188,10 @@ function SettingsApiKeys({ className }: { className?: string }) {
               </div>
               <DialogFooter>
                 <Button type="button" variant="outline" onClick={() => setOpen(false)}>
-                  Annulla
+                  Cancel
                 </Button>
                 <Button type="submit" disabled={name.trim().length < 2}>
-                  Crea chiave
+                  Create key
                 </Button>
               </DialogFooter>
             </form>
@@ -201,22 +201,22 @@ function SettingsApiKeys({ className }: { className?: string }) {
       <AlertDialog open={revoke !== null} onOpenChange={(next) => !next && setRevoke(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Revocare &ldquo;{revoke?.name}&rdquo;?</AlertDialogTitle>
-            <AlertDialogDescription>Le richieste con questa chiave smettono di funzionare subito.</AlertDialogDescription>
+            <AlertDialogTitle>Revoke &ldquo;{revoke?.name}&rdquo;?</AlertDialogTitle>
+            <AlertDialogDescription>Requests using this key stop working immediately.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogClose render={<Button variant="outline" />}>Annulla</AlertDialogClose>
+            <AlertDialogClose render={<Button variant="outline" />}>Cancel</AlertDialogClose>
             <Button
               variant="destructive"
               onClick={() => {
                 if (revoke) {
                   setKeys((current) => current.filter((key) => key.id !== revoke.id));
-                  toast(`Chiave "${revoke.name}" revocata`);
+                  toast(`Key "${revoke.name}" revoked`);
                 }
                 setRevoke(null);
               }}
             >
-              Revoca
+              Revoke
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

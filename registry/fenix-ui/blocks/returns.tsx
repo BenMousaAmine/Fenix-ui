@@ -14,11 +14,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/registry/fenix-ui/ui/textarea";
 
 const reasons = [
-  { value: "taglia", label: "Taglia sbagliata" },
-  { value: "colore", label: "Colore diverso dalla foto" },
-  { value: "difetto", label: "Prodotto difettoso" },
-  { value: "idea", label: "Ho cambiato idea" },
-  { value: "altro", label: "Altro" },
+  { value: "size", label: "Wrong size" },
+  { value: "color", label: "Color differs from the photo" },
+  { value: "defect", label: "Defective item" },
+  { value: "changed-mind", label: "Changed my mind" },
+  { value: "other", label: "Other" },
 ];
 
 type ReturnsProps = {
@@ -31,14 +31,14 @@ function Returns({ order = orders[1] as Order, onSubmit, className }: ReturnsPro
   const id = useId();
   const [step, setStep] = useState<"items" | "details" | "done">("items");
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
-  const [reason, setReason] = useState("taglia");
-  const [refund, setRefund] = useState("originale");
+  const [reason, setReason] = useState("size");
+  const [refund, setRefund] = useState("original");
   const [note, setNote] = useState("");
   const [loading, setLoading] = useState(false);
 
   const items = order.items.map((item) => ({ item, product: findProduct(item.productId) }));
   const amount = items.filter(({ item }) => selected.has(item.productId)).reduce((total, { item, product }) => total + (product?.price ?? 0) * item.quantity, 0);
-  const credit = refund === "credito" ? Math.round(amount * 1.1) : amount;
+  const credit = refund === "credit" ? Math.round(amount * 1.1) : amount;
 
   const toggle = (id: string) =>
     setSelected((current) => {
@@ -57,16 +57,16 @@ function Returns({ order = orders[1] as Order, onSubmit, className }: ReturnsPro
   };
 
   return (
-    <section data-slot="returns" aria-label="Reso" className={cn("mx-auto flex w-full max-w-2xl flex-col gap-6", className)}>
+    <section data-slot="returns" aria-label="Return" className={cn("mx-auto flex w-full max-w-2xl flex-col gap-6", className)}>
       <div>
-        <p className="text-footnote text-muted-foreground">Ordine {order.id}</p>
-        <h2 className="text-title-lg">Restituisci dei prodotti</h2>
+        <p className="text-footnote text-muted-foreground">Order {order.id}</p>
+        <h2 className="text-title-lg">Return items</h2>
       </div>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={step} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={spring.smooth} className="flex flex-col gap-5">
           {step === "items" && (
             <>
-              <p className="text-body-sm text-muted-foreground">Scegli cosa vuoi restituire. Il reso è gratuito fino all&apos;8 dicembre.</p>
+              <p className="text-body-sm text-muted-foreground">Choose what you want to return. Returns are free until December 8.</p>
               <ul className="flex flex-col gap-2">
                 {items.map(({ item, product }) =>
                   product ? (
@@ -85,7 +85,7 @@ function Returns({ order = orders[1] as Order, onSubmit, className }: ReturnsPro
                 )}
               </ul>
               <Button className="self-end" disabled={selected.size === 0} onClick={() => setStep("details")}>
-                Continua
+                Continue
               </Button>
             </>
           )}
@@ -93,7 +93,7 @@ function Returns({ order = orders[1] as Order, onSubmit, className }: ReturnsPro
             <>
               <div className="flex flex-col gap-1.5">
                 <span id={`${id}-reason`} className="text-body-sm font-medium">
-                  Motivo
+                  Reason
                 </span>
                 <Select items={reasons} value={reason} onValueChange={(value) => setReason(String(value))}>
                   <SelectTrigger aria-labelledby={`${id}-reason`} className="w-full">
@@ -110,16 +110,16 @@ function Returns({ order = orders[1] as Order, onSubmit, className }: ReturnsPro
               </div>
               <div className="flex flex-col gap-1.5">
                 <label htmlFor={`${id}-note`} className="text-body-sm font-medium">
-                  Vuoi aggiungere qualcosa?
+                  Anything else to add?
                 </label>
-                <Textarea id={`${id}-note`} value={note} onChange={(event) => setNote(event.target.value)} placeholder="Facoltativo" />
+                <Textarea id={`${id}-note`} value={note} onChange={(event) => setNote(event.target.value)} placeholder="Optional" />
               </div>
               <fieldset className="flex flex-col gap-2">
-                <legend className="mb-2 text-body-sm font-medium">Come vuoi il rimborso?</legend>
-                <RadioGroup value={refund} onValueChange={(value) => setRefund(String(value))} aria-label="Metodo di rimborso">
+                <legend className="mb-2 text-body-sm font-medium">How would you like your refund?</legend>
+                <RadioGroup value={refund} onValueChange={(value) => setRefund(String(value))} aria-label="Refund method">
                   {[
-                    { value: "originale", label: "Sul metodo di pagamento originale", text: `${price(amount)} in 5–7 giorni lavorativi` },
-                    { value: "credito", label: "Come credito nel negozio", text: `${price(Math.round(amount * 1.1))} subito, con il 10% in più` },
+                    { value: "original", label: "To the original payment method", text: `${price(amount)} in 5–7 business days` },
+                    { value: "credit", label: "As store credit", text: `${price(Math.round(amount * 1.1))} right away, with 10% extra` },
                   ].map((option) => (
                     <label key={option.value} className={cn("flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-colors", refund === option.value ? "border-primary bg-fenix-blue-3/30" : "border-border")}>
                       <RadioGroupItem value={option.value} className="mt-0.5" />
@@ -134,10 +134,10 @@ function Returns({ order = orders[1] as Order, onSubmit, className }: ReturnsPro
               <div className="flex items-center justify-between gap-3 border-t border-border pt-4">
                 <Button variant="ghost" onClick={() => setStep("items")}>
                   <ArrowLeft />
-                  Indietro
+                  Back
                 </Button>
                 <Button loading={loading} onClick={() => void submit()}>
-                  Conferma il reso di {price(credit)}
+                  Confirm {price(credit)} return
                 </Button>
               </div>
             </>
@@ -147,21 +147,21 @@ function Returns({ order = orders[1] as Order, onSubmit, className }: ReturnsPro
               <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={spring.delight} className="flex size-14 items-center justify-center rounded-2xl bg-success-soft text-success-text">
                 <Check className="size-7" aria-hidden="true" />
               </motion.span>
-              <h3 className="text-title">Reso confermato</h3>
-              <p className="max-w-sm text-body-sm text-muted-foreground">Stampa l&apos;etichetta, attaccala al pacco e lascialo in un punto di ritiro entro 14 giorni. Ti rimborsiamo {price(credit)} appena lo riceviamo.</p>
+              <h3 className="text-title">Return confirmed</h3>
+              <p className="max-w-sm text-body-sm text-muted-foreground">Print the label, attach it to the package and drop it off at a pickup point within 14 days. We&apos;ll refund {price(credit)} as soon as we receive it.</p>
               <div className="flex flex-wrap justify-center gap-2">
                 <Button>
                   <Printer />
-                  Stampa l&apos;etichetta
+                  Print label
                 </Button>
                 <Button variant="outline">
                   <Download />
-                  Scarica il PDF
+                  Download PDF
                 </Button>
               </div>
               <p className="flex items-center gap-2 text-caption text-muted-foreground">
                 <PackageOpen className="size-3.5" aria-hidden="true" />
-                Usa la scatola originale se ce l&apos;hai ancora
+                Use the original box if you still have it
               </p>
             </div>
           )}

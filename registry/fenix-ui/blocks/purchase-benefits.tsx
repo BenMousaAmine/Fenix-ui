@@ -12,16 +12,16 @@ type PurchaseBenefitsProps = {
 };
 
 const defaultBenefits: ReadonlyArray<Benefit> = [
-  { icon: Truck, title: "Spedizione gratuita", text: "Sopra 79 €, in 1–3 giorni" },
-  { icon: RotateCcw, title: "Reso in 30 giorni", text: "Gratuito, senza domande" },
-  { icon: ShieldCheck, title: "Pagamenti sicuri", text: "Carte, PayPal e bonifico" },
-  { icon: Headset, title: "Assistenza vera", text: "Persone, in italiano, 7 giorni su 7" },
-  { icon: Leaf, title: "Imballi riciclati", text: "Zero plastica dal 2024" },
+  { icon: Truck, title: "Free shipping", text: "Over $79, in 1–3 days" },
+  { icon: RotateCcw, title: "30-day returns", text: "Free, no questions asked" },
+  { icon: ShieldCheck, title: "Secure payments", text: "Cards, PayPal and bank transfer" },
+  { icon: Headset, title: "Real support", text: "Real people, 7 days a week" },
+  { icon: Leaf, title: "Recycled packaging", text: "Plastic-free since 2024" },
 ];
 
 function PurchaseBenefits({ benefits = defaultBenefits, variant = "row", className }: PurchaseBenefitsProps) {
   return (
-    <section data-slot="purchase-benefits" aria-label="Vantaggi d'acquisto" className={cn("py-10", className)}>
+    <section data-slot="purchase-benefits" aria-label="Purchase benefits" className={cn("py-10", className)}>
       <BlockContainer>
         <ul className={cn(variant === "row" ? "grid grid-cols-2 gap-x-6 gap-y-8 border-y border-border py-8 md:grid-cols-5" : "grid gap-4 sm:grid-cols-2 lg:grid-cols-5")}>
           {benefits.map((benefit) => (

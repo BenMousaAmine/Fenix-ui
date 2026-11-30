@@ -49,10 +49,10 @@ function drawDemo(canvas: HTMLCanvasElement, time: number) {
   context.fillText("Fenix Studio", width / 2, height * 0.48);
   context.font = `400 ${Math.round(height * 0.04)}px system-ui, sans-serif`;
   context.fillStyle = `rgb(255 255 255 / ${fade * 0.7})`;
-  context.fillText("Come nasce un componente", width / 2, height * 0.58);
+  context.fillText("How a component is made", width / 2, height * 0.58);
 }
 
-function VideoPlayer({ src, poster, title = "Come nasce un componente", captions = demoCaptions, className }: VideoPlayerProps) {
+function VideoPlayer({ src, poster, title = "How a component is made", captions = demoCaptions, className }: VideoPlayerProps) {
   const box = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -219,7 +219,7 @@ function VideoPlayer({ src, poster, title = "Come nasce un componente", captions
           onEnded={() => setPlaying(false)}
         />
       ) : (
-        <canvas ref={canvas} width={1280} height={720} className="size-full" onClick={toggle} role="img" aria-label="Video dimostrativo generato al momento" />
+        <canvas ref={canvas} width={1280} height={720} className="size-full" onClick={toggle} role="img" aria-label="Demo video generated on the fly" />
       )}
       <AnimatePresence>
         {flash && started && (
@@ -229,7 +229,7 @@ function VideoPlayer({ src, poster, title = "Come nasce un componente", captions
         )}
       </AnimatePresence>
       {!started && (
-        <button type="button" onClick={toggle} aria-label="Riproduci il video" className="absolute inset-0 flex items-center justify-center bg-black/20">
+        <button type="button" onClick={toggle} aria-label="Play video" className="absolute inset-0 flex items-center justify-center bg-black/20">
           <span data-material="liquid-regular" className="flex size-20 items-center justify-center rounded-full">
             <Play className="ml-1 size-9 fill-current" />
           </span>
@@ -247,11 +247,11 @@ function VideoPlayer({ src, poster, title = "Come nasce un componente", captions
           ref={track}
           role="slider"
           tabIndex={0}
-          aria-label="Posizione nel video"
+          aria-label="Video position"
           aria-valuemin={0}
           aria-valuemax={Math.round(duration)}
           aria-valuenow={Math.round(time)}
-          aria-valuetext={`${timecode(time)} di ${timecode(duration)}`}
+          aria-valuetext={`${timecode(time)} of ${timecode(duration)}`}
           onKeyDown={(event) => {
             if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
               event.preventDefault();
@@ -283,11 +283,11 @@ function VideoPlayer({ src, poster, title = "Come nasce un componente", captions
           )}
         </div>
         <div className="flex items-center gap-1">
-          <button type="button" className={button} onClick={toggle} aria-label={playing ? "Pausa (k)" : "Riproduci (k)"}>
+          <button type="button" className={button} onClick={toggle} aria-label={playing ? "Pause (k)" : "Play (k)"}>
             {playing ? <Pause className="fill-current" /> : <Play className="fill-current" />}
           </button>
           <div className="group/volume flex items-center">
-            <button type="button" className={button} onClick={() => setMuted((value) => !value)} aria-label={muted ? "Riattiva l'audio (m)" : "Disattiva l'audio (m)"}>
+            <button type="button" className={button} onClick={() => setMuted((value) => !value)} aria-label={muted ? "Unmute (m)" : "Mute (m)"}>
               <VolumeIcon />
             </button>
             <input type="range" min={0} max={1} step={0.05} value={muted ? 0 : volume} onChange={(event) => { setVolume(Number(event.target.value)); setMuted(false); }} aria-label="Volume" className="w-0 cursor-pointer accent-white opacity-0 transition-[width,opacity] duration-200 focus-visible:w-20 focus-visible:opacity-100 group-hover/volume:w-20 group-hover/volume:opacity-100" />
@@ -296,19 +296,19 @@ function VideoPlayer({ src, poster, title = "Come nasce un componente", captions
             {timecode(time)} / {timecode(duration)}
           </span>
           <span className="flex-1" />
-          <button type="button" className={cn(button, cc && "after:absolute after:bottom-1.5 after:h-0.5 after:w-4 after:rounded-full after:bg-primary relative")} aria-pressed={cc} onClick={() => setCc((value) => !value)} aria-label="Sottotitoli (c)">
+          <button type="button" className={cn(button, cc && "after:absolute after:bottom-1.5 after:h-0.5 after:w-4 after:rounded-full after:bg-primary relative")} aria-pressed={cc} onClick={() => setCc((value) => !value)} aria-label="Captions (c)">
             <Captions />
           </button>
-          <button type="button" className={cn(button, "w-auto min-w-9 px-2 text-footnote font-semibold tabular-nums")} onClick={() => setRate(rates[(rates.indexOf(rate) + 1) % rates.length] ?? "1")} aria-label={`Velocità ${rate.replace(".", ",")}x, cambia`}>
+          <button type="button" className={cn(button, "w-auto min-w-9 px-2 text-footnote font-semibold tabular-nums")} onClick={() => setRate(rates[(rates.indexOf(rate) + 1) % rates.length] ?? "1")} aria-label={`Speed ${rate}x, change`}>
             <Gauge className="mr-1 !size-4" aria-hidden="true" />
-            {rate.replace(".", ",")}×
+            {rate}×
           </button>
           {pipAvailable && (
             <button type="button" className={button} onClick={() => void pip()} aria-label="Picture in picture">
               <PictureInPicture2 />
             </button>
           )}
-          <button type="button" className={button} onClick={() => void fullscreen()} aria-label={full ? "Esci da schermo intero (f)" : "Schermo intero (f)"}>
+          <button type="button" className={button} onClick={() => void fullscreen()} aria-label={full ? "Exit full screen (f)" : "Full screen (f)"}>
             {full ? <Minimize /> : <Maximize />}
           </button>
         </div>

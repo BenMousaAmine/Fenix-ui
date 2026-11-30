@@ -11,13 +11,13 @@ import { Badge } from "@/registry/fenix-ui/ui/badge";
 import { Button } from "@/registry/fenix-ui/ui/button";
 import { Progress } from "@/registry/fenix-ui/ui/progress";
 
-type Section = "panoramica" | "ordini" | "preferiti" | "indirizzi";
+type Section = "overview" | "orders" | "favorites" | "addresses";
 
 const nav: ReadonlyArray<{ id: Section; label: string; icon: LucideIcon }> = [
-  { id: "panoramica", label: "Panoramica", icon: User },
-  { id: "ordini", label: "Ordini", icon: Package },
-  { id: "preferiti", label: "Preferiti", icon: Heart },
-  { id: "indirizzi", label: "Indirizzi e pagamenti", icon: MapPin },
+  { id: "overview", label: "Overview", icon: User },
+  { id: "orders", label: "Orders", icon: Package },
+  { id: "favorites", label: "Favorites", icon: Heart },
+  { id: "addresses", label: "Addresses and payments", icon: MapPin },
 ];
 
 function Panel({ title, action, children, className }: { title: string; action?: ReactNode; children: ReactNode; className?: string }) {
@@ -32,33 +32,33 @@ function Panel({ title, action, children, className }: { title: string; action?:
   );
 }
 
-function CustomerAccount({ name = "Giulia", points = 1240, nextTier = 2000, className }: { name?: string; points?: number; nextTier?: number; className?: string }) {
-  const [section, setSection] = useState<Section>("panoramica");
+function CustomerAccount({ name = "Emma", points = 1240, nextTier = 2000, className }: { name?: string; points?: number; nextTier?: number; className?: string }) {
+  const [section, setSection] = useState<Section>("overview");
 
   const addresses = (
     <Panel
-      title="Indirizzi"
+      title="Addresses"
       action={
         <Button variant="ghost" size="sm">
           <Plus />
-          Aggiungi
+          Add
         </Button>
       }
     >
       <ul className="grid gap-3 sm:grid-cols-2">
         {[
-          { label: "Casa", lines: ["Giulia Rinaldi", "Via dell'Esempio 12", "20100 Milano MI"], default: true },
-          { label: "Ufficio", lines: ["Fenix Studio Srl", "Corso di Prova 8", "20121 Milano MI"], default: false },
+          { label: "Home", lines: ["Emma Carter", "123 Market Street", "New York, NY 10001"], default: true },
+          { label: "Work", lines: ["Fenix Studio Inc.", "500 Broadway", "New York, NY 10012"], default: false },
         ].map((address) => (
           <li key={address.label} className="flex flex-col gap-1 rounded-2xl border border-border p-4 text-body-sm">
             <span className="flex items-center justify-between gap-2">
               <span className="font-medium">{address.label}</span>
               {address.default ? (
                 <Badge variant="soft" size="sm">
-                  Predefinito
+                  Default
                 </Badge>
               ) : (
-                <Button variant="ghost" size="icon-xs" aria-label={`Modifica ${address.label}`}>
+                <Button variant="ghost" size="icon-xs" aria-label={`Edit ${address.label}`}>
                   <Pencil />
                 </Button>
               )}
@@ -75,11 +75,11 @@ function CustomerAccount({ name = "Giulia", points = 1240, nextTier = 2000, clas
   );
 
   const payments = (
-    <Panel title="Metodi di pagamento">
+    <Panel title="Payment methods">
       <ul className="flex flex-col gap-2">
         {[
-          { label: "Visa che finisce con 4242", meta: "Scade 08/28" },
-          { label: "PayPal", meta: "giulia@fenix.example" },
+          { label: "Visa ending in 4242", meta: "Expires 08/28" },
+          { label: "PayPal", meta: "emma@fenix.example" },
         ].map((method) => (
           <li key={method.label} className="flex items-center gap-3 rounded-2xl border border-border px-4 py-3">
             <CreditCard className="size-4 text-muted-foreground" aria-hidden="true" />
@@ -95,7 +95,7 @@ function CustomerAccount({ name = "Giulia", points = 1240, nextTier = 2000, clas
 
   return (
     <div data-slot="customer-account" className={cn("mx-auto grid w-full max-w-content gap-8 px-[var(--fenix-gutter)] py-8 lg:grid-cols-[14rem_1fr]", className)}>
-      <nav aria-label="Area cliente" className="-mx-[var(--fenix-gutter)] flex gap-1 overflow-x-auto px-[var(--fenix-gutter)] [scrollbar-width:none] lg:mx-0 lg:flex-col lg:px-0">
+      <nav aria-label="Customer account" className="-mx-[var(--fenix-gutter)] flex gap-1 overflow-x-auto px-[var(--fenix-gutter)] [scrollbar-width:none] lg:mx-0 lg:flex-col lg:px-0">
         {nav.map((item) => (
           <button
             key={item.id}
@@ -110,53 +110,53 @@ function CustomerAccount({ name = "Giulia", points = 1240, nextTier = 2000, clas
         ))}
         <button type="button" className="flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-left text-body-sm text-muted-foreground transition-colors hover:text-danger-text lg:mt-4">
           <LogOut className="size-4" aria-hidden="true" />
-          Esci
+          Sign out
         </button>
       </nav>
       <div className="flex min-w-0 flex-col gap-6">
-        {section === "panoramica" && (
+        {section === "overview" && (
           <>
             <div>
-              <h1 className="text-title-lg">Ciao {name}</h1>
-              <p className="text-body-sm text-muted-foreground">Cliente dal 2023 · 14 ordini</p>
+              <h1 className="text-title-lg">Hi {name}</h1>
+              <p className="text-body-sm text-muted-foreground">Customer since 2023 · 14 orders</p>
             </div>
             <div className="grid gap-4 md:grid-cols-3">
-              <Panel title="Punti fedeltà" className="md:col-span-2">
+              <Panel title="Loyalty points" className="md:col-span-2">
                 <div className="flex items-end justify-between gap-4">
-                  <span className="text-display-sm tabular-nums tracking-tight">{points.toLocaleString("it-IT", { useGrouping: "always" })}</span>
-                  <span className="pb-1 text-footnote text-muted-foreground">Livello Argento</span>
+                  <span className="text-display-sm tabular-nums tracking-tight">{points.toLocaleString("en-US", { useGrouping: "always" })}</span>
+                  <span className="pb-1 text-footnote text-muted-foreground">Silver tier</span>
                 </div>
-                <Progress value={(points / nextTier) * 100} aria-label="Punti verso il livello Oro" />
-                <p className="text-footnote text-muted-foreground">Ancora {(nextTier - points).toLocaleString("it-IT", { useGrouping: "always" })} punti per il livello Oro e la spedizione express gratuita.</p>
+                <Progress value={(points / nextTier) * 100} aria-label="Points toward Gold tier" />
+                <p className="text-footnote text-muted-foreground">{(nextTier - points).toLocaleString("en-US", { useGrouping: "always" })} more points to reach Gold and get free express shipping.</p>
               </Panel>
-              <Panel title="Il tuo buono">
+              <Panel title="Your voucher">
                 <span className="flex items-center gap-2 text-title-sm">
                   <Gift className="size-5 text-primary" aria-hidden="true" />
-                  10 € di sconto
+                  $10 off
                 </span>
-                <p className="text-footnote text-muted-foreground">Valido fino al 31 dicembre su una spesa di almeno 50 €.</p>
-                <code className="w-fit rounded-lg bg-muted px-2 py-1 font-mono text-footnote">GIULIA10</code>
+                <p className="text-footnote text-muted-foreground">Valid until December 31 on orders of $50 or more.</p>
+                <code className="w-fit rounded-lg bg-muted px-2 py-1 font-mono text-footnote">EMMA10</code>
               </Panel>
             </div>
             <OrderHistory />
             <div className="grid gap-4 md:grid-cols-2">
               {addresses}
-              <Panel title="Resi">
+              <Panel title="Returns">
                 <p className="flex items-center gap-2 text-body-sm text-muted-foreground">
                   <RotateCcw className="size-4" aria-hidden="true" />
-                  Hai 30 giorni per restituire gli ultimi acquisti.
+                  You have 30 days to return your recent purchases.
                 </p>
                 <Button variant="outline" size="sm" className="w-fit">
-                  Avvia un reso
+                  Start a return
                 </Button>
               </Panel>
             </div>
           </>
         )}
-        {section === "ordini" && <OrderHistory />}
-        {section === "preferiti" && (
+        {section === "orders" && <OrderHistory />}
+        {section === "favorites" && (
           <>
-            <h2 className="text-title-sm">Preferiti</h2>
+            <h2 className="text-title-sm">Favorites</h2>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3">
               {products.slice(0, 6).map((product) => (
                 <li key={product.id}>
@@ -166,7 +166,7 @@ function CustomerAccount({ name = "Giulia", points = 1240, nextTier = 2000, clas
             </ul>
           </>
         )}
-        {section === "indirizzi" && (
+        {section === "addresses" && (
           <>
             {addresses}
             {payments}
