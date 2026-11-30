@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import { GlassBlocks } from "@/components/showcase/glass-blocks";
+import { GlassBeforeAfter, GlassMaterialsCompare } from "@/components/showcase/glass-compare";
 import { GlassComponents, GlassRules } from "@/components/showcase/glass-components";
 import { GlassDesktop } from "@/components/showcase/glass-desktop";
+import { GlassHero } from "@/components/showcase/glass-hero";
 import { GlassLab } from "@/components/showcase/glass-lab";
 import { GlassLenses, GlassRevealDemo } from "@/components/showcase/glass-live";
 import { GlassMockups } from "@/components/showcase/glass-mockups";
+import { GlassSetup } from "@/components/showcase/glass-setup";
 import { Section } from "@/components/showcase/section";
 import { SiteHeader } from "@/components/showcase/site-header";
 import { Toaster } from "@/registry/fenix-ui/ui/toast";
@@ -13,12 +17,13 @@ export const metadata: Metadata = {
 };
 
 const sections = [
+  { id: "materials", label: "Materials" },
+  { id: "compare", label: "Compare" },
   { id: "lab", label: "Lab" },
-  { id: "lens", label: "Lens" },
-  { id: "reveal", label: "Reveal" },
-  { id: "components", label: "Components" },
+  { id: "blocks", label: "Blocks" },
   { id: "desktop", label: "Desktop" },
-  { id: "mockups", label: "Mockups" },
+  { id: "components", label: "Components" },
+  { id: "setup", label: "Setup" },
   { id: "rules", label: "Rules" },
 ] as const;
 
@@ -27,32 +32,38 @@ export default function GlassPage() {
     <>
       <SiteHeader current="liquid-glass" sections={sections} />
       <main>
-        <div className="mx-auto max-w-content px-[var(--fenix-gutter)] pb-12 pt-20">
-          <p className="font-mono text-caption uppercase tracking-widest text-primary">Fenix UI · liquid glass</p>
-          <h1 className="mt-4 max-w-[18ch] text-display text-balance">Glass that bends light.</h1>
-          <p className="mt-6 max-w-prose text-body-lg text-muted-foreground">
-            Real refraction at the edge, color dispersion, highlights and drops that merge. Computed in house, with fallbacks for every browser and for people who prefer less transparency.
-          </p>
-        </div>
-        <Section id="lab" eyebrow="01 · Lab" title="Tune your glass" description="Drag the drops, bring them close to merge them and change every parameter. The code to reuse your settings is below the sliders.">
+        <GlassHero />
+        <Section id="materials" eyebrow="01 · Materials" title="Five materials, one background" description="The same wallpaper behind every material, so you can see what each one does to what is under it.">
+          <GlassMaterialsCompare />
+        </Section>
+        <Section id="compare" eyebrow="02 · Compare" title="From solid to liquid glass" description="The same screen twice. Drag across it to compare the solid version with the glass one.">
+          <GlassBeforeAfter />
+        </Section>
+        <Section id="lab" eyebrow="03 · Lab" title="Tune your glass" description="Drag the drops, bring them close to merge them and change every parameter. The code to reuse your settings is below the sliders.">
           <GlassLab />
         </Section>
-        <Section id="lens" eyebrow="02 · Lens" title="A lens you can drag" description="Move it with the mouse, with a finger or with the arrow keys when it has focus.">
-          <GlassLenses />
-        </Section>
-        <Section id="reveal" eyebrow="03 · Reveal" title="A drop that becomes a logo" description="The drop swells, turns into a tile and reveals the mark. With reduced motion it appears already in place.">
-          <GlassRevealDemo />
-        </Section>
-        <Section id="components" eyebrow="04 · Components" title="Glass components" description="Glass versions turn on with a prop. With reduced transparency they become solid on their own.">
-          <GlassComponents />
+        <Section id="blocks" eyebrow="04 · Blocks" title="Glass blocks, ready to install" description="Tab bar, sidebar, Spotlight search, widgets, notifications, a formatting toolbar, a bottom sheet and a photo card. Each one installs on its own.">
+          <GlassBlocks />
         </Section>
         <Section id="desktop" eyebrow="05 · Desktop" title="A desktop made of glass" description="Menu bar, player, control center, a window and the dock: every piece is an installable block. Hover the dock to magnify the icons, or use the arrow keys.">
           <GlassDesktop />
         </Section>
-        <Section id="mockups" eyebrow="06 · Mockups" title="Laptop and phone" description="Real React inside, not a screenshot: here one of our templates and a glass lock screen. They follow the pointer with a slight tilt.">
+        <Section id="lens" eyebrow="06 · Lens" title="A lens you can drag" description="Move it with the mouse, with a finger or with the arrow keys when it has focus.">
+          <GlassLenses />
+        </Section>
+        <Section id="reveal" eyebrow="07 · Reveal" title="A drop that becomes a logo" description="The drop swells, turns into a tile and reveals the mark. With reduced motion it appears already in place.">
+          <GlassRevealDemo />
+        </Section>
+        <Section id="components" eyebrow="08 · Components" title="Glass components" description="Glass versions turn on with a prop. With reduced transparency they become solid on their own.">
+          <GlassComponents />
+        </Section>
+        <Section id="mockups" eyebrow="09 · Mockups" title="Laptop and phone" description="Real React inside, not a screenshot: here one of our templates and a glass lock screen. They follow the pointer with a slight tilt.">
           <GlassMockups />
         </Section>
-        <Section id="rules" eyebrow="07 · Rules" title="When and how to use glass" description="Glass is only beautiful if it stays readable. These rules apply across the whole system.">
+        <Section id="setup" eyebrow="10 · Setup" title="Turn it on in your project" description="Four steps to bring the Liquid Glass mode to your app, or one to ship it always on.">
+          <GlassSetup />
+        </Section>
+        <Section id="rules" eyebrow="11 · Rules" title="When and how to use glass" description="Glass is only beautiful if it stays readable. These rules apply across the whole system.">
           <GlassRules />
         </Section>
       </main>

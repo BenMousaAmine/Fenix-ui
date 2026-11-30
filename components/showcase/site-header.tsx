@@ -55,7 +55,7 @@ export function SiteHeader({ current, sections }: SiteHeaderProps) {
           ))}
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-2">
-          <LiquidGlassCustomizer className="[&>span]:hidden 2xl:[&>span]:inline" />
+          <LiquidGlassCustomizer className="[&>span]:hidden" />
           <ThemeCustomizer />
           <TransparencyToggle className="hidden 2xl:inline-flex" />
           <ThemeToggle className="hidden sm:inline-flex" />

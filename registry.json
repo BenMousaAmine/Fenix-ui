@@ -7068,6 +7068,153 @@
       ]
     },
     {
+      "name": "glass-tab-bar",
+      "type": "registry:block",
+      "title": "Glass Tab Bar",
+      "description": "Floating iOS style tab bar with a glass lens that slides to the active tab and a separate action button.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/glass-surface"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/glass-tab-bar.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "glass-sidebar",
+      "type": "registry:block",
+      "title": "Glass Sidebar",
+      "description": "macOS style floating sidebar with sections, counts and a highlighted current item.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/glass-surface"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/glass-sidebar.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "glass-spotlight",
+      "type": "registry:block",
+      "title": "Glass Spotlight",
+      "description": "Spotlight style search with grouped results, keyboard navigation and a real listbox.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/glass-surface"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/glass-spotlight.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "glass-widgets",
+      "type": "registry:block",
+      "title": "Glass Widgets",
+      "description": "Weather, calendar, stocks and battery widgets in liquid glass.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/glass-surface"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/glass-widgets.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "glass-notifications",
+      "type": "registry:block",
+      "title": "Glass Notifications",
+      "description": "Lock screen style notification stack that expands, opens and dismisses.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/glass-surface"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/glass-notifications.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "glass-format-toolbar",
+      "type": "registry:block",
+      "title": "Glass Format Toolbar",
+      "description": "Floating formatting toolbar with marks, alignment, lists, link and a rewrite action.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/glass-surface"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/glass-format-toolbar.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "glass-bottom-sheet",
+      "type": "registry:block",
+      "title": "Glass Bottom Sheet",
+      "description": "iOS style bottom sheet with peek, half and full heights and a drag handle that snaps.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/glass-surface"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/glass-bottom-sheet.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "glass-photo-card",
+      "type": "registry:block",
+      "title": "Glass Photo Card",
+      "description": "Photo card with a glass caption, location, author, badge and like button.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/glass-surface"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/glass-photo-card.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "device-screen",
       "type": "registry:block",
       "title": "Device Screen",
