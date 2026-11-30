@@ -1,10 +1,36 @@
 import type { ComponentProps } from "react";
+import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-function Table({ className, ...props }: ComponentProps<"table">) {
+const tableVariants = cva("w-full caption-bottom text-body-sm", {
+  variants: {
+    variant: {
+      lines: "",
+      striped:
+        "[&_tbody_tr]:border-0 [&_tbody_tr:nth-child(even)]:bg-muted/50 [&_tbody_tr:nth-child(even)>[data-pinned]]:bg-[color-mix(in_oklab,var(--muted)_50%,var(--card))]",
+      grid: "[&_td]:border-r [&_td]:border-border [&_td:last-child]:border-r-0 [&_th]:border-r [&_th]:border-border [&_th:last-child]:border-r-0",
+      plain: "[&_tr]:border-0",
+    },
+    density: {
+      compact: "[&_td]:py-1.5 [&_th]:h-8",
+      normal: "",
+      comfortable: "[&_td]:py-4 [&_th]:h-12",
+    },
+  },
+  defaultVariants: {
+    variant: "lines",
+    density: "normal",
+  },
+});
+
+type TableVariants = VariantProps<typeof tableVariants>;
+type TableVariant = NonNullable<TableVariants["variant"]>;
+type TableDensity = NonNullable<TableVariants["density"]>;
+
+function Table({ className, variant, density, ...props }: ComponentProps<"table"> & TableVariants) {
   return (
     <div data-slot="table-container" className="relative w-full overflow-x-auto">
-      <table data-slot="table" className={cn("w-full caption-bottom text-body-sm", className)} {...props} />
+      <table data-slot="table" data-variant={variant ?? "lines"} className={cn(tableVariants({ variant, density }), className)} {...props} />
     </div>
   );
 }
@@ -55,4 +81,5 @@ function TableCaption({ className, ...props }: ComponentProps<"caption">) {
   return <caption data-slot="table-caption" className={cn("mt-4 text-footnote text-muted-foreground", className)} {...props} />;
 }
 
-export { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow };
+export { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow, tableVariants };
+export type { TableDensity, TableVariant };
