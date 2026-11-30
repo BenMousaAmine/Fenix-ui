@@ -6831,13 +6831,15 @@
       "name": "liquid-glass",
       "type": "registry:component",
       "title": "Liquid Glass Mode",
-      "description": "Turns every surface of the app into iOS and macOS style liquid glass over a wallpaper that follows the theme color: presets, tint, blur, highlights, refraction, glass controls, floating bars and solid fallbacks.",
+      "description": "Turns the app into iOS and macOS style liquid glass: real refraction on bars, menus and controls, calm content surfaces, wallpapers that follow the theme color, presets, glass controls, floating bars and solid fallbacks.",
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/theme-script",
+        "@fenix-ui/glass-surface",
+        "@fenix-ui/glass-optics",
         "@fenix-ui/popover",
         "@fenix-ui/segmented-control",
         "@fenix-ui/slider",
@@ -6860,9 +6862,13 @@
         {
           "path": "registry/fenix-ui/components/liquid-glass-panel.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "registry/fenix-ui/components/liquid-glass-lens.tsx",
+          "type": "registry:component"
         }
       ],
-      "docs": "Import it in globals.css right after the Fenix tokens: @import \"../styles/fenix/liquid-glass.css\". Render <ThemeScript /> in <head> so the mode applies before the first paint and <LensFilter /> once in the layout for refraction and the pointer light. Configure it with <LiquidGlassCustomizer /> or useLiquidGlass()."
+      "docs": "Import it in globals.css right after the Fenix tokens: @import \"../styles/fenix/liquid-glass.css\". Render <ThemeScript /> in <head> so the mode applies before the first paint, and mount <LensFilter /> and <LiquidGlassLens /> once in the layout for the pointer light and the per element refraction. Configure it with <LiquidGlassCustomizer /> or useLiquidGlass()."
     },
     {
       "name": "theme-customizer",

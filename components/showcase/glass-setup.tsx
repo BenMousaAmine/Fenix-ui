@@ -3,7 +3,7 @@ import { CopyCommand } from "@/components/showcase/copy-command";
 const steps = [
   {
     title: "Install the mode",
-    body: "It brings the CSS, the useLiquidGlass hook and the settings panel. Fenix base and ThemeScript come with it.",
+    body: "It brings the CSS, the useLiquidGlass hook, the settings panel and the lens engine. Fenix base and ThemeScript come with it.",
     command: "npx shadcn add @fenix-ui/liquid-glass",
   },
   {
@@ -14,8 +14,8 @@ const steps = [
 @import "../styles/fenix/liquid-glass.css";`,
   },
   {
-    title: "Mount the script and the lens",
-    body: "ThemeScript applies the saved mode before the first paint, LensFilter adds refraction and the pointer light.",
+    title: "Mount the script and the lenses",
+    body: "ThemeScript applies the saved mode before the first paint. LensFilter adds the pointer light, LiquidGlassLens gives every bar, menu and control its own refraction.",
     code: `<html lang="en" suppressHydrationWarning>
   <head>
     <ThemeScript />
@@ -23,6 +23,7 @@ const steps = [
   <body>
     {children}
     <LensFilter />
+    <LiquidGlassLens />
   </body>
 </html>`,
   },
@@ -32,7 +33,7 @@ const steps = [
     code: `<LiquidGlassCustomizer />
 
 const [glass, setGlass] = useLiquidGlass();
-setGlass({ enabled: true, preset: "water", wallpaper: "dunes" });`,
+setGlass({ enabled: true, preset: "water", scope: "bars", wallpaper: "dunes" });`,
   },
   {
     title: "Or ship it always on",
@@ -41,9 +42,9 @@ setGlass({ enabled: true, preset: "water", wallpaper: "dunes" });`,
   data-glass-lens="soft" data-glass-controls data-glass-floating>
 
 :root[data-liquid-glass] {
-  --lg-tint: 30%;
-  --lg-blur: 16px;
-  --lg-specular: 0.6;
+  --lg-tint: 18%;
+  --lg-blur: 12px;
+  --lg-specular: 0.65;
 }`,
   },
 ] as const;
@@ -52,7 +53,7 @@ export function GlassSetup() {
   return (
     <ol className="grid gap-6 lg:grid-cols-2">
       {steps.map((step, index) => (
-        <li key={step.title} className="flex flex-col gap-3 rounded-3xl border border-border bg-card p-5">
+        <li key={step.title} className="flex min-w-0 flex-col gap-3 rounded-3xl border border-border bg-card p-5">
           <div className="flex items-start gap-3">
             <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-caption font-semibold text-primary-foreground">{index + 1}</span>
             <div className="flex flex-col gap-1">

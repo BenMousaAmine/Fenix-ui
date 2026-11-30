@@ -12,9 +12,11 @@ import {
   liquidGlassLimits,
   liquidGlassPresets,
   liquidGlassRefractions,
+  liquidGlassScopes,
   liquidGlassWallpapers,
   type LiquidGlassLook,
   type LiquidGlassRefraction,
+  type LiquidGlassScope,
   type LiquidGlassSettings,
 } from "@/registry/fenix-ui/lib/liquid-glass";
 import { canRefract, REFRACTION_BLOCKING_QUERIES } from "@/registry/fenix-ui/lib/refraction";
@@ -103,6 +105,16 @@ function LiquidGlassPanel({ className }: { className?: string }) {
         </span>
         <Switch checked={glass.enabled} onCheckedChange={(enabled: boolean) => setGlass({ enabled })} />
       </label>
+      <Section title="Glass on">
+        <SegmentedControl value={glass.scope} onValueChange={(value: LiquidGlassScope) => tune({ scope: value })} size="sm" aria-label="Glass on" className="w-full">
+          {liquidGlassScopes.map((item) => (
+            <SegmentedControlItem key={item.id} value={item.id} className="flex-1">
+              {item.label}
+            </SegmentedControlItem>
+          ))}
+        </SegmentedControl>
+        <p className="text-caption text-muted-foreground">{glass.scope === "bars" ? "Like iOS and macOS: bars, menus and controls are glass, content stays calm and readable." : "Cards and panels turn into glass too."}</p>
+      </Section>
       <Section title="Style">
         <div role="radiogroup" aria-label="Glass style" className="grid grid-cols-2 gap-2">
           {liquidGlassPresets.map((preset) => {
@@ -166,7 +178,7 @@ function LiquidGlassPanel({ className }: { className?: string }) {
             </SegmentedControlItem>
           ))}
         </SegmentedControl>
-        <p className="text-caption text-muted-foreground">Menus, popovers and dialogs bend what is behind them at the edges.</p>
+        <p className="text-caption text-muted-foreground">Bars, menus, popovers, dialogs and controls bend what is behind them at the edges.</p>
       </Section>
       <Section title="Layout">
         <div className="flex flex-col gap-3">

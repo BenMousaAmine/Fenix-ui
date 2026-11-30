@@ -27,7 +27,7 @@ function Stage({ name, title, description, wallpaper, wide = false, className, c
         <h3 className="text-body font-semibold">{title}</h3>
         <p className="text-body-sm text-muted-foreground">{description}</p>
       </div>
-      <div className="px-1">
+      <div className="flex min-w-0 px-1">
         <CopyCommand command={`npx shadcn add @fenix-ui/${name}`} />
       </div>
     </article>

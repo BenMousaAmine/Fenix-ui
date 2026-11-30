@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import { LensFilter } from "@/registry/fenix-ui/components/lens-filter";
+import { LiquidGlassLens } from "@/registry/fenix-ui/components/liquid-glass-lens";
 import { ThemeScript } from "@/registry/fenix-ui/components/theme-script";
 import { Providers } from "./providers";
 import "./globals.css";
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <Providers>
           {children}
           <LensFilter />
+          <LiquidGlassLens />
         </Providers>
       </body>
     </html>

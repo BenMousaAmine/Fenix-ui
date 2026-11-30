@@ -66,5 +66,5 @@ function GlassSurface({ radius = 24, optics, className, style, children, ...prop
   );
 }
 
-export { GlassSurface };
+export { GlassFilter, GlassSurface };
 export type { GlassSurfaceProps };
