@@ -45,6 +45,29 @@
   }
 }
 
+@keyframes fenix-dot {
+  0%,
+  80%,
+  100% {
+    scale: 0.55;
+    opacity: 0.35;
+  }
+  40% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+@keyframes fenix-bar {
+  0%,
+  100% {
+    scale: 1 0.35;
+  }
+  50% {
+    scale: 1 1;
+  }
+}
+
 @layer components {
   .fenix-pop {
     transform-origin: var(--transform-origin, center);
