@@ -1627,7 +1627,7 @@
       "name": "shader-background",
       "type": "registry:component",
       "title": "Shader Background",
-      "description": "Sfondo WebGL con Paper Shaders, in pausa fuori schermo.",
+      "description": "Sfondo WebGL con Paper Shaders in 14 stili, in pausa fuori schermo.",
       "dependencies": [
         "@paper-design/shaders-react@0.0.82",
         "motion"
@@ -7554,6 +7554,484 @@
         {
           "path": "registry/fenix-ui/blocks/error-page.tsx",
           "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "use-canvas-loop",
+      "type": "registry:hook",
+      "title": "Use Canvas Loop",
+      "description": "Hook per i canvas animati: misura con densità fino a 2, pausa fuori schermo e con la scheda nascosta, un solo fotogramma con il movimento ridotto.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/hooks/use-canvas-loop.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "background-beams",
+      "type": "registry:component",
+      "title": "Background Beams",
+      "description": "Fasci di luce che cadono ed esplodono quando toccano il fondo.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/use-canvas-loop"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/background-beams.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "wavy-lines",
+      "type": "registry:component",
+      "title": "Wavy Lines",
+      "description": "Linee ondulate e sfocate che scorrono su canvas.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/use-canvas-loop"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/wavy-lines.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "vortex",
+      "type": "registry:component",
+      "title": "Vortex",
+      "description": "Particelle che girano in un vortice e lasciano una scia.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/use-canvas-loop"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/vortex.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "starfield",
+      "type": "registry:component",
+      "title": "Starfield",
+      "description": "Cielo stellato che brilla, con stelle cadenti.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/use-canvas-loop"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/starfield.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flickering-grid",
+      "type": "registry:component",
+      "title": "Flickering Grid",
+      "description": "Griglia di quadratini che lampeggiano piano.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/use-canvas-loop"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/flickering-grid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "interactive-grid",
+      "type": "registry:component",
+      "title": "Interactive Grid",
+      "description": "Griglia con celle che si accendono sotto il cursore e si spengono lentamente.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/interactive-grid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "light-rays",
+      "type": "registry:component",
+      "title": "Light Rays",
+      "description": "Raggi di luce che oscillano dall'alto, in CSS.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/light-rays.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "spotlight",
+      "type": "registry:component",
+      "title": "Spotlight",
+      "description": "Fascio di luce che entra su un lato dell'hero.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/spotlight.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "warp-tunnel",
+      "type": "registry:component",
+      "title": "Warp Tunnel",
+      "description": "Tunnel di griglie in prospettiva che scorrono verso chi guarda.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/warp-tunnel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dot-reveal",
+      "type": "registry:component",
+      "title": "Dot Reveal",
+      "description": "Puntini colorati che si espandono dal cursore al passaggio.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/use-canvas-loop"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/dot-reveal.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "card-stack",
+      "type": "registry:component",
+      "title": "Card Stack",
+      "description": "Pila di card che si alterna da sola e si ferma al passaggio.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/card-stack.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pixel-card",
+      "type": "registry:component",
+      "title": "Pixel Card",
+      "description": "Card che si riempie di pixel dal centro al passaggio.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/use-canvas-loop"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/pixel-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "electric-border",
+      "type": "registry:component",
+      "title": "Electric Border",
+      "description": "Bordo che crepita come una scarica elettrica, con filtro SVG.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/electric-border.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "animated-tooltip",
+      "type": "registry:component",
+      "title": "Animated Tooltip",
+      "description": "Avatar con tooltip che segue il cursore e si inclina, anche da tastiera.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/animated-tooltip.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "link-preview",
+      "type": "registry:component",
+      "title": "Link Preview",
+      "description": "Link con anteprima a scheda: immagine, titolo e descrizione.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/hover-card"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/link-preview.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "marquee-3d",
+      "type": "registry:component",
+      "title": "Marquee 3D",
+      "description": "Colonne di card inclinate in 3D che scorrono in direzioni opposte.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/marquee-3d.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-cloud",
+      "type": "registry:component",
+      "title": "Icon Cloud",
+      "description": "Sfera di icone in 3D CSS che ruota e si trascina.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/icon-cloud.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-parallax",
+      "type": "registry:component",
+      "title": "Hero Parallax",
+      "description": "Righe di card che si raddrizzano e scorrono con lo scroll.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/hero-parallax.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "parallax-columns",
+      "type": "registry:component",
+      "title": "Parallax Columns",
+      "description": "Colonne che scorrono a velocità e versi diversi.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/parallax-columns.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scroll-progress",
+      "type": "registry:component",
+      "title": "Scroll Progress",
+      "description": "Barra di lettura per la pagina o per un contenitore.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/scroll-progress.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "laptop-scroll",
+      "type": "registry:component",
+      "title": "Laptop Scroll",
+      "description": "Laptop che si apre mentre scorri, con contenuto React vero.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/device-screen"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/laptop-scroll.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "draw-text",
+      "type": "registry:component",
+      "title": "Draw Text",
+      "description": "Testo il cui contorno si disegna e poi si riempie.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/draw-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "media-text",
+      "type": "registry:component",
+      "title": "Media Text",
+      "description": "Video o qualunque sfondo visibile dentro le lettere.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/media-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flip-words",
+      "type": "registry:component",
+      "title": "Flip Words",
+      "description": "Parola che cambia lettera per lettera con il contenitore che si adatta.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/flip-words.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "velocity-marquee",
+      "type": "registry:component",
+      "title": "Velocity Marquee",
+      "description": "Marquee che accelera e cambia verso con la velocità dello scroll.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/velocity-marquee.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "progressive-blur",
+      "type": "registry:component",
+      "title": "Progressive Blur",
+      "description": "Sfocatura che cresce piano verso il bordo.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/progressive-blur.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "special-buttons",
+      "type": "registry:component",
+      "title": "Special Buttons",
+      "description": "Cinque pulsanti per le call to action: shimmer, arcobaleno, bordo in movimento, impulso e bordo a gradiente.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/special-buttons.tsx",
+          "type": "registry:component"
         }
       ]
     }
