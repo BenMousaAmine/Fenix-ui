@@ -6735,6 +6735,59 @@
           "target": "app/creator/statistiche/page.tsx"
         }
       ]
+    },
+    {
+      "name": "palette",
+      "type": "registry:lib",
+      "title": "Palette",
+      "description": "Genera scale da 12 passi in OKLCH, controlla il contrasto e costruisce il CSS di un tema.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/lib/palette.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "theme-script",
+      "type": "registry:component",
+      "title": "Theme Script",
+      "description": "Applica il tema salvato prima del primo disegno della pagina, senza lampi di colore.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/components/theme-script.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "theme-customizer",
+      "type": "registry:component",
+      "title": "Theme Customizer",
+      "description": "Pannello per scegliere colore principale, grigi, angoli e carattere, con anteprima dal vivo ed esportazione del CSS.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/palette",
+        "@fenix-ui/theme-script",
+        "@fenix-ui/popover",
+        "@fenix-ui/segmented-control",
+        "@fenix-ui/slider"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/components/theme-customizer.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
