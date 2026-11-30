@@ -20,6 +20,9 @@ export const screens = [
   { slug: "documento", title: "Editor di documenti", group: "Lavoro", layout: "app", blocks: ["document-editor"], description: "Testo ricco con toolbar, scorciatoie e salvataggio automatico." },
   { slug: "importa", title: "Importazione CSV", group: "Lavoro", layout: "app", blocks: ["data-import"], description: "Collegamento automatico delle colonne, controllo degli errori e avanzamento." },
   { slug: "attivita", title: "Lista attività", group: "Lavoro", layout: "app", blocks: ["task-list"], description: "Viste per scadenza, importanti, aggiunta rapida e riordino trascinando." },
+  { slug: "kanban", title: "Bacheca kanban", group: "Lavoro", layout: "app", blocks: ["kanban"], description: "Colonne con schede da trascinare, anche da tastiera, e aggiunta rapida." },
+  { slug: "calendario", title: "Calendario", group: "Lavoro", layout: "app", blocks: ["calendar-view"], description: "Vista mese e settimana, eventi colorati e dettagli a lato." },
+  { slug: "errori", title: "Pagine di errore", group: "Stati di sistema", layout: "plain", blocks: ["error-page"], description: "404, 500, offline e manutenzione, con le azioni giuste per ogni caso." },
 ] as const satisfies ReadonlyArray<{ slug: string; title: string; group: string; layout: ScreenLayout; blocks: ReadonlyArray<string>; description: string }>;
 
 export type ScreenSlug = (typeof screens)[number]["slug"];

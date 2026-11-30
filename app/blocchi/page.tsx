@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { BlocksClosing } from "@/components/showcase/blocks-closing";
+import { BlocksInteractive } from "@/components/showcase/blocks-extra";
 import { BlocksOpening } from "@/components/showcase/blocks-opening";
 import { BlocksStory } from "@/components/showcase/blocks-story";
 import { SiteHeader } from "@/components/showcase/site-header";
@@ -15,6 +16,7 @@ const sections = [
   { id: "apertura", label: "Apertura" },
   { id: "racconto", label: "Racconto" },
   { id: "chiusura", label: "Prova e chiusura" },
+  { id: "interattivi", label: "Interattivi" },
   { id: "pagine", label: "Pagine" },
 ] as const;
 
@@ -56,7 +58,9 @@ export default function BlocksPage() {
         <BlocksStory />
         <GroupTitle id="chiusura" eyebrow="03 · Prova e chiusura" title="Testimonianze, prezzi, form e footer" description="Le sezioni che convincono e convertono, più cookie banner e popup." />
         <BlocksClosing />
-        <GroupTitle id="pagine" eyebrow="04 · Pagine" title="Pagine complete" description="Cinque pagine intere, ognuna con navbar e footer dei blocchi qui sopra." />
+        <GroupTitle id="interattivi" eyebrow="05 · Interattivi" title="Kanban, calendario, mappe, terminale e confronti" description="Blocchi che si usano: trascini le schede, sfogli il calendario, scorri il confronto e guardi le notifiche arrivare." />
+        <BlocksInteractive />
+        <GroupTitle id="pagine" eyebrow="06 · Pagine" title="Pagine complete" description="Cinque pagine intere, ognuna con navbar e footer dei blocchi qui sopra." />
         <div className="mx-auto grid max-w-content gap-4 px-[var(--fenix-gutter)] py-14 sm:grid-cols-2 lg:grid-cols-3">
           {pages.map((page) => (
             <Link key={page.href} href={page.href} className="group/page flex flex-col gap-2 rounded-3xl border border-border bg-card p-6 transition-[translate,box-shadow] duration-[var(--fenix-duration-snappy)] ease-spring hover:-translate-y-0.5 hover:shadow-md">

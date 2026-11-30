@@ -3,18 +3,21 @@
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, BarChart3, Bell, CheckSquare, CreditCard, FileText, FolderOpen, Inbox, KeyRound, LayoutDashboard, LayoutGrid, MessagesSquare, Package, Plus, Rocket, Search, Settings, ShieldCheck, Upload, User, Users } from "lucide-react";
+import { ArrowLeft, BarChart3, Bell, CalendarDays, CheckSquare, Columns3, CreditCard, FileText, FolderOpen, Inbox, KeyRound, LayoutDashboard, LayoutGrid, MessagesSquare, Package, Plus, Rocket, Search, Settings, ShieldCheck, Upload, User, Users } from "lucide-react";
 import { AppPageHeader } from "@/registry/fenix-ui/blocks/app-page-header";
 import { AppShell, type NavSection } from "@/registry/fenix-ui/blocks/app-shell";
 import { AuthLayout } from "@/registry/fenix-ui/blocks/auth-layout";
+import { CalendarView } from "@/registry/fenix-ui/blocks/calendar-view";
 import { Chat } from "@/registry/fenix-ui/blocks/chat";
 import { CrudAdmin } from "@/registry/fenix-ui/blocks/crud-admin";
 import { DashboardOverview } from "@/registry/fenix-ui/blocks/dashboard-overview";
 import { DataImport } from "@/registry/fenix-ui/blocks/data-import";
 import { DocumentEditor } from "@/registry/fenix-ui/blocks/document-editor";
+import { ErrorPage, type ErrorKind } from "@/registry/fenix-ui/blocks/error-page";
 import { FileManager } from "@/registry/fenix-ui/blocks/file-manager";
 import { ForgotPassword } from "@/registry/fenix-ui/blocks/forgot-password";
 import { Inbox as InboxScreen } from "@/registry/fenix-ui/blocks/inbox";
+import { Kanban } from "@/registry/fenix-ui/blocks/kanban";
 import { LoginForm } from "@/registry/fenix-ui/blocks/login-form";
 import { OnboardingChecklist } from "@/registry/fenix-ui/blocks/onboarding-checklist";
 import { OnboardingWizard } from "@/registry/fenix-ui/blocks/onboarding-wizard";
@@ -32,6 +35,7 @@ import { SettingsTeam } from "@/registry/fenix-ui/blocks/settings-team";
 import { SignupForm } from "@/registry/fenix-ui/blocks/signup-form";
 import { TaskList } from "@/registry/fenix-ui/blocks/task-list";
 import { VerifyCode } from "@/registry/fenix-ui/blocks/verify-code";
+import { SegmentedControl, SegmentedControlItem } from "@/registry/fenix-ui/ui/segmented-control";
 import { Toaster, toast } from "@/registry/fenix-ui/ui/toast";
 import { screens, type ScreenSlug } from "@/components/showcase/screens-meta";
 
@@ -52,6 +56,8 @@ const nav: ReadonlyArray<NavSection> = [
     label: "Lavoro",
     items: [
       { label: "Attività", href: href("attivita"), icon: CheckSquare },
+      { label: "Kanban", href: href("kanban"), icon: Columns3 },
+      { label: "Calendario", href: href("calendario"), icon: CalendarDays },
       { label: "Documento", href: href("documento"), icon: FileText },
       { label: "File", href: href("file"), icon: FolderOpen },
       { label: "Chat", href: href("chat"), icon: MessagesSquare },
@@ -103,6 +109,29 @@ function ChecklistScreen() {
   );
 }
 
+const errorKinds: Array<{ value: ErrorKind; label: string }> = [
+  { value: "404", label: "404" },
+  { value: "500", label: "500" },
+  { value: "offline", label: "Offline" },
+  { value: "maintenance", label: "Manutenzione" },
+];
+
+function ErrorsScreen() {
+  const [kind, setKind] = useState<ErrorKind>("404");
+  return (
+    <div className="flex w-full flex-col items-center gap-2 py-8">
+      <SegmentedControl aria-label="Tipo di errore" size="sm" value={kind} onValueChange={setKind}>
+        {errorKinds.map((item) => (
+          <SegmentedControlItem key={item.value} value={item.value}>
+            {item.label}
+          </SegmentedControlItem>
+        ))}
+      </SegmentedControl>
+      <ErrorPage key={kind} kind={kind} homeHref={href("panoramica")} statusHref="/settori/saas" onRetry={() => toast("Riprovo…")} className="w-full" />
+    </div>
+  );
+}
+
 function content(slug: ScreenSlug): ReactNode {
   switch (slug) {
     case "panoramica":
@@ -143,6 +172,26 @@ function content(slug: ScreenSlug): ReactNode {
       return <DataImport />;
     case "attivita":
       return <TaskList />;
+    case "kanban":
+      return (
+        <div className="flex flex-col">
+          <AppPageHeader title="Bacheca del prodotto" description="Le attività del trimestre, dalla prima idea al rilascio." />
+          <div className="p-4 md:p-6">
+            <Kanban />
+          </div>
+        </div>
+      );
+    case "calendario":
+      return (
+        <div className="flex flex-col">
+          <AppPageHeader title="Calendario" description="Riunioni, scadenze e appuntamenti del team." />
+          <div className="p-4 md:p-6">
+            <CalendarView />
+          </div>
+        </div>
+      );
+    case "errori":
+      return <ErrorsScreen />;
   }
 }
 

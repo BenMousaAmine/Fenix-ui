@@ -8,13 +8,14 @@ export const metadata: Metadata = {
   title: "Schermate · Fenix UI",
 };
 
-const groups = ["Schermate principali", "Impostazioni", "Accesso", "Lavoro"] as const;
+const groups = ["Schermate principali", "Impostazioni", "Accesso", "Lavoro", "Stati di sistema"] as const;
 
 const ids: Record<(typeof groups)[number], string> = {
   "Schermate principali": "principali",
   Impostazioni: "impostazioni",
   Accesso: "accesso",
   Lavoro: "lavoro",
+  "Stati di sistema": "sistema",
 };
 
 const sections = groups.map((group) => ({ id: ids[group], label: group === "Schermate principali" ? "Principali" : group }));
