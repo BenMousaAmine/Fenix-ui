@@ -3,7 +3,7 @@ import { ThemeCustomizer } from "@/registry/fenix-ui/components/theme-customizer
 import { ThemeToggle, TransparencyToggle } from "@/registry/fenix-ui/components/theme-toggle";
 
 type SiteHeaderProps = {
-  current: "fondamenta" | "componenti" | "effetti" | "blocchi" | "schermate" | "settori" | "modelli" | "dashboard";
+  current: "fondamenta" | "componenti" | "effetti" | "vetro" | "blocchi" | "schermate" | "settori" | "modelli" | "dashboard";
   sections: ReadonlyArray<{ id: string; label: string }>;
 };
 
@@ -11,6 +11,7 @@ const pages = [
   { key: "fondamenta", href: "/", label: "Fondamenta" },
   { key: "componenti", href: "/componenti", label: "Componenti" },
   { key: "effetti", href: "/effetti", label: "Effetti" },
+  { key: "vetro", href: "/vetro", label: "Vetro" },
   { key: "blocchi", href: "/blocchi", label: "Blocchi" },
   { key: "schermate", href: "/schermate", label: "Schermate" },
   { key: "settori", href: "/settori", label: "Settori" },
@@ -34,7 +35,7 @@ export function SiteHeader({ current, sections }: SiteHeaderProps) {
               key={page.key}
               href={page.href}
               aria-current={current === page.key ? "page" : undefined}
-              className="whitespace-nowrap rounded-full px-3 py-1 text-footnote text-muted-foreground transition-colors duration-150 hover:text-foreground aria-[current=page]:bg-accent aria-[current=page]:text-foreground"
+              className="whitespace-nowrap rounded-full px-2.5 py-1 text-footnote text-muted-foreground transition-colors duration-150 hover:text-foreground aria-[current=page]:bg-accent aria-[current=page]:text-foreground"
             >
               {page.label}
             </Link>
@@ -53,7 +54,7 @@ export function SiteHeader({ current, sections }: SiteHeaderProps) {
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-2">
           <ThemeCustomizer />
-          <TransparencyToggle className="hidden lg:inline-flex" />
+          <TransparencyToggle className="hidden 2xl:inline-flex" />
           <ThemeToggle className="hidden sm:inline-flex" />
         </div>
       </div>
