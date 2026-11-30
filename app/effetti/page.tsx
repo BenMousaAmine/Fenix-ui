@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { EffectsBackgrounds } from "@/components/showcase/effects-backgrounds";
 import { EffectsCards } from "@/components/showcase/effects-cards";
 import { EffectsFilters } from "@/components/showcase/effects-filters";
+import { EffectsMicro } from "@/components/showcase/effects-micro";
 import { EffectsMotion } from "@/components/showcase/effects-motion";
 import { EffectsScroll } from "@/components/showcase/effects-scroll";
 import { EffectsText } from "@/components/showcase/effects-text";
@@ -20,6 +21,7 @@ const sections = [
   { id: "testo", label: "Testo" },
   { id: "scroll", label: "Cursore e scroll" },
   { id: "filtri", label: "Filtri" },
+  { id: "micro", label: "Micro-interazioni" },
 ] as const;
 
 export default function EffectsPage() {
@@ -51,6 +53,9 @@ export default function EffectsPage() {
         </Section>
         <Section id="filtri" eyebrow="06 · Filtri" title="Dithering, ASCII, pixel, vetro scanalato, gooey e motion blur" description="Filtri SVG e shader che si fermano fuori dallo schermo.">
           <EffectsFilters />
+        </Section>
+        <Section id="micro" eyebrow="07 · Micro-interazioni" title="Piccoli gesti che fanno la differenza" description="Numeri che scorrono, pulsanti con stati, conferme a scorrimento, isole che cambiano forma e popover che nascono dal pulsante. Tutti usabili da tastiera.">
+          <EffectsMicro />
         </Section>
       </main>
       <footer className="border-t border-border">
