@@ -58,7 +58,7 @@ function ThemeTransitionToggle({ className, duration = 520 }: ThemeTransitionTog
       </style>
       <button
         type="button"
-        aria-label={dark ? "Passa al tema chiaro" : "Passa al tema scuro"}
+        aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
         onClick={(event) => toggle(event.currentTarget)}
         className={cn(
           "fenix-press relative flex size-10 items-center justify-center overflow-hidden rounded-full border border-border bg-card text-foreground shadow-xs outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50",

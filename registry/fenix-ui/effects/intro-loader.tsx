@@ -13,7 +13,7 @@ type IntroLoaderProps = {
   label?: string;
 };
 
-function IntroLoader({ children, duration = 1600, once = true, storageKey = "fenix-intro", className, label = "Caricamento" }: IntroLoaderProps) {
+function IntroLoader({ children, duration = 1600, once = true, storageKey = "fenix-intro", className, label = "Loading" }: IntroLoaderProps) {
   const reduce = useReducedMotion();
   const [visible, setVisible] = useState(true);
   const [progress, setProgress] = useState(0);

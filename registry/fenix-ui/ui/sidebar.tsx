@@ -34,7 +34,7 @@ const SidebarContext = createContext<SidebarContextValue | null>(null);
 
 function useSidebar(): SidebarContextValue {
   const context = useContext(SidebarContext);
-  if (!context) throw new Error("useSidebar va usato dentro SidebarProvider.");
+  if (!context) throw new Error("useSidebar must be used inside SidebarProvider.");
   return context;
 }
 
@@ -124,8 +124,8 @@ function Sidebar({ side = "left", variant = "sidebar", collapsible = "icon", cla
           className="p-0 text-sidebar-foreground data-[swipe-axis=x]:[--drawer-content-width:var(--sidebar-width)] data-[swipe-axis=x]:sm:[--drawer-content-width:var(--sidebar-width)]"
           style={{ "--sidebar-width": SIDEBAR_WIDTH_MOBILE } as CSSProperties}
         >
-          <DrawerTitle className="sr-only">Navigazione</DrawerTitle>
-          <DrawerDescription className="sr-only">Menu di navigazione dell&apos;app</DrawerDescription>
+          <DrawerTitle className="sr-only">Navigation</DrawerTitle>
+          <DrawerDescription className="sr-only">App navigation menu</DrawerDescription>
           <div className="flex size-full flex-col">{children}</div>
         </DrawerContent>
       </Drawer>
@@ -182,7 +182,7 @@ function SidebarTrigger({ className, onClick, ...props }: ComponentProps<typeof 
       data-slot="sidebar-trigger"
       variant="ghost"
       size="icon-sm"
-      aria-label="Mostra o nascondi la barra laterale"
+      aria-label="Toggle sidebar"
       className={className}
       onClick={(event) => {
         onClick?.(event);
@@ -201,7 +201,7 @@ function SidebarRail({ className, ...props }: ComponentProps<"button">) {
     <button
       type="button"
       data-slot="sidebar-rail"
-      aria-label="Mostra o nascondi la barra laterale"
+      aria-label="Toggle sidebar"
       tabIndex={-1}
       onClick={toggleSidebar}
       className={cn(

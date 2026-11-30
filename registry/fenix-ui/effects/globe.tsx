@@ -95,7 +95,7 @@ function Globe({ className, markers = defaultMarkers, speed = 0.004 }: GlobeProp
 
   return (
     <div data-slot="globe" className={cn("relative mx-auto aspect-square w-full max-w-[32rem]", className)}>
-      <canvas ref={canvasRef} aria-label="Globo con le sedi" role="img" className="size-full cursor-grab touch-none active:cursor-grabbing [contain:layout_paint_size]" />
+      <canvas ref={canvasRef} aria-label="Globe with office locations" role="img" className="size-full cursor-grab touch-none active:cursor-grabbing [contain:layout_paint_size]" />
     </div>
   );
 }

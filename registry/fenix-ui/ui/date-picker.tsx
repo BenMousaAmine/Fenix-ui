@@ -23,7 +23,7 @@ type DatePickerProps = {
   disabled?: boolean;
 };
 
-function DatePicker({ value, onValueChange, placeholder = "Scegli una data", locale, className, disabled }: DatePickerProps) {
+function DatePicker({ value, onValueChange, placeholder = "Pick a date", locale, className, disabled }: DatePickerProps) {
   const [open, setOpen] = useState(false);
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -57,7 +57,7 @@ type DateRangePickerProps = {
   months?: number;
 };
 
-function DateRangePicker({ value, onValueChange, placeholder = "Scegli un periodo", locale, className, disabled, months = 2 }: DateRangePickerProps) {
+function DateRangePicker({ value, onValueChange, placeholder = "Pick a date range", locale, className, disabled, months = 2 }: DateRangePickerProps) {
   const label = value?.from ? (value.to ? `${formatDate(value.from, locale)} – ${formatDate(value.to, locale)}` : formatDate(value.from, locale)) : placeholder;
   return (
     <Popover>

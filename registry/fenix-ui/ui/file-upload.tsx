@@ -32,7 +32,7 @@ type FileUploadProps = {
   className?: string;
 };
 
-const sizeFormat = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 });
+const sizeFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
 
 function formatSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -49,7 +49,7 @@ const simulatedUpload: Uploader = (file, onProgress) =>
       onProgress(progress);
       if (progress >= 100) {
         window.clearInterval(timer);
-        if (/errore|error/i.test(file.name)) reject(new Error("Il server ha rifiutato il file"));
+        if (/error/i.test(file.name)) reject(new Error("The server rejected the file"));
         else resolve();
       }
     }, 120);
@@ -66,7 +66,7 @@ function matches(file: File, accept: ReadonlyArray<string>): boolean {
   });
 }
 
-function FileUpload({ accept = [], maxSize, multiple = true, maxFiles, upload = simulatedUpload, onChange, label = "Trascina qui i file", hint, className }: FileUploadProps) {
+function FileUpload({ accept = [], maxSize, multiple = true, maxFiles, upload = simulatedUpload, onChange, label = "Drag files here", hint, className }: FileUploadProps) {
   const inputId = useId();
   const [items, setItems] = useState<Array<UploadItem>>([]);
   const [dragging, setDragging] = useState(false);
@@ -93,7 +93,7 @@ function FileUpload({ accept = [], maxSize, multiple = true, maxFiles, upload = 
     upload(item.file, (progress) => setItems((current) => current.map((entry) => (entry.id === item.id ? { ...entry, progress } : entry))))
       .then(() => setItems((current) => current.map((entry) => (entry.id === item.id ? { ...entry, status: "done", progress: 100 } : entry))))
       .catch((error: unknown) =>
-        setItems((current) => current.map((entry) => (entry.id === item.id ? { ...entry, status: "error", error: error instanceof Error ? error.message : "Caricamento non riuscito" } : entry))),
+        setItems((current) => current.map((entry) => (entry.id === item.id ? { ...entry, status: "error", error: error instanceof Error ? error.message : "Upload failed" } : entry))),
       );
   };
 
@@ -107,7 +107,7 @@ function FileUpload({ accept = [], maxSize, multiple = true, maxFiles, upload = 
       const wrongType = !matches(file, accept);
       const preview = file.type.startsWith("image/") && !tooBig && !wrongType ? URL.createObjectURL(file) : undefined;
       if (preview) previews.current.add(preview);
-      const error = wrongType ? "Formato non accettato" : tooBig && maxSize ? `Supera ${formatSize(maxSize)}` : undefined;
+      const error = wrongType ? "Unsupported file type" : tooBig && maxSize ? `Exceeds ${formatSize(maxSize)}` : undefined;
       return { id, file, progress: 0, status: error ? "error" : "uploading", error, preview } satisfies UploadItem;
     });
     setItems((current) => (multiple ? [...current, ...created] : created));
@@ -145,7 +145,7 @@ function FileUpload({ accept = [], maxSize, multiple = true, maxFiles, upload = 
   };
 
   const full = maxFiles !== undefined && items.length >= maxFiles;
-  const rules = [accept.length ? accept.join(", ") : null, maxSize ? `fino a ${formatSize(maxSize)}` : null, maxFiles ? `massimo ${maxFiles} file` : null].filter(Boolean).join(" · ");
+  const rules = [accept.length ? accept.join(", ") : null, maxSize ? `up to ${formatSize(maxSize)}` : null, maxFiles ? `max ${maxFiles} ${maxFiles === 1 ? "file" : "files"}` : null].filter(Boolean).join(" · ");
 
   return (
     <div data-slot="file-upload" className={cn("flex flex-col gap-3", className)}>
@@ -163,9 +163,9 @@ function FileUpload({ accept = [], maxSize, multiple = true, maxFiles, upload = 
           <UploadCloud className="size-5" aria-hidden="true" />
         </span>
         <span className="flex flex-col gap-1">
-          <span className="text-body-sm font-medium">{dragging ? "Rilascia per caricare" : label}</span>
+          <span className="text-body-sm font-medium">{dragging ? "Drop to upload" : label}</span>
           <span className="text-footnote text-muted-foreground">
-            oppure <span className="font-medium text-primary underline-offset-4 group-hover/drop:underline">scegli dal computer</span>
+            or <span className="font-medium text-primary underline-offset-4 group-hover/drop:underline">browse files</span>
           </span>
           {(hint || rules) && <span className="text-caption text-muted-foreground">{hint ?? rules}</span>}
         </span>
@@ -182,7 +182,7 @@ function FileUpload({ accept = [], maxSize, multiple = true, maxFiles, upload = 
           className="sr-only"
         />
       </label>
-      <ul className="flex flex-col gap-2" aria-label="File caricati" aria-live="polite">
+      <ul className="flex flex-col gap-2" aria-label="Uploaded files" aria-live="polite">
         <AnimatePresence initial={false}>
           {items.map((item) => (
             <motion.li
@@ -212,20 +212,20 @@ function FileUpload({ accept = [], maxSize, multiple = true, maxFiles, upload = 
                 ) : item.status === "done" ? (
                   <span className="flex items-center gap-1 text-caption text-success-text">
                     <CircleCheck className="size-3.5" aria-hidden="true" />
-                    Caricato
+                    Uploaded
                   </span>
                 ) : (
-                  <span className="h-1 overflow-hidden rounded-full bg-fenix-gray-5" role="progressbar" aria-label={`Caricamento di ${item.file.name}`} aria-valuenow={Math.round(item.progress)} aria-valuemin={0} aria-valuemax={100}>
+                  <span className="h-1 overflow-hidden rounded-full bg-fenix-gray-5" role="progressbar" aria-label={`Uploading ${item.file.name}`} aria-valuenow={Math.round(item.progress)} aria-valuemin={0} aria-valuemax={100}>
                     <span className="block h-full rounded-full bg-primary transition-[width] duration-150" style={{ width: `${item.progress}%` }} />
                   </span>
                 )}
               </span>
-              {item.status === "error" && item.error && !/Formato|Supera/.test(item.error) && (
-                <Button variant="ghost" size="icon-sm" aria-label={`Riprova ${item.file.name}`} onClick={() => start(item)}>
+              {item.status === "error" && item.error && !/Unsupported|Exceeds/.test(item.error) && (
+                <Button variant="ghost" size="icon-sm" aria-label={`Retry ${item.file.name}`} onClick={() => start(item)}>
                   <RotateCcw />
                 </Button>
               )}
-              <Button variant="ghost" size="icon-sm" aria-label={`Rimuovi ${item.file.name}`} onClick={() => remove(item.id)}>
+              <Button variant="ghost" size="icon-sm" aria-label={`Remove ${item.file.name}`} onClick={() => remove(item.id)}>
                 <X />
               </Button>
             </motion.li>

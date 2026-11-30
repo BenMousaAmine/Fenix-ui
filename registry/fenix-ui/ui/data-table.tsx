@@ -94,13 +94,13 @@ export function selectColumn<TData extends RowData>(): DataTableColumnDef<TData>
     id: "select",
     header: ({ table }) => (
       <Checkbox
-        aria-label="Seleziona tutte le righe della pagina"
+        aria-label="Select all rows on this page"
         checked={table.getIsAllPageRowsSelected()}
         indeterminate={table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected()}
         onCheckedChange={(checked) => table.toggleAllPageRowsSelected(checked)}
       />
     ),
-    cell: ({ row }) => <Checkbox aria-label="Seleziona la riga" checked={row.getIsSelected()} onCheckedChange={(checked) => row.toggleSelected(checked)} />,
+    cell: ({ row }) => <Checkbox aria-label="Select row" checked={row.getIsSelected()} onCheckedChange={(checked) => row.toggleSelected(checked)} />,
     enableSorting: false,
     enableHiding: false,
     enableGlobalFilter: false,
@@ -112,13 +112,13 @@ export function selectColumn<TData extends RowData>(): DataTableColumnDef<TData>
 export function expandColumn<TData extends RowData>(): DataTableColumnDef<TData> {
   return {
     id: "expand",
-    header: () => <span className="sr-only">Dettagli</span>,
+    header: () => <span className="sr-only">Details</span>,
     cell: ({ row }) => (
       <Button
         variant="ghost"
         size="icon-xs"
         aria-expanded={row.getIsExpanded()}
-        aria-label={row.getIsExpanded() ? "Nascondi i dettagli" : "Mostra i dettagli"}
+        aria-label={row.getIsExpanded() ? "Hide details" : "Show details"}
         onClick={row.getToggleExpandedHandler()}
       >
         <ChevronRight className={cn("transition-transform duration-[var(--fenix-duration-snappy)] ease-spring motion-reduce:transition-none", row.getIsExpanded() && "rotate-90")} />
@@ -207,7 +207,7 @@ export function DataTableFacetFilter<TData extends RowData>({ column, title, opt
           <>
             <Separator className="my-1" />
             <Button variant="ghost" size="sm" className="w-full" onClick={() => column?.setFilterValue(undefined)}>
-              Azzera filtro
+              Clear filter
             </Button>
           </>
         )}
@@ -228,10 +228,10 @@ export function DataTableViewOptions<TData extends RowData>({ table }: { table: 
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
         <Settings2 />
-        Colonne
+        Columns
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="max-h-80 min-w-44 overflow-y-auto">
-        <DropdownMenuLabel>Mostra colonne</DropdownMenuLabel>
+        <DropdownMenuLabel>Show columns</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {table
           .getAllLeafColumns()
@@ -254,7 +254,7 @@ export function DataTablePagination<TData extends RowData>({ table, pageSizes = 
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-footnote text-muted-foreground">
       <div className="flex items-center gap-2">
-        <span>Righe per pagina</span>
+        <span>Rows per page</span>
         <Select items={items} value={String(pageSize)} onValueChange={(value) => table.setPageSize(Number(value))}>
           <SelectTrigger size="sm" className="min-w-20">
             <SelectValue />
@@ -269,19 +269,19 @@ export function DataTablePagination<TData extends RowData>({ table, pageSizes = 
         </Select>
       </div>
       <span className="tabular-nums">
-        Pagina {pageIndex + 1} di {Math.max(1, table.getPageCount())}
+        Page {pageIndex + 1} of {Math.max(1, table.getPageCount())}
       </span>
       <div className="flex items-center gap-1">
-        <Button variant="outline" size="icon-sm" aria-label="Prima pagina" onClick={() => table.setPageIndex(0)} disabled={!table.getCanPreviousPage()}>
+        <Button variant="outline" size="icon-sm" aria-label="First page" onClick={() => table.setPageIndex(0)} disabled={!table.getCanPreviousPage()}>
           <ChevronsLeft />
         </Button>
-        <Button variant="outline" size="icon-sm" aria-label="Pagina precedente" onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>
+        <Button variant="outline" size="icon-sm" aria-label="Previous page" onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>
           <ChevronLeft />
         </Button>
-        <Button variant="outline" size="icon-sm" aria-label="Pagina successiva" onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
+        <Button variant="outline" size="icon-sm" aria-label="Next page" onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
           <ChevronRight />
         </Button>
-        <Button variant="outline" size="icon-sm" aria-label="Ultima pagina" onClick={() => table.setPageIndex(table.getPageCount() - 1)} disabled={!table.getCanNextPage()}>
+        <Button variant="outline" size="icon-sm" aria-label="Last page" onClick={() => table.setPageIndex(table.getPageCount() - 1)} disabled={!table.getCanNextPage()}>
           <ChevronsRight />
         </Button>
       </div>
@@ -372,7 +372,7 @@ function ResizeHandle<TData extends RowData>({ header, table }: { header: AnyHea
     <div
       role="separator"
       aria-orientation="vertical"
-      aria-label={`Larghezza della colonna ${columnLabel(column)}`}
+      aria-label={`${columnLabel(column)} column width`}
       aria-valuenow={Math.round(size)}
       aria-valuemin={min}
       aria-valuemax={max}
@@ -391,8 +391,8 @@ export function DataTable<TData extends RowData>({
   columns,
   data,
   getRowId,
-  searchPlaceholder = "Cerca…",
-  emptyMessage = "Nessun risultato.",
+  searchPlaceholder = "Search…",
+  emptyMessage = "No results.",
   pageSize = 10,
   pageSizes,
   virtual,
@@ -660,10 +660,10 @@ export function DataTable<TData extends RowData>({
   const tableStyle: CSSProperties | undefined = resizable ? { width: table.getTotalSize(), tableLayout: "fixed" } : undefined;
   const sortable = visibleColumns.filter((column) => column.getCanSort());
   const sortItems = [
-    { value: "none", label: "Ordine predefinito" },
+    { value: "none", label: "Default order" },
     ...sortable.flatMap((column) => [
-      { value: `${column.id}:asc`, label: `${columnLabel(column)} · crescente` },
-      { value: `${column.id}:desc`, label: `${columnLabel(column)} · decrescente` },
+      { value: `${column.id}:asc`, label: `${columnLabel(column)} · ascending` },
+      { value: `${column.id}:desc`, label: `${columnLabel(column)} · descending` },
     ]),
   ];
   const activeSort = table.state.sorting[0];
@@ -681,7 +681,7 @@ export function DataTable<TData extends RowData>({
                 indeterminate={table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected()}
                 onCheckedChange={(checked) => table.toggleAllPageRowsSelected(checked)}
               />
-              Seleziona tutte
+              Select all
             </label>
           )}
           {sortable.length > 0 && (
@@ -698,7 +698,7 @@ export function DataTable<TData extends RowData>({
                 table.setSorting([{ id, desc: direction === "desc" }]);
               }}
             >
-              <SelectTrigger size="sm" aria-label="Ordina per" className="min-w-0">
+              <SelectTrigger size="sm" aria-label="Sort by" className="min-w-0">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -758,7 +758,7 @@ export function DataTable<TData extends RowData>({
                   <>
                     <Button variant="ghost" size="sm" className="-mx-2 w-fit" aria-expanded={row.getIsExpanded()} onClick={row.getToggleExpandedHandler()}>
                       <ChevronRight className={cn("transition-transform duration-[var(--fenix-duration-snappy)] ease-spring motion-reduce:transition-none", row.getIsExpanded() && "rotate-90")} />
-                      {row.getIsExpanded() ? "Nascondi i dettagli" : "Mostra i dettagli"}
+                      {row.getIsExpanded() ? "Hide details" : "Show details"}
                     </Button>
                     {row.getIsExpanded() && (
                       <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} transition={spring.smooth} className="overflow-hidden">
@@ -794,7 +794,7 @@ export function DataTable<TData extends RowData>({
       )}
       {pagination === "load-more" && shownCount < totalCount && (
         <Button variant="outline" size="sm" onClick={() => table.setPageSize(currentPageSize + step)}>
-          Carica altri {Math.min(step, totalCount - shownCount)}
+          Load {Math.min(step, totalCount - shownCount)} more
         </Button>
       )}
     </>
@@ -802,10 +802,10 @@ export function DataTable<TData extends RowData>({
 
   const summary =
     selectedRows.length > 0
-      ? `${selectedRows.length} di ${totalCount} selezionate`
+      ? `${selectedRows.length} of ${totalCount} selected`
       : pagination === "load-more" && !virtual
-        ? `${Math.min(shownCount, totalCount)} di ${totalCount} mostrati`
-        : `${totalCount} risultati`;
+        ? `${Math.min(shownCount, totalCount)} of ${totalCount} shown`
+        : `${totalCount} ${totalCount === 1 ? "result" : "results"}`;
 
   return (
     <div data-slot="data-table" className={cn("@container relative flex flex-col gap-3", className)}>
@@ -833,7 +833,7 @@ export function DataTable<TData extends RowData>({
               table.setGlobalFilter("");
             }}
           >
-            Azzera
+            Clear
             <X />
           </Button>
         )}
@@ -885,13 +885,13 @@ export function DataTable<TData extends RowData>({
             transition={spring.snappy}
             className="sticky bottom-4 z-20 mx-auto flex w-fit items-center gap-2 rounded-2xl py-1.5 pl-4 pr-1.5 text-body-sm"
           >
-            <span className="font-medium tabular-nums">{selectedRows.length} selezionate</span>
+            <span className="font-medium tabular-nums">{selectedRows.length} selected</span>
             <Separator orientation="vertical" className="mx-1 h-5" />
             {bulkActions(
               selectedRows.map((row) => row.original),
               clearSelection,
             )}
-            <Button variant="ghost" size="icon-sm" aria-label="Annulla selezione" onClick={clearSelection}>
+            <Button variant="ghost" size="icon-sm" aria-label="Clear selection" onClick={clearSelection}>
               <X />
             </Button>
           </motion.div>

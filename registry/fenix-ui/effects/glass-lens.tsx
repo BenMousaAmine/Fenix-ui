@@ -13,7 +13,7 @@ type GlassLensProps = {
   className?: string;
 };
 
-function GlassLens({ size = 160, initial = { x: 0.5, y: 0.5 }, optics, label = "Lente", className }: GlassLensProps) {
+function GlassLens({ size = 160, initial = { x: 0.5, y: 0.5 }, optics, label = "Lens", className }: GlassLensProps) {
   const [position, setPosition] = useState(initial);
   const drag = useRef<{ x: number; y: number; start: { x: number; y: number }; width: number; height: number } | null>(null);
   const lens: Partial<GlassOptics> = { refraction: 1.7, thickness: size * 0.32, bevel: size * 0.42, dispersion: 0.45, frost: 0, specular: 0.7, tint: 0.02, saturation: 1.25, zoom: 0.35, ...optics };
@@ -50,7 +50,7 @@ function GlassLens({ size = 160, initial = { x: 0.5, y: 0.5 }, optics, label = "
     <div
       role="button"
       tabIndex={0}
-      aria-label={`${label}: trascinala o usa le frecce per spostarla`}
+      aria-label={`${label}: drag it or use the arrow keys to move it`}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={() => {

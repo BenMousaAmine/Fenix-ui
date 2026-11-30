@@ -42,7 +42,7 @@ function TopCard({ children, onDone }: { children: ReactNode; onDone: (direction
   );
 }
 
-function SwipeDeck<T>({ items, renderItem, getKey, onSwipe, loop = true, className, label = "Pila di card: usa le frecce per scorrere" }: SwipeDeckProps<T>) {
+function SwipeDeck<T>({ items, renderItem, getKey, onSwipe, loop = true, className, label = "Card stack: use the arrow keys to swipe" }: SwipeDeckProps<T>) {
   const [index, setIndex] = useState(0);
   const [exitDirection, setExitDirection] = useState<Direction>("right");
   const remaining = loop ? items.length : Math.max(0, items.length - index);

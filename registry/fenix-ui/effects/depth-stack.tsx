@@ -14,7 +14,7 @@ type DepthStackProps<T> = {
   label?: string;
 };
 
-function DepthStack<T>({ items, renderItem, getKey, className, label = "Pila in profondità" }: DepthStackProps<T>) {
+function DepthStack<T>({ items, renderItem, getKey, className, label = "Depth stack" }: DepthStackProps<T>) {
   const [active, setActive] = useState(0);
   const lastWheel = useRef(0);
   const go = (step: number) => setActive((value) => Math.max(0, Math.min(items.length - 1, value + step)));
@@ -36,7 +36,7 @@ function DepthStack<T>({ items, renderItem, getKey, className, label = "Pila in 
       <div
         data-slot="depth-stack"
         role="group"
-        aria-label={`${label}, ${active + 1} di ${items.length}`}
+        aria-label={`${label}, ${active + 1} of ${items.length}`}
         tabIndex={0}
         onWheel={onWheel}
         onKeyDown={onKeyDown}
@@ -69,7 +69,7 @@ function DepthStack<T>({ items, renderItem, getKey, className, label = "Pila in 
       <div className="flex flex-col gap-2">
         <button
           type="button"
-          aria-label="Card precedente"
+          aria-label="Previous card"
           onClick={() => go(-1)}
           disabled={active === 0}
           className="flex size-9 items-center justify-center rounded-full border border-border bg-card shadow-xs outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-40"
@@ -78,7 +78,7 @@ function DepthStack<T>({ items, renderItem, getKey, className, label = "Pila in 
         </button>
         <button
           type="button"
-          aria-label="Card successiva"
+          aria-label="Next card"
           onClick={() => go(1)}
           disabled={active === items.length - 1}
           className="flex size-9 items-center justify-center rounded-full border border-border bg-card shadow-xs outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-40"

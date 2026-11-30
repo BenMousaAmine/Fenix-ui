@@ -78,7 +78,7 @@ function AvatarGroup({ className, max, size = "md", children, ...props }: Avatar
         <span
           data-slot="avatar"
           role="img"
-          aria-label={`Altre ${hidden} persone`}
+          aria-label={`${hidden} more ${hidden === 1 ? "person" : "people"}`}
           className={cn("relative inline-flex shrink-0 items-center justify-center rounded-full bg-muted font-medium tabular-nums text-muted-foreground ring-2 ring-background", sizes[size])}
         >
           +{hidden}

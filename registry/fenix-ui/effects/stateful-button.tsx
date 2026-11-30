@@ -22,7 +22,7 @@ type StatefulButtonProps = {
   className?: string;
 };
 
-function StatefulButton({ action, children, loadingLabel = "Un momento…", successLabel = "Fatto", errorLabel = "Riprova", resetAfter = 1800, variant, size, className }: StatefulButtonProps) {
+function StatefulButton({ action, children, loadingLabel = "One moment…", successLabel = "Done", errorLabel = "Try again", resetAfter = 1800, variant, size, className }: StatefulButtonProps) {
   const [state, setState] = useState<State>("idle");
   const timer = useRef<number | undefined>(undefined);
   const reduce = useReducedMotion();

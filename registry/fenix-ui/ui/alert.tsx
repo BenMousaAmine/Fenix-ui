@@ -45,7 +45,7 @@ type AlertProps = ComponentProps<"div"> & {
   closeLabel?: string;
 };
 
-function Alert({ className, tone = "info", appearance = "soft", icon, onClose, closeLabel = "Chiudi l'avviso", role, children, ...props }: AlertProps) {
+function Alert({ className, tone = "info", appearance = "soft", icon, onClose, closeLabel = "Dismiss alert", role, children, ...props }: AlertProps) {
   return (
     <div
       data-slot="alert"

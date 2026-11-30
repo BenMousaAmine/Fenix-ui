@@ -23,10 +23,10 @@ export const defaultOptics: GlassOptics = {
 };
 
 export const opticsPresets = {
-  acqua: { refraction: 1.33, thickness: 22, bevel: 26, dispersion: 0.15, frost: 0.5, specular: 0.45, tint: 0.06, saturation: 1.3, zoom: 0 },
-  cristallo: { refraction: 1.6, thickness: 40, bevel: 18, dispersion: 0.55, frost: 0, specular: 0.75, tint: 0.04, saturation: 1.6, zoom: 0 },
-  ghiaccio: { refraction: 1.31, thickness: 26, bevel: 30, dispersion: 0.1, frost: 6, specular: 0.4, tint: 0.22, saturation: 1.2, zoom: 0 },
-  prisma: { refraction: 1.9, thickness: 48, bevel: 34, dispersion: 1, frost: 0, specular: 0.6, tint: 0.02, saturation: 1.8, zoom: 0 },
+  water: { refraction: 1.33, thickness: 22, bevel: 26, dispersion: 0.15, frost: 0.5, specular: 0.45, tint: 0.06, saturation: 1.3, zoom: 0 },
+  crystal: { refraction: 1.6, thickness: 40, bevel: 18, dispersion: 0.55, frost: 0, specular: 0.75, tint: 0.04, saturation: 1.6, zoom: 0 },
+  ice: { refraction: 1.31, thickness: 26, bevel: 30, dispersion: 0.1, frost: 6, specular: 0.4, tint: 0.22, saturation: 1.2, zoom: 0 },
+  prism: { refraction: 1.9, thickness: 48, bevel: 34, dispersion: 1, frost: 0, specular: 0.6, tint: 0.02, saturation: 1.8, zoom: 0 },
 } satisfies Record<string, GlassOptics>;
 
 export type OpticsPreset = keyof typeof opticsPresets;

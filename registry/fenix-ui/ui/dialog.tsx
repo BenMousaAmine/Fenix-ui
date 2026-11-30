@@ -37,7 +37,7 @@ type DialogContentProps = DialogPrimitive.Popup.Props & {
   closeLabel?: string;
 };
 
-function DialogContent({ className, children, showCloseButton = true, closeLabel = "Chiudi", ...props }: DialogContentProps) {
+function DialogContent({ className, children, showCloseButton = true, closeLabel = "Close", ...props }: DialogContentProps) {
   return (
     <DialogPortal>
       <DialogOverlay />

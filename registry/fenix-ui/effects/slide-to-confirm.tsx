@@ -15,7 +15,7 @@ type SlideToConfirmProps = {
 
 const HANDLE = 48;
 
-function SlideToConfirm({ label = "Scorri per confermare", confirmedLabel = "Confermato", onConfirm, className }: SlideToConfirmProps) {
+function SlideToConfirm({ label = "Slide to confirm", confirmedLabel = "Confirmed", onConfirm, className }: SlideToConfirmProps) {
   const track = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const [done, setDone] = useState(false);
@@ -49,7 +49,7 @@ function SlideToConfirm({ label = "Scorri per confermare", confirmedLabel = "Con
       </motion.span>
       <motion.button
         type="button"
-        aria-label={done ? `${confirmedLabel}. Premi per annullare` : `${label}. Oppure premi Invio`}
+        aria-label={done ? `${confirmedLabel}. Press to undo` : `${label}. Or press Enter`}
         drag={done ? false : "x"}
         dragConstraints={track}
         dragElastic={0.04}

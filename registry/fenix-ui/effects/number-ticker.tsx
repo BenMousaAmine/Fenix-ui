@@ -31,7 +31,7 @@ function Digit({ digit, still }: { digit: number; still: boolean }) {
   );
 }
 
-function NumberTicker({ value, format, locale = "it-IT", className }: NumberTickerProps) {
+function NumberTicker({ value, format, locale = "en-US", className }: NumberTickerProps) {
   const still = Boolean(useReducedMotion());
   const text = new Intl.NumberFormat(locale, format).format(value);
   const characters = Array.from(text);

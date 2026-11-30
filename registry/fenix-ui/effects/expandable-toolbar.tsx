@@ -21,7 +21,7 @@ type ExpandableToolbarProps = {
 
 const morph = { type: "spring", stiffness: 400, damping: 34, mass: 0.85 } as const;
 
-function ExpandableToolbar({ tools, label = "Strumenti", className }: ExpandableToolbarProps) {
+function ExpandableToolbar({ tools, label = "Tools", className }: ExpandableToolbarProps) {
   const [active, setActive] = useState<string | null>(null);
   const [focused, setFocused] = useState(0);
   const buttons = useRef<Array<HTMLButtonElement | null>>([]);
@@ -64,7 +64,7 @@ function ExpandableToolbar({ tools, label = "Strumenti", className }: Expandable
           {tool?.panel ? (
             <motion.div key={`panel-${tool.id}`} layout initial={{ opacity: 0, filter: "blur(4px)" }} animate={{ opacity: 1, filter: "blur(0px)" }} exit={{ opacity: 0, filter: "blur(4px)" }} className="flex w-[min(20rem,80vw)] flex-col gap-2 p-1.5">
               <div className="flex items-center gap-2">
-                <button type="button" onClick={close} aria-label="Torna agli strumenti" className="flex size-8 items-center justify-center rounded-xl outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50">
+                <button type="button" onClick={close} aria-label="Back to tools" className="flex size-8 items-center justify-center rounded-xl outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50">
                   <ArrowLeft className="size-4" aria-hidden="true" />
                 </button>
                 <span className="text-body-sm font-medium">{tool.label}</span>

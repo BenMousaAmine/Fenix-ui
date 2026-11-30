@@ -25,7 +25,7 @@ const CarouselContext = createContext<CarouselContextValue | null>(null);
 
 function useCarousel(): CarouselContextValue {
   const context = useContext(CarouselContext);
-  if (!context) throw new Error("I pezzi del Carousel vanno usati dentro Carousel.");
+  if (!context) throw new Error("Carousel parts must be used inside Carousel.");
   return context;
 }
 
@@ -35,7 +35,7 @@ type CarouselProps = ComponentProps<"section"> & {
   label?: string;
 };
 
-function Carousel({ autoplay, loop = false, label = "Carosello", className, children, onMouseEnter, onMouseLeave, onFocus, onBlur, ...props }: CarouselProps) {
+function Carousel({ autoplay, loop = false, label = "Carousel", className, children, onMouseEnter, onMouseLeave, onFocus, onBlur, ...props }: CarouselProps) {
   const reduce = useReducedMotion();
   const viewport = useRef<HTMLDivElement | null>(null);
   const [state, setState] = useState<CarouselState>({ index: 0, count: 0, canPrevious: false, canNext: false });
@@ -119,7 +119,7 @@ function Carousel({ autoplay, loop = false, label = "Carosello", className, chil
     <CarouselContext.Provider value={{ ...state, viewportRef, scrollTo, previous, next, pause: setPaused }}>
       <section
         data-slot="carousel"
-        aria-roledescription="carosello"
+        aria-roledescription="carousel"
         aria-label={label}
         className={cn("relative flex min-w-0 flex-col gap-3", className)}
         onMouseEnter={(event) => {
@@ -142,7 +142,7 @@ function Carousel({ autoplay, loop = false, label = "Carosello", className, chil
       >
         {children}
         <p className="sr-only" aria-live="polite">
-          {state.count ? `Slide ${state.index + 1} di ${state.count}` : ""}
+          {state.count ? `Slide ${state.index + 1} of ${state.count}` : ""}
         </p>
       </section>
     </CarouselContext.Provider>
@@ -184,7 +184,7 @@ function CarouselItem({ className, ...props }: ComponentProps<"div">) {
 function CarouselPrevious({ className, ...props }: ComponentProps<typeof Button>) {
   const { previous, canPrevious } = useCarousel();
   return (
-    <Button variant="outline" size="icon-sm" shape="pill" aria-label="Slide precedente" onClick={previous} disabled={!canPrevious} className={className} {...props}>
+    <Button variant="outline" size="icon-sm" shape="pill" aria-label="Previous slide" onClick={previous} disabled={!canPrevious} className={className} {...props}>
       <ChevronLeft />
     </Button>
   );
@@ -193,7 +193,7 @@ function CarouselPrevious({ className, ...props }: ComponentProps<typeof Button>
 function CarouselNext({ className, ...props }: ComponentProps<typeof Button>) {
   const { next, canNext } = useCarousel();
   return (
-    <Button variant="outline" size="icon-sm" shape="pill" aria-label="Slide successiva" onClick={next} disabled={!canNext} className={className} {...props}>
+    <Button variant="outline" size="icon-sm" shape="pill" aria-label="Next slide" onClick={next} disabled={!canNext} className={className} {...props}>
       <ChevronRight />
     </Button>
   );
@@ -207,7 +207,7 @@ function CarouselDots({ className }: { className?: string }) {
         <button
           key={position}
           type="button"
-          aria-label={`Vai alla slide ${position + 1} di ${count}`}
+          aria-label={`Go to slide ${position + 1} of ${count}`}
           aria-current={position === index ? "true" : undefined}
           onClick={() => scrollTo(position)}
           className={cn(

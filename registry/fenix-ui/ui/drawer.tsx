@@ -15,7 +15,7 @@ const DrawerContext = createContext<DrawerContextValue | null>(null);
 
 function useDrawer(): DrawerContextValue {
   const context = useContext(DrawerContext);
-  if (!context) throw new Error("useDrawer va usato dentro Drawer.");
+  if (!context) throw new Error("useDrawer must be used inside Drawer.");
   return context;
 }
 

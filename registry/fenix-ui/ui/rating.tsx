@@ -19,9 +19,9 @@ type RatingProps = {
   className?: string;
 };
 
-const decimal = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 });
+const decimal = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
 
-function Rating({ value, defaultValue = 0, onValueChange, max = 5, allowHalf = false, readOnly = false, disabled = false, size = "md", label = "Valutazione", className }: RatingProps) {
+function Rating({ value, defaultValue = 0, onValueChange, max = 5, allowHalf = false, readOnly = false, disabled = false, size = "md", label = "Rating", className }: RatingProps) {
   const [inner, setInner] = useState(defaultValue);
   const [hover, setHover] = useState<number | null>(null);
   const current = value ?? inner;
@@ -56,7 +56,7 @@ function Rating({ value, defaultValue = 0, onValueChange, max = 5, allowHalf = f
     }
   };
 
-  const text = `${decimal.format(current)} su ${max}`;
+  const text = `${decimal.format(current)} out of ${max}`;
 
   return (
     <div

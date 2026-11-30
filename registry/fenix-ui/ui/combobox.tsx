@@ -27,12 +27,12 @@ function ComboboxInput({ className, wrapperClassName, showClear = false, showTri
       <ComboboxPrimitive.Input data-slot="combobox-input" disabled={disabled} className={cn(inputClasses, "pr-16", className)} {...props} />
       <div className="absolute inset-y-0 right-1 flex items-center gap-0.5">
         {showClear && (
-          <ComboboxPrimitive.Clear aria-label="Cancella" disabled={disabled} className={iconButtonClasses}>
+          <ComboboxPrimitive.Clear aria-label="Clear" disabled={disabled} className={iconButtonClasses}>
             <X />
           </ComboboxPrimitive.Clear>
         )}
         {showTrigger && (
-          <ComboboxPrimitive.Trigger aria-label="Mostra le opzioni" disabled={disabled} className={iconButtonClasses}>
+          <ComboboxPrimitive.Trigger aria-label="Show options" disabled={disabled} className={iconButtonClasses}>
             <ChevronsUpDown />
           </ComboboxPrimitive.Trigger>
         )}
@@ -118,7 +118,7 @@ function ComboboxChip({ className, children, ...props }: ComboboxPrimitive.Chip.
       {...props}
     >
       {children}
-      <ComboboxPrimitive.ChipRemove aria-label="Rimuovi" className="flex size-5 items-center justify-center rounded-sm opacity-60 hover:bg-fenix-blue-5 hover:opacity-100 [&_svg]:size-3">
+      <ComboboxPrimitive.ChipRemove aria-label="Remove" className="flex size-5 items-center justify-center rounded-sm opacity-60 hover:bg-fenix-blue-5 hover:opacity-100 [&_svg]:size-3">
         <X />
       </ComboboxPrimitive.ChipRemove>
     </ComboboxPrimitive.Chip>

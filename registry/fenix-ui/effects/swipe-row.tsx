@@ -80,7 +80,7 @@ function SwipeRow({ actions, children, label, className }: SwipeRowProps) {
         <button
           type="button"
           aria-expanded={open}
-          aria-label={open ? `Chiudi le azioni per ${label}` : `Azioni per ${label}`}
+          aria-label={open ? `Close actions for ${label}` : `Actions for ${label}`}
           onClick={() => {
             settle(!open);
             if (!open) window.setTimeout(() => first.current?.focus(), 60);

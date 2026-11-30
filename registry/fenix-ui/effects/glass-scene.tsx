@@ -173,7 +173,7 @@ export function paintWallpaper(context: CanvasRenderingContext2D, width: number,
     const size = Math.max(28, min / 7);
     context.font = `800 ${size}px ui-sans-serif, system-ui, sans-serif`;
     context.textBaseline = "middle";
-    const words = ["VETRO", "LUCE", "FENIX", "ONDA"];
+    const words = ["GLASS", "LIGHT", "FENIX", "WAVE"];
     const palette = dark ? ["#7aa2ff", "#ff8fb1", "#ffd166", "#5eead4"] : ["#1f4fd6", "#d6336c", "#e8590c", "#0c8599"];
     for (let row = 0; row * size * 1.05 < height + size; row += 1) {
       let x = -((row * size * 0.9) % (size * 3));
@@ -370,7 +370,7 @@ function hit(shapes: ReadonlyArray<GlassShape>, x: number, y: number, width: num
   return -1;
 }
 
-function GlassScene({ shapes, onShapesChange, optics, wallpaper = "aurora", image, interactive = false, debug = false, label = "Scena in vetro", className, children, ...props }: GlassSceneProps) {
+function GlassScene({ shapes, onShapesChange, optics, wallpaper = "aurora", image, interactive = false, debug = false, label = "Glass scene", className, children, ...props }: GlassSceneProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rendererRef = useRef<Renderer | null>(null);
@@ -574,7 +574,7 @@ function GlassScene({ shapes, onShapesChange, optics, wallpaper = "aurora", imag
           <button
             key={shape.id}
             type="button"
-            aria-label={`${shape.label ?? `Vetro ${index + 1}`}: usa le frecce per spostarlo`}
+            aria-label={`${shape.label ?? `Glass ${index + 1}`}: use the arrow keys to move it`}
             onKeyDown={onKeyDown(index)}
             className="absolute -translate-x-1/2 -translate-y-1/2 cursor-[inherit] outline-none focus-visible:ring-3 focus-visible:ring-white/80"
             style={{ left: `${shape.x * 100}%`, top: `${shape.y * 100}%`, width: shape.width, height: shape.height, borderRadius: shape.radius ?? Math.min(shape.width, shape.height) / 2 }}

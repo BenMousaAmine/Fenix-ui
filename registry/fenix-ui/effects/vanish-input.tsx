@@ -15,7 +15,7 @@ type VanishInputProps = {
   className?: string;
 };
 
-function VanishInput({ placeholders, onSubmit, label = "Chiedi qualcosa", interval = 3000, className }: VanishInputProps) {
+function VanishInput({ placeholders, onSubmit, label = "Ask anything", interval = 3000, className }: VanishInputProps) {
   const [value, setValue] = useState("");
   const [index, setIndex] = useState(0);
   const [vanishing, setVanishing] = useState(false);
@@ -121,7 +121,7 @@ function VanishInput({ placeholders, onSubmit, label = "Chiedi qualcosa", interv
       </AnimatePresence>
       <button
         type="submit"
-        aria-label="Invia"
+        aria-label="Send"
         disabled={!value.trim()}
         className="fenix-press absolute right-1.5 z-[2] flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground outline-none transition-opacity focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-40"
       >

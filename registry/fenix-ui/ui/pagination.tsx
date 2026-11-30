@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { Button, buttonVariants } from "@/registry/fenix-ui/ui/button";
 
 function Pagination({ className, ...props }: ComponentProps<"nav">) {
-  return <nav aria-label="Paginazione" data-slot="pagination" className={cn("mx-auto flex w-full justify-center", className)} {...props} />;
+  return <nav aria-label="Pagination" data-slot="pagination" className={cn("mx-auto flex w-full justify-center", className)} {...props} />;
 }
 
 function PaginationContent({ className, ...props }: ComponentProps<"ul">) {
@@ -34,7 +34,7 @@ function PaginationLink({ className, isActive = false, size = "icon", ...props }
   );
 }
 
-function PaginationPrevious({ className, label = "Precedente", ...props }: ComponentProps<"a"> & { label?: string }) {
+function PaginationPrevious({ className, label = "Previous", ...props }: ComponentProps<"a"> & { label?: string }) {
   return (
     <PaginationLink aria-label={label} size="md" className={cn("gap-1 pl-2.5", className)} {...props}>
       <ChevronLeft />
@@ -43,7 +43,7 @@ function PaginationPrevious({ className, label = "Precedente", ...props }: Compo
   );
 }
 
-function PaginationNext({ className, label = "Successiva", ...props }: ComponentProps<"a"> & { label?: string }) {
+function PaginationNext({ className, label = "Next", ...props }: ComponentProps<"a"> & { label?: string }) {
   return (
     <PaginationLink aria-label={label} size="md" className={cn("gap-1 pr-2.5", className)} {...props}>
       <span className="hidden sm:block">{label}</span>
@@ -56,7 +56,7 @@ function PaginationEllipsis({ className, ...props }: ComponentProps<"span">) {
   return (
     <span aria-hidden="true" data-slot="pagination-ellipsis" className={cn("flex size-9 items-center justify-center text-muted-foreground", className)} {...props}>
       <MoreHorizontal className="size-4" />
-      <span className="sr-only">Altre pagine</span>
+      <span className="sr-only">More pages</span>
     </span>
   );
 }
@@ -101,7 +101,7 @@ function PageJump({ page, pageCount, onPageChange, size }: { page: number; pageC
       <input
         value={draft}
         inputMode="numeric"
-        aria-label={`Vai alla pagina, da 1 a ${pageCount}`}
+        aria-label={`Go to page, 1 to ${pageCount}`}
         onChange={(event) => setDraft(event.target.value.replace(/\D/g, ""))}
         onBlur={commit}
         onKeyDown={(event) => {
@@ -112,12 +112,12 @@ function PageJump({ page, pageCount, onPageChange, size }: { page: number; pageC
           size === "sm" ? "h-8" : "h-9",
         )}
       />
-      di {pageCount}
+      of {pageCount}
     </span>
   );
 }
 
-function PaginationPages({ page, pageCount, onPageChange, variant = "numbers", siblings = 1, align = "center", size = "md", label = "Paginazione", className }: PaginationPagesProps) {
+function PaginationPages({ page, pageCount, onPageChange, variant = "numbers", siblings = 1, align = "center", size = "md", label = "Pagination", className }: PaginationPagesProps) {
   const count = Math.max(1, pageCount);
   const current = Math.min(Math.max(1, page), count);
   const go = (next: number) => onPageChange(Math.min(count, Math.max(1, next)));
@@ -127,14 +127,14 @@ function PaginationPages({ page, pageCount, onPageChange, variant = "numbers", s
   const textSize = size === "sm" ? "sm" : "md";
 
   const previous = (
-    <Button variant="ghost" size={textSize} className="gap-1 pl-2" onClick={() => go(current - 1)} disabled={!canPrevious} aria-label="Pagina precedente">
+    <Button variant="ghost" size={textSize} className="gap-1 pl-2" onClick={() => go(current - 1)} disabled={!canPrevious} aria-label="Previous page">
       <ChevronLeft />
-      <span className="hidden @lg:inline">Precedente</span>
+      <span className="hidden @lg:inline">Previous</span>
     </Button>
   );
   const next = (
-    <Button variant="ghost" size={textSize} className="gap-1 pr-2" onClick={() => go(current + 1)} disabled={!canNext} aria-label="Pagina successiva">
-      <span className="hidden @lg:inline">Successiva</span>
+    <Button variant="ghost" size={textSize} className="gap-1 pr-2" onClick={() => go(current + 1)} disabled={!canNext} aria-label="Next page">
+      <span className="hidden @lg:inline">Next</span>
       <ChevronRight />
     </Button>
   );
@@ -152,7 +152,7 @@ function PaginationPages({ page, pageCount, onPageChange, variant = "numbers", s
                     variant={item === current ? "outline" : "ghost"}
                     size={iconSize}
                     className="tabular-nums"
-                    aria-label={`Pagina ${item}`}
+                    aria-label={`Page ${item}`}
                     aria-current={item === current ? "page" : undefined}
                     onClick={() => go(item)}
                   >
@@ -175,7 +175,7 @@ function PaginationPages({ page, pageCount, onPageChange, variant = "numbers", s
           <>
             <li>{previous}</li>
             <li className="px-2 text-footnote tabular-nums text-muted-foreground" aria-current="page">
-              Pagina {current} di {count}
+              Page {current} of {count}
             </li>
             <li>{next}</li>
           </>
@@ -183,12 +183,12 @@ function PaginationPages({ page, pageCount, onPageChange, variant = "numbers", s
         {variant === "compact" && (
           <>
             <li>
-              <Button variant="outline" size={iconSize} aria-label="Prima pagina" onClick={() => go(1)} disabled={!canPrevious}>
+              <Button variant="outline" size={iconSize} aria-label="First page" onClick={() => go(1)} disabled={!canPrevious}>
                 <ChevronsLeft />
               </Button>
             </li>
             <li>
-              <Button variant="outline" size={iconSize} aria-label="Pagina precedente" onClick={() => go(current - 1)} disabled={!canPrevious}>
+              <Button variant="outline" size={iconSize} aria-label="Previous page" onClick={() => go(current - 1)} disabled={!canPrevious}>
                 <ChevronLeft />
               </Button>
             </li>
@@ -196,12 +196,12 @@ function PaginationPages({ page, pageCount, onPageChange, variant = "numbers", s
               <PageJump key={current} page={current} pageCount={count} onPageChange={go} size={size} />
             </li>
             <li>
-              <Button variant="outline" size={iconSize} aria-label="Pagina successiva" onClick={() => go(current + 1)} disabled={!canNext}>
+              <Button variant="outline" size={iconSize} aria-label="Next page" onClick={() => go(current + 1)} disabled={!canNext}>
                 <ChevronRight />
               </Button>
             </li>
             <li>
-              <Button variant="outline" size={iconSize} aria-label="Ultima pagina" onClick={() => go(count)} disabled={!canNext}>
+              <Button variant="outline" size={iconSize} aria-label="Last page" onClick={() => go(count)} disabled={!canNext}>
                 <ChevronsRight />
               </Button>
             </li>

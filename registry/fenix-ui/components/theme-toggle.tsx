@@ -14,9 +14,9 @@ type ThemeToggleProps = {
 };
 
 const defaultLabels: Record<ThemeOption, string> = {
-  light: "Chiaro",
-  dark: "Scuro",
-  system: "Sistema",
+  light: "Light",
+  dark: "Dark",
+  system: "System",
 };
 
 export function ThemeToggle({ className, labels = defaultLabels }: ThemeToggleProps) {
@@ -26,7 +26,7 @@ export function ThemeToggle({ className, labels = defaultLabels }: ThemeTogglePr
   const options: ThemeOption[] = ["light", "dark", "system"];
 
   return (
-    <div role="group" aria-label="Tema" className={cn("inline-flex gap-0.5 rounded-full bg-muted p-0.5", className)}>
+    <div role="group" aria-label="Theme" className={cn("inline-flex gap-0.5 rounded-full bg-muted p-0.5", className)}>
       {options.map((option) => {
         const active = mounted && theme === option;
         return (
@@ -53,7 +53,7 @@ type TransparencyToggleProps = {
   label?: string;
 };
 
-export function TransparencyToggle({ className, label = "Riduci trasparenza" }: TransparencyToggleProps) {
+export function TransparencyToggle({ className, label = "Reduce transparency" }: TransparencyToggleProps) {
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {

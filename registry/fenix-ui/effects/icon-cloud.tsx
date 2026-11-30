@@ -101,7 +101,7 @@ function IconCloud({ icons, size = 320, className }: IconCloudProps) {
     <div
       data-slot="icon-cloud"
       role="img"
-      aria-label={`Nuvola di icone: ${icons.map((icon) => icon.label).join(", ")}`}
+      aria-label={`Icon cloud: ${icons.map((icon) => icon.label).join(", ")}`}
       className={cn("relative mx-auto cursor-grab touch-none select-none active:cursor-grabbing", className)}
       style={{ width: size, height: size, maxWidth: "100%" }}
       onPointerDown={onPointerDown}

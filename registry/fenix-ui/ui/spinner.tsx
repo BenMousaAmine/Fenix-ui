@@ -11,7 +11,7 @@ type SpinnerProps = ComponentProps<"svg"> & {
 
 const delays = ["0s", "-0.16s", "-0.32s"];
 
-function Spinner({ className, label = "Caricamento", variant = "ring", ...props }: SpinnerProps) {
+function Spinner({ className, label = "Loading", variant = "ring", ...props }: SpinnerProps) {
   if (variant === "ring") {
     return (
       <LoaderCircle

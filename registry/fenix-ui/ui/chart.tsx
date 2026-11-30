@@ -22,7 +22,7 @@ const ChartContext = createContext<{ config: ChartConfig } | null>(null);
 
 function useChart() {
   const context = useContext(ChartContext);
-  if (!context) throw new Error("useChart va usato dentro ChartContainer.");
+  if (!context) throw new Error("useChart must be used inside ChartContainer.");
   return context;
 }
 

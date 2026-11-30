@@ -15,7 +15,7 @@ type ExpandableCardProps = {
   closeLabel?: string;
 };
 
-function ExpandableCard({ preview, children, label, className, panelClassName, closeLabel = "Chiudi" }: ExpandableCardProps) {
+function ExpandableCard({ preview, children, label, className, panelClassName, closeLabel = "Close" }: ExpandableCardProps) {
   const [open, setOpen] = useState(false);
   const layoutId = useId();
   const triggerRef = useRef<HTMLButtonElement>(null);

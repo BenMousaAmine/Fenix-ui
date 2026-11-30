@@ -14,7 +14,7 @@ type FlipCardProps = {
   label?: string;
 };
 
-function FlipCard({ front, back, trigger = "click", className, faceClassName, label = "Gira la card" }: FlipCardProps) {
+function FlipCard({ front, back, trigger = "click", className, faceClassName, label = "Flip card" }: FlipCardProps) {
   const [flipped, setFlipped] = useState(false);
   const faces = (
     <motion.div className="relative size-full rounded-[inherit] transform-3d" animate={{ rotateY: flipped ? 180 : 0 }} transition={spring.smooth}>

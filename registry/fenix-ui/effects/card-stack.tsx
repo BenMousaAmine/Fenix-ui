@@ -16,7 +16,7 @@ type CardStackProps = {
   className?: string;
 };
 
-function CardStack({ items, interval = 4000, offset = 12, scale = 0.06, label = "Pila di card", className }: CardStackProps) {
+function CardStack({ items, interval = 4000, offset = 12, scale = 0.06, label = "Card stack", className }: CardStackProps) {
   const [order, setOrder] = useState(() => items.map((item) => item.id));
   const [paused, setPaused] = useState(false);
   const reduce = useReducedMotion();
@@ -33,7 +33,7 @@ function CardStack({ items, interval = 4000, offset = 12, scale = 0.06, label = 
 
   return (
     <section
-      aria-roledescription="pila"
+      aria-roledescription="stack"
       aria-label={label}
       data-slot="card-stack"
       className={cn("relative", className)}
@@ -68,7 +68,7 @@ function CardStack({ items, interval = 4000, offset = 12, scale = 0.06, label = 
       <button
         type="button"
         onClick={next}
-        aria-label="Card successiva"
+        aria-label="Next card"
         className="absolute -bottom-12 right-0 flex size-9 items-center justify-center rounded-full border border-border bg-card text-muted-foreground shadow-xs outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
       >
         <ChevronRight className="size-4" aria-hidden="true" />

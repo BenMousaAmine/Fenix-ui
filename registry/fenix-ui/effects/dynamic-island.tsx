@@ -13,7 +13,7 @@ type DynamicIslandProps = {
 
 const morph = { type: "spring", stiffness: 380, damping: 32, mass: 0.9 } as const;
 
-function DynamicIsland({ view, children, label = "Attività in corso", className }: DynamicIslandProps) {
+function DynamicIsland({ view, children, label = "Live activity", className }: DynamicIslandProps) {
   const reduce = useReducedMotion();
   return (
     <motion.div

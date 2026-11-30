@@ -2,9 +2,9 @@ type Oklch = { l: number; c: number; h: number };
 
 type Scale = { light: Array<string>; dark: Array<string> };
 
-type NeutralId = "freddo" | "neutro" | "caldo" | "tinto";
+type NeutralId = "cool" | "neutral" | "warm" | "tinted";
 
-type FontId = "geist" | "sistema" | "arrotondato" | "serif";
+type FontId = "geist" | "system" | "rounded" | "serif";
 
 type ThemeSettings = { primary: Oklch; neutral: NeutralId; radius: number; font: FontId };
 
@@ -20,41 +20,41 @@ const neutralDarkChroma = [0.006, 0.008, 0.01, 0.012, 0.013, 0.014, 0.015, 0.016
 
 const fontStacks: Record<FontId, string> = {
   geist: 'var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
-  sistema: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif',
-  arrotondato: 'ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, sans-serif',
+  system: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif',
+  rounded: 'ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, sans-serif',
   serif: 'ui-serif, "New York", "Iowan Old Style", Georgia, "Times New Roman", serif',
 };
 
 const fonts: ReadonlyArray<{ id: FontId; label: string }> = [
   { id: "geist", label: "Geist" },
-  { id: "sistema", label: "Sistema" },
-  { id: "arrotondato", label: "Arrotondato" },
+  { id: "system", label: "System" },
+  { id: "rounded", label: "Rounded" },
   { id: "serif", label: "Serif" },
 ];
 
 const neutrals: Record<NeutralId, { label: string; hue: number | null; chroma: number }> = {
-  freddo: { label: "Freddo", hue: 262, chroma: 0.016 },
-  neutro: { label: "Neutro", hue: 0, chroma: 0 },
-  caldo: { label: "Caldo", hue: 70, chroma: 0.012 },
-  tinto: { label: "Tinto", hue: null, chroma: 0.024 },
+  cool: { label: "Cool", hue: 262, chroma: 0.016 },
+  neutral: { label: "Neutral", hue: 0, chroma: 0 },
+  warm: { label: "Warm", hue: 70, chroma: 0.012 },
+  tinted: { label: "Tinted", hue: null, chroma: 0.024 },
 };
 
 const presets: ReadonlyArray<{ id: string; label: string; color: Oklch }> = [
-  { id: "blu", label: "Blu Fenix", color: { l: 0.58, c: 0.23, h: 262 } },
-  { id: "indaco", label: "Indaco", color: { l: 0.52, c: 0.2, h: 285 } },
-  { id: "viola", label: "Viola", color: { l: 0.56, c: 0.24, h: 305 } },
-  { id: "fucsia", label: "Fucsia", color: { l: 0.6, c: 0.24, h: 345 } },
-  { id: "rosso", label: "Rosso", color: { l: 0.58, c: 0.22, h: 25 } },
-  { id: "arancio", label: "Arancio", color: { l: 0.68, c: 0.19, h: 45 } },
-  { id: "ambra", label: "Ambra", color: { l: 0.8, c: 0.16, h: 75 } },
+  { id: "blue", label: "Fenix blue", color: { l: 0.58, c: 0.23, h: 262 } },
+  { id: "indigo", label: "Indigo", color: { l: 0.52, c: 0.2, h: 285 } },
+  { id: "violet", label: "Violet", color: { l: 0.56, c: 0.24, h: 305 } },
+  { id: "fuchsia", label: "Fuchsia", color: { l: 0.6, c: 0.24, h: 345 } },
+  { id: "red", label: "Red", color: { l: 0.58, c: 0.22, h: 25 } },
+  { id: "orange", label: "Orange", color: { l: 0.68, c: 0.19, h: 45 } },
+  { id: "amber", label: "Amber", color: { l: 0.8, c: 0.16, h: 75 } },
   { id: "lime", label: "Lime", color: { l: 0.82, c: 0.2, h: 128 } },
-  { id: "verde", label: "Verde", color: { l: 0.62, c: 0.17, h: 152 } },
-  { id: "acqua", label: "Verde acqua", color: { l: 0.64, c: 0.12, h: 182 } },
-  { id: "ciano", label: "Ciano", color: { l: 0.68, c: 0.13, h: 215 } },
-  { id: "grafite", label: "Grafite", color: { l: 0.32, c: 0.02, h: 262 } },
+  { id: "green", label: "Green", color: { l: 0.62, c: 0.17, h: 152 } },
+  { id: "teal", label: "Teal", color: { l: 0.64, c: 0.12, h: 182 } },
+  { id: "cyan", label: "Cyan", color: { l: 0.68, c: 0.13, h: 215 } },
+  { id: "graphite", label: "Graphite", color: { l: 0.32, c: 0.02, h: 262 } },
 ];
 
-const defaultTheme: ThemeSettings = { primary: { l: 0.58, c: 0.23, h: 262 }, neutral: "freddo", radius: 0.625, font: "geist" };
+const defaultTheme: ThemeSettings = { primary: { l: 0.58, c: 0.23, h: 262 }, neutral: "cool", radius: 0.625, font: "geist" };
 
 function round(value: number, digits = 3): number {
   const factor = 10 ** digits;

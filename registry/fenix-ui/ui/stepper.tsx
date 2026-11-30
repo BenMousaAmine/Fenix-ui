@@ -16,13 +16,13 @@ type StepperProps = {
   className?: string;
 };
 
-function Stepper({ steps, current, status = "active", orientation = "horizontal", onStepClick, label = "Avanzamento", className }: StepperProps) {
+function Stepper({ steps, current, status = "active", orientation = "horizontal", onStepClick, label = "Progress", className }: StepperProps) {
   const vertical = orientation === "vertical";
   return (
     <nav aria-label={label} data-slot="stepper" className={className}>
       {!vertical && (
         <p className="mb-3 text-footnote text-muted-foreground sm:hidden">
-          Passo {Math.min(current + 1, steps.length)} di {steps.length} · <span className="font-medium text-foreground">{steps[current]?.title}</span>
+          Step {Math.min(current + 1, steps.length)} of {steps.length} · <span className="font-medium text-foreground">{steps[current]?.title}</span>
         </p>
       )}
       <ol className={cn("flex", vertical ? "flex-col" : "items-start")}>
@@ -71,7 +71,7 @@ function Stepper({ steps, current, status = "active", orientation = "horizontal"
                 <button
                   type="button"
                   onClick={() => onStepClick?.(index)}
-                  aria-label={`Torna a ${step.title}`}
+                  aria-label={`Back to ${step.title}`}
                   className={cn("flex rounded-xl text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50", vertical ? "gap-3" : "flex-col items-center")}
                 >
                   {marker}
@@ -81,7 +81,7 @@ function Stepper({ steps, current, status = "active", orientation = "horizontal"
                 <span className={cn("flex", vertical ? "gap-3" : "flex-col items-center")}>
                   {marker}
                   {text}
-                  <span className="sr-only">{done ? "completato" : active ? (failed ? "con un errore" : "in corso") : "da fare"}</span>
+                  <span className="sr-only">{done ? "completed" : active ? (failed ? "with an error" : "in progress") : "to do"}</span>
                 </span>
               )}
             </li>

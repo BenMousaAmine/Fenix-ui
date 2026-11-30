@@ -15,7 +15,7 @@ const MorphingPopoverContext = createContext<MorphingPopoverContextValue | null>
 
 function useMorphingPopover(): MorphingPopoverContextValue {
   const context = useContext(MorphingPopoverContext);
-  if (!context) throw new Error("I pezzi di MorphingPopover vanno usati dentro MorphingPopover.");
+  if (!context) throw new Error("MorphingPopover parts must be used inside MorphingPopover.");
   return context;
 }
 

@@ -21,7 +21,7 @@ const SegmentedContext = createContext<SegmentedContextValue | null>(null);
 
 function useSegmented(): SegmentedContextValue {
   const context = useContext(SegmentedContext);
-  if (!context) throw new Error("SegmentedControlItem va usato dentro SegmentedControl.");
+  if (!context) throw new Error("SegmentedControlItem must be used inside SegmentedControl.");
   return context;
 }
 

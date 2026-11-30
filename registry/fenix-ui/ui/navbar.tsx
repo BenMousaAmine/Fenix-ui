@@ -96,7 +96,7 @@ type NavbarMobileMenuProps = {
   className?: string;
 };
 
-function NavbarMobileMenu({ children, label = "Apri il menu", className }: NavbarMobileMenuProps) {
+function NavbarMobileMenu({ children, label = "Open menu", className }: NavbarMobileMenuProps) {
   return (
     <Drawer swipeDirection="up" showSwipeHandle>
       <DrawerTrigger render={<Button variant="ghost" size="icon-sm" aria-label={label} className={cn("md:hidden", className)} />}>
@@ -104,7 +104,7 @@ function NavbarMobileMenu({ children, label = "Apri il menu", className }: Navba
       </DrawerTrigger>
       <DrawerContent className="pb-2">
         <DrawerTitle className="sr-only">Menu</DrawerTitle>
-        <DrawerDescription className="sr-only">Link principali del sito</DrawerDescription>
+        <DrawerDescription className="sr-only">Main site links</DrawerDescription>
         <nav className="flex flex-col gap-1 p-4 text-title-sm [&_a]:rounded-xl [&_a]:px-3 [&_a]:py-2.5 [&_a:hover]:bg-accent">{children}</nav>
       </DrawerContent>
     </Drawer>

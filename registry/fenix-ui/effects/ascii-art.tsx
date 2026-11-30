@@ -33,7 +33,7 @@ function drawSphere(context: CanvasRenderingContext2D, width: number, height: nu
   context.setTransform(1, 0, 0, 1, 0, 0);
 }
 
-function AsciiArt({ src, columns = 64, animated = true, className, label = "Immagine in caratteri ASCII" }: AsciiArtProps) {
+function AsciiArt({ src, columns = 64, animated = true, className, label = "Image in ASCII characters" }: AsciiArtProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduce = useReducedMotion();
 

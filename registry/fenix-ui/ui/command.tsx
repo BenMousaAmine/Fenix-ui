@@ -17,7 +17,7 @@ type CommandDialogProps = Omit<ComponentProps<typeof Dialog>, "children"> & {
   children: ReactNode;
 };
 
-function CommandDialog({ title = "Comandi", description = "Cerca un comando o una pagina", children, className, ...props }: CommandDialogProps) {
+function CommandDialog({ title = "Commands", description = "Search for a command or a page", children, className, ...props }: CommandDialogProps) {
   return (
     <Dialog {...props}>
       <DialogContent showCloseButton={false} className={cn("top-[18%] max-w-xl translate-y-0 gap-0 overflow-hidden rounded-2xl p-0 sm:max-w-xl", className)}>
