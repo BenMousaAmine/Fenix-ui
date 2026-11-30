@@ -101,7 +101,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Bottone con 8 varianti, 8 misure, stato loading e variante in vetro liquid.",
+      "description": "Bottone con 9 varianti, 6 misure, forma a pillola, larghezza piena, stato loading e variante in vetro liquid.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority"
@@ -194,7 +194,7 @@
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
-      "description": "Campo di testo collegato a Field.",
+      "description": "Campo di testo con 3 misure e versione riempita, collegato a Field.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -204,6 +204,25 @@
       "files": [
         {
           "path": "registry/fenix-ui/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "Campo con icone, testo e pulsanti prima e dopo, un solo bordo e un solo focus.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/input-group.tsx",
           "type": "registry:ui"
         }
       ]
@@ -279,10 +298,29 @@
       ]
     },
     {
+      "name": "choice-card",
+      "type": "registry:ui",
+      "title": "Choice Card",
+      "description": "Card selezionabili come radio o checkbox, con icona, descrizione e prezzo.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/choice-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
-      "description": "Interruttore acceso o spento con molla micro.",
+      "description": "Interruttore in 3 misure.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -469,7 +507,7 @@
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
-      "description": "Barra di avanzamento, anche indeterminata.",
+      "description": "Barra di avanzamento in 3 misure e 4 colori, anche indeterminata, e anello circolare.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -502,7 +540,7 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "Etichetta con varianti di stato e pallino.",
+      "description": "Etichetta con 8 toni, aspetto tenue, pieno o contorno, 3 misure, 2 forme e pallino.",
       "dependencies": [
         "class-variance-authority"
       ],
@@ -517,10 +555,28 @@
       ]
     },
     {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Avviso in 5 toni, tenue, contorno o pieno, con titolo, azioni e chiusura.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "Immagine profilo con fallback, gruppo e stato.",
+      "description": "Immagine profilo in 6 misure, tonda o quadrata, con stato e gruppo con +N.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -538,7 +594,7 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "Contenitore con tutti i materiali e variante interattiva.",
+      "description": "Card con 4 varianti e 7 materiali, anche interattiva.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -553,7 +609,7 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Schede con indicatore che scorre, a segmenti o a linea.",
+      "description": "Schede a segmento, linea o pillola, 3 misure, orizzontali o verticali.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority"
@@ -591,7 +647,7 @@
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
-      "description": "Linea di separazione orizzontale o verticale.",
+      "description": "Linea di separazione orizzontale o verticale, anche con etichetta.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -639,7 +695,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
-      "description": "Tabella semplice con header, righe e didascalia.",
+      "description": "Tabella con 4 stili (righe, alterne, griglia, senza bordi) e 3 densità.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -648,13 +704,16 @@
           "path": "registry/fenix-ui/ui/table.tsx",
           "type": "registry:ui"
         }
+      ],
+      "dependencies": [
+        "class-variance-authority"
       ]
     },
     {
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",
-      "description": "Navigazione tra pagine con numeri, precedente e successiva.",
+      "description": "Paginazione a link o a pulsanti: numeri con puntini, semplice e compatta con salto alla pagina.",
       "dependencies": [
         "lucide-react"
       ],
@@ -973,7 +1032,7 @@
       "name": "data-table",
       "type": "registry:ui",
       "title": "Data Table",
-      "description": "Tabella con ordinamento, filtri, selezione, colonne, paginazione e virtualizzazione.",
+      "description": "Tabella completa: ordinamento, filtri, selezione, paginazione (4 stili), lato server, colonne fisse e ridimensionabili, righe espandibili, totali, card su mobile e virtualizzazione.",
       "dependencies": [
         "@tanstack/react-table",
         "@tanstack/react-virtual",
@@ -990,7 +1049,9 @@
         "@fenix-ui/popover",
         "@fenix-ui/select",
         "@fenix-ui/separator",
-        "@fenix-ui/table"
+        "@fenix-ui/table",
+        "@fenix-ui/pagination",
+        "@fenix-ui/skeleton"
       ],
       "files": [
         {
