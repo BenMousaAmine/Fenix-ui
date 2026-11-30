@@ -20,6 +20,7 @@ const badgeVariants = cva(
         soft: "",
         solid: "",
         outline: "bg-transparent",
+        glass: "border-[var(--m-rim)] bg-[var(--m-bg)] text-foreground",
       },
       size: {
         sm: "h-5 px-2 text-caption",
@@ -41,6 +42,10 @@ const badgeVariants = cva(
       { variant: "warning", appearance: "outline", className: "border-fenix-amber-7 text-warning-text" },
       { variant: "danger", appearance: "outline", className: "border-fenix-red-7 text-danger-text" },
       { variant: ["primary", "secondary"], appearance: "outline", className: "border-border text-foreground" },
+      { variant: ["soft", "info"], appearance: "glass", className: "text-info-text" },
+      { variant: "success", appearance: "glass", className: "text-success-text" },
+      { variant: "warning", appearance: "glass", className: "text-warning-text" },
+      { variant: "danger", appearance: "glass", className: "text-danger-text" },
     ],
     defaultVariants: {
       variant: "soft",
@@ -58,7 +63,7 @@ type BadgeProps = ComponentProps<"span"> &
 
 function Badge({ className, variant, appearance, size, shape, dot = false, children, ...props }: BadgeProps) {
   return (
-    <span data-slot="badge" className={cn(badgeVariants({ variant, appearance, size, shape }), className)} {...props}>
+    <span data-slot="badge" data-material={appearance === "glass" ? "frosted-thin" : undefined} className={cn(badgeVariants({ variant, appearance, size, shape }), className)} {...props}>
       {dot && <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />}
       {children}
     </span>

@@ -13,6 +13,7 @@ const inputSizes = {
 const inputAppearances = {
   default: "",
   filled: "border-transparent bg-muted shadow-none hover:border-transparent hover:bg-fenix-gray-4 focus-visible:bg-card",
+  glass: "border-[var(--m-rim)] bg-[var(--m-bg)] shadow-[inset_0_1px_3px_rgb(0_0_0/0.14)] placeholder:text-foreground/55 hover:border-[var(--m-rim)]",
 } as const;
 
 type InputProps = Omit<InputPrimitive.Props, "size"> & {
@@ -25,6 +26,7 @@ function Input({ className, type, size = "md", appearance = "default", ...props 
     <InputPrimitive
       data-slot="input"
       data-size={size}
+      data-material={appearance === "glass" ? "frosted-thin" : undefined}
       type={type}
       className={cn(inputClasses, inputSizes[size], inputAppearances[appearance], className)}
       {...props}

@@ -14,13 +14,17 @@ const toneStrokes: Record<ProgressTone, string> = { primary: "stroke-primary", s
 type ProgressProps = ProgressPrimitive.Root.Props & {
   size?: ProgressSize;
   tone?: ProgressTone;
+  material?: "solid" | "glass";
 };
 
-function Progress({ className, children, size = "md", tone = "primary", ...props }: ProgressProps) {
+function Progress({ className, children, size = "md", tone = "primary", material = "solid", ...props }: ProgressProps) {
   return (
     <ProgressPrimitive.Root data-slot="progress" data-size={size} data-tone={tone} className={cn("flex w-full flex-wrap items-center gap-x-3 gap-y-2", className)} {...props}>
       {children}
-      <ProgressTrack className={trackSizes[size]}>
+      <ProgressTrack
+        data-material={material === "glass" ? "frosted-thin" : undefined}
+        className={cn(trackSizes[size], material === "glass" && "border-[var(--m-rim)] bg-[var(--m-bg)] shadow-[inset_0_1px_2px_rgb(0_0_0/0.18)]")}
+      >
         <ProgressIndicator className={toneClasses[tone]} />
       </ProgressTrack>
     </ProgressPrimitive.Root>

@@ -11,7 +11,7 @@ const groupSizes = {
 
 type InputGroupProps = ComponentProps<"div"> & {
   size?: keyof typeof groupSizes;
-  appearance?: "default" | "filled";
+  appearance?: "default" | "filled" | "glass";
 };
 
 function InputGroup({ className, size = "md", appearance = "default", ...props }: InputGroupProps) {
@@ -19,10 +19,12 @@ function InputGroup({ className, size = "md", appearance = "default", ...props }
     <div
       data-slot="input-group"
       data-size={size}
+      data-material={appearance === "glass" ? "frosted-thin" : undefined}
       role="group"
       className={cn(
         "flex w-full min-w-0 items-center overflow-hidden rounded-lg border border-input bg-card text-foreground shadow-xs transition-[border-color,box-shadow,background-color] duration-150 hover:border-fenix-gray-8 has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/40 has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]]:ring-3 has-[input[aria-invalid=true]]:ring-destructive/20 has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-[var(--fenix-opacity-disabled)]",
         appearance === "filled" && "border-transparent bg-muted shadow-none hover:border-transparent hover:bg-fenix-gray-4 has-[input:focus-visible]:bg-card",
+        appearance === "glass" && "border-[var(--m-rim)] bg-[var(--m-bg)] shadow-[inset_0_1px_3px_rgb(0_0_0/0.14)] hover:border-[var(--m-rim)] [&_input]:placeholder:text-foreground/55",
         groupSizes[size],
         className,
       )}
