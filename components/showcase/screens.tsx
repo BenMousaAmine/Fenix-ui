@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, BarChart3, Bell, CalendarDays, CheckSquare, Columns3, CreditCard, FileText, FolderOpen, Inbox, KeyRound, LayoutDashboard, LayoutGrid, MessagesSquare, Package, Plus, Rocket, Search, Settings, ShieldCheck, Upload, User, Users } from "lucide-react";
+import { BarChart3, Bell, CalendarDays, CheckSquare, Columns3, CreditCard, FileText, FolderOpen, Inbox, KeyRound, LayoutDashboard, LayoutGrid, MessagesSquare, Package, Plus, Rocket, Search, Settings, ShieldCheck, Upload, User, Users } from "lucide-react";
 import { AppPageHeader } from "@/registry/fenix-ui/blocks/app-page-header";
 import { AppShell, type NavSection } from "@/registry/fenix-ui/blocks/app-shell";
 import { AuthLayout } from "@/registry/fenix-ui/blocks/auth-layout";
@@ -39,7 +39,7 @@ import { SegmentedControl, SegmentedControlItem } from "@/registry/fenix-ui/ui/s
 import { Toaster, toast } from "@/registry/fenix-ui/ui/toast";
 import { screens, type ScreenSlug } from "@/components/showcase/screens-meta";
 
-const href = (slug: ScreenSlug) => `/screens/${slug}`;
+const href = (slug: ScreenSlug) => `/templates/screens/${slug}`;
 
 const nav: ReadonlyArray<NavSection> = [
   {
@@ -70,7 +70,7 @@ const nav: ReadonlyArray<NavSection> = [
       { label: "Import", href: href("import"), icon: Upload },
       { label: "Roles and permissions", href: href("roles"), icon: ShieldCheck },
       { label: "Settings", href: href("settings"), icon: Settings },
-      { label: "Screen index", href: "/screens", icon: LayoutGrid },
+      { label: "Screen index", href: "/templates#screens", icon: LayoutGrid },
     ],
   },
 ];
@@ -195,34 +195,19 @@ function content(slug: ScreenSlug): ReactNode {
   }
 }
 
-function BackToIndex() {
-  return (
-    <Link href="/screens" data-material="frosted-thick" className="fixed bottom-4 right-4 z-[var(--fenix-z-toast)] inline-flex items-center gap-2 rounded-full px-4 py-2 text-footnote font-medium shadow-lg">
-      <ArrowLeft className="size-4" />
-      All screens
-    </Link>
-  );
-}
-
 export function ScreenView({ slug }: { slug: ScreenSlug }) {
   const router = useRouter();
   const meta = screens.find((screen) => screen.slug === slug);
   if (!meta) return null;
 
   if (meta.layout === "auth") {
-    return (
-      <>
-        <AuthLayout>{content(slug)}</AuthLayout>
-        <BackToIndex />
-      </>
-    );
+    return <AuthLayout>{content(slug)}</AuthLayout>;
   }
 
   if (meta.layout === "plain") {
     return (
       <>
         <main className="flex min-h-svh items-center justify-center bg-muted/30">{content(slug)}</main>
-        <BackToIndex />
         <Toaster position="bottom-right" />
       </>
     );

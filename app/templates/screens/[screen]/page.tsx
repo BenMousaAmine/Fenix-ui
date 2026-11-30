@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PreviewBar } from "@/components/showcase/preview-bar";
 import { ScreenView } from "@/components/showcase/screens";
 import { screens, type ScreenSlug } from "@/components/showcase/screens-meta";
 
@@ -24,5 +25,10 @@ export default async function ScreenPage({ params }: Params) {
   const { screen } = await params;
   const meta = find(screen);
   if (!meta) notFound();
-  return <ScreenView slug={meta.slug as ScreenSlug} />;
+  return (
+    <>
+      <ScreenView slug={meta.slug as ScreenSlug} />
+      <PreviewBar />
+    </>
+  );
 }

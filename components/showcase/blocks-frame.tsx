@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import Link from "next/link";
-import { ArrowLeft, Check, Copy, RotateCcw } from "lucide-react";
+import { Check, Copy, RotateCcw } from "lucide-react";
 
 type BlockFrameProps = {
   name: string;
@@ -46,18 +45,5 @@ export function BlockFrame({ name, title, children, onReset, actions }: BlockFra
       </div>
       <div className="border-t border-dashed border-border">{children}</div>
     </div>
-  );
-}
-
-export function BackToBlocks() {
-  return (
-    <Link
-      href="/blocks#pages"
-      data-material="frosted-thick"
-      className="fixed bottom-4 right-4 z-[var(--fenix-z-toast)] inline-flex items-center gap-2 rounded-full px-4 py-2 text-footnote font-medium shadow-lg"
-    >
-      <ArrowLeft className="size-4" />
-      Back to blocks
-    </Link>
   );
 }

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { BackToTemplates } from "@/components/showcase/back-to-templates";
+import { PreviewBar } from "@/components/showcase/preview-bar";
 import { shells } from "@/components/showcase/template-views";
 import { templates, type TemplateSlug } from "@/components/showcase/templates-meta";
 
@@ -17,7 +17,7 @@ export default async function TemplateLayout({ children, params }: { children: R
   return (
     <>
       <Shell base={`/templates/${template}`}>{children}</Shell>
-      <BackToTemplates />
+      <PreviewBar />
     </>
   );
 }

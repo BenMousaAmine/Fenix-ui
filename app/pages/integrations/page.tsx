@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BackToBlocks } from "@/components/showcase/blocks-frame";
+import { PreviewBar } from "@/components/showcase/preview-bar";
 import { IntegrationsDirectory } from "@/registry/fenix-ui/blocks/integrations-directory";
 import { Footer } from "@/registry/fenix-ui/blocks/footer";
 import { LandingNavbar } from "@/registry/fenix-ui/blocks/landing-navbar";
@@ -16,7 +16,7 @@ export default function Page() {
         <IntegrationsDirectory />
       </main>
       <Footer />
-      <BackToBlocks />
+      <PreviewBar />
     </>
   );
 }
