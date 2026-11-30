@@ -194,7 +194,7 @@
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
-      "description": "Campo di testo con 3 misure e versione riempita, collegato a Field.",
+      "description": "Campo di testo con 3 misure, versione riempita e in vetro, collegato a Field.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -212,7 +212,7 @@
       "name": "input-group",
       "type": "registry:ui",
       "title": "Input Group",
-      "description": "Campo con icone, testo e pulsanti prima e dopo, un solo bordo e un solo focus.",
+      "description": "Campo con icone, testo e pulsanti prima e dopo, un solo bordo e un solo focus, anche in vetro.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -320,7 +320,7 @@
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
-      "description": "Interruttore in 3 misure.",
+      "description": "Interruttore in 3 misure, pieno o in vetro.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -357,7 +357,7 @@
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
-      "description": "Cursore singolo o a intervallo.",
+      "description": "Cursore singolo o a intervallo, pieno o in vetro.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -449,7 +449,7 @@
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
-      "description": "Suggerimento con ritardo solo sul primo.",
+      "description": "Suggerimento con ritardo solo sul primo, pieno o in vetro.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -507,7 +507,7 @@
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
-      "description": "Barra di avanzamento in 3 misure e 4 colori, anche indeterminata, e anello circolare.",
+      "description": "Barra di avanzamento in 3 misure e 4 colori, anche in vetro e indeterminata, e anello circolare.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -540,7 +540,7 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "Etichetta con 8 toni, aspetto tenue, pieno o contorno, 3 misure, 2 forme e pallino.",
+      "description": "Etichetta con 8 toni, aspetto tenue, pieno, contorno o vetro, 3 misure, 2 forme e pallino.",
       "dependencies": [
         "class-variance-authority"
       ],
@@ -609,7 +609,7 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Schede a segmento, linea o pillola, 3 misure, orizzontali o verticali.",
+      "description": "Schede a segmento, linea, pillola o vetro, 3 misure, orizzontali o verticali.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority"
@@ -665,7 +665,7 @@
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
-      "description": "Tasti delle scorciatoie.",
+      "description": "Tasti delle scorciatoie, pieni o in vetro.",
       "registryDependencies": [
         "@fenix-ui/base"
       ],
@@ -6847,6 +6847,242 @@
         {
           "path": "registry/fenix-ui/components/theme-customizer.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "glass-optics",
+      "type": "registry:lib",
+      "title": "Glass Optics",
+      "description": "Modello del vetro: indice di rifrazione, spessore, bordo e dispersione, con le mappe di rifrazione per ogni misura e i preset.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/lib/glass-optics.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-glass-filter",
+      "type": "registry:hook",
+      "title": "Use Glass Filter",
+      "description": "Hook per supporto della rifrazione, trasparenza ridotta, tema scuro, misura dell'elemento e mappa del vetro.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/glass-optics"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/hooks/use-glass-filter.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "glass-surface",
+      "type": "registry:component",
+      "title": "Glass Surface",
+      "description": "Superficie in vetro con rifrazione, dispersione e riflesso in Chromium e sfocatura con bordo negli altri browser.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/use-glass-filter",
+        "@fenix-ui/glass-optics"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/components/glass-surface.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "glass-scene",
+      "type": "registry:component",
+      "title": "Glass Scene",
+      "description": "Scena WebGL2 con gocce di vetro trascinabili che rifrangono uno sfondo o un'immagine in tutti i browser, con ripiego senza WebGL.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/use-glass-filter",
+        "@fenix-ui/glass-optics"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/glass-scene.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "glass-lens",
+      "type": "registry:component",
+      "title": "Glass Lens",
+      "description": "Lente in vetro da trascinare sopra i contenuti, anche con le frecce.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/glass-surface",
+        "@fenix-ui/glass-optics"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/glass-lens.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "liquid-reveal",
+      "type": "registry:component",
+      "title": "Liquid Reveal",
+      "description": "Goccia di vetro che si gonfia, diventa una tessera e scopre un logo.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/glass-surface",
+        "@fenix-ui/glass-optics"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/effects/liquid-reveal.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "glass-dock",
+      "type": "registry:block",
+      "title": "Glass Dock",
+      "description": "Dock in vetro con ingrandimento a molla, etichette, app aperte, notifiche e navigazione con le frecce.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/glass-surface"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/glass-dock.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "glass-now-playing",
+      "type": "registry:block",
+      "title": "Glass Now Playing",
+      "description": "Lettore musicale in vetro con copertina, posizione, comandi, preferiti e volume.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/glass-surface",
+        "@fenix-ui/slider"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/glass-now-playing.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "glass-control-center",
+      "type": "registry:block",
+      "title": "Glass Control Center",
+      "description": "Centro di controllo a tessere in vetro con interruttori, non disturbare, luminosità e volume.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/glass-surface",
+        "@fenix-ui/slider"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/glass-control-center.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "glass-menu-bar",
+      "type": "registry:block",
+      "title": "Glass Menu Bar",
+      "description": "Barra dei menu in vetro con nome dell'app, menu, stato e orologio.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/glass-surface"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/glass-menu-bar.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "device-screen",
+      "type": "registry:block",
+      "title": "Device Screen",
+      "description": "Schermo che ridimensiona contenuto React vero e inclinazione che segue il puntatore, per i mockup.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/device-screen.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "laptop-mockup",
+      "type": "registry:block",
+      "title": "Laptop Mockup",
+      "description": "Laptop in 3D CSS con contenuto React vero sullo schermo.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/device-screen"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/laptop-mockup.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "phone-mockup",
+      "type": "registry:block",
+      "title": "Phone Mockup",
+      "description": "Telefono in 3D CSS con contenuto React vero sullo schermo.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/device-screen"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/phone-mockup.tsx",
+          "type": "registry:block"
         }
       ]
     }
