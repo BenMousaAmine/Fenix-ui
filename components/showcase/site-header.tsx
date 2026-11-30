@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LiquidGlassCustomizer } from "@/registry/fenix-ui/components/liquid-glass-panel";
 import { ThemeCustomizer } from "@/registry/fenix-ui/components/theme-customizer";
 import { ThemeToggle, TransparencyToggle } from "@/registry/fenix-ui/components/theme-toggle";
 
@@ -22,8 +23,9 @@ const pages = [
 export function SiteHeader({ current, sections }: SiteHeaderProps) {
   return (
     <header
+      data-slot="site-header"
       data-material="frosted-regular"
-      className="sticky top-0 z-[var(--fenix-z-sticky)] rounded-none border-x-0 border-t-0 shadow-none"
+      className="sticky top-0 z-[var(--fenix-z-sticky)] rounded-none border-x-0 border-t-0 shadow-none [:root[data-glass-floating]_&]:top-3 [:root[data-glass-floating]_&]:mx-3 [:root[data-glass-floating]_&]:mt-3 [:root[data-glass-floating]_&]:rounded-[1.5rem] [:root[data-glass-floating]_&]:border [:root[data-glass-floating]_&]:shadow-[var(--m-shadow)]"
     >
       <div className="mx-auto flex max-w-content items-center gap-4 px-[var(--fenix-gutter)] py-3">
         <span className="whitespace-nowrap font-semibold tracking-tight">
@@ -53,6 +55,7 @@ export function SiteHeader({ current, sections }: SiteHeaderProps) {
           ))}
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-2">
+          <LiquidGlassCustomizer className="[&>span]:hidden 2xl:[&>span]:inline" />
           <ThemeCustomizer />
           <TransparencyToggle className="hidden 2xl:inline-flex" />
           <ThemeToggle className="hidden sm:inline-flex" />

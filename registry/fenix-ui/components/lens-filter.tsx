@@ -1,14 +1,81 @@
 "use client";
 
 import { useEffect } from "react";
-import { REFRACTION_BLOCKING_QUERIES, syncRefraction, syncSurface } from "@/registry/fenix-ui/lib/refraction";
+import { GLASS_MODE_MAX_ASPECT, REFRACTION_BLOCKING_QUERIES, syncRefraction, syncSurface } from "@/registry/fenix-ui/lib/refraction";
 
 const LENS_MAP =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='x' x2='1'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='1' stop-color='%23f00'/%3E%3C/linearGradient%3E%3ClinearGradient id='y' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='1' stop-color='%230f0'/%3E%3C/linearGradient%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='5'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23x)'/%3E%3Crect width='100' height='100' fill='url(%23y)' style='mix-blend-mode:screen'/%3E%3Crect x='12' y='12' width='76' height='76' rx='16' fill='%23808000' filter='url(%23b)'/%3E%3C/svg%3E";
 
-const SURFACE_SELECTOR = '[data-material^="liquid"][data-refraction]';
+const FROSTED_SELECTOR = '[data-material^="frosted"]';
+
+const SURFACE_SELECTOR = `[data-material^="liquid"][data-refraction], ${FROSTED_SELECTOR}`;
+
+const LIGHT_SELECTOR = '[data-material], [data-slot="card"], [data-slot="button"], [data-slot="sidebar-inset"], [data-slot="sidebar-inner"], .bg-card, .bg-background';
+
+function useGlassLight() {
+  useEffect(() => {
+    const root = document.documentElement;
+    let lit: Array<HTMLElement> = [];
+    let pointer: { x: number; y: number; target: EventTarget | null } | null = null;
+    let frame = 0;
+
+    const clear = (keep: ReadonlyArray<HTMLElement> = []) => {
+      lit.forEach((element) => {
+        if (keep.includes(element)) return;
+        element.style.removeProperty("--lg-lx");
+        element.style.removeProperty("--lg-ly");
+      });
+      lit = lit.filter((element) => keep.includes(element));
+    };
+
+    const paint = () => {
+      frame = 0;
+      const current = pointer;
+      if (!current || !root.hasAttribute("data-glass-light")) return clear();
+      const chain: Array<HTMLElement> = [];
+      let node = current.target instanceof Element ? current.target.closest<HTMLElement>(LIGHT_SELECTOR) : null;
+      while (node && chain.length < 6) {
+        chain.push(node);
+        node = node.parentElement?.closest<HTMLElement>(LIGHT_SELECTOR) ?? null;
+      }
+      clear(chain);
+      chain.forEach((element) => {
+        const rect = element.getBoundingClientRect();
+        element.style.setProperty("--lg-lx", `${Math.round(current.x - rect.left)}px`);
+        element.style.setProperty("--lg-ly", `${Math.round(current.y - rect.top)}px`);
+      });
+      lit = chain;
+    };
+
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(paint);
+    };
+    const move = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse" || !root.hasAttribute("data-glass-light")) return;
+      pointer = { x: event.clientX, y: event.clientY, target: event.target };
+      schedule();
+    };
+    const leave = () => {
+      pointer = null;
+      schedule();
+    };
+
+    window.addEventListener("pointermove", move, { passive: true });
+    root.addEventListener("pointerleave", leave);
+    window.addEventListener("blur", leave);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", move);
+      root.removeEventListener("pointerleave", leave);
+      window.removeEventListener("blur", leave);
+      clear();
+    };
+  }, []);
+}
 
 export function LensFilter() {
+  useGlassLight();
+
   useEffect(() => {
     const root = document.documentElement;
     const sync = () => syncRefraction(root);
@@ -21,7 +88,7 @@ export function LensFilter() {
 
     const sizeObserver = new ResizeObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.target instanceof HTMLElement) syncSurface(entry.target);
+        if (entry.target instanceof HTMLElement) syncSurface(entry.target, entry.target.matches(FROSTED_SELECTOR) ? GLASS_MODE_MAX_ASPECT : Number.POSITIVE_INFINITY);
       });
     });
     const track = () => {

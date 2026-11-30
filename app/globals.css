@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../registry/fenix-ui/tokens/index.css";
+@import "../registry/fenix-ui/tokens/liquid-glass.css";
 
 @custom-variant dark (&:is(.dark *));
 

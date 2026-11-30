@@ -199,7 +199,7 @@ function buildThemeCss(settings: ThemeSettings): string {
   const report = themeReport(settings);
   const foreground = report.foreground === "white" ? "var(--fenix-white)" : "var(--fenix-black)";
   const block = (scale: Scale["light"], gray: Scale["light"]) => [...scale.map((value, index) => `  --fenix-blue-${index + 1}: ${value};`), ...gray.map((value, index) => `  --fenix-gray-${index + 1}: ${value};`)].join("\n");
-  const shared = [`  --primary-foreground: ${foreground};`, `  --sidebar-primary-foreground: ${foreground};`, `  --info-foreground: ${foreground};`, `  --chart-1: var(--fenix-blue-9);`, `  --radius: ${settings.radius}rem;`].join("\n");
+  const shared = [`  --primary-foreground: ${foreground};`, `  --sidebar-primary-foreground: ${foreground};`, `  --info-foreground: ${foreground};`, `  --chart-1: var(--fenix-blue-9);`, `  --radius: ${settings.radius}rem;`, `  --fenix-hue: ${round(settings.primary.h, 1)};`, `  --fenix-chroma: ${round(settings.primary.c)};`].join("\n");
   return `:root {\n${block(primary.light, neutral.light)}\n${shared}\n}\n\n.dark {\n${block(primary.dark, neutral.dark)}\n}\n\n:root,\nbody {\n  --fenix-font-sans: ${fontStacks[settings.font]};\n}\n`;
 }
 

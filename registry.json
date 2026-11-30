@@ -6828,6 +6828,43 @@
       ]
     },
     {
+      "name": "liquid-glass",
+      "type": "registry:component",
+      "title": "Liquid Glass Mode",
+      "description": "Turns every surface of the app into iOS and macOS style liquid glass over a wallpaper that follows the theme color: presets, tint, blur, highlights, refraction, glass controls, floating bars and solid fallbacks.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/theme-script",
+        "@fenix-ui/popover",
+        "@fenix-ui/segmented-control",
+        "@fenix-ui/slider",
+        "@fenix-ui/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/tokens/liquid-glass.css",
+          "type": "registry:file",
+          "target": "styles/fenix/liquid-glass.css"
+        },
+        {
+          "path": "registry/fenix-ui/lib/liquid-glass.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/fenix-ui/hooks/use-liquid-glass.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/fenix-ui/components/liquid-glass-panel.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import it in globals.css right after the Fenix tokens: @import \"../styles/fenix/liquid-glass.css\". Render <ThemeScript /> in <head> so the mode applies before the first paint and <LensFilter /> once in the layout for refraction and the pointer light. Configure it with <LiquidGlassCustomizer /> or useLiquidGlass()."
+    },
+    {
       "name": "theme-customizer",
       "type": "registry:component",
       "title": "Theme Customizer",

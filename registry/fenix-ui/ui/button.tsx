@@ -57,6 +57,7 @@ function Button({ className, variant, size, shape, block, loading = false, disab
   return (
     <ButtonPrimitive
       data-slot="button"
+      data-variant={variant ?? "primary"}
       data-material={glass ? "liquid-regular" : undefined}
       data-refraction={glass ? "auto" : undefined}
       aria-busy={loading || undefined}
