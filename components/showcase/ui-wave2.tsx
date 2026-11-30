@@ -449,12 +449,5 @@ export function UiContent() {
 
 export function UiBigTable() {
   const data = useMemo(() => generateTransactions(10_000, 42), []);
-  return (
-    <div className="flex flex-col gap-3">
-      <p className="max-w-prose text-body-sm text-muted-foreground">
-        10.000 righe virtualizzate: il browser disegna solo quelle visibili. Ricerca, filtri e ordinamento lavorano su tutte.
-      </p>
-      <TransactionsTable data={data} virtual={{ height: 440 }} />
-    </div>
-  );
+  return <TransactionsTable data={data} virtual={{ height: 440 }} />;
 }
