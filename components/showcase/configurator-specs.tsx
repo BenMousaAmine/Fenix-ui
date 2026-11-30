@@ -146,21 +146,22 @@ const buttonSpec: Spec = {
 };
 
 const badgeVariants = ["info", "primary", "secondary", "outline", "success", "warning", "danger"] as const;
-const badgeAppearances = ["soft", "solid", "outline"] as const;
+const badgeAppearances = ["soft", "solid", "outline", "glass"] as const;
 
 const badgeSpec: Spec = {
   id: "badge",
   name: "Badge",
   item: "badge",
-  description: "Sette toni in versione tenue, piena o contorno, tre misure e due forme.",
+  description: "Sette toni in versione tenue, piena, contorno o vetro, tre misure e due forme.",
   controls: [
     { type: "choice", name: "variant", label: "Tono", options: badgeVariants, initial: "info" },
-    { type: "choice", name: "appearance", label: "Aspetto", options: badgeAppearances, labels: { soft: "Tenue", solid: "Pieno", outline: "Contorno" }, initial: "soft" },
+    { type: "choice", name: "appearance", label: "Aspetto", options: badgeAppearances, labels: { soft: "Tenue", solid: "Pieno", outline: "Contorno", glass: "Vetro" }, initial: "soft" },
     { type: "choice", name: "size", label: "Misura", options: ["sm", "md", "lg"], initial: "md" },
     { type: "choice", name: "shape", label: "Forma", options: ["pill", "square"], labels: { pill: "Pillola", square: "Quadrata" }, initial: "pill" },
     { type: "toggle", name: "dot", label: "Pallino", initial: true },
     { type: "text", name: "label", label: "Testo", initial: "Attivo" },
   ],
+  scene: (values) => values.appearance === "glass",
   render: (values) => (
     <Badge
       variant={oneOf(values.variant, badgeVariants)}
@@ -193,20 +194,21 @@ const inputSpec: Spec = {
   id: "input",
   name: "Input",
   item: "input",
-  description: "Tre misure, versione riempita, errore e disabilitato. Con Field arrivano etichetta e aiuto collegati.",
+  description: "Tre misure, versione riempita o in vetro, errore e disabilitato. Con Field arrivano etichetta e aiuto collegati.",
   controls: [
     { type: "choice", name: "size", label: "Misura", options: ["sm", "md", "lg"], initial: "md" },
-    { type: "choice", name: "appearance", label: "Aspetto", options: ["default", "filled"], labels: { default: "Bordo", filled: "Riempito" }, initial: "default" },
+    { type: "choice", name: "appearance", label: "Aspetto", options: ["default", "filled", "glass"], labels: { default: "Bordo", filled: "Riempito", glass: "Vetro" }, initial: "default" },
     { type: "text", name: "placeholder", label: "Segnaposto", initial: "nome@azienda.it" },
     { type: "toggle", name: "field", label: "Con etichetta e aiuto", initial: true },
     { type: "toggle", name: "invalid", label: "Errore", initial: false },
     { type: "toggle", name: "disabled", label: "Disabilitato", initial: false },
   ],
+  scene: (values) => values.appearance === "glass",
   render: (values) => {
     const input = (
       <Input
         size={oneOf(values.size, ["sm", "md", "lg"] as const)}
-        appearance={oneOf(values.appearance, ["default", "filled"] as const)}
+        appearance={oneOf(values.appearance, ["default", "filled", "glass"] as const)}
         placeholder={text(values, "placeholder")}
         aria-invalid={flag(values, "invalid") || undefined}
         disabled={flag(values, "disabled")}
@@ -253,14 +255,15 @@ const inputGroupSpec: Spec = {
     { type: "choice", name: "start", label: "Prima", options: groupStarts, labels: { none: "Niente", icon: "Icona", text: "Testo" }, initial: "icon" },
     { type: "choice", name: "end", label: "Dopo", options: groupEnds, labels: { none: "Niente", text: "Testo", button: "Pulsante", kbd: "Tasto" }, initial: "kbd" },
     { type: "choice", name: "size", label: "Misura", options: ["sm", "md", "lg"], initial: "md" },
-    { type: "choice", name: "appearance", label: "Aspetto", options: ["default", "filled"], labels: { default: "Bordo", filled: "Riempito" }, initial: "default" },
+    { type: "choice", name: "appearance", label: "Aspetto", options: ["default", "filled", "glass"], labels: { default: "Bordo", filled: "Riempito", glass: "Vetro" }, initial: "default" },
     { type: "text", name: "placeholder", label: "Segnaposto", initial: "Cerca nel workspace" },
   ],
+  scene: (values) => values.appearance === "glass",
   render: (values) => {
     const start = oneOf(values.start, groupStarts);
     const end = oneOf(values.end, groupEnds);
     return (
-      <InputGroup className="max-w-md" size={oneOf(values.size, ["sm", "md", "lg"] as const)} appearance={oneOf(values.appearance, ["default", "filled"] as const)}>
+      <InputGroup className="max-w-md" size={oneOf(values.size, ["sm", "md", "lg"] as const)} appearance={oneOf(values.appearance, ["default", "filled", "glass"] as const)}>
         {start === "icon" && (
           <InputGroupAddon>
             <Search />
@@ -282,7 +285,7 @@ const inputGroupSpec: Spec = {
         )}
         {end === "kbd" && (
           <InputGroupAddon align="end" className="pr-2">
-            <Kbd>⌘K</Kbd>
+            <Kbd material={values.appearance === "glass" ? "glass" : "solid"}>⌘K</Kbd>
           </InputGroupAddon>
         )}
       </InputGroup>
@@ -297,7 +300,7 @@ const inputGroupSpec: Spec = {
       tag("InputGroupInput", props([["placeholder", text(values, "placeholder"), ""]])),
       ...(end === "text" ? [tag("InputGroupAddon", ['variant="text"', 'align="end"'], [".it"])] : []),
       ...(end === "button" ? [tag("InputGroupAddon", ['align="end"'], [tag("InputGroupButton", ['size="xs"', 'variant="soft"'], ["Vai"])])] : []),
-      ...(end === "kbd" ? [tag("InputGroupAddon", ['align="end"'], [tag("Kbd", [], ["⌘K"])])] : []),
+      ...(end === "kbd" ? [tag("InputGroupAddon", ['align="end"'], [tag("Kbd", values.appearance === "glass" ? ['material="glass"'] : [], ["⌘K"])])] : []),
     ];
     const names = ["InputGroup", "InputGroupInput", ...(start !== "none" || end !== "none" ? ["InputGroupAddon"] : []), ...(end === "button" ? ["InputGroupButton"] : [])];
     return file(
@@ -370,16 +373,18 @@ const switchSpec: Spec = {
   id: "switch",
   name: "Switch",
   item: "switch",
-  description: "Tre misure, con il pallino che scivola sulla molla micro.",
+  description: "Tre misure, pieno o in vetro, con il pallino che scivola sulla molla micro.",
   controls: [
     { type: "choice", name: "size", label: "Misura", options: ["sm", "md", "lg"], initial: "md" },
+    { type: "choice", name: "material", label: "Materiale", options: ["solid", "glass"], labels: { solid: "Pieno", glass: "Vetro" }, initial: "solid" },
     { type: "toggle", name: "checked", label: "Attivo all'inizio", initial: true },
     { type: "toggle", name: "disabled", label: "Disabilitato", initial: false },
     { type: "text", name: "label", label: "Etichetta", initial: "Notifiche push" },
   ],
+  scene: (values) => values.material === "glass",
   render: (values) => (
     <Label>
-      <Switch key={String(values.checked)} size={oneOf(values.size, ["sm", "md", "lg"] as const)} defaultChecked={flag(values, "checked")} disabled={flag(values, "disabled")} />
+      <Switch key={String(values.checked)} size={oneOf(values.size, ["sm", "md", "lg"] as const)} material={oneOf(values.material, ["solid", "glass"] as const)} defaultChecked={flag(values, "checked")} disabled={flag(values, "disabled")} />
       {text(values, "label")}
     </Label>
   ),
@@ -394,6 +399,7 @@ const switchSpec: Spec = {
             "Switch",
             props([
               ["size", text(values, "size"), "md"],
+              ["material", text(values, "material"), "solid"],
               ["defaultChecked", flag(values, "checked"), false],
               ["disabled", flag(values, "disabled"), false],
             ]),
@@ -521,19 +527,20 @@ const cardSpec: Spec = {
   },
 };
 
-const tabsVariants = ["segment", "line", "pill"] as const;
+const tabsVariants = ["segment", "line", "pill", "glass"] as const;
 
 const tabsSpec: Spec = {
   id: "tabs",
   name: "Tabs",
   item: "tabs",
-  description: "Segmento, linea o pillola, tre misure, orizzontali o verticali. L'indicatore scorre tra le voci.",
+  description: "Segmento, linea, pillola o vetro, tre misure, orizzontali o verticali. L'indicatore scorre tra le voci.",
   controls: [
-    { type: "choice", name: "variant", label: "Variante", options: tabsVariants, labels: { segment: "Segmento", line: "Linea", pill: "Pillola" }, initial: "segment" },
+    { type: "choice", name: "variant", label: "Variante", options: tabsVariants, labels: { segment: "Segmento", line: "Linea", pill: "Pillola", glass: "Vetro" }, initial: "segment" },
     { type: "choice", name: "size", label: "Misura", options: ["sm", "md", "lg"], initial: "md" },
     { type: "choice", name: "orientation", label: "Direzione", options: ["horizontal", "vertical"], labels: { horizontal: "Orizzontale", vertical: "Verticale" }, initial: "horizontal" },
     { type: "toggle", name: "icons", label: "Icone", initial: false },
   ],
+  scene: (values) => values.variant === "glass",
   render: (values) => {
     const icons = flag(values, "icons");
     return (
@@ -704,14 +711,16 @@ const progressSpec: Spec = {
   id: "progress",
   name: "Progress",
   item: "progress",
-  description: "Barra in tre misure e quattro colori, oppure anello con il valore al centro.",
+  description: "Barra in tre misure e quattro colori, anche in vetro, oppure anello con il valore al centro.",
   controls: [
     { type: "choice", name: "kind", label: "Forma", options: ["bar", "ring"], labels: { bar: "Barra", ring: "Anello" }, initial: "bar" },
     { type: "range", name: "value", label: "Valore", min: 0, max: 100, initial: 64 },
     { type: "choice", name: "size", label: "Misura", options: ["sm", "md", "lg"], initial: "md" },
     { type: "choice", name: "tone", label: "Colore", options: tones, initial: "primary" },
+    { type: "choice", name: "material", label: "Materiale", options: ["solid", "glass"], labels: { solid: "Pieno", glass: "Vetro" }, initial: "solid" },
     { type: "toggle", name: "label", label: "Etichetta e valore", initial: true },
   ],
+  scene: (values) => values.material === "glass" && values.kind !== "ring",
   render: (values) => {
     const tone = oneOf(values.tone, tones);
     const size = oneOf(values.size, ["sm", "md", "lg"] as const);
@@ -720,7 +729,7 @@ const progressSpec: Spec = {
       return <ProgressRing value={count(values, "value")} tone={tone} size={pixels} thickness={Math.round(pixels / 11)} label="Obiettivo mensile" />;
     }
     return (
-      <Progress value={count(values, "value")} size={size} tone={tone} aria-label="Spazio usato" className="max-w-sm">
+      <Progress value={count(values, "value")} size={size} tone={tone} material={oneOf(values.material, ["solid", "glass"] as const)} aria-label="Spazio usato" className="max-w-sm">
         {flag(values, "label") && (
           <>
             <ProgressLabel>Spazio usato</ProgressLabel>
@@ -749,6 +758,7 @@ const progressSpec: Spec = {
           ...props([
             ["size", size, "md"],
             ["tone", text(values, "tone"), "primary"],
+            ["material", text(values, "material"), "solid"],
           ]),
           ...(label ? [] : ['aria-label="Spazio usato"']),
         ],
@@ -828,19 +838,23 @@ const tooltipSpec: Spec = {
   id: "tooltip",
   name: "Tooltip",
   item: "tooltip",
-  description: "Etichetta breve che nasce dal bottone, sui quattro lati.",
+  description: "Etichetta breve che nasce dal bottone, sui quattro lati, piena o in vetro.",
   controls: [
     { type: "choice", name: "side", label: "Lato", options: sides, labels: { top: "Sopra", right: "Destra", bottom: "Sotto", left: "Sinistra" }, initial: "top" },
     { type: "text", name: "label", label: "Testo", initial: "Scarica il report" },
+    { type: "choice", name: "material", label: "Materiale", options: ["solid", "glass"], labels: { solid: "Pieno", glass: "Vetro" }, initial: "solid" },
     { type: "toggle", name: "open", label: "Sempre visibile", initial: true },
   ],
+  scene: (values) => values.material === "glass",
   render: (values) => (
     <TooltipProvider>
       <Tooltip open={flag(values, "open") ? true : undefined}>
         <TooltipTrigger render={<Button variant="outline" size="icon" aria-label={text(values, "label")} />}>
           <Download />
         </TooltipTrigger>
-        <TooltipContent side={oneOf(values.side, sides)}>{text(values, "label")}</TooltipContent>
+        <TooltipContent side={oneOf(values.side, sides)} material={oneOf(values.material, ["solid", "glass"] as const)}>
+          {text(values, "label")}
+        </TooltipContent>
       </Tooltip>
     </TooltipProvider>
   ),
@@ -852,7 +866,14 @@ const tooltipSpec: Spec = {
         [],
         [
           tag("TooltipTrigger", [`render={<Button variant="outline" size="icon" aria-label="${text(values, "label")}" />}`], ["<Download />"]),
-          tag("TooltipContent", props([["side", text(values, "side"), "top"]]), [text(values, "label")]),
+          tag(
+            "TooltipContent",
+            props([
+              ["side", text(values, "side"), "top"],
+              ["material", text(values, "material"), "solid"],
+            ]),
+            [text(values, "label")],
+          ),
         ],
       ),
     ),
