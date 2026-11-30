@@ -153,7 +153,7 @@ function EventLog({ initialCount = 40, className }: { initialCount?: number; cla
                   {expanded && (
                     <tr className="bg-muted/40">
                       <td colSpan={6} className="px-3 py-2">
-                        <div className="relative rounded-xl bg-fenix-gray-12 p-3 text-fenix-gray-1 dark:bg-black">
+                        <div className="relative rounded-xl bg-fenix-gray-12 p-3 text-fenix-gray-1 dark:bg-black dark:text-fenix-gray-12">
                           <CopyJson value={JSON.stringify({ ...event.payload, request_id: event.requestId, ora: event.time }, null, 2)} />
                           <pre className="overflow-x-auto text-caption leading-relaxed">{JSON.stringify({ ...event.payload, request_id: event.requestId, ora: event.time }, null, 2)}</pre>
                         </div>

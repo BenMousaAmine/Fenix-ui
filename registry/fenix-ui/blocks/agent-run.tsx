@@ -155,7 +155,7 @@ function AgentRun({ goal = "Confronta 5 CRM per un team commerciale di 12 person
             );
           })}
         </ol>
-        <div className="flex min-h-48 flex-col overflow-hidden rounded-2xl bg-fenix-gray-12 text-fenix-gray-1 dark:bg-black">
+        <div className="flex min-h-48 flex-col overflow-hidden rounded-2xl bg-fenix-gray-12 text-fenix-gray-1 dark:bg-black dark:text-fenix-gray-12">
           <p className="border-b border-white/10 px-3 py-2 text-caption text-white/60">Registro</p>
           <ol ref={logRef} className="flex max-h-56 flex-1 flex-col gap-1 overflow-y-auto p-3 font-mono text-caption" aria-live="polite">
             {log.length === 0 && <li className="text-white/50">In attesa di avvio…</li>}
