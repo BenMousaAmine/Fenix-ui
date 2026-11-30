@@ -419,6 +419,14 @@ export function FeedbackVariants() {
           <ProgressValue />
         </Progress>
       </Row>
+      <Row label="spinner · variant" className="flex flex-wrap items-center gap-6 text-primary">
+        {(["ring", "dots", "bars", "orbit", "pulse"] as const).map((variant) => (
+          <span key={variant} className="flex flex-col items-center gap-2">
+            <Spinner variant={variant} className="size-6" label={`Caricamento ${variant}`} />
+            <span className="font-mono text-caption text-muted-foreground">{variant}</span>
+          </span>
+        ))}
+      </Row>
       <Row label="progress ring">
         <ProgressRing value={24} size={48} thickness={5} label="Profilo completato" />
         <ProgressRing value={62} tone="success" label="Obiettivo mensile" />

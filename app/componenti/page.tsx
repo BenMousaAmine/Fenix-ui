@@ -5,6 +5,7 @@ import { Section } from "@/components/showcase/section";
 import { SiteHeader } from "@/components/showcase/site-header";
 import { UiActions } from "@/components/showcase/ui-actions";
 import { UiData } from "@/components/showcase/ui-data";
+import { UiGuides, UiMedia } from "@/components/showcase/ui-extra";
 import { UiFeedback } from "@/components/showcase/ui-feedback";
 import { UiForms } from "@/components/showcase/ui-forms";
 import { UiOverlays } from "@/components/showcase/ui-overlays";
@@ -28,6 +29,8 @@ const sections = [
   { id: "navigazione", label: "Navigazione" },
   { id: "contenuti", label: "Contenuti" },
   { id: "tabella", label: "Tabella" },
+  { id: "media", label: "Media e caricamenti" },
+  { id: "percorsi", label: "Voti e percorsi" },
 ] as const;
 
 export default function ComponentsPage() {
@@ -36,7 +39,7 @@ export default function ComponentsPage() {
       <SiteHeader current="componenti" sections={sections} />
       <main>
         <div className="mx-auto max-w-content px-[var(--fenix-gutter)] pb-12 pt-20">
-          <p className="font-mono text-caption uppercase tracking-widest text-primary">Fenix UI · 55 componenti · tutte le varianti</p>
+          <p className="font-mono text-caption uppercase tracking-widest text-primary">Fenix UI · 61 componenti · tutte le varianti</p>
           <h1 className="mt-4 max-w-[18ch] text-display text-balance">I componenti base.</h1>
           <p className="mt-6 max-w-prose text-body-lg text-muted-foreground">
             Costruiti su Base UI, con i materiali e le molle di Fenix. Ognuno si installa con{" "}
@@ -91,6 +94,12 @@ export default function ComponentsPage() {
         </Section>
         <Section id="tabella" eyebrow="09 · Tabella" title="Tabelle complete" description="Ricerca, filtri, ordinamento, selezione, paginazione, colonne fisse, card su mobile e 10.000 righe virtualizzate. Ogni caso ha la sua demo.">
           <TablesOverview />
+        </Section>
+        <Section id="media" eyebrow="10 · Media e caricamenti" title="Carousel e caricamento dei file" description="Il carousel scorre a scatti, si usa con frecce, punti, dita e tastiera. Il caricamento controlla formato e peso, mostra anteprime e avanzamento.">
+          <UiMedia />
+        </Section>
+        <Section id="percorsi" eyebrow="11 · Voti e percorsi" title="Valutazioni, passi, cronologia e alberi di file" description="Stelle anche a metà, passi orizzontali o verticali, cronologia con toni e un albero navigabile come in un editor.">
+          <UiGuides />
         </Section>
       </main>
       <footer className="border-t border-border">
