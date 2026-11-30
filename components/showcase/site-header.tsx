@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeCustomizer } from "@/registry/fenix-ui/components/theme-customizer";
 import { ThemeToggle, TransparencyToggle } from "@/registry/fenix-ui/components/theme-toggle";
 
 type SiteHeaderProps = {
@@ -51,6 +52,7 @@ export function SiteHeader({ current, sections }: SiteHeaderProps) {
           ))}
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-2">
+          <ThemeCustomizer />
           <TransparencyToggle className="hidden lg:inline-flex" />
           <ThemeToggle className="hidden sm:inline-flex" />
         </div>

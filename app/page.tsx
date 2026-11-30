@@ -36,8 +36,8 @@ export default function Page() {
         <Section
           id="colori"
           eyebrow="01 · Colori"
-          title="Blu elettrico su neutri freddi"
-          description="Scale da 12 gradini in OKLCH, separate per chiaro e scuro. I ruoli semantici usano i nomi di shadcn, così ogni componente shadcn funziona subito."
+          title="Il tuo colore, su tutto il sistema"
+          description="Scegli colore, grigi, angoli e carattere: l'intera libreria si aggiorna dal vivo. Sotto trovi 14 scale da 12 gradini in OKLCH, separate per chiaro e scuro, e i ruoli semantici con i nomi di shadcn."
         >
           <Colors />
         </Section>
