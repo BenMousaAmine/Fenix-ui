@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import { CopyCommand } from "@/components/showcase/copy-command";
 
 const steps = [
@@ -49,9 +50,9 @@ setGlass({ enabled: true, preset: "water", scope: "bars", wallpaper: "dunes" });
   },
 ] as const;
 
-export function GlassSetup() {
+export function GlassSetup({ className }: { className?: string }) {
   return (
-    <ol className="grid gap-6 lg:grid-cols-2">
+    <ol className={cn("grid gap-6 lg:grid-cols-2", className)}>
       {steps.map((step, index) => (
         <li key={step.title} className="flex min-w-0 flex-col gap-3 rounded-3xl border border-border bg-card p-5">
           <div className="flex items-start gap-3">

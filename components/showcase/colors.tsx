@@ -58,7 +58,7 @@ const statuses = [
 
 const charts = [1, 2, 3, 4, 5] as const;
 
-function Preview() {
+export function Preview() {
   return (
     <div className="flex flex-col gap-4 rounded-3xl border border-border bg-background p-5" aria-label="Theme preview">
       <div className="flex flex-wrap items-center justify-between gap-3">

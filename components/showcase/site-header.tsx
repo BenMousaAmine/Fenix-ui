@@ -10,7 +10,7 @@ import { ThemeToggle, TransparencyToggle } from "@/registry/fenix-ui/components/
 import { Drawer, DrawerClose, DrawerContent, DrawerTitle, DrawerTrigger } from "@/registry/fenix-ui/ui/drawer";
 
 export const sitePages = [
-  { key: "foundations", href: "/", label: "Foundations" },
+  { key: "docs", href: "/docs", label: "Docs" },
   { key: "components", href: "/components", label: "Components" },
   { key: "blocks", href: "/blocks", label: "Blocks" },
   { key: "industries", href: "/industries", label: "Industries" },
@@ -22,11 +22,11 @@ export const sitePages = [
 export type SitePage = (typeof sitePages)[number]["key"];
 
 type SiteHeaderProps = {
-  current: SitePage;
+  current: SitePage | "home";
   sections: ReadonlyArray<{ id: string; label: string }>;
 };
 
-function MobileMenu({ current }: { current: SitePage }) {
+function MobileMenu({ current }: { current: SitePage | "home" }) {
   const [open, setOpen] = useState(false);
   return (
     <Drawer open={open} onOpenChange={setOpen} swipeDirection="right" showSwipeHandle={false}>

@@ -162,7 +162,7 @@ function AppSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton tooltip="Foundations" render={<Link href="/" />}>
+                <SidebarMenuButton tooltip="Foundations" render={<Link href="/docs/foundations" />}>
                   <Palette />
                   <span>Foundations</span>
                 </SidebarMenuButton>
