@@ -1,3 +1,5 @@
+"use client";
+
 import { Button } from "@/registry/fenix-ui/ui/button";
 import { Input } from "@/registry/fenix-ui/ui/input";
 import { Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger } from "@/registry/fenix-ui/ui/popover";

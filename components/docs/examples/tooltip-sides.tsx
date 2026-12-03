@@ -1,3 +1,5 @@
+"use client";
+
 import { Button } from "@/registry/fenix-ui/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/registry/fenix-ui/ui/tooltip";
 

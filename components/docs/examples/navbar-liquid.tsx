@@ -8,11 +8,15 @@ export default function NavbarLiquid() {
         <NavbarContent className="px-4">
           <NavbarBrand href="#">Atlas</NavbarBrand>
           <NavbarLinks>
-            <NavbarLink href="#" isActive>
+            <NavbarLink href="#" isActive className="text-foreground/80">
               Tours
             </NavbarLink>
-            <NavbarLink href="#">Stays</NavbarLink>
-            <NavbarLink href="#">Journal</NavbarLink>
+            <NavbarLink href="#" className="text-foreground/80">
+              Stays
+            </NavbarLink>
+            <NavbarLink href="#" className="text-foreground/80">
+              Journal
+            </NavbarLink>
           </NavbarLinks>
           <NavbarActions>
             <Button variant="glass" size="sm" shape="pill">

@@ -1,3 +1,5 @@
+"use client";
+
 import { Archive, Copy, Pencil, Share2, Trash2 } from "lucide-react";
 import { Button } from "@/registry/fenix-ui/ui/button";
 import {

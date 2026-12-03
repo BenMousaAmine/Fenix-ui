@@ -1,3 +1,5 @@
+"use client";
+
 import { Button } from "@/registry/fenix-ui/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/registry/fenix-ui/ui/dialog";
 import { Field, FieldLabel } from "@/registry/fenix-ui/ui/field";

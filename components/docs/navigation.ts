@@ -190,7 +190,7 @@ const [page, setPage] = useState(1);
 </Navbar>`,
     examples: [
       { id: "default", title: "Navbar", description: "On a page it sticks to the top, turns to glass once you scroll and hides on the way down. Here it stays put. Below 768px the links move into a menu that drops down from the top.", file: "navbar-demo", component: NavbarDemo },
-      { id: "liquid", title: "Liquid Glass", file: "navbar-liquid", component: NavbarLiquid, backdrop: "lines" },
+      { id: "liquid", title: "Liquid Glass", description: "Over a busy background, give the links a stronger color than the default muted one.", file: "navbar-liquid", component: NavbarLiquid, backdrop: "aurora" },
     ],
     parts: [
       {

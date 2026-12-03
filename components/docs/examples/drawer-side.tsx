@@ -1,3 +1,5 @@
+"use client";
+
 import { Button } from "@/registry/fenix-ui/ui/button";
 import { Checkbox } from "@/registry/fenix-ui/ui/checkbox";
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "@/registry/fenix-ui/ui/drawer";
