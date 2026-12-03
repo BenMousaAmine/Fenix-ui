@@ -8,7 +8,7 @@ import { TablesResponsive } from "@/components/showcase/tables-responsive";
 import { TablesServer } from "@/components/showcase/tables-server";
 import { TablesPagination, TablesStyles } from "@/components/showcase/tables-styles";
 import { TablesWide } from "@/components/showcase/tables-wide";
-import { UiBigTable } from "@/components/showcase/ui-wave2";
+import { UiBigTable } from "@/components/showcase/tables-big";
 import { Toaster } from "@/registry/fenix-ui/ui/toast";
 
 export const metadata: Metadata = {

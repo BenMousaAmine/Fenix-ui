@@ -3,15 +3,8 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { actionsDocs } from "@/components/docs/actions";
-import { contentDocs } from "@/components/docs/content";
-import { dataDocs } from "@/components/docs/data";
+import { componentDocs } from "@/components/docs/all";
 import { componentHref, documentedCategories } from "@/components/docs/coverage";
-import { feedbackDocs } from "@/components/docs/feedback";
-import { formsDocs } from "@/components/docs/forms";
-import { mediaDocs } from "@/components/docs/media";
-import { navigationDocs } from "@/components/docs/navigation";
-import { overlaysDocs } from "@/components/docs/overlays";
 import type { DocExample } from "@/components/docs/types";
 import { CatalogShell, componentCategories, itemInfo } from "@/components/showcase/catalog";
 import { componentItems } from "@/components/showcase/catalog-meta";
@@ -22,8 +15,6 @@ import { SiteHeader } from "@/components/showcase/site-header";
 
 type Params = { params: Promise<{ category: string; name: string }> };
 
-const docs = { ...actionsDocs, ...formsDocs, ...overlaysDocs, ...navigationDocs, ...dataDocs, ...feedbackDocs, ...contentDocs, ...mediaDocs };
-
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -32,7 +23,7 @@ export function generateStaticParams() {
 
 function find(category: string, name: string) {
   const meta = componentCategories.find((item) => item.slug === category);
-  const doc = docs[name];
+  const doc = componentDocs[name];
   if (!meta || !doc || !(componentItems[meta.slug] as ReadonlyArray<string>).includes(name)) return null;
   return { meta, doc };
 }
