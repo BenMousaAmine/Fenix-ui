@@ -6,6 +6,8 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { actionsDocs } from "@/components/docs/actions";
 import { componentHref, documentedCategories } from "@/components/docs/coverage";
 import { formsDocs } from "@/components/docs/forms";
+import { navigationDocs } from "@/components/docs/navigation";
+import { overlaysDocs } from "@/components/docs/overlays";
 import type { DocExample } from "@/components/docs/types";
 import { CatalogShell, componentCategories, itemInfo } from "@/components/showcase/catalog";
 import { componentItems } from "@/components/showcase/catalog-meta";
@@ -16,7 +18,7 @@ import { SiteHeader } from "@/components/showcase/site-header";
 
 type Params = { params: Promise<{ category: string; name: string }> };
 
-const docs = { ...actionsDocs, ...formsDocs };
+const docs = { ...actionsDocs, ...formsDocs, ...overlaysDocs, ...navigationDocs };
 
 export const dynamicParams = false;
 
