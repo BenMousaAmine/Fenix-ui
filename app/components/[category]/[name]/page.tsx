@@ -4,7 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { actionsDocs } from "@/components/docs/actions";
+import { dataDocs } from "@/components/docs/data";
 import { componentHref, documentedCategories } from "@/components/docs/coverage";
+import { feedbackDocs } from "@/components/docs/feedback";
 import { formsDocs } from "@/components/docs/forms";
 import { navigationDocs } from "@/components/docs/navigation";
 import { overlaysDocs } from "@/components/docs/overlays";
@@ -18,7 +20,7 @@ import { SiteHeader } from "@/components/showcase/site-header";
 
 type Params = { params: Promise<{ category: string; name: string }> };
 
-const docs = { ...actionsDocs, ...formsDocs, ...overlaysDocs, ...navigationDocs };
+const docs = { ...actionsDocs, ...formsDocs, ...overlaysDocs, ...navigationDocs, ...dataDocs, ...feedbackDocs };
 
 export const dynamicParams = false;
 
