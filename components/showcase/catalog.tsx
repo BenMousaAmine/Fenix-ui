@@ -1,7 +1,8 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { componentHref, documentedCategories } from "@/components/docs/coverage";
 import { blockItems, componentItems, type BlockCategory, type ComponentCategory } from "@/components/showcase/catalog-meta";
 import { CopyCommand } from "@/components/showcase/copy-command";
 import registry from "@/registry.json";
@@ -53,20 +54,35 @@ export function itemInfo(name: string) {
   return { title: item?.title ?? name, description: item?.description ?? "" };
 }
 
-export function CatalogShell({ area, current, children }: { area: Area; current: string; children: ReactNode }) {
+export function CatalogShell({ area, current, item, children }: { area: Area; current: string; item?: string; children: ReactNode }) {
   const categories = categoriesOf(area);
   const total = categories.reduce((sum, category) => sum + category.count, 0);
   const links = [{ href: `/${area}`, label: "Overview", count: total, slug: "overview" }, ...categories.map((category) => ({ href: `/${area}/${category.slug}`, label: category.title, count: category.count, slug: category.slug }))];
+  const open = area === "components" ? documentedCategories.find((category) => category === current) : undefined;
+  const state = (slug: string) => (slug === current ? (item ? "true" : "page") : undefined);
   return (
     <div className="xl:grid xl:grid-cols-[15rem_minmax(0,1fr)]">
       <aside className="hidden border-r border-border xl:block">
         <nav aria-label={area === "components" ? "Component categories" : "Block categories"} className="sticky top-28 flex max-h-[calc(100dvh-8rem)] flex-col gap-0.5 overflow-y-auto px-4 py-8 [:root[data-liquid-glass]_&]:m-3 [:root[data-liquid-glass]_&]:rounded-[1.75rem] [:root[data-liquid-glass]_&]:bg-background [:root[data-liquid-glass]_&]:shadow-sm">
           <p className="px-3 pb-2 text-caption font-semibold uppercase tracking-wider text-muted-foreground">{area === "components" ? "Components" : "Blocks"}</p>
           {links.map((link) => (
-            <Link key={link.href} href={link.href} aria-current={link.slug === current ? "page" : undefined} className="flex items-center justify-between gap-2 rounded-lg px-3 py-1.5 text-body-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:bg-accent aria-[current=page]:font-medium aria-[current=page]:text-foreground">
-              {link.label}
-              <span className="text-caption tabular-nums text-muted-foreground">{link.count}</span>
-            </Link>
+            <Fragment key={link.href}>
+              <Link href={link.href} aria-current={state(link.slug)} className="flex items-center justify-between gap-2 rounded-lg px-3 py-1.5 text-body-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current]:font-medium aria-[current]:text-foreground aria-[current=page]:bg-accent">
+                {link.label}
+                <span className="text-caption tabular-nums text-muted-foreground">{link.count}</span>
+              </Link>
+              {open && link.slug === open && (
+                <ul className="mb-2 ml-4 mt-0.5 flex flex-col gap-0.5 border-l border-border pl-2">
+                  {componentItems[open].map((name) => (
+                    <li key={name}>
+                      <Link href={componentHref(open, name)} aria-current={name === item ? "page" : undefined} className="block rounded-lg px-2.5 py-1 text-footnote text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:bg-accent aria-[current=page]:font-medium aria-[current=page]:text-foreground">
+                        {itemInfo(name).title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Fragment>
           ))}
           {extras[area].length > 0 && (
             <>
@@ -83,7 +99,7 @@ export function CatalogShell({ area, current, children }: { area: Area; current:
       <div className="min-w-0">
         <nav aria-label={area === "components" ? "Component categories" : "Block categories"} className="mx-auto flex max-w-content gap-1 overflow-x-auto px-[var(--fenix-gutter)] pt-6 [scrollbar-width:none] xl:hidden">
           {links.map((link) => (
-            <Link key={link.href} href={link.href} aria-current={link.slug === current ? "page" : undefined} className="whitespace-nowrap rounded-full border border-border px-3 py-1 text-footnote text-muted-foreground aria-[current=page]:border-transparent aria-[current=page]:bg-foreground aria-[current=page]:text-background">
+            <Link key={link.href} href={link.href} aria-current={state(link.slug)} className="whitespace-nowrap rounded-full border border-border px-3 py-1 text-footnote text-muted-foreground aria-[current]:border-transparent aria-[current]:bg-foreground aria-[current]:text-background">
               {link.label}
             </Link>
           ))}

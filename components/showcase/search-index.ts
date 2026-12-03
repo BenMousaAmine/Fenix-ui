@@ -1,3 +1,4 @@
+import { componentHref } from "@/components/docs/coverage";
 import { blockCategories, componentCategories } from "@/components/showcase/catalog";
 import { blockAnchors, blockItems, componentItems, effectLinks, pieceCategories, toolingLinks } from "@/components/showcase/catalog-meta";
 import { docsPages } from "@/components/showcase/docs";
@@ -31,7 +32,7 @@ export function buildSearchIndex(): ReadonlyArray<SearchEntry> {
   add("Pages", "All tables", "Every table variant", "/components/tables", ["data table"]);
   add("Pages", "Configurator", "Configure a component and copy the code", "/components/configurator", ["playground"]);
 
-  const componentCategory = new Map(Object.entries(componentItems).flatMap(([slug, names]) => names.map((name) => [name, slug] as const)));
+  const componentCategory = new Map(componentCategories.flatMap((category) => componentItems[category.slug].map((name) => [name, category.slug] as const)));
   const blockCategory = new Map(Object.entries(blockItems).flatMap(([slug, names]) => names.map((name) => [name, slug] as const)));
   const categoryTitle = (slug: string) => blockCategories.find((category) => category.slug === slug)?.title ?? slug;
 
@@ -39,7 +40,7 @@ export function buildSearchIndex(): ReadonlyArray<SearchEntry> {
     const keywords = [item.name, ...item.name.split("-")];
     if (item.type === "registry:ui") {
       const slug = componentCategory.get(item.name);
-      if (slug) add("Components", item.title, item.description, `/components/${slug}`, keywords);
+      if (slug) add("Components", item.title, item.description, componentHref(slug, item.name), keywords);
       continue;
     }
     if (item.type === "registry:block" && item.name.startsWith("template-")) continue;

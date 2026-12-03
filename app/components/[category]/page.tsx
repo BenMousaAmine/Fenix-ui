@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { componentHref, documentedCategories } from "@/components/docs/coverage";
 import { CatalogHero, CatalogShell, componentCategories } from "@/components/showcase/catalog";
 import { componentItems, type ComponentCategory } from "@/components/showcase/catalog-meta";
 import { Section } from "@/components/showcase/section";
@@ -78,6 +79,7 @@ export default async function ComponentCategoryPage({ params }: Params) {
   if (!meta) notFound();
   const sections = content[meta.slug];
   const names = componentItems[meta.slug];
+  const documented = documentedCategories.includes(meta.slug);
   return (
     <>
       <SiteHeader current="components" sections={sections.length > 1 ? sections.map((section) => ({ id: section.id, label: section.label })) : []} />
@@ -87,7 +89,13 @@ export default async function ComponentCategoryPage({ params }: Params) {
             <ul className="mt-6 flex flex-wrap gap-1.5" aria-label="Components in this category">
               {names.map((name) => (
                 <li key={name}>
-                  <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-caption text-muted-foreground">@fenix-ui/{name}</code>
+                  {documented ? (
+                    <Link href={componentHref(meta.slug, name)} className="block rounded-md bg-muted px-1.5 py-0.5 font-mono text-caption text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
+                      @fenix-ui/{name}
+                    </Link>
+                  ) : (
+                    <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-caption text-muted-foreground">@fenix-ui/{name}</code>
+                  )}
                 </li>
               ))}
             </ul>
