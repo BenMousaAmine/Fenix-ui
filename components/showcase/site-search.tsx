@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { defaultFilter } from "cmdk";
 import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { SearchEntry } from "@/components/showcase/search-index";
@@ -49,8 +50,6 @@ export function SiteSearch({ className }: { className?: string }) {
     };
   }, [open, entries.length]);
 
-  const grouped = useMemo(() => groups.map((group) => [group, entries.filter((entry) => entry.group === group)] as const).filter(([, items]) => items.length), [entries]);
-
   const go = (href: string) => {
     setOpen(false);
     router.push(href);
@@ -70,23 +69,44 @@ export function SiteSearch({ className }: { className?: string }) {
         <Kbd className="hidden xl:inline-flex">⌘K</Kbd>
       </button>
       <CommandDialog open={open} onOpenChange={setOpen} title="Search Fenix UI" description="Search components, blocks, templates, effects and docs">
-        <CommandInput placeholder="Search components, blocks, templates…" />
-        <CommandList className="max-h-[min(28rem,60dvh)]">
-          <CommandEmpty>{entries.length ? "No results." : "Loading…"}</CommandEmpty>
-          {grouped.map(([group, items]) => (
-            <CommandGroup key={group} heading={group}>
-              {items.map((entry) => (
-                <CommandItem key={`${entry.group}-${entry.href}-${entry.title}`} value={`${entry.title} ${entry.group} ${entry.href}`} keywords={[...entry.keywords]} onSelect={() => go(entry.href)}>
-                  <span className="flex min-w-0 flex-col">
-                    <span className="truncate font-medium">{entry.title}</span>
-                    <span className="truncate text-caption text-muted-foreground">{entry.subtitle}</span>
-                  </span>
-                </CommandItem>
-              ))}
-            </CommandGroup>
-          ))}
-        </CommandList>
+        <SearchResults entries={entries} onSelect={go} />
       </CommandDialog>
+    </>
+  );
+}
+
+function valueOf(entry: SearchEntry) {
+  return `${entry.title} ${entry.group} ${entry.href}`;
+}
+
+function SearchResults({ entries, onSelect }: { entries: ReadonlyArray<SearchEntry>; onSelect: (href: string) => void }) {
+  const [query, setQuery] = useState("");
+
+  const grouped = useMemo(() => {
+    const all = groups.map((group) => ({ group, items: entries.filter((entry) => entry.group === group) })).filter(({ items }) => items.length);
+    if (!query.trim()) return all;
+    const best = (items: ReadonlyArray<SearchEntry>) => Math.max(...items.map((entry) => defaultFilter(valueOf(entry), query, [...entry.keywords])));
+    return all.map((item) => ({ ...item, score: best(item.items) })).sort((a, b) => b.score - a.score);
+  }, [entries, query]);
+
+  return (
+    <>
+      <CommandInput value={query} onValueChange={setQuery} placeholder="Search components, blocks, templates…" />
+      <CommandList className="max-h-[min(28rem,60dvh)]">
+        <CommandEmpty>{entries.length ? "No results." : "Loading…"}</CommandEmpty>
+        {grouped.map(({ group, items }) => (
+          <CommandGroup key={group} heading={group}>
+            {items.map((entry) => (
+              <CommandItem key={`${entry.group}-${entry.href}-${entry.title}`} value={valueOf(entry)} keywords={[...entry.keywords]} onSelect={() => onSelect(entry.href)}>
+                <span className="flex min-w-0 flex-col">
+                  <span className="truncate font-medium">{entry.title}</span>
+                  <span className="truncate text-caption text-muted-foreground">{entry.subtitle}</span>
+                </span>
+              </CommandItem>
+            ))}
+          </CommandGroup>
+        ))}
+      </CommandList>
     </>
   );
 }
