@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Code, DocHeader, DocsShell, DocSection, InlineCode, libraryCounts, NextLinks } from "@/components/showcase/docs";
 import { screens } from "@/components/showcase/screens-meta";
+import { SiteFooter } from "@/components/showcase/site-footer";
 import { SiteHeader } from "@/components/showcase/site-header";
 import { templates } from "@/components/showcase/templates-meta";
 
@@ -100,6 +101,7 @@ npx shadcn add @fenix-ui/button @fenix-ui/pricing`}</Code>
           </DocSection>
         </DocsShell>
       </main>
+      <SiteFooter />
     </>
   );
 }

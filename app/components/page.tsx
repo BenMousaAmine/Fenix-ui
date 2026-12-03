@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SlidersHorizontal, Table2 } from "lucide-react";
 import { CatalogHero, CatalogShell, CategoryGrid } from "@/components/showcase/catalog";
 import { componentItems } from "@/components/showcase/catalog-meta";
+import { SiteFooter } from "@/components/showcase/site-footer";
 import { SiteHeader } from "@/components/showcase/site-header";
 import { buttonVariants } from "@/registry/fenix-ui/ui/button";
 
@@ -32,6 +33,7 @@ export default function ComponentsPage() {
           <CategoryGrid area="components" />
         </CatalogShell>
       </main>
+      <SiteFooter />
     </>
   );
 }

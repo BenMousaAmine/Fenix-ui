@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { libraryCounts } from "@/components/showcase/docs";
-import { Landing, LandingFooter } from "@/components/showcase/landing";
+import { Landing } from "@/components/showcase/landing";
 import { screens } from "@/components/showcase/screens-meta";
+import { SiteFooter } from "@/components/showcase/site-footer";
 import { SiteHeader } from "@/components/showcase/site-header";
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export default function HomePage() {
       <main>
         <Landing counts={{ ...counts, screens: screens.length }} />
       </main>
-      <LandingFooter />
+      <SiteFooter />
     </>
   );
 }

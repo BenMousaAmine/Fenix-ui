@@ -9,6 +9,7 @@ import { GlassLenses, GlassRevealDemo } from "@/components/showcase/glass-live";
 import { GlassMockups } from "@/components/showcase/glass-mockups";
 import { GlassSetup } from "@/components/showcase/glass-setup";
 import { Section } from "@/components/showcase/section";
+import { SiteFooter } from "@/components/showcase/site-footer";
 import { SiteHeader } from "@/components/showcase/site-header";
 import { Toaster } from "@/registry/fenix-ui/ui/toast";
 
@@ -67,6 +68,7 @@ export default function GlassPage() {
           <GlassRules />
         </Section>
       </main>
+      <SiteFooter />
       <footer className="border-t border-border">
         <div className="mx-auto max-w-content px-[var(--fenix-gutter)] py-10 text-footnote text-muted-foreground">Fenix UI · liquid glass</div>
       </footer>

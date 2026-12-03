@@ -12,6 +12,7 @@ import { EffectsScrollMore } from "@/components/showcase/effects-scroll-more";
 import { EffectsText } from "@/components/showcase/effects-text";
 import { EffectsTextMore } from "@/components/showcase/effects-text-more";
 import { Section } from "@/components/showcase/section";
+import { SiteFooter } from "@/components/showcase/site-footer";
 import { SiteHeader } from "@/components/showcase/site-header";
 import { Toaster } from "@/registry/fenix-ui/ui/toast";
 
@@ -79,6 +80,7 @@ export default function EffectsPage() {
           <EffectsButtons />
         </Section>
       </main>
+      <SiteFooter />
       <footer className="border-t border-border">
         <div className="mx-auto max-w-content px-[var(--fenix-gutter)] py-10 text-footnote text-muted-foreground">Fenix UI v0.1 · effects</div>
       </footer>

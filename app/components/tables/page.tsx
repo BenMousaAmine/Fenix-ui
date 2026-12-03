@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Section } from "@/components/showcase/section";
+import { SiteFooter } from "@/components/showcase/site-footer";
 import { SiteHeader } from "@/components/showcase/site-header";
 import { TablesDetails } from "@/components/showcase/tables-details";
 import { TablesResponsive } from "@/components/showcase/tables-responsive";
@@ -64,6 +65,7 @@ export default function TablesPage() {
           <UiBigTable />
         </Section>
       </main>
+      <SiteFooter />
       <footer className="border-t border-border">
         <div className="mx-auto max-w-content px-[var(--fenix-gutter)] py-10 text-footnote text-muted-foreground">Fenix UI · tables</div>
       </footer>

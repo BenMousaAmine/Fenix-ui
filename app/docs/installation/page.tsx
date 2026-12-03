@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Callout, Code, DocHeader, DocsShell, DocSection, InlineCode, NextLinks, Step, Steps } from "@/components/showcase/docs";
+import { SiteFooter } from "@/components/showcase/site-footer";
 import { SiteHeader } from "@/components/showcase/site-header";
 
 export const metadata: Metadata = {
@@ -87,6 +88,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
           </DocSection>
         </DocsShell>
       </main>
+      <SiteFooter />
     </>
   );
 }

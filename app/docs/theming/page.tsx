@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Preview } from "@/components/showcase/colors";
 import { Code, DocHeader, DocsShell, DocSection, InlineCode, NextLinks } from "@/components/showcase/docs";
+import { SiteFooter } from "@/components/showcase/site-footer";
 import { SiteHeader } from "@/components/showcase/site-header";
 import { ThemePanel } from "@/registry/fenix-ui/components/theme-customizer";
 
@@ -59,6 +60,7 @@ export default function DocsThemingPage() {
           </DocSection>
         </DocsShell>
       </main>
+      <SiteFooter />
     </>
   );
 }

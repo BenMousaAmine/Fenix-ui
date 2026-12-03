@@ -9,6 +9,7 @@ import { componentItems } from "@/components/showcase/catalog-meta";
 import { ExampleFrame } from "@/components/showcase/component-doc";
 import { exampleSource, highlight } from "@/components/showcase/example-source";
 import { Section } from "@/components/showcase/section";
+import { SiteFooter } from "@/components/showcase/site-footer";
 import { SiteHeader } from "@/components/showcase/site-header";
 import { TablesOverview } from "@/components/showcase/tables-styles";
 import { buttonVariants } from "@/registry/fenix-ui/ui/button";
@@ -92,6 +93,7 @@ export default async function ComponentCategoryPage({ params }: Params) {
           )}
         </CatalogShell>
       </main>
+      <SiteFooter />
     </>
   );
 }

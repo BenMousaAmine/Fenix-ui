@@ -6,6 +6,7 @@ import { Motion } from "@/components/showcase/motion";
 import { Radius } from "@/components/showcase/radius";
 import { Section } from "@/components/showcase/section";
 import { Shadows } from "@/components/showcase/shadows";
+import { SiteFooter } from "@/components/showcase/site-footer";
 import { SiteHeader } from "@/components/showcase/site-header";
 import { Spacing } from "@/components/showcase/spacing";
 import { Typography } from "@/components/showcase/typography";
@@ -101,6 +102,7 @@ export default function FoundationsPage() {
           <Motion />
         </Section>
       </main>
+      <SiteFooter />
 
       <footer className="border-t border-border">
         <div className="mx-auto max-w-content px-[var(--fenix-gutter)] py-10 text-footnote text-muted-foreground">

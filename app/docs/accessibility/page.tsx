@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DocHeader, DocsShell, DocSection, InlineCode, NextLinks } from "@/components/showcase/docs";
+import { SiteFooter } from "@/components/showcase/site-footer";
 import { SiteHeader } from "@/components/showcase/site-header";
 
 export const metadata: Metadata = {
@@ -48,6 +49,7 @@ export default function DocsAccessibilityPage() {
           </DocSection>
         </DocsShell>
       </main>
+      <SiteFooter />
     </>
   );
 }

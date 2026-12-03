@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Configurator } from "@/components/showcase/configurator";
+import { SiteFooter } from "@/components/showcase/site-footer";
 import { SiteHeader } from "@/components/showcase/site-header";
 import { Toaster } from "@/registry/fenix-ui/ui/toast";
 
@@ -31,6 +32,7 @@ export default function ConfiguratorPage() {
           </div>
         </section>
       </main>
+      <SiteFooter />
       <footer className="border-t border-border">
         <div className="mx-auto max-w-content px-[var(--fenix-gutter)] py-10 text-footnote text-muted-foreground">Fenix UI · configurator</div>
       </footer>

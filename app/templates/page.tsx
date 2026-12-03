@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CopyCommand } from "@/components/showcase/copy-command";
 import { screens, sharedBlocks } from "@/components/showcase/screens-meta";
+import { SiteFooter } from "@/components/showcase/site-footer";
 import { SiteHeader } from "@/components/showcase/site-header";
 import { templates } from "@/components/showcase/templates-meta";
 
@@ -134,6 +135,7 @@ export default function TemplatesPage() {
           </div>
         </section>
       </main>
+      <SiteFooter />
     </>
   );
 }

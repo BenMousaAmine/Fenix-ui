@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Callout, DocHeader, DocsShell, DocSection, InlineCode, NextLinks } from "@/components/showcase/docs";
 import { GlassRules } from "@/components/showcase/glass-components";
 import { GlassSetup } from "@/components/showcase/glass-setup";
+import { SiteFooter } from "@/components/showcase/site-footer";
 import { SiteHeader } from "@/components/showcase/site-header";
 
 export const metadata: Metadata = {
@@ -101,6 +102,7 @@ export default function DocsLiquidGlassPage() {
           </DocSection>
         </DocsShell>
       </main>
+      <SiteFooter />
     </>
   );
 }

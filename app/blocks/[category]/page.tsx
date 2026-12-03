@@ -18,6 +18,7 @@ import { SectorFintech } from "@/components/showcase/sector-fintech";
 import { SectorSaas } from "@/components/showcase/sector-saas";
 import { SectorSocial } from "@/components/showcase/sector-social";
 import { Section } from "@/components/showcase/section";
+import { SiteFooter } from "@/components/showcase/site-footer";
 import { SiteHeader } from "@/components/showcase/site-header";
 import { Toaster } from "@/registry/fenix-ui/ui/toast";
 
@@ -146,6 +147,7 @@ export default async function BlockCategoryPage({ params }: Params) {
           {node}
         </CatalogShell>
       </main>
+      <SiteFooter />
       <Toaster position="bottom-right" />
     </>
   );

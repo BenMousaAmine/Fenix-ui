@@ -11,6 +11,7 @@ import { componentItems } from "@/components/showcase/catalog-meta";
 import { CodeBlock, ExampleFrame, PropsTable } from "@/components/showcase/component-doc";
 import { CopyCommand } from "@/components/showcase/copy-command";
 import { exampleSource, highlight, type CodeLines } from "@/components/showcase/example-source";
+import { SiteFooter } from "@/components/showcase/site-footer";
 import { SiteHeader } from "@/components/showcase/site-header";
 
 type Params = { params: Promise<{ category: string; name: string }> };
@@ -126,6 +127,7 @@ export default async function ComponentPage({ params }: Params) {
           </article>
         </CatalogShell>
       </main>
+      <SiteFooter />
     </>
   );
 }

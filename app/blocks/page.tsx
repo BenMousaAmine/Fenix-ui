@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CatalogHero, CatalogShell, CategoryGrid } from "@/components/showcase/catalog";
 import { blockItems } from "@/components/showcase/catalog-meta";
+import { SiteFooter } from "@/components/showcase/site-footer";
 import { SiteHeader } from "@/components/showcase/site-header";
 
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ export default function BlocksPage() {
           <CategoryGrid area="blocks" />
         </CatalogShell>
       </main>
+      <SiteFooter />
     </>
   );
 }
