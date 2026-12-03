@@ -29,7 +29,10 @@ export async function highlight(code: string): Promise<CodeLines> {
   return shiki.codeToTokensBase(code, { lang: "tsx", theme }).map((line) => line.map((token) => ({ content: token.content, color: token.color })));
 }
 
+export function toInstalled(code: string): string {
+  return installedPaths.reduce((current, [from, to]) => current.replaceAll(from, to), code).trim();
+}
+
 export async function exampleSource(file: string): Promise<string> {
-  const raw = await readFile(path.join(process.cwd(), "components/docs/examples", `${file}.tsx`), "utf8");
-  return installedPaths.reduce((code, [from, to]) => code.replaceAll(from, to), raw).trim();
+  return toInstalled(await readFile(path.join(process.cwd(), "components/docs/examples", `${file}.tsx`), "utf8"));
 }

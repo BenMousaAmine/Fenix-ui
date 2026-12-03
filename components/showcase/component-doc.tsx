@@ -33,7 +33,7 @@ function useCopy(text: string) {
   return { copied, copy };
 }
 
-function CopyButton({ text, label, className }: { text: string; label: string; className?: string }) {
+export function CopyButton({ text, label, className }: { text: string; label: string; className?: string }) {
   const { copied, copy } = useCopy(text);
   return (
     <button
@@ -47,7 +47,7 @@ function CopyButton({ text, label, className }: { text: string; label: string; c
   );
 }
 
-function CodeLinesView({ lines, className }: { lines: CodeLines; className?: string }) {
+export function CodeLinesView({ lines, className }: { lines: CodeLines; className?: string }) {
   return (
     <pre className={cn("overflow-auto p-4 font-mono text-caption leading-relaxed text-[#e6edf3]", className)}>
       <code>
