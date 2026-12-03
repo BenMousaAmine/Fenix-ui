@@ -46,7 +46,7 @@ const collections: ReadonlyArray<PreviewCollection> = [
     id: "pages",
     label: "Content pages",
     kind: "Pages",
-    exit: { label: "Blocks", href: "/blocks#pages" },
+    exit: { label: "Blocks", href: "/blocks/pages" },
     install: "npx shadcn add @fenix-ui/article-page",
     pages: [
       { label: "Article", href: "/pages/article", install: "npx shadcn add @fenix-ui/article-page" },

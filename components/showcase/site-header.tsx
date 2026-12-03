@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { SectionNav } from "@/components/showcase/section-nav";
+import { SiteSearch } from "@/components/showcase/site-search";
 import { LiquidGlassCustomizer } from "@/registry/fenix-ui/components/liquid-glass-panel";
 import { ThemeCustomizer } from "@/registry/fenix-ui/components/theme-customizer";
 import { ThemeToggle, TransparencyToggle } from "@/registry/fenix-ui/components/theme-toggle";
@@ -13,7 +14,6 @@ export const sitePages = [
   { key: "docs", href: "/docs", label: "Docs" },
   { key: "components", href: "/components", label: "Components" },
   { key: "blocks", href: "/blocks", label: "Blocks" },
-  { key: "industries", href: "/industries", label: "Industries" },
   { key: "templates", href: "/templates", label: "Templates" },
   { key: "effects", href: "/effects", label: "Effects" },
   { key: "liquid-glass", href: "/liquid-glass", label: "Liquid Glass" },
@@ -91,6 +91,7 @@ export function SiteHeader({ current, sections }: SiteHeaderProps) {
         </nav>
         {label && <span className="min-w-0 truncate text-footnote text-muted-foreground lg:hidden">{label}</span>}
         <div className="ml-auto flex shrink-0 items-center gap-2">
+          <SiteSearch />
           <LiquidGlassCustomizer className="[&>span]:hidden" />
           <ThemeCustomizer />
           <TransparencyToggle className="hidden 2xl:inline-flex" />

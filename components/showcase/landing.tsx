@@ -206,7 +206,7 @@ const footerColumns = [
       { label: "Components", href: "/components" },
       { label: "Tables", href: "/components/tables" },
       { label: "Blocks", href: "/blocks" },
-      { label: "Industries", href: "/industries" },
+      { label: "Glass blocks", href: "/blocks/glass" },
       { label: "Effects", href: "/effects" },
       { label: "Liquid Glass", href: "/liquid-glass" },
     ],

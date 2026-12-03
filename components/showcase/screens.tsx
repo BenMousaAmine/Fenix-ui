@@ -127,7 +127,7 @@ function ErrorsScreen() {
           </SegmentedControlItem>
         ))}
       </SegmentedControl>
-      <ErrorPage key={kind} kind={kind} homeHref={href("overview")} statusHref="/industries/saas" onRetry={() => toast("Retrying…")} className="w-full" />
+      <ErrorPage key={kind} kind={kind} homeHref={href("overview")} statusHref="/blocks/saas#status-page" onRetry={() => toast("Retrying…")} className="w-full" />
     </div>
   );
 }
