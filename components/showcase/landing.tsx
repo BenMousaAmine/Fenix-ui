@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowRight, Blocks, BookOpen, Box, Droplet, LayoutTemplate, Sparkles, Terminal } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Preview } from "@/components/showcase/colors";
-import { CopyCommand } from "@/components/showcase/copy-command";
 import { WallpaperCanvas } from "@/components/showcase/glass-desktop";
 import { GlassMockups } from "@/components/showcase/glass-mockups";
 import { templates } from "@/components/showcase/templates-meta";
@@ -83,12 +82,12 @@ export function Landing({ counts }: LandingProps) {
       <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
         <Pattern variant="grid" size={48} fade="radial" className="-z-10 opacity-60" />
         <div className="mx-auto flex max-w-content flex-col items-center px-[var(--fenix-gutter)] pb-20 pt-20 text-center sm:pt-28">
-          <p className="rounded-full border border-border bg-card px-3 py-1 text-footnote text-muted-foreground shadow-xs">React · Tailwind CSS 4 · shadcn registry</p>
+          <p className="rounded-full border border-border bg-card px-3 py-1 text-footnote text-muted-foreground shadow-xs">React · Tailwind CSS 4 · Works with shadcn</p>
           <h1 id="hero-title" className="mt-6 max-w-[16ch] text-display text-balance">
-            Build apps that feel like <GradientText>iOS and macOS</GradientText>
+            Everything your interface needs, <GradientText>in one library</GradientText>
           </h1>
           <p className="mt-6 max-w-prose text-body-lg text-muted-foreground">
-            Fenix UI is a design system with tokens, {counts.components} components, {counts.blocks} blocks, complete templates and real liquid glass. Copy any piece into your project with one command, then make it yours.
+            Tokens, {counts.components} components, {counts.blocks} blocks, templates, effects and liquid glass for React. It works with Tailwind CSS and shadcn, so you can start from Fenix or add single pieces to the project you already have, by hand or with AI.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="/components" className={buttonVariants({ size: "lg", shape: "pill" })}>
@@ -99,9 +98,6 @@ export function Landing({ counts }: LandingProps) {
               <BookOpen aria-hidden="true" />
               Read the docs
             </Link>
-          </div>
-          <div className="mt-6 flex justify-center">
-            <CopyCommand command="npx shadcn add @fenix-ui/base" />
           </div>
         </div>
       </section>

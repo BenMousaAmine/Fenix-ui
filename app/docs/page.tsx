@@ -27,7 +27,7 @@ export default function DocsIntroductionPage() {
           <DocHeader
             eyebrow="Docs · Getting started"
             title="Introduction"
-            lead="Fenix UI is a design system for React apps that want the feel of iOS and macOS: calm surfaces, springs instead of easing curves, real liquid glass, and solid fallbacks for everyone who needs them."
+            lead="Fenix UI is one library for your whole React interface, to build by hand or with AI: tokens, components, blocks, templates, effects and liquid glass, compatible with Tailwind CSS and shadcn. Its style takes after iOS and macOS, with calm surfaces, springs instead of easing curves and solid fallbacks for everyone who needs them."
           />
           <DocSection id="inside" title="What's inside">
             <p>

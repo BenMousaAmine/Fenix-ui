@@ -6,8 +6,8 @@ import { SiteFooter } from "@/components/showcase/site-footer";
 import { SiteHeader } from "@/components/showcase/site-header";
 
 export const metadata: Metadata = {
-  title: "Fenix UI · A design system that feels like iOS and macOS",
-  description: "Tokens, components, blocks, templates, effects and real liquid glass for React, installable with the shadcn CLI.",
+  title: "Fenix UI · Everything your interface needs, in one library",
+  description: "Tokens, components, blocks, templates, effects and liquid glass for React, compatible with Tailwind CSS and shadcn. Build by hand or with AI.",
 };
 
 export default function HomePage() {

@@ -38,7 +38,7 @@ export function SiteFooter() {
           <span className="text-body font-semibold">
             Fenix <span className="text-primary">UI</span>
           </span>
-          <p className="max-w-[32ch] text-footnote text-muted-foreground">A design system for apps that feel like iOS and macOS. Version 0.1.</p>
+          <p className="max-w-[32ch] text-footnote text-muted-foreground">One library for your whole interface, with AI or without. Version 0.1.</p>
         </div>
         {footerColumns.map((column) => (
           <nav key={column.title} aria-label={column.title} className="flex flex-col gap-2">
