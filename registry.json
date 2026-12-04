@@ -1154,7 +1154,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/spotlight-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/spotlight-card.tsx"
         }
       ]
     },
@@ -1172,7 +1173,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/tilt-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/tilt-card.tsx"
         }
       ]
     },
@@ -1187,7 +1189,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/gradient-border.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/gradient-border.tsx"
         }
       ]
     },
@@ -1202,7 +1205,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/border-beam.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/border-beam.tsx"
         }
       ]
     },
@@ -1217,7 +1221,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/glow-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/glow-card.tsx"
         }
       ]
     },
@@ -1233,7 +1238,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/magic-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/magic-card.tsx"
         }
       ]
     },
@@ -1248,7 +1254,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/shine-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/shine-card.tsx"
         }
       ]
     },
@@ -1266,7 +1273,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/holo-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/holo-card.tsx"
         }
       ]
     },
@@ -1284,7 +1292,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/flip-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/flip-card.tsx"
         }
       ]
     },
@@ -1303,7 +1312,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/expandable-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/expandable-card.tsx"
         }
       ]
     },
@@ -1321,7 +1331,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/swipe-deck.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/swipe-deck.tsx"
         }
       ]
     },
@@ -1340,7 +1351,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/depth-stack.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/depth-stack.tsx"
         }
       ]
     },
@@ -1358,7 +1370,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/cover-flow.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/cover-flow.tsx"
         }
       ]
     },
@@ -1376,7 +1389,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/sticky-stack.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/sticky-stack.tsx"
         }
       ]
     },
@@ -1391,7 +1405,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/marquee.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/marquee.tsx"
         }
       ]
     },
@@ -1406,7 +1421,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/focus-cards.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/focus-cards.tsx"
         }
       ]
     },
@@ -1424,7 +1440,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/direction-aware-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/direction-aware-card.tsx"
         }
       ]
     },
@@ -1442,7 +1459,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/video-preview-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/video-preview-card.tsx"
         }
       ]
     },
@@ -1460,7 +1478,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/wobble-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/wobble-card.tsx"
         }
       ]
     },
@@ -1478,7 +1497,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/scramble-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/scramble-text.tsx"
         }
       ]
     },
@@ -1493,7 +1513,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/encrypted-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/encrypted-card.tsx"
         }
       ]
     },
@@ -1511,7 +1532,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/reveal.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/reveal.tsx"
         }
       ]
     },
@@ -1529,7 +1551,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/draggable-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/draggable-card.tsx"
         }
       ]
     },
@@ -1544,7 +1567,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/peel-sticker.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/peel-sticker.tsx"
         }
       ]
     },
@@ -1559,7 +1583,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/folder-reveal.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/folder-reveal.tsx"
         }
       ]
     },
@@ -1574,7 +1599,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/mesh-gradient.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/mesh-gradient.tsx"
         }
       ]
     },
@@ -1589,7 +1615,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/aurora.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/aurora.tsx"
         }
       ]
     },
@@ -1604,7 +1631,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/grain.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/grain.tsx"
         }
       ]
     },
@@ -1619,7 +1647,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/pattern.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/pattern.tsx"
         }
       ]
     },
@@ -1638,7 +1667,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/shader-background.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/shader-background.tsx"
         }
       ]
     },
@@ -1656,7 +1686,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/particles.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/particles.tsx"
         }
       ]
     },
@@ -1671,7 +1702,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/meteors.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/meteors.tsx"
         }
       ]
     },
@@ -1686,7 +1718,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/lamp.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/lamp.tsx"
         }
       ]
     },
@@ -1701,7 +1734,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/ripple.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/ripple.tsx"
         }
       ]
     },
@@ -1721,7 +1755,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/globe.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/globe.tsx"
         }
       ]
     },
@@ -1739,7 +1774,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/animated-beam.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/animated-beam.tsx"
         }
       ]
     },
@@ -1757,7 +1793,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/typewriter.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/typewriter.tsx"
         }
       ]
     },
@@ -1775,7 +1812,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/split-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/split-text.tsx"
         }
       ]
     },
@@ -1790,7 +1828,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/gradient-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/gradient-text.tsx"
         }
       ]
     },
@@ -1805,7 +1844,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/shimmer-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/shimmer-text.tsx"
         }
       ]
     },
@@ -1823,7 +1863,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/rotating-words.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/rotating-words.tsx"
         }
       ]
     },
@@ -1841,7 +1882,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/highlighter.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/highlighter.tsx"
         }
       ]
     },
@@ -1859,7 +1901,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/scroll-color-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/scroll-color-text.tsx"
         }
       ]
     },
@@ -1877,7 +1920,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/variable-weight-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/variable-weight-text.tsx"
         }
       ]
     },
@@ -1895,7 +1939,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/morphing-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/morphing-text.tsx"
         }
       ]
     },
@@ -1910,7 +1955,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/circular-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/circular-text.tsx"
         }
       ]
     },
@@ -1928,7 +1974,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/box-reveal.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/box-reveal.tsx"
         }
       ]
     },
@@ -1943,7 +1990,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/masked-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/masked-text.tsx"
         }
       ]
     },
@@ -1958,7 +2006,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/sparkles-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/sparkles-text.tsx"
         }
       ]
     },
@@ -1973,7 +2022,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/roll-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/roll-text.tsx"
         }
       ]
     },
@@ -1989,7 +2039,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/outline-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/outline-text.tsx"
         }
       ]
     },
@@ -2007,7 +2058,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/split-flap.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/split-flap.tsx"
         }
       ]
     },
@@ -2022,7 +2074,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/glitch-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/glitch-text.tsx"
         }
       ]
     },
@@ -2040,7 +2093,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/particle-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/particle-text.tsx"
         }
       ]
     },
@@ -2055,7 +2109,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/pixel-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/pixel-text.tsx"
         }
       ]
     },
@@ -2073,7 +2128,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/text-3d.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/text-3d.tsx"
         }
       ]
     },
@@ -2091,7 +2147,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/physics-letters.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/physics-letters.tsx"
         }
       ]
     },
@@ -2109,7 +2166,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/text-on-path.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/text-on-path.tsx"
         }
       ]
     },
@@ -2127,7 +2185,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/focus-words.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/focus-words.tsx"
         }
       ]
     },
@@ -2145,7 +2204,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/kinetic-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/kinetic-text.tsx"
         }
       ]
     },
@@ -2163,7 +2223,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/wavy-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/wavy-text.tsx"
         }
       ]
     },
@@ -2178,7 +2239,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/line-shadow-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/line-shadow-text.tsx"
         }
       ]
     },
@@ -2196,7 +2258,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/custom-cursor.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/custom-cursor.tsx"
         }
       ]
     },
@@ -2214,7 +2277,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/magnetic.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/magnetic.tsx"
         }
       ]
     },
@@ -2229,7 +2293,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/cursor-trail.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/cursor-trail.tsx"
         }
       ]
     },
@@ -2245,7 +2310,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/cursor-reveal.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/cursor-reveal.tsx"
         }
       ]
     },
@@ -2263,7 +2329,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/parallax.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/parallax.tsx"
         }
       ]
     },
@@ -2281,7 +2348,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/smooth-scroll.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/smooth-scroll.tsx"
         }
       ]
     },
@@ -2299,7 +2367,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/scroll-story.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/scroll-story.tsx"
         }
       ]
     },
@@ -2317,7 +2386,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/horizontal-scroll.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/horizontal-scroll.tsx"
         }
       ]
     },
@@ -2335,7 +2405,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/scroll-line.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/scroll-line.tsx"
         }
       ]
     },
@@ -2353,7 +2424,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/scroll-expand.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/scroll-expand.tsx"
         }
       ]
     },
@@ -2371,7 +2443,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/scroll-tilt.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/scroll-tilt.tsx"
         }
       ]
     },
@@ -2389,7 +2462,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/mask-reveal.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/mask-reveal.tsx"
         }
       ]
     },
@@ -2407,7 +2481,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/velocity-skew.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/velocity-skew.tsx"
         }
       ]
     },
@@ -2422,7 +2497,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/page-transition.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/page-transition.tsx"
         }
       ]
     },
@@ -2440,7 +2516,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/intro-loader.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/intro-loader.tsx"
         }
       ]
     },
@@ -2459,7 +2536,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/confetti.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/confetti.tsx"
         }
       ]
     },
@@ -2478,7 +2556,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/dither.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/dither.tsx"
         }
       ]
     },
@@ -2496,7 +2575,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/ascii-art.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/ascii-art.tsx"
         }
       ]
     },
@@ -2514,7 +2594,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/pixelate-image.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/pixelate-image.tsx"
         }
       ]
     },
@@ -2533,7 +2614,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/fluted-glass.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/fluted-glass.tsx"
         }
       ]
     },
@@ -2548,7 +2630,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/gooey.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/gooey.tsx"
         }
       ]
     },
@@ -2566,7 +2649,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/motion-blur.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/motion-blur.tsx"
         }
       ]
     },
@@ -2581,7 +2665,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/section-heading.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/section-heading.tsx"
         }
       ]
     },
@@ -2596,7 +2681,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/demo-logos.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/demo-logos.tsx"
         }
       ]
     },
@@ -2614,7 +2700,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/product-mock.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/product-mock.tsx"
         }
       ]
     },
@@ -2632,7 +2719,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/testimonial-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/testimonial-card.tsx"
         }
       ]
     },
@@ -2651,7 +2739,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/announcement-bar.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/announcement-bar.tsx"
         }
       ]
     },
@@ -2672,7 +2761,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/landing-navbar.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/landing-navbar.tsx"
         }
       ]
     },
@@ -2696,7 +2786,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/hero-centered.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/hero-centered.tsx"
         }
       ]
     },
@@ -2719,7 +2810,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/hero-split.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/hero-split.tsx"
         }
       ]
     },
@@ -2744,7 +2836,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/hero-video.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/hero-video.tsx"
         }
       ]
     },
@@ -2766,7 +2859,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/hero-shader.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/hero-shader.tsx"
         }
       ]
     },
@@ -2791,7 +2885,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/hero-waitlist.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/hero-waitlist.tsx"
         }
       ]
     },
@@ -2814,7 +2909,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/hero-product.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/hero-product.tsx"
         }
       ]
     },
@@ -2832,7 +2928,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/logo-cloud.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/logo-cloud.tsx"
         }
       ]
     },
@@ -2850,7 +2947,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/page-header.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/page-header.tsx"
         }
       ]
     },
@@ -2869,7 +2967,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/trust-strip.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/trust-strip.tsx"
         }
       ]
     },
@@ -2889,7 +2988,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/feature-grid.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/feature-grid.tsx"
         }
       ]
     },
@@ -2915,7 +3015,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/bento-grid.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/bento-grid.tsx"
         }
       ]
     },
@@ -2936,7 +3037,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/feature-tabs.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/feature-tabs.tsx"
         }
       ]
     },
@@ -2954,7 +3056,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/scroll-features.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/scroll-features.tsx"
         }
       ]
     },
@@ -2973,7 +3076,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/stats.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/stats.tsx"
         }
       ]
     },
@@ -2993,7 +3097,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/how-it-works.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/how-it-works.tsx"
         }
       ]
     },
@@ -3014,7 +3119,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/integrations-orbit.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/integrations-orbit.tsx"
         }
       ]
     },
@@ -3033,7 +3139,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/comparison.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/comparison.tsx"
         }
       ]
     },
@@ -3053,7 +3160,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/install-command.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/install-command.tsx"
         }
       ]
     },
@@ -3076,7 +3184,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/pricing-calculator.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/pricing-calculator.tsx"
         }
       ]
     },
@@ -3097,7 +3206,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/roadmap.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/roadmap.tsx"
         }
       ]
     },
@@ -3116,7 +3226,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/press.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/press.tsx"
         }
       ]
     },
@@ -3135,7 +3246,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/content-section.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/content-section.tsx"
         }
       ]
     },
@@ -3156,7 +3268,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/about.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/about.tsx"
         }
       ]
     },
@@ -3177,7 +3290,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/case-studies.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/case-studies.tsx"
         }
       ]
     },
@@ -3197,7 +3311,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/services.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/services.tsx"
         }
       ]
     },
@@ -3217,7 +3332,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/use-cases.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/use-cases.tsx"
         }
       ]
     },
@@ -3236,7 +3352,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/code-section.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/code-section.tsx"
         }
       ]
     },
@@ -3256,7 +3373,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/community.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/community.tsx"
         }
       ]
     },
@@ -3277,7 +3395,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/security.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/security.tsx"
         }
       ]
     },
@@ -3297,7 +3416,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/resources.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/resources.tsx"
         }
       ]
     },
@@ -3315,7 +3435,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/experience.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/experience.tsx"
         }
       ]
     },
@@ -3338,7 +3459,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/event-schedule.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/event-schedule.tsx"
         }
       ]
     },
@@ -3359,7 +3481,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/testimonials-wall.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/testimonials-wall.tsx"
         }
       ]
     },
@@ -3381,7 +3504,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/testimonials-carousel.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/testimonials-carousel.tsx"
         }
       ]
     },
@@ -3399,7 +3523,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/testimonials-marquee.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/testimonials-marquee.tsx"
         }
       ]
     },
@@ -3423,7 +3548,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/pricing.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/pricing.tsx"
         }
       ]
     },
@@ -3443,7 +3569,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/pricing-table.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/pricing-table.tsx"
         }
       ]
     },
@@ -3464,7 +3591,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/faq.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/faq.tsx"
         }
       ]
     },
@@ -3486,7 +3614,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/cta.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/cta.tsx"
         }
       ]
     },
@@ -3508,7 +3637,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/newsletter.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/newsletter.tsx"
         }
       ]
     },
@@ -3533,7 +3663,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/book-demo.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/book-demo.tsx"
         }
       ]
     },
@@ -3553,7 +3684,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/team.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/team.tsx"
         }
       ]
     },
@@ -3574,7 +3706,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/careers.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/careers.tsx"
         }
       ]
     },
@@ -3595,7 +3728,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/blog.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/blog.tsx"
         }
       ]
     },
@@ -3612,7 +3746,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/changelog.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/changelog.tsx"
         }
       ]
     },
@@ -3637,7 +3772,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/contact.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/contact.tsx"
         }
       ]
     },
@@ -3657,7 +3793,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/app-download.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/app-download.tsx"
         }
       ]
     },
@@ -3677,7 +3814,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/footer.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/footer.tsx"
         }
       ]
     },
@@ -3699,7 +3837,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/cookie-banner.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/cookie-banner.tsx"
         }
       ]
     },
@@ -3721,7 +3860,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/promo-popup.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/promo-popup.tsx"
         }
       ]
     },
@@ -3744,7 +3884,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/article-page.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/article-page.tsx"
         }
       ]
     },
@@ -3767,7 +3908,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/help-center.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/help-center.tsx"
         }
       ]
     },
@@ -3791,7 +3933,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/integrations-directory.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/integrations-directory.tsx"
         }
       ]
     },
@@ -3811,7 +3954,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/legal-page.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/legal-page.tsx"
         }
       ]
     },
@@ -3832,7 +3976,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/coming-soon.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/coming-soon.tsx"
         }
       ]
     },
@@ -3866,7 +4011,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/app-demo-data.ts",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/app-demo-data.ts"
         }
       ]
     },
@@ -3881,7 +4027,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/app-page-header.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/app-page-header.tsx"
         }
       ]
     },
@@ -3896,7 +4043,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/action-panel.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/action-panel.tsx"
         }
       ]
     },
@@ -3919,7 +4067,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/notifications-panel.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/notifications-panel.tsx"
         }
       ]
     },
@@ -3939,7 +4088,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/settings-layout.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/settings-layout.tsx"
         }
       ]
     },
@@ -3958,7 +4108,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/auth-layout.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/auth-layout.tsx"
         }
       ]
     },
@@ -3987,7 +4138,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/app-shell.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/app-shell.tsx"
         }
       ]
     },
@@ -4013,7 +4165,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/dashboard-overview.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/dashboard-overview.tsx"
         }
       ]
     },
@@ -4038,7 +4191,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/resource-list.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/resource-list.tsx"
         }
       ]
     },
@@ -4066,7 +4220,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/resource-detail.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/resource-detail.tsx"
         }
       ]
     },
@@ -4089,7 +4244,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/search-results.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/search-results.tsx"
         }
       ]
     },
@@ -4120,7 +4276,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/crud-admin.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/crud-admin.tsx"
         }
       ]
     },
@@ -4145,7 +4302,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/settings-profile.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/settings-profile.tsx"
         }
       ]
     },
@@ -4174,7 +4332,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/settings-account.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/settings-account.tsx"
         }
       ]
     },
@@ -4201,7 +4360,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/settings-team.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/settings-team.tsx"
         }
       ]
     },
@@ -4229,7 +4389,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/settings-billing.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/settings-billing.tsx"
         }
       ]
     },
@@ -4253,7 +4414,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/settings-notifications.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/settings-notifications.tsx"
         }
       ]
     },
@@ -4281,7 +4443,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/settings-api-keys.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/settings-api-keys.tsx"
         }
       ]
     },
@@ -4304,7 +4467,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/login-form.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/login-form.tsx"
         }
       ]
     },
@@ -4327,7 +4491,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/signup-form.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/signup-form.tsx"
         }
       ]
     },
@@ -4349,7 +4514,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/forgot-password.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/forgot-password.tsx"
         }
       ]
     },
@@ -4372,7 +4538,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/verify-code.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/verify-code.tsx"
         }
       ]
     },
@@ -4395,7 +4562,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/onboarding-wizard.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/onboarding-wizard.tsx"
         }
       ]
     },
@@ -4416,7 +4584,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/onboarding-checklist.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/onboarding-checklist.tsx"
         }
       ]
     },
@@ -4444,7 +4613,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/inbox.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/inbox.tsx"
         }
       ]
     },
@@ -4466,7 +4636,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/chat.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/chat.tsx"
         }
       ]
     },
@@ -4492,7 +4663,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/file-manager.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/file-manager.tsx"
         }
       ]
     },
@@ -4517,7 +4689,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/document-editor.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/document-editor.tsx"
         }
       ]
     },
@@ -4542,7 +4715,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/roles-permissions.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/roles-permissions.tsx"
         }
       ]
     },
@@ -4570,7 +4744,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/data-import.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/data-import.tsx"
         }
       ]
     },
@@ -4593,7 +4768,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/task-list.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/task-list.tsx"
         }
       ]
     },
@@ -4608,7 +4784,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/commerce-demo-data.ts",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/commerce-demo-data.ts"
         }
       ]
     },
@@ -4627,7 +4804,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/product-art.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/product-art.tsx"
         }
       ]
     },
@@ -4643,7 +4821,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/cart.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/cart.tsx"
         }
       ]
     },
@@ -4662,7 +4841,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/wishlist-button.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/wishlist-button.tsx"
         }
       ]
     },
@@ -4685,7 +4865,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/product-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/product-card.tsx"
         }
       ]
     },
@@ -4705,7 +4886,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/color-swatches.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/color-swatches.tsx"
         }
       ]
     },
@@ -4725,7 +4907,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/size-guide.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/size-guide.tsx"
         }
       ]
     },
@@ -4745,7 +4928,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/free-shipping-bar.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/free-shipping-bar.tsx"
         }
       ]
     },
@@ -4766,7 +4950,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/discount-code.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/discount-code.tsx"
         }
       ]
     },
@@ -4789,7 +4974,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/order-summary.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/order-summary.tsx"
         }
       ]
     },
@@ -4809,7 +4995,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/subscription-selector.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/subscription-selector.tsx"
         }
       ]
     },
@@ -4834,7 +5021,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/quick-view.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/quick-view.tsx"
         }
       ]
     },
@@ -4859,7 +5047,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/mini-cart.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/mini-cart.tsx"
         }
       ]
     },
@@ -4879,7 +5068,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/reviews-summary.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/reviews-summary.tsx"
         }
       ]
     },
@@ -4899,7 +5089,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/order-tracking.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/order-tracking.tsx"
         }
       ]
     },
@@ -4923,7 +5114,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/product-compare.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/product-compare.tsx"
         }
       ]
     },
@@ -4946,7 +5138,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/recently-viewed.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/recently-viewed.tsx"
         }
       ]
     },
@@ -4976,7 +5169,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/product-page.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/product-page.tsx"
         }
       ]
     },
@@ -5004,7 +5198,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/category-page.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/category-page.tsx"
         }
       ]
     },
@@ -5025,7 +5220,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/category-preview.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/category-preview.tsx"
         }
       ]
     },
@@ -5049,7 +5245,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/promo-section.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/promo-section.tsx"
         }
       ]
     },
@@ -5068,7 +5265,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/purchase-benefits.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/purchase-benefits.tsx"
         }
       ]
     },
@@ -5094,7 +5292,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/shop-the-look.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/shop-the-look.tsx"
         }
       ]
     },
@@ -5115,7 +5314,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/recent-purchases.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/recent-purchases.tsx"
         }
       ]
     },
@@ -5140,7 +5340,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/order-history.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/order-history.tsx"
         }
       ]
     },
@@ -5164,7 +5365,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/customer-account.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/customer-account.tsx"
         }
       ]
     },
@@ -5190,7 +5392,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/returns.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/returns.tsx"
         }
       ]
     },
@@ -5211,7 +5414,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/store-locator.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/store-locator.tsx"
         }
       ]
     },
@@ -5237,7 +5441,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/checkout.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/checkout.tsx"
         }
       ]
     },
@@ -5252,7 +5457,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/fintech-demo-data.ts",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/fintech-demo-data.ts"
         }
       ]
     },
@@ -5271,7 +5477,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/animated-amount.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/animated-amount.tsx"
         }
       ]
     },
@@ -5295,7 +5502,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/transaction-list.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/transaction-list.tsx"
         }
       ]
     },
@@ -5315,7 +5523,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/account-switcher.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/account-switcher.tsx"
         }
       ]
     },
@@ -5337,7 +5546,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/balance-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/balance-card.tsx"
         }
       ]
     },
@@ -5361,7 +5571,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/spending-categories.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/spending-categories.tsx"
         }
       ]
     },
@@ -5384,7 +5595,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/budget.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/budget.tsx"
         }
       ]
     },
@@ -5408,7 +5620,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/card-controls.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/card-controls.tsx"
         }
       ]
     },
@@ -5431,7 +5644,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/send-money.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/send-money.tsx"
         }
       ]
     },
@@ -5455,7 +5669,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/currency-converter.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/currency-converter.tsx"
         }
       ]
     },
@@ -5475,7 +5690,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/ticker.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/ticker.tsx"
         }
       ]
     },
@@ -5499,7 +5715,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/portfolio.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/portfolio.tsx"
         }
       ]
     },
@@ -5525,7 +5742,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/invoice-editor.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/invoice-editor.tsx"
         }
       ]
     },
@@ -5555,7 +5773,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/ai-demo-data.ts",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/ai-demo-data.ts"
         }
       ]
     },
@@ -5575,7 +5794,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/message-content.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/message-content.tsx"
         }
       ]
     },
@@ -5595,7 +5815,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/model-picker.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/model-picker.tsx"
         }
       ]
     },
@@ -5615,7 +5836,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/reasoning-panel.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/reasoning-panel.tsx"
         }
       ]
     },
@@ -5636,7 +5858,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/tool-call-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/tool-call-card.tsx"
         }
       ]
     },
@@ -5652,7 +5875,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/sources-list.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/sources-list.tsx"
         }
       ]
     },
@@ -5677,7 +5901,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/chat-message.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/chat-message.tsx"
         }
       ]
     },
@@ -5698,7 +5923,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/prompt-input.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/prompt-input.tsx"
         }
       ]
     },
@@ -5723,7 +5949,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/ai-chat.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/ai-chat.tsx"
         }
       ]
     },
@@ -5745,7 +5972,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/voice-mode.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/voice-mode.tsx"
         }
       ]
     },
@@ -5770,7 +5998,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/image-generator.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/image-generator.tsx"
         }
       ]
     },
@@ -5794,7 +6023,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/agent-run.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/agent-run.tsx"
         }
       ]
     },
@@ -5820,7 +6050,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/artifact-workspace.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/artifact-workspace.tsx"
         }
       ]
     },
@@ -5835,7 +6066,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/social-demo-data.ts",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/social-demo-data.ts"
         }
       ]
     },
@@ -5850,7 +6082,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/media-placeholder.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/media-placeholder.tsx"
         }
       ]
     },
@@ -5869,7 +6102,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/social-avatar.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/social-avatar.tsx"
         }
       ]
     },
@@ -5893,7 +6127,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/feed-post.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/feed-post.tsx"
         }
       ]
     },
@@ -5917,7 +6152,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/post-composer.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/post-composer.tsx"
         }
       ]
     },
@@ -5942,7 +6178,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/social-feed.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/social-feed.tsx"
         }
       ]
     },
@@ -5967,7 +6204,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/profile-header.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/profile-header.tsx"
         }
       ]
     },
@@ -5990,7 +6228,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/comments-thread.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/comments-thread.tsx"
         }
       ]
     },
@@ -6013,7 +6252,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/stories.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/stories.tsx"
         }
       ]
     },
@@ -6035,7 +6275,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/media-gallery.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/media-gallery.tsx"
         }
       ]
     },
@@ -6056,7 +6297,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/podcast-player.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/podcast-player.tsx"
         }
       ]
     },
@@ -6076,7 +6318,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/video-player.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/video-player.tsx"
         }
       ]
     },
@@ -6098,7 +6341,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/creator-stats.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/creator-stats.tsx"
         }
       ]
     },
@@ -6113,7 +6357,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/saas-demo-data.ts",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/saas-demo-data.ts"
         }
       ]
     },
@@ -6133,7 +6378,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/workspace-switcher.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/workspace-switcher.tsx"
         }
       ]
     },
@@ -6157,7 +6403,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/upgrade-dialog.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/upgrade-dialog.tsx"
         }
       ]
     },
@@ -6179,7 +6426,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/plan-usage.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/plan-usage.tsx"
         }
       ]
     },
@@ -6200,7 +6448,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/trial-banner.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/trial-banner.tsx"
         }
       ]
     },
@@ -6227,7 +6476,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/webhooks.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/webhooks.tsx"
         }
       ]
     },
@@ -6248,7 +6498,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/event-log.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/event-log.tsx"
         }
       ]
     },
@@ -6269,7 +6520,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/audit-log.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/audit-log.tsx"
         }
       ]
     },
@@ -6294,7 +6546,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/feature-flags.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/feature-flags.tsx"
         }
       ]
     },
@@ -6320,7 +6573,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/connected-integrations.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/connected-integrations.tsx"
         }
       ]
     },
@@ -6342,7 +6596,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/status-page.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/blocks/status-page.tsx"
         }
       ]
     },
@@ -6358,7 +6613,7 @@
         {
           "path": "registry/fenix-ui/templates/template-link.tsx",
           "type": "registry:component",
-          "target": "components/templates/template-link.tsx"
+          "target": "@components/templates/template-link.tsx"
         }
       ]
     },
@@ -6404,12 +6659,12 @@
         {
           "path": "registry/fenix-ui/templates/startup/startup-shell.tsx",
           "type": "registry:component",
-          "target": "components/templates/startup/startup-shell.tsx"
+          "target": "@components/templates/startup/startup-shell.tsx"
         },
         {
           "path": "registry/fenix-ui/templates/startup/startup-plans.ts",
           "type": "registry:component",
-          "target": "components/templates/startup/startup-plans.ts"
+          "target": "@components/templates/startup/startup-plans.ts"
         },
         {
           "path": "registry/fenix-ui/templates/startup/layout.tsx",
@@ -6489,7 +6744,7 @@
         {
           "path": "registry/fenix-ui/templates/workspace/workspace-shell.tsx",
           "type": "registry:component",
-          "target": "components/templates/workspace/workspace-shell.tsx"
+          "target": "@components/templates/workspace/workspace-shell.tsx"
         },
         {
           "path": "registry/fenix-ui/templates/workspace/layout.tsx",
@@ -6569,7 +6824,7 @@
         {
           "path": "registry/fenix-ui/templates/store/store-shell.tsx",
           "type": "registry:component",
-          "target": "components/templates/store/store-shell.tsx"
+          "target": "@components/templates/store/store-shell.tsx"
         },
         {
           "path": "registry/fenix-ui/templates/store/layout.tsx",
@@ -6637,7 +6892,7 @@
         {
           "path": "registry/fenix-ui/templates/bank/bank-shell.tsx",
           "type": "registry:component",
-          "target": "components/templates/bank/bank-shell.tsx"
+          "target": "@components/templates/bank/bank-shell.tsx"
         },
         {
           "path": "registry/fenix-ui/templates/bank/layout.tsx",
@@ -6698,7 +6953,7 @@
         {
           "path": "registry/fenix-ui/templates/assistant/assistant-shell.tsx",
           "type": "registry:component",
-          "target": "components/templates/assistant/assistant-shell.tsx"
+          "target": "@components/templates/assistant/assistant-shell.tsx"
         },
         {
           "path": "registry/fenix-ui/templates/assistant/layout.tsx",
@@ -6763,7 +7018,7 @@
         {
           "path": "registry/fenix-ui/templates/creator/creator-shell.tsx",
           "type": "registry:component",
-          "target": "components/templates/creator/creator-shell.tsx"
+          "target": "@components/templates/creator/creator-shell.tsx"
         },
         {
           "path": "registry/fenix-ui/templates/creator/layout.tsx",
@@ -6954,7 +7209,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/glass-scene.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/glass-scene.tsx"
         }
       ]
     },
@@ -6971,7 +7227,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/glass-lens.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/glass-lens.tsx"
         }
       ]
     },
@@ -6991,7 +7248,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/liquid-reveal.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/liquid-reveal.tsx"
         }
       ]
     },
@@ -7010,7 +7268,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/glass-dock.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "@components/blocks/glass-dock.tsx"
         }
       ]
     },
@@ -7030,7 +7289,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/glass-now-playing.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "@components/blocks/glass-now-playing.tsx"
         }
       ]
     },
@@ -7050,7 +7310,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/glass-control-center.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "@components/blocks/glass-control-center.tsx"
         }
       ]
     },
@@ -7069,7 +7330,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/glass-menu-bar.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "@components/blocks/glass-menu-bar.tsx"
         }
       ]
     },
@@ -7088,7 +7350,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/glass-tab-bar.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "@components/blocks/glass-tab-bar.tsx"
         }
       ]
     },
@@ -7104,7 +7367,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/glass-sidebar.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "@components/blocks/glass-sidebar.tsx"
         }
       ]
     },
@@ -7123,7 +7387,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/glass-spotlight.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "@components/blocks/glass-spotlight.tsx"
         }
       ]
     },
@@ -7142,7 +7407,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/glass-widgets.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "@components/blocks/glass-widgets.tsx"
         }
       ]
     },
@@ -7162,7 +7428,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/glass-notifications.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "@components/blocks/glass-notifications.tsx"
         }
       ]
     },
@@ -7181,7 +7448,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/glass-format-toolbar.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "@components/blocks/glass-format-toolbar.tsx"
         }
       ]
     },
@@ -7197,7 +7465,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/glass-bottom-sheet.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "@components/blocks/glass-bottom-sheet.tsx"
         }
       ]
     },
@@ -7216,7 +7485,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/glass-photo-card.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "@components/blocks/glass-photo-card.tsx"
         }
       ]
     },
@@ -7234,7 +7504,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/device-screen.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "@components/blocks/device-screen.tsx"
         }
       ]
     },
@@ -7253,7 +7524,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/laptop-mockup.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "@components/blocks/laptop-mockup.tsx"
         }
       ]
     },
@@ -7272,7 +7544,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/phone-mockup.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "@components/blocks/phone-mockup.tsx"
         }
       ]
     },
@@ -7400,7 +7673,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/number-ticker.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/number-ticker.tsx"
         }
       ]
     },
@@ -7421,7 +7695,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/stateful-button.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/stateful-button.tsx"
         }
       ]
     },
@@ -7440,7 +7715,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/slide-to-confirm.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/slide-to-confirm.tsx"
         }
       ]
     },
@@ -7459,7 +7735,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/swipe-row.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/swipe-row.tsx"
         }
       ]
     },
@@ -7477,7 +7754,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/click-spark.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/click-spark.tsx"
         }
       ]
     },
@@ -7496,7 +7774,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/theme-transition.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/theme-transition.tsx"
         }
       ]
     },
@@ -7514,7 +7793,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/dynamic-island.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/dynamic-island.tsx"
         }
       ]
     },
@@ -7532,7 +7812,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/morphing-popover.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/morphing-popover.tsx"
         }
       ]
     },
@@ -7551,7 +7832,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/expandable-toolbar.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/expandable-toolbar.tsx"
         }
       ]
     },
@@ -7570,7 +7852,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/vanish-input.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/vanish-input.tsx"
         }
       ]
     },
@@ -7592,7 +7875,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/kanban.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "@components/blocks/kanban.tsx"
         }
       ]
     },
@@ -7612,7 +7896,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/calendar-view.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "@components/blocks/calendar-view.tsx"
         }
       ]
     },
@@ -7630,7 +7915,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/browser-mockup.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "@components/blocks/browser-mockup.tsx"
         }
       ]
     },
@@ -7649,7 +7935,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/terminal.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "@components/blocks/terminal.tsx"
         }
       ]
     },
@@ -7669,7 +7956,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/multi-step-loader.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "@components/blocks/multi-step-loader.tsx"
         }
       ]
     },
@@ -7687,7 +7975,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/animated-list.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "@components/blocks/animated-list.tsx"
         }
       ]
     },
@@ -7705,7 +7994,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/image-compare.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "@components/blocks/image-compare.tsx"
         }
       ]
     },
@@ -7724,7 +8014,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/world-map.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "@components/blocks/world-map.tsx"
         }
       ]
     },
@@ -7743,7 +8034,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/blocks/error-page.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "@components/blocks/error-page.tsx"
         }
       ]
     },
@@ -7777,7 +8069,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/background-beams.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/background-beams.tsx"
         }
       ]
     },
@@ -7793,7 +8086,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/wavy-lines.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/wavy-lines.tsx"
         }
       ]
     },
@@ -7809,7 +8103,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/vortex.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/vortex.tsx"
         }
       ]
     },
@@ -7825,7 +8120,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/starfield.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/starfield.tsx"
         }
       ]
     },
@@ -7841,7 +8137,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/flickering-grid.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/flickering-grid.tsx"
         }
       ]
     },
@@ -7859,7 +8156,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/interactive-grid.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/interactive-grid.tsx"
         }
       ]
     },
@@ -7877,7 +8175,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/light-rays.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/light-rays.tsx"
         }
       ]
     },
@@ -7895,7 +8194,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/spotlight.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/spotlight.tsx"
         }
       ]
     },
@@ -7910,7 +8210,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/warp-tunnel.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/warp-tunnel.tsx"
         }
       ]
     },
@@ -7926,7 +8227,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/dot-reveal.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/dot-reveal.tsx"
         }
       ]
     },
@@ -7945,7 +8247,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/card-stack.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/card-stack.tsx"
         }
       ]
     },
@@ -7961,7 +8264,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/pixel-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/pixel-card.tsx"
         }
       ]
     },
@@ -7979,7 +8283,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/electric-border.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/electric-border.tsx"
         }
       ]
     },
@@ -7997,7 +8302,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/animated-tooltip.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/animated-tooltip.tsx"
         }
       ]
     },
@@ -8016,7 +8322,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/link-preview.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/link-preview.tsx"
         }
       ]
     },
@@ -8031,7 +8338,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/marquee-3d.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/marquee-3d.tsx"
         }
       ]
     },
@@ -8049,7 +8357,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/icon-cloud.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/icon-cloud.tsx"
         }
       ]
     },
@@ -8067,7 +8376,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/hero-parallax.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/hero-parallax.tsx"
         }
       ]
     },
@@ -8085,7 +8395,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/parallax-columns.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/parallax-columns.tsx"
         }
       ]
     },
@@ -8103,7 +8414,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/scroll-progress.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/scroll-progress.tsx"
         }
       ]
     },
@@ -8122,7 +8434,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/laptop-scroll.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/laptop-scroll.tsx"
         }
       ]
     },
@@ -8140,7 +8453,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/draw-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/draw-text.tsx"
         }
       ]
     },
@@ -8155,7 +8469,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/media-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/media-text.tsx"
         }
       ]
     },
@@ -8173,7 +8488,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/flip-words.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/flip-words.tsx"
         }
       ]
     },
@@ -8191,7 +8507,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/velocity-marquee.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/velocity-marquee.tsx"
         }
       ]
     },
@@ -8206,7 +8523,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/progressive-blur.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/progressive-blur.tsx"
         }
       ]
     },
@@ -8221,7 +8539,8 @@
       "files": [
         {
           "path": "registry/fenix-ui/effects/special-buttons.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/effects/special-buttons.tsx"
         }
       ]
     }
