@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "free-shipping-bar",
+  "title": "Free Shipping Bar",
+  "description": "Bar that shows how much is left for free shipping.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/commerce-demo-data"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/free-shipping-bar.tsx",
+      "content": "\"use client\";\n\nimport { motion } from \"motion/react\";\nimport { PartyPopper, Truck } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { price } from \"@/registry/fenix-ui/blocks/commerce-demo-data\";\nimport { spring } from \"@/registry/fenix-ui/lib/motion\";\n\ntype FreeShippingBarProps = {\n  subtotal: number;\n  threshold?: number;\n  className?: string;\n};\n\nfunction FreeShippingBar({ subtotal, threshold = 79, className }: FreeShippingBarProps) {\n  const progress = Math.min(1, subtotal / threshold);\n  const missing = Math.max(0, threshold - subtotal);\n  const reached = missing === 0;\n  return (\n    <div data-slot=\"free-shipping-bar\" className={cn(\"flex flex-col gap-2\", className)} role=\"status\" aria-live=\"polite\">\n      <p className=\"flex items-center gap-2 text-body-sm\">\n        {reached ? <PartyPopper className=\"size-4 text-success-text\" aria-hidden=\"true\" /> : <Truck className=\"size-4 text-muted-foreground\" aria-hidden=\"true\" />}\n        {reached ? (\n          <span className=\"font-medium text-success-text\">You&apos;ve unlocked free shipping!</span>\n        ) : (\n          <span>\n            You&apos;re <strong className=\"font-semibold tabular-nums\">{price(missing)}</strong> away from free shipping\n          </span>\n        )}\n      </p>\n      <div className=\"relative h-2 overflow-hidden rounded-full bg-fenix-gray-5\" aria-hidden=\"true\">\n        <motion.span className={cn(\"absolute inset-y-0 left-0 rounded-full\", reached ? \"bg-fenix-green-9\" : \"bg-primary\")} initial={false} animate={{ width: `${progress * 100}%` }} transition={spring.smooth} />\n      </div>\n    </div>\n  );\n}\n\nexport { FreeShippingBar };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/free-shipping-bar.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scramble-text",
+  "title": "Scramble Text",
+  "description": "Text that scrambles and reassembles.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/scramble-text.tsx",
+      "content": "\"use client\";\n\nimport { useCallback, useEffect, useRef, useState, type ComponentProps } from \"react\";\nimport { useInView, useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\nconst DEFAULT_CHARSET = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!#$%&*+-/=?@\";\n\ntype ScrambleTextProps = Omit<ComponentProps<\"span\">, \"children\"> & {\n  text: string;\n  trigger?: \"hover\" | \"mount\" | \"in-view\";\n  duration?: number;\n  charset?: string;\n};\n\nfunction scrambleFrame(text: string, progress: number, charset: string): string {\n  const revealed = Math.floor(text.length * progress);\n  return Array.from(text, (char, index) => {\n    if (char === \" \" || index < revealed) return char;\n    return charset.charAt(Math.floor(Math.random() * charset.length));\n  }).join(\"\");\n}\n\nfunction ScrambleText({ className, text, trigger = \"hover\", duration = 700, charset = DEFAULT_CHARSET, onPointerEnter, onFocus, ...props }: ScrambleTextProps) {\n  const ref = useRef<HTMLSpanElement>(null);\n  const frame = useRef(0);\n  const [display, setDisplay] = useState(text);\n  const reduce = useReducedMotion();\n  const inView = useInView(ref, { once: true, amount: 0.6 });\n\n  const run = useCallback(() => {\n    if (reduce) return;\n    cancelAnimationFrame(frame.current);\n    const start = performance.now();\n    const step = (now: number) => {\n      const progress = Math.min(1, (now - start) / duration);\n      setDisplay(progress >= 1 ? text : scrambleFrame(text, progress, charset));\n      if (progress < 1) frame.current = requestAnimationFrame(step);\n    };\n    frame.current = requestAnimationFrame(step);\n  }, [reduce, duration, text, charset]);\n\n  useEffect(() => {\n    if (trigger === \"mount\") run();\n  }, [trigger, run]);\n\n  useEffect(() => {\n    if (trigger === \"in-view\" && inView) run();\n  }, [trigger, inView, run]);\n\n  useEffect(() => () => cancelAnimationFrame(frame.current), []);\n\n  return (\n    <span\n      ref={ref}\n      data-slot=\"scramble-text\"\n      aria-label={text}\n      onPointerEnter={(event) => {\n        onPointerEnter?.(event);\n        if (trigger === \"hover\") run();\n      }}\n      onFocus={(event) => {\n        onFocus?.(event);\n        if (trigger === \"hover\") run();\n      }}\n      className={cn(\"inline-block font-mono tabular-nums\", className)}\n      {...props}\n    >\n      <span aria-hidden=\"true\">{display}</span>\n    </span>\n  );\n}\n\nexport { ScrambleText };\n",
+      "type": "registry:component",
+      "target": "@components/effects/scramble-text.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

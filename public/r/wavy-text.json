@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wavy-text",
+  "title": "Wavy Text",
+  "description": "Letters that rise in a wave under the cursor.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/wavy-text.tsx",
+      "content": "\"use client\";\n\nimport { useRef, type PointerEvent } from \"react\";\nimport { useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype WavyTextProps = {\n  text: string;\n  amplitude?: number;\n  radius?: number;\n  className?: string;\n};\n\nfunction WavyText({ text, amplitude = 18, radius = 90, className }: WavyTextProps) {\n  const ref = useRef<HTMLSpanElement>(null);\n  const reduce = useReducedMotion();\n\n  const onMove = (event: PointerEvent<HTMLSpanElement>) => {\n    if (reduce || !ref.current) return;\n    for (const letter of Array.from(ref.current.children) as HTMLElement[]) {\n      const rect = letter.getBoundingClientRect();\n      const distance = Math.abs(event.clientX - (rect.left + rect.width / 2));\n      const strength = Math.exp(-(distance * distance) / (2 * radius * radius));\n      letter.style.transform = `translateY(${-amplitude * strength}px) scaleY(${1 + strength * 0.25})`;\n    }\n  };\n\n  const onLeave = () => {\n    if (!ref.current) return;\n    for (const letter of Array.from(ref.current.children) as HTMLElement[]) letter.style.transform = \"\";\n  };\n\n  return (\n    <span data-slot=\"wavy-text\" aria-label={text} className={cn(\"inline-block\", className)} onPointerMove={onMove} onPointerLeave={onLeave}>\n      <span ref={ref} aria-hidden=\"true\">\n        {Array.from(text).map((char, index) => (\n          <span key={index} className=\"inline-block origin-bottom whitespace-pre transition-transform duration-[var(--fenix-duration-snappy)] ease-spring\">\n            {char}\n          </span>\n        ))}\n      </span>\n    </span>\n  );\n}\n\nexport { WavyText };\n",
+      "type": "registry:component",
+      "target": "@components/effects/wavy-text.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

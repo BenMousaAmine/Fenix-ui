@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "logo-cloud",
+  "title": "Logo Cloud",
+  "description": "Customer logos in a marquee or a grid.",
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/demo-logos",
+    "@fenix-ui/section-heading",
+    "@fenix-ui/marquee"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/logo-cloud.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\nimport { DemoLogo, demoBrands, type DemoBrand } from \"@/registry/fenix-ui/blocks/demo-logos\";\nimport { BlockContainer } from \"@/registry/fenix-ui/blocks/section-heading\";\nimport { Marquee } from \"@/registry/fenix-ui/effects/marquee\";\n\ntype LogoCloudProps = {\n  title?: string;\n  variant?: \"grid\" | \"marquee\";\n  brands?: ReadonlyArray<DemoBrand>;\n  className?: string;\n};\n\nfunction LogoCloud({ title = \"Trusted by over 4,000 companies worldwide\", variant = \"marquee\", brands = demoBrands, className }: LogoCloudProps) {\n  return (\n    <section data-slot=\"logo-cloud\" className={cn(\"py-16\", className)}>\n      <BlockContainer>\n        <p className=\"text-center text-footnote text-muted-foreground\">{title}</p>\n        {variant === \"marquee\" ? (\n          <Marquee className=\"mt-8\" duration={40} gap=\"4rem\" pauseOnHover label=\"Customer logos\">\n            {brands.map((brand) => (\n              <DemoLogo key={brand.name} brand={brand} className=\"text-muted-foreground transition-colors duration-150 hover:text-foreground\" />\n            ))}\n          </Marquee>\n        ) : (\n          <ul className=\"mt-8 grid grid-cols-2 overflow-hidden rounded-2xl border border-border sm:grid-cols-3 lg:grid-cols-5\">\n            {brands.map((brand) => (\n              <li key={brand.name} className=\"-mb-px -mr-px flex h-24 items-center justify-center border-b border-r border-border text-muted-foreground transition-colors duration-150 hover:bg-accent/50 hover:text-foreground\">\n                <DemoLogo brand={brand} />\n              </li>\n            ))}\n          </ul>\n        )}\n      </BlockContainer>\n    </section>\n  );\n}\n\nexport { LogoCloud };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/logo-cloud.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

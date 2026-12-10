@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "liquid-reveal",
+  "title": "Liquid Reveal",
+  "description": "Glass drop that swells, turns into a tile and reveals a logo.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/glass-surface",
+    "@fenix-ui/glass-optics"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/liquid-reveal.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, type ReactNode } from \"react\";\nimport { useAnimate, useInView, useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\nimport { GlassSurface } from \"@/registry/fenix-ui/components/glass-surface\";\nimport type { GlassOptics } from \"@/registry/fenix-ui/lib/glass-optics\";\n\ntype LiquidRevealProps = {\n  children: ReactNode;\n  size?: number;\n  optics?: Partial<GlassOptics>;\n  replay?: number;\n  className?: string;\n};\n\nfunction LiquidReveal({ children, size = 128, optics, replay = 0, className }: LiquidRevealProps) {\n  const [scope, animate] = useAnimate<HTMLDivElement>();\n  const inView = useInView(scope, { once: true, amount: 0.5 });\n  const reduce = useReducedMotion();\n  const corner = Math.round(size * 0.28);\n\n  useEffect(() => {\n    if (!inView) return;\n    const blob = scope.current?.querySelector(\"[data-reveal=blob]\");\n    const mark = scope.current?.querySelector(\"[data-reveal=mark]\");\n    if (!blob || !mark) return;\n    if (reduce) {\n      void animate(blob, { scale: 1, borderRadius: `${corner}px` }, { duration: 0 });\n      void animate(mark, { opacity: 1, scale: 1, filter: \"blur(0px)\" }, { duration: 0 });\n      return;\n    }\n    const run = async () => {\n      await Promise.all([animate(blob, { scale: 0.2, borderRadius: `${size / 2}px` }, { duration: 0 }), animate(mark, { opacity: 0, scale: 0.7, filter: \"blur(10px)\" }, { duration: 0 })]);\n      await animate(blob, { scale: 1.12 }, { type: \"spring\", stiffness: 260, damping: 14 });\n      await animate(blob, { scale: 1, borderRadius: `${corner}px` }, { type: \"spring\", stiffness: 300, damping: 22 });\n      await animate(mark, { opacity: 1, scale: 1, filter: \"blur(0px)\" }, { type: \"spring\", stiffness: 320, damping: 24 });\n    };\n    void run();\n  }, [inView, reduce, replay, animate, scope, size, corner]);\n\n  return (\n    <div ref={scope} data-slot=\"liquid-reveal\" className={cn(\"relative inline-flex items-center justify-center\", className)} style={{ width: size, height: size }}>\n      <div data-reveal=\"blob\" className=\"absolute inset-0 overflow-hidden will-change-transform\" style={{ borderRadius: corner, transform: \"scale(0.2)\" }}>\n        <GlassSurface radius={corner} optics={{ thickness: size * 0.22, bevel: size * 0.3, dispersion: 0.4, specular: 0.7, ...optics }} className=\"size-full\" />\n      </div>\n      <div data-reveal=\"mark\" className=\"relative flex items-center justify-center\" style={{ opacity: 0 }}>\n        {children}\n      </div>\n    </div>\n  );\n}\n\nexport { LiquidReveal };\n",
+      "type": "registry:component",
+      "target": "@components/effects/liquid-reveal.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

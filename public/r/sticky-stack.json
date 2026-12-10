@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sticky-stack",
+  "title": "Sticky Stack",
+  "description": "Cards that stack up as you scroll.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/sticky-stack.tsx",
+      "content": "\"use client\";\n\nimport { useRef, type ReactNode } from \"react\";\nimport { motion, useScroll, useTransform, type MotionValue } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype StickyStackProps = {\n  items: ReadonlyArray<ReactNode>;\n  top?: number;\n  offset?: number;\n  className?: string;\n  itemClassName?: string;\n};\n\nfunction StackItem({ children, index, count, progress, top, offset, className }: { children: ReactNode; index: number; count: number; progress: MotionValue<number>; top: number; offset: number; className?: string }) {\n  const start = index / count;\n  const scale = useTransform(progress, [start, 1], [1, 1 - (count - index - 1) * 0.04]);\n  const brightness = useTransform(progress, [start, 1], [1, 1 - (count - index - 1) * 0.06]);\n  const filter = useTransform(brightness, (value) => `brightness(${value})`);\n  return (\n    <div className=\"sticky flex h-[70vh] min-h-80 items-start justify-center\" style={{ top: top + index * offset }}>\n      <motion.div style={{ scale, filter, transformOrigin: \"top center\" }} className={cn(\"w-full origin-top\", className)}>\n        {children}\n      </motion.div>\n    </div>\n  );\n}\n\nfunction StickyStack({ items, top = 96, offset = 24, className, itemClassName }: StickyStackProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const { scrollYProgress } = useScroll({ target: ref, offset: [\"start start\", \"end end\"] });\n  return (\n    <div ref={ref} data-slot=\"sticky-stack\" className={cn(\"relative\", className)}>\n      {items.map((item, index) => (\n        <StackItem key={index} index={index} count={items.length} progress={scrollYProgress} top={top} offset={offset} className={itemClassName}>\n          {item}\n        </StackItem>\n      ))}\n    </div>\n  );\n}\n\nexport { StickyStack };\n",
+      "type": "registry:component",
+      "target": "@components/effects/sticky-stack.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

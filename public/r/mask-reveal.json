@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mask-reveal",
+  "title": "Mask Reveal",
+  "description": "Content uncovered by a growing circle or box.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/mask-reveal.tsx",
+      "content": "\"use client\";\n\nimport { useRef, type ReactNode } from \"react\";\nimport { motion, useReducedMotion, useScroll, useTransform } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype MaskRevealProps = {\n  children: ReactNode;\n  shape?: \"circle\" | \"inset\";\n  className?: string;\n};\n\nfunction MaskReveal({ children, shape = \"circle\", className }: MaskRevealProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const reduce = useReducedMotion();\n  const { scrollYProgress } = useScroll({ target: ref, offset: [\"start end\", \"center center\"] });\n  const circle = useTransform(scrollYProgress, [0, 1], [\"circle(8% at 50% 50%)\", \"circle(75% at 50% 50%)\"]);\n  const inset = useTransform(scrollYProgress, [0, 1], [\"inset(30% 30% 30% 30% round 40px)\", \"inset(0% 0% 0% 0% round 24px)\"]);\n  return (\n    <div ref={ref} data-slot=\"mask-reveal\" className={cn(\"relative\", className)}>\n      <motion.div style={reduce ? undefined : { clipPath: shape === \"circle\" ? circle : inset }} className=\"size-full will-change-[clip-path]\">\n        {children}\n      </motion.div>\n    </div>\n  );\n}\n\nexport { MaskReveal };\n",
+      "type": "registry:component",
+      "target": "@components/effects/mask-reveal.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

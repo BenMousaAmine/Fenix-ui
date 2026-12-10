@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dynamic-island",
+  "title": "Dynamic Island",
+  "description": "Pill that changes shape and content with a spring between states.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/dynamic-island.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype DynamicIslandProps = {\n  view: string;\n  children: ReactNode;\n  label?: string;\n  className?: string;\n};\n\nconst morph = { type: \"spring\", stiffness: 380, damping: 32, mass: 0.9 } as const;\n\nfunction DynamicIsland({ view, children, label = \"Live activity\", className }: DynamicIslandProps) {\n  const reduce = useReducedMotion();\n  return (\n    <motion.div\n      layout={!reduce}\n      transition={morph}\n      role=\"status\"\n      aria-label={label}\n      data-slot=\"dynamic-island\"\n      data-view={view}\n      className={cn(\"relative mx-auto w-fit max-w-full overflow-hidden bg-black text-white shadow-[0_10px_30px_-12px_rgb(0_0_0/0.6)]\", className)}\n      style={{ borderRadius: 28 }}\n    >\n      <AnimatePresence mode=\"popLayout\" initial={false}>\n        <motion.div\n          key={view}\n          layout={!reduce}\n          initial={reduce ? false : { opacity: 0, scale: 0.92, filter: \"blur(6px)\" }}\n          animate={{ opacity: 1, scale: 1, filter: \"blur(0px)\" }}\n          exit={reduce ? undefined : { opacity: 0, scale: 0.92, filter: \"blur(6px)\" }}\n          transition={morph}\n        >\n          {children}\n        </motion.div>\n      </AnimatePresence>\n    </motion.div>\n  );\n}\n\nexport { DynamicIsland };\n",
+      "type": "registry:component",
+      "target": "@components/effects/dynamic-island.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

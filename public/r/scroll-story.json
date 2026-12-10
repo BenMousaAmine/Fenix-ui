@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-story",
+  "title": "Scroll Story",
+  "description": "Text that scrolls next to a sticky image that changes.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/scroll-story.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type ReactNode } from \"react\";\nimport { AnimatePresence, motion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\nimport { spring } from \"@/registry/fenix-ui/lib/motion\";\n\ntype Step = {\n  id: string;\n  title: string;\n  text: string;\n  media: ReactNode;\n};\n\ntype ScrollStoryProps = {\n  steps: ReadonlyArray<Step>;\n  className?: string;\n};\n\nfunction ScrollStory({ steps, className }: ScrollStoryProps) {\n  const [active, setActive] = useState(0);\n  const refs = useRef<Array<HTMLDivElement | null>>([]);\n\n  useEffect(() => {\n    const observer = new IntersectionObserver(\n      (entries) => {\n        for (const entry of entries) {\n          if (entry.isIntersecting) setActive(Number((entry.target as HTMLElement).dataset.index));\n        }\n      },\n      { rootMargin: \"-45% 0px -45% 0px\" },\n    );\n    refs.current.forEach((element) => element && observer.observe(element));\n    return () => observer.disconnect();\n  }, [steps.length]);\n\n  const current = steps[active];\n\n  return (\n    <div data-slot=\"scroll-story\" className={cn(\"grid grid-cols-1 gap-10 md:grid-cols-2\", className)}>\n      <div className=\"flex flex-col\">\n        {steps.map((step, index) => (\n          <div\n            key={step.id}\n            ref={(element) => {\n              refs.current[index] = element;\n            }}\n            data-index={index}\n            className=\"flex min-h-[70vh] flex-col justify-center gap-2 transition-opacity duration-[var(--fenix-duration-smooth)]\"\n            style={{ opacity: index === active ? 1 : 0.35 }}\n          >\n            <span className=\"font-mono text-caption text-primary\">0{index + 1}</span>\n            <h3 className=\"text-title-lg\">{step.title}</h3>\n            <p className=\"max-w-prose text-body text-muted-foreground\">{step.text}</p>\n            <div className=\"mt-6 md:hidden\">{step.media}</div>\n          </div>\n        ))}\n      </div>\n      <div className=\"relative hidden md:block\">\n        <div className=\"sticky top-[20vh] h-[60vh] overflow-hidden rounded-3xl border border-border bg-card\">\n          <AnimatePresence mode=\"wait\" initial={false}>\n            {current && (\n              <motion.div key={current.id} className=\"absolute inset-0\" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.02 }} transition={spring.smooth}>\n                {current.media}\n              </motion.div>\n            )}\n          </AnimatePresence>\n        </div>\n      </div>\n    </div>\n  );\n}\n\nexport { ScrollStory };\n",
+      "type": "registry:component",
+      "target": "@components/effects/scroll-story.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flip-card",
+  "title": "Flip Card",
+  "description": "Card that flips in 3D.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/flip-card.tsx",
+      "content": "\"use client\";\n\nimport { useState, type ReactNode } from \"react\";\nimport { motion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\nimport { spring } from \"@/registry/fenix-ui/lib/motion\";\n\ntype FlipCardProps = {\n  front: ReactNode;\n  back: ReactNode;\n  trigger?: \"hover\" | \"click\";\n  className?: string;\n  faceClassName?: string;\n  label?: string;\n};\n\nfunction FlipCard({ front, back, trigger = \"click\", className, faceClassName, label = \"Flip card\" }: FlipCardProps) {\n  const [flipped, setFlipped] = useState(false);\n  const faces = (\n    <motion.div className=\"relative size-full rounded-[inherit] transform-3d\" animate={{ rotateY: flipped ? 180 : 0 }} transition={spring.smooth}>\n      <div className={cn(\"absolute inset-0 overflow-hidden rounded-[inherit] border border-border bg-card backface-hidden\", faceClassName)}>{front}</div>\n      <div className={cn(\"absolute inset-0 overflow-hidden rounded-[inherit] border border-border bg-card rotate-y-180 backface-hidden\", faceClassName)} aria-hidden={!flipped}>\n        {back}\n      </div>\n    </motion.div>\n  );\n\n  if (trigger === \"hover\") {\n    return (\n      <div\n        data-slot=\"flip-card\"\n        className={cn(\"relative rounded-2xl perspective-[1200px]\", className)}\n        onPointerEnter={() => setFlipped(true)}\n        onPointerLeave={() => setFlipped(false)}\n        onFocus={() => setFlipped(true)}\n        onBlur={() => setFlipped(false)}\n      >\n        {faces}\n      </div>\n    );\n  }\n\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"flip-card\"\n      aria-pressed={flipped}\n      aria-label={label}\n      onClick={() => setFlipped((value) => !value)}\n      className={cn(\"relative block rounded-2xl text-left outline-none perspective-[1200px] focus-visible:ring-3 focus-visible:ring-ring/50\", className)}\n    >\n      {faces}\n    </button>\n  );\n}\n\nexport { FlipCard };\n",
+      "type": "registry:component",
+      "target": "@components/effects/flip-card.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

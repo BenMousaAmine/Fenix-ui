@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "outline-text",
+  "title": "Outline Text",
+  "description": "Outline text that fills in under the cursor.",
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/use-pointer-vars"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/outline-text.tsx",
+      "content": "\"use client\";\n\nimport { cn } from \"@/lib/utils\";\nimport { usePointerVars } from \"@/registry/fenix-ui/hooks/use-pointer-vars\";\n\ntype OutlineTextProps = {\n  text: string;\n  className?: string;\n  fill?: string;\n  stroke?: string;\n  radius?: number;\n};\n\nfunction OutlineText({ text, className, fill = \"var(--primary)\", stroke = \"var(--foreground)\", radius = 140 }: OutlineTextProps) {\n  const onPointerMove = usePointerVars<HTMLSpanElement>();\n  return (\n    <span data-slot=\"outline-text\" onPointerMove={onPointerMove} className={cn(\"group/outline relative inline-block\", className)}>\n      <span className=\"text-transparent [-webkit-text-stroke-width:1.5px]\" style={{ WebkitTextStrokeColor: `color-mix(in oklch, ${stroke} 55%, transparent)` }}>\n        {text}\n      </span>\n      <span\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 bg-clip-text text-transparent opacity-0 transition-opacity duration-[var(--fenix-duration-snappy)] [-webkit-background-clip:text] group-hover/outline:opacity-100\"\n        style={{ backgroundImage: `radial-gradient(${radius}px circle at var(--mx, 50%) var(--my, 50%), ${fill}, transparent 70%)` }}\n      >\n        {text}\n      </span>\n    </span>\n  );\n}\n\nexport { OutlineText };\n",
+      "type": "registry:component",
+      "target": "@components/effects/outline-text.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

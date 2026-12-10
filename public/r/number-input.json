@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-input",
+  "title": "Number Input",
+  "description": "Numeric field with plus and minus buttons.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/ui/number-input.tsx",
+      "content": "\"use client\";\n\nimport { NumberField as NumberFieldPrimitive } from \"@base-ui/react/number-field\";\nimport { Minus, Plus } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nconst stepClasses =\n  \"fenix-press flex h-full w-9 shrink-0 select-none items-center justify-center text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:bg-accent data-disabled:opacity-[var(--fenix-opacity-disabled)] [&_svg]:size-4\";\n\nfunction NumberInput({ className, ...props }: NumberFieldPrimitive.Root.Props) {\n  return (\n    <NumberFieldPrimitive.Root data-slot=\"number-input\" className={cn(\"w-40\", className)} {...props}>\n      <NumberFieldPrimitive.Group className=\"flex h-9 w-full overflow-hidden rounded-lg border border-input bg-card shadow-xs transition-[border-color,box-shadow] duration-150 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/40 data-disabled:opacity-[var(--fenix-opacity-disabled)] data-invalid:border-destructive\">\n        <NumberFieldPrimitive.Decrement aria-label=\"Decrease\" className={cn(stepClasses, \"border-r border-border\")}>\n          <Minus />\n        </NumberFieldPrimitive.Decrement>\n        <NumberFieldPrimitive.Input className=\"w-full min-w-0 bg-transparent text-center text-body-sm tabular-nums text-foreground outline-none\" />\n        <NumberFieldPrimitive.Increment aria-label=\"Increase\" className={cn(stepClasses, \"border-l border-border\")}>\n          <Plus />\n        </NumberFieldPrimitive.Increment>\n      </NumberFieldPrimitive.Group>\n    </NumberFieldPrimitive.Root>\n  );\n}\n\nexport { NumberInput };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

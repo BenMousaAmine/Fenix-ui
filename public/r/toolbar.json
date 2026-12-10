@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toolbar",
+  "title": "Toolbar",
+  "description": "Command bar, solid, frosted glass or liquid.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/ui/toolbar.tsx",
+      "content": "\"use client\";\n\nimport { Toolbar as ToolbarPrimitive } from \"@base-ui/react/toolbar\";\nimport { cn } from \"@/lib/utils\";\n\ntype ToolbarProps = ToolbarPrimitive.Root.Props & {\n  material?: \"solid\" | \"frosted\" | \"liquid\";\n};\n\nfunction Toolbar({ className, material = \"solid\", ...props }: ToolbarProps) {\n  return (\n    <ToolbarPrimitive.Root\n      data-slot=\"toolbar\"\n      data-material={material === \"frosted\" ? \"frosted-regular\" : material === \"liquid\" ? \"liquid-regular\" : undefined}\n      data-refraction={material === \"liquid\" ? \"auto\" : undefined}\n      className={cn(\n        \"flex w-fit items-center gap-1 rounded-xl p-1 data-[orientation=vertical]:flex-col\",\n        material === \"solid\" && \"border border-border bg-card shadow-xs\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction ToolbarButton({ className, ...props }: ToolbarPrimitive.Button.Props) {\n  return (\n    <ToolbarPrimitive.Button\n      data-slot=\"toolbar-button\"\n      className={cn(\n        \"fenix-press inline-flex h-8 min-w-8 select-none items-center justify-center gap-1.5 rounded-lg px-2 text-body-sm font-medium text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:opacity-[var(--fenix-opacity-disabled)] data-pressed:bg-accent data-pressed:text-foreground [&_svg]:size-4 [&_svg]:shrink-0\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction ToolbarGroup({ className, ...props }: ToolbarPrimitive.Group.Props) {\n  return <ToolbarPrimitive.Group data-slot=\"toolbar-group\" className={cn(\"flex items-center gap-0.5\", className)} {...props} />;\n}\n\nfunction ToolbarSeparator({ className, ...props }: ToolbarPrimitive.Separator.Props) {\n  return (\n    <ToolbarPrimitive.Separator\n      data-slot=\"toolbar-separator\"\n      className={cn(\"mx-0.5 h-5 w-px bg-border data-[orientation=vertical]:mx-0 data-[orientation=vertical]:my-0.5 data-[orientation=vertical]:h-px data-[orientation=vertical]:w-5\", className)}\n      {...props}\n    />\n  );\n}\n\nexport { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

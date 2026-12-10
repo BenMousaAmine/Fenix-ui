@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-heading",
+  "title": "Section Heading",
+  "description": "Eyebrow, title and description shared by all blocks, plus the container.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/section-heading.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype SectionHeadingProps = {\n  eyebrow?: ReactNode;\n  title: ReactNode;\n  description?: ReactNode;\n  align?: \"center\" | \"start\";\n  as?: \"h1\" | \"h2\" | \"h3\";\n  size?: \"md\" | \"lg\";\n  children?: ReactNode;\n  className?: string;\n};\n\nfunction SectionHeading({ eyebrow, title, description, align = \"center\", as: Heading = \"h2\", size = \"md\", children, className }: SectionHeadingProps) {\n  return (\n    <div data-slot=\"section-heading\" className={cn(\"flex flex-col gap-4\", align === \"center\" ? \"mx-auto max-w-3xl items-center text-center\" : \"max-w-2xl items-start\", className)}>\n      {eyebrow && <p className=\"font-mono text-caption uppercase tracking-widest text-primary\">{eyebrow}</p>}\n      <Heading className={cn(\"text-balance tracking-tight\", size === \"lg\" ? \"text-display\" : \"text-display-sm\")}>{title}</Heading>\n      {description && <p className=\"max-w-prose text-pretty text-body-lg text-muted-foreground\">{description}</p>}\n      {children && <div className={cn(\"mt-2 flex flex-wrap gap-3\", align === \"center\" && \"justify-center\")}>{children}</div>}\n    </div>\n  );\n}\n\nfunction BlockContainer({ className, children }: { className?: string; children: ReactNode }) {\n  return <div className={cn(\"mx-auto w-full max-w-content px-[var(--fenix-gutter)]\", className)}>{children}</div>;\n}\n\nexport { BlockContainer, SectionHeading };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/section-heading.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

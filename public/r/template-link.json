@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "template-link",
+  "title": "Template Link",
+  "description": "Shared base for templates: base path, internal links and navigation without reloads.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/templates/template-link.tsx",
+      "content": "\"use client\";\n\nimport { createContext, useCallback, useContext, type ComponentProps, type MouseEvent, type ReactNode } from \"react\";\nimport Link from \"next/link\";\nimport { usePathname, useRouter } from \"next/navigation\";\n\nconst TemplateBaseContext = createContext(\"\");\n\nfunction join(base: string, path: string): string {\n  if (/^(https?:|mailto:|tel:|#)/.test(path)) return path;\n  const clean = path === \"/\" || path === \"\" ? \"\" : path.startsWith(\"/\") ? path : `/${path}`;\n  return `${base}${clean}` || \"/\";\n}\n\nfunction TemplateBase({ base, children }: { base: string; children: ReactNode }) {\n  const router = useRouter();\n  const onClickCapture = (event: MouseEvent<HTMLDivElement>) => {\n    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;\n    const anchor = (event.target as HTMLElement).closest(\"a[href]\");\n    if (!(anchor instanceof HTMLAnchorElement) || anchor.target === \"_blank\" || anchor.hasAttribute(\"download\")) return;\n    const href = anchor.getAttribute(\"href\") ?? \"\";\n    if (!href.startsWith(`${base}/`) && href !== base) return;\n    event.preventDefault();\n    router.push(href);\n  };\n  return (\n    <TemplateBaseContext.Provider value={base}>\n      <div data-slot=\"template-base\" className=\"contents\" onClickCapture={onClickCapture}>\n        {children}\n      </div>\n    </TemplateBaseContext.Provider>\n  );\n}\n\nfunction useTemplateHref() {\n  const base = useContext(TemplateBaseContext);\n  return useCallback((path: string) => join(base, path), [base]);\n}\n\nfunction useTemplatePath(): string {\n  const base = useContext(TemplateBaseContext);\n  const pathname = usePathname() ?? \"/\";\n  const rest = base && pathname.startsWith(base) ? pathname.slice(base.length) : pathname;\n  return rest === \"\" ? \"/\" : rest;\n}\n\ntype TemplateLinkProps = Omit<ComponentProps<typeof Link>, \"href\"> & { href: string };\n\nfunction TemplateLink({ href, ...props }: TemplateLinkProps) {\n  const to = useTemplateHref();\n  return <Link href={to(href)} {...props} />;\n}\n\nexport { TemplateBase, TemplateLink, useTemplateHref, useTemplatePath };\n",
+      "type": "registry:component",
+      "target": "@components/templates/template-link.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero-shader",
+  "title": "Hero Shader",
+  "description": "Hero on a WebGL shader with liquid glass buttons and stats.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/section-heading",
+    "@fenix-ui/reveal",
+    "@fenix-ui/shader-background",
+    "@fenix-ui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/hero-shader.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { ArrowRight } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { BlockContainer } from \"@/registry/fenix-ui/blocks/section-heading\";\nimport { Reveal } from \"@/registry/fenix-ui/effects/reveal\";\nimport { ShaderBackground } from \"@/registry/fenix-ui/effects/shader-background\";\nimport { buttonVariants } from \"@/registry/fenix-ui/ui/button\";\n\ntype HeroShaderProps = {\n  title?: ReactNode;\n  description?: ReactNode;\n  primary?: { label: string; href: string };\n  secondary?: { label: string; href: string };\n  stats?: ReadonlyArray<{ value: string; label: string }>;\n  colors?: string[];\n  shader?: \"mesh\" | \"grain-wave\" | \"grain-blob\" | \"grain-sphere\";\n  className?: string;\n};\n\nfunction HeroShader({\n  title = \"Infrastructure that scales itself\",\n  description = \"Deploy to 40 regions with one command. Fenix balances traffic, heals nodes and shows you every request in real time.\",\n  primary = { label: \"Deploy now\", href: \"#\" },\n  secondary = { label: \"Read the docs\", href: \"#\" },\n  stats = [\n    { value: \"99.99%\", label: \"guaranteed uptime\" },\n    { value: \"40\", label: \"regions worldwide\" },\n    { value: \"12 ms\", label: \"average latency\" },\n  ],\n  colors = [\"#2b6bff\", \"#7c5cff\", \"#0b1020\", \"#22b8cf\"],\n  shader = \"mesh\",\n  className,\n}: HeroShaderProps) {\n  return (\n    <ShaderBackground data-slot=\"hero-shader\" shader={shader} colors={colors} background=\"#05060d\" className={cn(\"flex min-h-[44rem] items-center py-28 text-fenix-white\", className)}>\n      <div aria-hidden=\"true\" className=\"absolute inset-0 -z-[5] bg-[radial-gradient(ellipse_at_center,transparent,rgb(0_0_0/0.55))]\" />\n      <BlockContainer className=\"flex flex-col items-center text-center\">\n        <Reveal variant=\"blur\">\n          <h1 className=\"max-w-4xl text-balance text-display-lg tracking-tight\">{title}</h1>\n        </Reveal>\n        <Reveal variant=\"blur\" delay={0.08}>\n          <p className=\"mx-auto mt-6 max-w-2xl text-pretty text-body-lg text-white/75\">{description}</p>\n        </Reveal>\n        <Reveal variant=\"blur\" delay={0.16} className=\"mt-10 flex flex-col gap-3 sm:flex-row\">\n          <a href={primary.href} className={cn(buttonVariants({ size: \"lg\" }), \"bg-white text-black hover:bg-white/90\")}>\n            {primary.label}\n            <ArrowRight />\n          </a>\n          <a href={secondary.href} data-material=\"liquid-regular\" className={cn(buttonVariants({ size: \"lg\", variant: \"glass\" }), \"border-solid text-white\")}>\n            {secondary.label}\n          </a>\n        </Reveal>\n        <Reveal delay={0.24} className=\"mt-16 w-full max-w-3xl\">\n          <dl data-material=\"liquid-clear\" className=\"grid grid-cols-3 divide-x divide-white/15 rounded-3xl border-solid px-2 py-5\">\n            {stats.map((stat) => (\n              <div key={stat.label} className=\"flex flex-col items-center gap-1 px-2\">\n                <dt className=\"order-2 text-footnote text-white/65\">{stat.label}</dt>\n                <dd className=\"order-1 text-title tabular-nums sm:text-title-lg\">{stat.value}</dd>\n              </div>\n            ))}\n          </dl>\n        </Reveal>\n      </BlockContainer>\n    </ShaderBackground>\n  );\n}\n\nexport { HeroShader };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/hero-shader.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

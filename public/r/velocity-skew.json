@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "velocity-skew",
+  "title": "Velocity Skew",
+  "description": "Skew that follows the scroll velocity.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/velocity-skew.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { motion, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype VelocitySkewProps = {\n  children: ReactNode;\n  max?: number;\n  stretch?: boolean;\n  className?: string;\n};\n\nfunction VelocitySkew({ children, max = 8, stretch = true, className }: VelocitySkewProps) {\n  const reduce = useReducedMotion();\n  const { scrollY } = useScroll();\n  const velocity = useVelocity(scrollY);\n  const smooth = useSpring(velocity, { stiffness: 320, damping: 48 });\n  const skewY = useTransform(smooth, [-3000, 0, 3000], [max, 0, -max], { clamp: true });\n  const scaleY = useTransform(smooth, [-3000, 0, 3000], [1.06, 1, 1.06], { clamp: true });\n  return (\n    <motion.div data-slot=\"velocity-skew\" style={reduce ? undefined : { skewY, scaleY: stretch ? scaleY : 1 }} className={cn(\"will-change-transform\", className)}>\n      {children}\n    </motion.div>\n  );\n}\n\nexport { VelocitySkew };\n",
+      "type": "registry:component",
+      "target": "@components/effects/velocity-skew.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

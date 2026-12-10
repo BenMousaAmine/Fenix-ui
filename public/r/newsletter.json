@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "newsletter",
+  "title": "Newsletter",
+  "description": "Newsletter sign-up with confirmation.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/section-heading",
+    "@fenix-ui/button",
+    "@fenix-ui/input"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/newsletter.tsx",
+      "content": "\"use client\";\n\nimport { useId, useState, type FormEvent } from \"react\";\nimport { AnimatePresence, motion } from \"motion/react\";\nimport { Mail, PartyPopper } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { BlockContainer } from \"@/registry/fenix-ui/blocks/section-heading\";\nimport { spring } from \"@/registry/fenix-ui/lib/motion\";\nimport { Button } from \"@/registry/fenix-ui/ui/button\";\nimport { Input } from \"@/registry/fenix-ui/ui/input\";\n\ntype NewsletterProps = {\n  title?: string;\n  description?: string;\n  note?: string;\n  onSubscribe?: (email: string) => Promise<void> | void;\n  className?: string;\n};\n\nfunction Newsletter({\n  title = \"One email a month, only the useful stuff\",\n  description = \"Product updates, practical guides and a case study. No spam, promise.\",\n  note = \"Unsubscribe in one click. Read our privacy policy.\",\n  onSubscribe,\n  className,\n}: NewsletterProps) {\n  const id = useId();\n  const [email, setEmail] = useState(\"\");\n  const [state, setState] = useState<\"idle\" | \"loading\" | \"done\">(\"idle\");\n  const [error, setError] = useState<string | null>(null);\n\n  const submit = async (event: FormEvent<HTMLFormElement>) => {\n    event.preventDefault();\n    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {\n      setError(\"Check your email address.\");\n      return;\n    }\n    setError(null);\n    setState(\"loading\");\n    try {\n      if (onSubscribe) await onSubscribe(email);\n      else await new Promise((resolve) => setTimeout(resolve, 600));\n      setState(\"done\");\n    } catch {\n      setState(\"idle\");\n      setError(\"Couldn't subscribe, please try again.\");\n    }\n  };\n\n  return (\n    <section data-slot=\"newsletter\" className={cn(\"py-20\", className)}>\n      <BlockContainer>\n        <div className=\"grid items-center gap-8 rounded-[2rem] border border-border bg-card p-8 sm:p-12 lg:grid-cols-2\">\n          <div className=\"flex items-start gap-4\">\n            <span className=\"flex size-12 shrink-0 items-center justify-center rounded-2xl bg-fenix-blue-3 text-fenix-blue-11\">\n              <Mail className=\"size-5\" />\n            </span>\n            <div>\n              <h2 className=\"text-title-lg text-balance\">{title}</h2>\n              <p className=\"mt-2 text-body text-muted-foreground\">{description}</p>\n            </div>\n          </div>\n          <div className=\"min-h-24\">\n            <AnimatePresence mode=\"wait\" initial={false}>\n              {state === \"done\" ? (\n                <motion.p key=\"done\" role=\"status\" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={spring.delight} className=\"flex items-center gap-3 text-body font-medium\">\n                  <PartyPopper className=\"size-5 text-primary\" aria-hidden=\"true\" />\n                  Done! Check your inbox to confirm your subscription.\n                </motion.p>\n              ) : (\n                <motion.form key=\"form\" exit={{ opacity: 0, y: -8 }} transition={spring.snappy} onSubmit={submit} noValidate className=\"flex flex-col gap-2\">\n                  <div className=\"flex flex-col gap-2 sm:flex-row\">\n                    <label htmlFor={`${id}-email`} className=\"sr-only\">\n                      Email\n                    </label>\n                    <Input id={`${id}-email`} type=\"email\" autoComplete=\"email\" placeholder=\"name@company.com\" value={email} onChange={(event) => setEmail(event.target.value)} aria-invalid={error ? true : undefined} aria-describedby={`${id}-note`} className=\"h-11\" />\n                    <Button type=\"submit\" size=\"lg\" loading={state === \"loading\"}>\n                      Subscribe\n                    </Button>\n                  </div>\n                  <p id={`${id}-note`} className={cn(\"text-footnote\", error ? \"text-danger-text\" : \"text-muted-foreground\")}>\n                    {error ?? note}\n                  </p>\n                </motion.form>\n              )}\n            </AnimatePresence>\n          </div>\n        </div>\n      </BlockContainer>\n    </section>\n  );\n}\n\nexport { Newsletter };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/newsletter.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

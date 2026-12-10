@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-tooltip",
+  "title": "Animated Tooltip",
+  "description": "Avatars with a tooltip that follows the cursor and tilts, also from the keyboard.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/animated-tooltip.tsx",
+      "content": "\"use client\";\n\nimport { useState, type PointerEvent } from \"react\";\nimport { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type TooltipPerson = { id: string; name: string; role: string; initials: string; color?: string };\n\ntype AnimatedTooltipProps = {\n  people: ReadonlyArray<TooltipPerson>;\n  className?: string;\n};\n\nfunction AnimatedTooltip({ people, className }: AnimatedTooltipProps) {\n  const [active, setActive] = useState<string | null>(null);\n  const reduce = useReducedMotion();\n  const x = useMotionValue(0);\n  const spring = { stiffness: 120, damping: 10 };\n  const rotate = useSpring(useTransform(x, [-60, 60], [-28, 28]), spring);\n  const translate = useSpring(useTransform(x, [-60, 60], [-30, 30]), spring);\n\n  const onPointerMove = (event: PointerEvent<HTMLButtonElement>) => {\n    const rect = event.currentTarget.getBoundingClientRect();\n    x.set(event.clientX - rect.left - rect.width / 2);\n  };\n\n  return (\n    <div data-slot=\"animated-tooltip\" className={cn(\"flex items-center\", className)}>\n      {people.map((person) => {\n        const open = active === person.id;\n        const tooltipId = `tooltip-${person.id}`;\n        return (\n          <div key={person.id} className=\"relative -mr-3\">\n            <AnimatePresence>\n              {open && (\n                <motion.div\n                  id={tooltipId}\n                  role=\"tooltip\"\n                  initial={reduce ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.6 }}\n                  animate={{ opacity: 1, y: 0, scale: 1, transition: { type: \"spring\", stiffness: 260, damping: 12 } }}\n                  exit={{ opacity: 0, y: 12, scale: 0.6 }}\n                  style={reduce ? undefined : { translateX: translate, rotate }}\n                  className=\"pointer-events-none absolute -top-16 left-1/2 z-50 flex -translate-x-1/2 flex-col items-center whitespace-nowrap rounded-xl bg-foreground px-3 py-1.5 text-background shadow-xl\"\n                >\n                  <span className=\"text-body-sm font-semibold\">{person.name}</span>\n                  <span className=\"text-caption opacity-75\">{person.role}</span>\n                  <span aria-hidden=\"true\" className=\"absolute -bottom-px left-1/2 h-px w-1/2 -translate-x-1/2 bg-linear-to-r from-transparent via-fenix-cyan-7 to-transparent\" />\n                </motion.div>\n              )}\n            </AnimatePresence>\n            <button\n              type=\"button\"\n              aria-describedby={open ? tooltipId : undefined}\n              aria-label={`${person.name}, ${person.role}`}\n              onPointerEnter={() => setActive(person.id)}\n              onPointerLeave={() => setActive(null)}\n              onPointerMove={onPointerMove}\n              onFocus={() => setActive(person.id)}\n              onBlur={() => setActive(null)}\n              className=\"relative flex size-12 items-center justify-center rounded-full border-2 border-background text-body-sm font-semibold text-white outline-none transition-transform duration-[var(--fenix-duration-snappy)] ease-spring hover:z-30 hover:scale-105 focus-visible:z-30 focus-visible:ring-3 focus-visible:ring-ring/60 motion-reduce:transition-none\"\n              style={{ background: person.color ?? \"var(--primary)\" }}\n            >\n              {person.initials}\n            </button>\n          </div>\n        );\n      })}\n    </div>\n  );\n}\n\nexport { AnimatedTooltip };\n",
+      "type": "registry:component",
+      "target": "@components/effects/animated-tooltip.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

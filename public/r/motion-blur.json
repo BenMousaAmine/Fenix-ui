@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "motion-blur",
+  "title": "Motion Blur",
+  "description": "Horizontal blur proportional to velocity.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/motion-blur.tsx",
+      "content": "\"use client\";\n\nimport { useId, useRef, type ReactNode } from \"react\";\nimport { useMotionValueEvent, useReducedMotion, useTransform, useVelocity, type MotionValue } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype MotionBlurProps = {\n  x: MotionValue<number>;\n  children: ReactNode;\n  max?: number;\n  className?: string;\n};\n\nfunction MotionBlur({ x, children, max = 14, className }: MotionBlurProps) {\n  const id = useId().replace(/:/g, \"\");\n  const blur = useRef<SVGFEGaussianBlurElement>(null);\n  const reduce = useReducedMotion();\n  const velocity = useVelocity(x);\n  const amount = useTransform(velocity, (value) => Math.min(max, Math.abs(value) / 120));\n  useMotionValueEvent(amount, \"change\", (value) => {\n    if (reduce) return;\n    blur.current?.setAttribute(\"stdDeviation\", `${value.toFixed(2)} 0`);\n  });\n  return (\n    <div data-slot=\"motion-blur\" className={cn(\"relative\", className)}>\n      <svg aria-hidden=\"true\" className=\"absolute size-0\">\n        <filter id={`blur-${id}`} x=\"-30%\" y=\"0\" width=\"160%\" height=\"100%\">\n          <feGaussianBlur ref={blur} in=\"SourceGraphic\" stdDeviation=\"0 0\" />\n        </filter>\n      </svg>\n      <div style={{ filter: `url(#blur-${id})` }}>{children}</div>\n    </div>\n  );\n}\n\nexport { MotionBlur };\n",
+      "type": "registry:component",
+      "target": "@components/effects/motion-blur.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

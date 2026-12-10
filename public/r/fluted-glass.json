@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fluted-glass",
+  "title": "Fluted Glass",
+  "description": "Image behind fluted glass, with Paper Shaders.",
+  "dependencies": [
+    "@paper-design/shaders-react@0.0.82",
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/fluted-glass.tsx",
+      "content": "\"use client\";\n\nimport { useRef, type ComponentProps } from \"react\";\nimport { FlutedGlass as FlutedGlassShader } from \"@paper-design/shaders-react\";\nimport { useInView } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype FlutedGlassProps = ComponentProps<\"div\"> & {\n  image: string;\n  size?: number;\n  distortion?: number;\n  angle?: number;\n  shape?: \"lines\" | \"linesIrregular\" | \"wave\" | \"zigzag\" | \"pattern\";\n};\n\nfunction FlutedGlass({ className, image, size = 0.5, distortion = 0.5, angle = 0, shape = \"lines\", children, ...props }: FlutedGlassProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const inView = useInView(ref, { amount: 0.05, once: true });\n  return (\n    <div ref={ref} data-slot=\"fluted-glass\" className={cn(\"relative isolate overflow-hidden bg-muted\", className)} {...props}>\n      {inView && (\n        <FlutedGlassShader\n          aria-hidden=\"true\"\n          image={image}\n          size={size}\n          distortion={distortion}\n          angle={angle}\n          shape={shape}\n          style={{ position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\", zIndex: -1 }}\n        />\n      )}\n      {children}\n    </div>\n  );\n}\n\nexport { FlutedGlass };\n",
+      "type": "registry:component",
+      "target": "@components/effects/fluted-glass.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

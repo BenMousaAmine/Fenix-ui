@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero-video",
+  "title": "Hero Video",
+  "description": "Hero with background video, animated fallback and the full video in a dialog.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/section-heading",
+    "@fenix-ui/aurora",
+    "@fenix-ui/grain",
+    "@fenix-ui/reveal",
+    "@fenix-ui/button",
+    "@fenix-ui/dialog"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/hero-video.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, type ReactNode } from \"react\";\nimport { useReducedMotion } from \"motion/react\";\nimport { ArrowRight, Play } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { BlockContainer } from \"@/registry/fenix-ui/blocks/section-heading\";\nimport { Aurora } from \"@/registry/fenix-ui/effects/aurora\";\nimport { Grain } from \"@/registry/fenix-ui/effects/grain\";\nimport { Reveal } from \"@/registry/fenix-ui/effects/reveal\";\nimport { buttonVariants } from \"@/registry/fenix-ui/ui/button\";\nimport { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from \"@/registry/fenix-ui/ui/dialog\";\n\ntype HeroVideoProps = {\n  src?: string;\n  poster?: string;\n  fullVideo?: string;\n  title?: ReactNode;\n  description?: ReactNode;\n  primary?: { label: string; href: string };\n  watchLabel?: string;\n  className?: string;\n};\n\nfunction HeroVideo({\n  src,\n  poster,\n  fullVideo,\n  title = \"Your sales, told in real time\",\n  description = \"See what's happening in your store as it happens: orders, returns and inventory update on their own on every device.\",\n  primary = { label: \"Request access\", href: \"#\" },\n  watchLabel = \"Watch the video\",\n  className,\n}: HeroVideoProps) {\n  const video = useRef<HTMLVideoElement>(null);\n  const reduce = useReducedMotion();\n\n  useEffect(() => {\n    const element = video.current;\n    if (!element) return;\n    if (reduce) element.pause();\n    else void element.play().catch(() => element.pause());\n  }, [reduce]);\n\n  return (\n    <section data-slot=\"hero-video\" className={cn(\"relative isolate flex min-h-[44rem] items-end overflow-hidden bg-fenix-black pb-20 pt-40 text-fenix-white\", className)}>\n      {src ? (\n        <video ref={video} aria-hidden=\"true\" className=\"absolute inset-0 -z-20 size-full object-cover\" src={src} poster={poster} autoPlay muted loop playsInline preload=\"metadata\" />\n      ) : (\n        <Aurora className=\"absolute inset-0 -z-20 bg-fenix-black\" colors={[\"#2b6bff\", \"#7c5cff\", \"#22b8cf\", \"#f06595\"]} />\n      )}\n      <Grain className=\"-z-10\" opacity={0.12} />\n      <div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(0_0_0/0.85),rgb(0_0_0/0.35)_55%,rgb(0_0_0/0.1))]\" />\n      <BlockContainer className=\"flex flex-col gap-8 md:flex-row md:items-end md:justify-between\">\n        <div className=\"max-w-2xl\">\n          <Reveal>\n            <h1 className=\"text-balance text-display-lg tracking-tight\">{title}</h1>\n          </Reveal>\n          <Reveal delay={0.08}>\n            <p className=\"mt-6 max-w-xl text-pretty text-body-lg text-white/75\">{description}</p>\n          </Reveal>\n        </div>\n        <Reveal delay={0.16} className=\"flex flex-wrap gap-3\">\n          <a href={primary.href} className={cn(buttonVariants({ size: \"lg\" }), \"bg-white text-black hover:bg-white/90\")}>\n            {primary.label}\n            <ArrowRight />\n          </a>\n          {(fullVideo ?? src) && (\n            <Dialog>\n              <DialogTrigger className={cn(buttonVariants({ size: \"lg\", variant: \"ghost\" }), \"text-white hover:bg-white/10\")}>\n                <Play className=\"fill-current\" />\n                {watchLabel}\n              </DialogTrigger>\n              <DialogContent className=\"max-w-4xl overflow-hidden p-0\">\n                <DialogTitle className=\"sr-only\">{watchLabel}</DialogTitle>\n                <DialogDescription className=\"sr-only\">Product introduction video</DialogDescription>\n                <video className=\"aspect-video w-full bg-black\" src={fullVideo ?? src} poster={poster} controls autoPlay playsInline />\n              </DialogContent>\n            </Dialog>\n          )}\n        </Reveal>\n      </BlockContainer>\n    </section>\n  );\n}\n\nexport { HeroVideo };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/hero-video.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

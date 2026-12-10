@@ -108,6 +108,9 @@
   --lg-gloss: inset 0 1px 0 oklch(1 0 0 / calc(var(--lg-specular) * 0.5)), inset 0 10px 16px -12px oklch(1 0 0 / calc(var(--lg-specular) * 0.55)), inset 0 -1px 0 oklch(0 0 0 / 0.14);
   --lg-drop: 0 14px 34px -14px oklch(0.25 0.03 var(--fenix-hue) / 0.28), 0 2px 8px -3px oklch(0.25 0.03 var(--fenix-hue) / 0.14);
   --lg-drop-sm: 0 6px 16px -8px oklch(0.25 0.03 var(--fenix-hue) / 0.2), 0 1px 3px -1px oklch(0.25 0.03 var(--fenix-hue) / 0.1);
+  --lg-ring: linear-gradient(135deg, oklch(1 0 0 / calc(var(--lg-specular) * 1.4)) 0%, oklch(1 0 0 / 0) 38%, oklch(1 0 0 / 0) 62%, oklch(1 0 0 / calc(var(--lg-specular) * 0.7)) 100%);
+  --lg-core-inset: 10px;
+  --lg-core-blur: 10px;
   --background: color-mix(in oklch, var(--fenix-gray-2) var(--lg-content), transparent);
   --card: color-mix(in oklch, var(--fenix-gray-1) var(--lg-inner), transparent);
   --popover: color-mix(in oklch, var(--fenix-gray-1) var(--lg-float), transparent);
@@ -141,6 +144,7 @@
   --lg-glow-sm: inset 0 1px 0 oklch(1 0 0 / calc(var(--lg-specular) * 0.3)), inset 0 -1px 0 oklch(1 0 0 / calc(var(--lg-specular) * 0.1)), inset 0 0 0 0.5px oklch(1 0 0 / calc(var(--lg-specular) * 0.16));
   --lg-drop: 0 16px 40px -14px oklch(0 0 0 / 0.6), 0 2px 8px -3px oklch(0 0 0 / 0.4);
   --lg-drop-sm: 0 6px 16px -8px oklch(0 0 0 / 0.5), 0 1px 3px -1px oklch(0 0 0 / 0.35);
+  --lg-ring: linear-gradient(135deg, oklch(1 0 0 / calc(var(--lg-specular) * 0.9)) 0%, oklch(1 0 0 / 0) 38%, oklch(1 0 0 / 0) 62%, oklch(1 0 0 / calc(var(--lg-specular) * 0.45)) 100%);
   --background: color-mix(in oklch, var(--fenix-gray-1) var(--lg-content), transparent);
   --card: color-mix(in oklch, var(--fenix-gray-2) var(--lg-inner), transparent);
   --popover: color-mix(in oklch, var(--fenix-gray-2) var(--lg-float), transparent);
@@ -261,7 +265,7 @@
     backdrop-filter: var(--lg-backdrop);
   }
 
-  :root[data-liquid-glass] :is([data-slot="card"][data-material="solid"]:not([data-variant="dashed"]), [data-material^="frosted"]:not([data-material="frosted-thin"]), [data-slot="sidebar-inner"])::after {
+  :root[data-liquid-glass] :is([data-slot="card"][data-material="solid"]:not([data-variant="dashed"]), [data-slot="sidebar-inner"])::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -273,6 +277,57 @@
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+
+  :root[data-liquid-glass] [data-glass-layer] {
+    --m-bg: color-mix(in oklch, var(--lg-card-solid) var(--lg-side), transparent);
+    --m-grain: none;
+    position: relative;
+    background: var(--m-bg);
+    box-shadow: var(--lg-glow), var(--lg-drop);
+    -webkit-backdrop-filter: var(--lg-backdrop);
+    backdrop-filter: var(--lg-backdrop);
+  }
+
+  :root[data-liquid-glass] :is([data-material="frosted-regular"], [data-material="frosted-thick"]) {
+    --lg-core-inset: 6px;
+    --lg-core-blur: 6px;
+  }
+
+  :root[data-liquid-glass] :is([data-slot="site-header"], [data-slot="navbar"]) {
+    --m-shadow: var(--lg-glow), var(--lg-drop);
+    --lg-core-inset: 10px;
+    --lg-core-blur: 10px;
+  }
+
+  :root[data-liquid-glass] :is([data-material="frosted-regular"], [data-material="frosted-thick"], [data-slot="site-header"], [data-glass-layer])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    padding: 1.5px;
+    pointer-events: none;
+    background: var(--lg-ring);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+
+  :root[data-liquid-glass][data-refraction="on"] [data-lg-lens]:is([data-material="frosted-regular"], [data-material="frosted-thick"], [data-slot="site-header"], [data-glass-layer]) {
+    isolation: isolate;
+    background: var(--m-grain, none);
+  }
+
+  :root[data-liquid-glass][data-refraction="on"] [data-lg-lens]:is([data-material="frosted-regular"], [data-material="frosted-thick"], [data-slot="site-header"], [data-glass-layer])::before {
+    content: "";
+    position: absolute;
+    inset: var(--lg-core-inset);
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: var(--m-bg);
+    filter: blur(var(--lg-core-blur));
   }
 
   :root[data-liquid-glass] :is([data-slot="segmented-control-item"] > span[aria-hidden="true"], [data-slot="tabs-indicator"]) {

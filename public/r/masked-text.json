@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "masked-text",
+  "title": "Masked Text",
+  "description": "Image, gradient or video inside the letters.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/masked-text.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype MaskedTextProps = {\n  children: ReactNode;\n  image?: string;\n  video?: string;\n  className?: string;\n};\n\nfunction MaskedText({ children, image, video, className }: MaskedTextProps) {\n  if (video) {\n    return (\n      <span data-slot=\"masked-text\" className={cn(\"relative inline-block overflow-hidden\", className)}>\n        <video src={video} autoPlay muted loop playsInline aria-hidden=\"true\" className=\"absolute inset-0 size-full object-cover\" />\n        <span className=\"relative block bg-white text-black mix-blend-screen dark:bg-black dark:text-white dark:mix-blend-multiply\">{children}</span>\n      </span>\n    );\n  }\n  return (\n    <span\n      data-slot=\"masked-text\"\n      className={cn(\"inline-block bg-cover bg-center bg-clip-text text-transparent [-webkit-background-clip:text]\", className)}\n      style={{ backgroundImage: image ?? \"linear-gradient(135deg, var(--fenix-blue-9), var(--chart-4), var(--chart-3))\" }}\n    >\n      {children}\n    </span>\n  );\n}\n\nexport { MaskedText };\n",
+      "type": "registry:component",
+      "target": "@components/effects/masked-text.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

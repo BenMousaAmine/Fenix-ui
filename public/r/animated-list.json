@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-list",
+  "title": "Animated List",
+  "description": "List where new items enter at the top and push the others down.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/animated-list.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype AnimatedListProps<T extends { id: string }> = {\n  items: ReadonlyArray<T>;\n  render: (item: T) => ReactNode;\n  max?: number;\n  label?: string;\n  className?: string;\n};\n\nfunction AnimatedList<T extends { id: string }>({ items, render, max = 5, label = \"Updates\", className }: AnimatedListProps<T>) {\n  const reduce = useReducedMotion();\n  return (\n    <ul aria-label={label} aria-live=\"polite\" data-slot=\"animated-list\" className={cn(\"flex flex-col gap-2\", className)}>\n      <AnimatePresence initial={false} mode=\"popLayout\">\n        {items.slice(0, max).map((item, index) => (\n          <motion.li\n            key={item.id}\n            layout={!reduce}\n            initial={reduce ? false : { opacity: 0, y: -16, scale: 0.94 }}\n            animate={{ opacity: 1 - index * 0.06, y: 0, scale: 1 }}\n            exit={reduce ? undefined : { opacity: 0, scale: 0.94, transition: { duration: 0.15 } }}\n            transition={{ type: \"spring\", stiffness: 360, damping: 30 }}\n          >\n            {render(item)}\n          </motion.li>\n        ))}\n      </AnimatePresence>\n    </ul>\n  );\n}\n\nexport { AnimatedList };\n",
+      "type": "registry:block",
+      "target": "@components/blocks/animated-list.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "title": "Badge",
+  "description": "Label with 8 tones, soft, solid, outline or glass look, 3 sizes, 2 shapes and a dot.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/ui/badge.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/utils\";\n\nconst badgeVariants = cva(\n  \"inline-flex w-fit shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-transparent font-medium [&_svg]:pointer-events-none [&_svg]:size-3 [&_svg]:shrink-0\",\n  {\n    variants: {\n      variant: {\n        primary: \"bg-primary text-primary-foreground\",\n        soft: \"bg-info-soft text-info-text\",\n        info: \"bg-info-soft text-info-text\",\n        secondary: \"bg-secondary text-secondary-foreground\",\n        outline: \"border-border text-foreground\",\n        success: \"bg-success-soft text-success-text\",\n        warning: \"bg-warning-soft text-warning-text\",\n        danger: \"bg-danger-soft text-danger-text\",\n      },\n      appearance: {\n        soft: \"\",\n        solid: \"\",\n        outline: \"bg-transparent\",\n        glass: \"border-[var(--m-rim)] bg-[var(--m-bg)] text-foreground\",\n      },\n      size: {\n        sm: \"h-5 px-2 text-caption\",\n        md: \"h-6 px-2.5 text-footnote\",\n        lg: \"h-7 px-3 text-body-sm [&_svg]:size-3.5\",\n      },\n      shape: {\n        pill: \"\",\n        square: \"rounded-md\",\n      },\n    },\n    compoundVariants: [\n      { variant: [\"soft\", \"info\"], appearance: \"solid\", className: \"bg-info text-info-foreground\" },\n      { variant: \"success\", appearance: \"solid\", className: \"bg-success text-success-foreground\" },\n      { variant: \"warning\", appearance: \"solid\", className: \"bg-warning text-warning-foreground\" },\n      { variant: \"danger\", appearance: \"solid\", className: \"bg-destructive text-destructive-foreground\" },\n      { variant: [\"soft\", \"info\"], appearance: \"outline\", className: \"border-fenix-blue-7 text-info-text\" },\n      { variant: \"success\", appearance: \"outline\", className: \"border-fenix-green-7 text-success-text\" },\n      { variant: \"warning\", appearance: \"outline\", className: \"border-fenix-amber-7 text-warning-text\" },\n      { variant: \"danger\", appearance: \"outline\", className: \"border-fenix-red-7 text-danger-text\" },\n      { variant: [\"primary\", \"secondary\"], appearance: \"outline\", className: \"border-border text-foreground\" },\n      { variant: [\"soft\", \"info\"], appearance: \"glass\", className: \"text-info-text\" },\n      { variant: \"success\", appearance: \"glass\", className: \"text-success-text\" },\n      { variant: \"warning\", appearance: \"glass\", className: \"text-warning-text\" },\n      { variant: \"danger\", appearance: \"glass\", className: \"text-danger-text\" },\n    ],\n    defaultVariants: {\n      variant: \"soft\",\n      appearance: \"soft\",\n      size: \"md\",\n      shape: \"pill\",\n    },\n  },\n);\n\ntype BadgeProps = ComponentProps<\"span\"> &\n  VariantProps<typeof badgeVariants> & {\n    dot?: boolean;\n  };\n\nfunction Badge({ className, variant, appearance, size, shape, dot = false, children, ...props }: BadgeProps) {\n  return (\n    <span data-slot=\"badge\" data-material={appearance === \"glass\" ? \"frosted-thin\" : undefined} className={cn(badgeVariants({ variant, appearance, size, shape }), className)} {...props}>\n      {dot && <span aria-hidden=\"true\" className=\"size-1.5 rounded-full bg-current\" />}\n      {children}\n    </span>\n  );\n}\n\nexport { Badge, badgeVariants };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

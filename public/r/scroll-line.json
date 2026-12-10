@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-line",
+  "title": "Scroll Line",
+  "description": "SVG line that draws itself with the scroll.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/scroll-line.tsx",
+      "content": "\"use client\";\n\nimport { useRef } from \"react\";\nimport { motion, useReducedMotion, useScroll, useSpring } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype ScrollLineProps = {\n  path?: string;\n  viewBox?: string;\n  color?: string;\n  width?: number;\n  className?: string;\n};\n\nconst defaultPath = \"M 60 0 C 60 120, 340 120, 340 240 S 60 360, 60 480 S 340 600, 340 720\";\n\nfunction ScrollLine({ path = defaultPath, viewBox = \"0 0 400 720\", color = \"var(--primary)\", width = 3, className }: ScrollLineProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const reduce = useReducedMotion();\n  const { scrollYProgress } = useScroll({ target: ref, offset: [\"start 0.8\", \"end 0.6\"] });\n  const pathLength = useSpring(scrollYProgress, { stiffness: 220, damping: 40 });\n  return (\n    <div ref={ref} data-slot=\"scroll-line\" aria-hidden=\"true\" className={cn(\"pointer-events-none\", className)}>\n      <svg viewBox={viewBox} className=\"size-full overflow-visible\" fill=\"none\" preserveAspectRatio=\"xMidYMid meet\">\n        <path d={path} stroke=\"var(--border)\" strokeWidth={width} strokeLinecap=\"round\" />\n        <motion.path d={path} stroke={color} strokeWidth={width} strokeLinecap=\"round\" style={reduce ? undefined : { pathLength }} />\n      </svg>\n    </div>\n  );\n}\n\nexport { ScrollLine };\n",
+      "type": "registry:component",
+      "target": "@components/effects/scroll-line.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

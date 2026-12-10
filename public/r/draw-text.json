@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "draw-text",
+  "title": "Draw Text",
+  "description": "Text whose outline draws itself and then fills in.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/draw-text.tsx",
+      "content": "\"use client\";\n\nimport { useRef } from \"react\";\nimport { motion, useInView, useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype DrawTextProps = {\n  text: string;\n  duration?: number;\n  strokeWidth?: number;\n  className?: string;\n};\n\nfunction DrawText({ text, duration = 2.4, strokeWidth = 1.2, className }: DrawTextProps) {\n  const ref = useRef<SVGSVGElement>(null);\n  const inView = useInView(ref, { once: true, amount: 0.6 });\n  const reduce = useReducedMotion();\n  const width = Math.max(1, text.length) * 62;\n  const drawn = reduce || inView;\n  return (\n    <svg ref={ref} data-slot=\"draw-text\" viewBox={`0 0 ${width} 120`} role=\"img\" aria-label={text} className={cn(\"h-auto w-full overflow-visible text-foreground\", className)}>\n      <motion.text\n        x=\"50%\"\n        y=\"58%\"\n        textAnchor=\"middle\"\n        dominantBaseline=\"middle\"\n        fontSize=\"104\"\n        fontWeight=\"700\"\n        letterSpacing=\"-2\"\n        fill=\"currentColor\"\n        stroke=\"currentColor\"\n        strokeWidth={strokeWidth}\n        strokeDasharray=\"1600\"\n        initial={reduce ? false : { strokeDashoffset: 1600, fillOpacity: 0 }}\n        animate={drawn ? { strokeDashoffset: 0, fillOpacity: 1 } : { strokeDashoffset: 1600, fillOpacity: 0 }}\n        transition={{ strokeDashoffset: { duration, ease: [0.65, 0, 0.35, 1] }, fillOpacity: { duration: 0.8, delay: duration * 0.75 } }}\n        className=\"font-sans\"\n      >\n        {text}\n      </motion.text>\n    </svg>\n  );\n}\n\nexport { DrawText };\n",
+      "type": "registry:component",
+      "target": "@components/effects/draw-text.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "interactive-grid",
+  "title": "Interactive Grid",
+  "description": "Grid with cells that light up under the cursor and slowly fade.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/interactive-grid.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type PointerEvent } from \"react\";\nimport { useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype InteractiveGridProps = {\n  cell?: number;\n  fade?: number;\n  className?: string;\n};\n\nfunction InteractiveGrid({ cell = 44, fade = 900, className }: InteractiveGridProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const [size, setSize] = useState({ columns: 0, rows: 0 });\n  const last = useRef(-1);\n  const reduce = useReducedMotion();\n\n  useEffect(() => {\n    const node = ref.current;\n    if (!node) return;\n    const observer = new ResizeObserver(([entry]) => {\n      if (!entry) return;\n      const columns = Math.ceil(entry.contentRect.width / cell);\n      const rows = Math.ceil(entry.contentRect.height / cell);\n      setSize((current) => (current.columns === columns && current.rows === rows ? current : { columns, rows }));\n    });\n    observer.observe(node);\n    return () => observer.disconnect();\n  }, [cell]);\n\n  const light = (index: number) => {\n    const target = ref.current?.children[index] as HTMLElement | undefined;\n    if (!target) return;\n    target.style.transition = \"none\";\n    target.style.backgroundColor = \"color-mix(in oklch, var(--primary) 38%, transparent)\";\n    requestAnimationFrame(() => {\n      target.style.transition = `background-color ${reduce ? 200 : fade}ms ease-out`;\n      target.style.backgroundColor = \"transparent\";\n    });\n  };\n\n  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {\n    const rect = event.currentTarget.getBoundingClientRect();\n    const column = Math.floor((event.clientX - rect.left) / cell);\n    const row = Math.floor((event.clientY - rect.top) / cell);\n    if (column < 0 || row < 0 || column >= size.columns || row >= size.rows) return;\n    const index = row * size.columns + column;\n    if (index === last.current) return;\n    last.current = index;\n    light(index);\n  };\n\n  return (\n    <div\n      ref={ref}\n      aria-hidden=\"true\"\n      data-slot=\"interactive-grid\"\n      onPointerMove={onPointerMove}\n      onPointerLeave={() => {\n        last.current = -1;\n      }}\n      className={cn(\"absolute inset-0 -z-10 grid overflow-hidden [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_85%)]\", className)}\n      style={{ gridTemplateColumns: `repeat(${size.columns}, ${cell}px)`, gridAutoRows: `${cell}px` }}\n    >\n      {Array.from({ length: size.columns * size.rows }, (_, index) => (\n        <span key={index} className=\"border-b border-r border-border/70\" />\n      ))}\n    </div>\n  );\n}\n\nexport { InteractiveGrid };\n",
+      "type": "registry:component",
+      "target": "@components/effects/interactive-grid.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

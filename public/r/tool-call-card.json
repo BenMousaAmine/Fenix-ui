@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-call-card",
+  "title": "Tool Call Card",
+  "description": "Tool called by the AI with status, input and result.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/ai-demo-data",
+    "@fenix-ui/spinner"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/tool-call-card.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { AnimatePresence, motion } from \"motion/react\";\nimport { Check, ChevronDown, Wrench, X } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport type { ToolCall } from \"@/registry/fenix-ui/blocks/ai-demo-data\";\nimport { spring } from \"@/registry/fenix-ui/lib/motion\";\nimport { Spinner } from \"@/registry/fenix-ui/ui/spinner\";\n\nfunction ToolCallCard({ call, className }: { call: ToolCall; className?: string }) {\n  const [open, setOpen] = useState(false);\n  const status = call.status === \"running\" ? \"Running\" : call.status === \"done\" ? \"Done\" : \"Error\";\n  return (\n    <div data-slot=\"tool-call-card\" className={cn(\"overflow-hidden rounded-2xl border border-border bg-card\", className)}>\n      <button type=\"button\" aria-expanded={open} onClick={() => setOpen((value) => !value)} className=\"flex w-full items-center gap-3 px-3 py-2 text-left outline-none transition-colors hover:bg-accent/50 focus-visible:bg-accent/50\">\n        <span className=\"flex size-7 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground\">\n          <Wrench className=\"size-3.5\" aria-hidden=\"true\" />\n        </span>\n        <span className=\"flex min-w-0 flex-1 flex-col\">\n          <span className=\"truncate text-footnote font-medium\">{call.label}</span>\n          <span className=\"truncate font-mono text-caption text-muted-foreground\">{call.name}</span>\n        </span>\n        <span className={cn(\"flex items-center gap-1.5 text-caption\", call.status === \"done\" ? \"text-success-text\" : call.status === \"error\" ? \"text-danger-text\" : \"text-muted-foreground\")} aria-live=\"polite\">\n          {call.status === \"running\" ? <Spinner className=\"size-3.5\" /> : call.status === \"done\" ? <Check className=\"size-3.5\" aria-hidden=\"true\" /> : <X className=\"size-3.5\" aria-hidden=\"true\" />}\n          {status}\n          {call.status === \"done\" && <span className=\"tabular-nums text-muted-foreground\">· {call.duration.toLocaleString(\"en-US\")} s</span>}\n        </span>\n        <ChevronDown className={cn(\"size-3.5 text-muted-foreground transition-transform\", open && \"rotate-180\")} aria-hidden=\"true\" />\n      </button>\n      <AnimatePresence initial={false}>\n        {open && (\n          <motion.div initial={{ height: 0 }} animate={{ height: \"auto\" }} exit={{ height: 0 }} transition={spring.smooth} className=\"overflow-hidden\">\n            <div className=\"grid gap-3 border-t border-border p-3 text-caption sm:grid-cols-2\">\n              <div className=\"flex min-w-0 flex-col gap-1\">\n                <span className=\"font-medium text-muted-foreground\">Input</span>\n                <pre className=\"overflow-x-auto rounded-lg bg-muted p-2 font-mono\">{JSON.stringify(call.input, null, 2)}</pre>\n              </div>\n              <div className=\"flex min-w-0 flex-col gap-1\">\n                <span className=\"font-medium text-muted-foreground\">Output</span>\n                <pre className=\"overflow-x-auto whitespace-pre-wrap rounded-lg bg-muted p-2 font-mono\">{call.status === \"running\" ? \"…\" : call.output}</pre>\n              </div>\n            </div>\n          </motion.div>\n        )}\n      </AnimatePresence>\n    </div>\n  );\n}\n\nexport { ToolCallCard };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/tool-call-card.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

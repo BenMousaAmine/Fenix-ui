@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "about",
+  "title": "About",
+  "description": "About: mission, numbers, photos, values and investors.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/demo-logos",
+    "@fenix-ui/section-heading",
+    "@fenix-ui/reveal"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/about.tsx",
+      "content": "import type { LucideIcon } from \"lucide-react\";\nimport { Compass, HeartHandshake, Leaf, Sparkles } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { DemoLogo, demoBrands } from \"@/registry/fenix-ui/blocks/demo-logos\";\nimport { BlockContainer } from \"@/registry/fenix-ui/blocks/section-heading\";\nimport { RevealGroup, RevealItem } from \"@/registry/fenix-ui/effects/reveal\";\n\ntype Value = { icon: LucideIcon; title: string; text: string };\n\ntype AboutProps = {\n  mission?: string;\n  stats?: ReadonlyArray<{ value: string; label: string }>;\n  values?: ReadonlyArray<Value>;\n  investorsTitle?: string;\n  className?: string;\n};\n\nconst photos = [\n  { label: \"New York office\", hue: 262, span: \"row-span-2\" },\n  { label: \"Offsite in Portugal\", hue: 30, span: \"\" },\n  { label: \"Spring hackathon\", hue: 160, span: \"\" },\n  { label: \"Product team\", hue: 320, span: \"col-span-2\" },\n];\n\nfunction About({\n  mission = \"We want every small business to have the tools of the big ones, without the complexity.\",\n  stats = [\n    { value: \"2019\", label: \"year founded\" },\n    { value: \"48\", label: \"people in 3 cities\" },\n    { value: \"4,200\", label: \"business customers\" },\n    { value: \"$18M\", label: \"raised\" },\n  ],\n  values = [\n    { icon: Compass, title: \"Clarity first\", text: \"If a screen needs explaining, it needs redesigning.\" },\n    { icon: HeartHandshake, title: \"Close to customers\", text: \"Everyone on the team does support at least one day a month.\" },\n    { icon: Sparkles, title: \"Care in the details\", text: \"Animations, copy and response times all matter.\" },\n    { icon: Leaf, title: \"Sustainable growth\", text: \"We hire carefully and work four-day weeks in the summer.\" },\n  ],\n  investorsTitle = \"Backed by\",\n  className,\n}: AboutProps) {\n  return (\n    <section data-slot=\"about\" className={cn(\"py-20 sm:py-28\", className)}>\n      <BlockContainer>\n        <p className=\"max-w-4xl text-balance text-display-sm tracking-tight\">{mission}</p>\n        <dl className=\"mt-14 grid grid-cols-2 gap-8 border-y border-border py-10 md:grid-cols-4\">\n          {stats.map((stat) => (\n            <div key={stat.label} className=\"flex flex-col gap-1\">\n              <dt className=\"order-2 text-body-sm text-muted-foreground\">{stat.label}</dt>\n              <dd className=\"order-1 text-title-lg tabular-nums\">{stat.value}</dd>\n            </div>\n          ))}\n        </dl>\n        <div className=\"mt-16 grid gap-12 lg:grid-cols-2\">\n          <div className=\"grid auto-rows-[10rem] grid-cols-2 gap-3\">\n            {photos.map((photo) => (\n              <div\n                key={photo.label}\n                role=\"img\"\n                aria-label={photo.label}\n                className={cn(\"flex items-end rounded-3xl p-4 text-footnote font-medium text-white\", photo.span)}\n                style={{ background: `linear-gradient(160deg, oklch(0.72 0.14 ${photo.hue}), oklch(0.42 0.16 ${photo.hue + 30}))` }}\n              >\n                {photo.label}\n              </div>\n            ))}\n          </div>\n          <div className=\"flex flex-col gap-6\">\n            <h2 className=\"text-title-lg\">Our values</h2>\n            <RevealGroup className=\"grid gap-6 sm:grid-cols-2\">\n              {values.map((value) => (\n                <RevealItem key={value.title} className=\"flex flex-col gap-2\">\n                  <value.icon className=\"size-5 text-primary\" aria-hidden=\"true\" />\n                  <h3 className=\"text-body font-medium\">{value.title}</h3>\n                  <p className=\"text-body-sm text-muted-foreground\">{value.text}</p>\n                </RevealItem>\n              ))}\n            </RevealGroup>\n          </div>\n        </div>\n        <div className=\"mt-20 flex flex-col items-center gap-6\">\n          <p className=\"text-footnote text-muted-foreground\">{investorsTitle}</p>\n          <ul className=\"flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-muted-foreground\">\n            {demoBrands.slice(5, 9).map((brand) => (\n              <li key={brand.name}>\n                <DemoLogo brand={brand} />\n              </li>\n            ))}\n          </ul>\n        </div>\n      </BlockContainer>\n    </section>\n  );\n}\n\nexport { About };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/about.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

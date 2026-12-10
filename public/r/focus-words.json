@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "focus-words",
+  "title": "Focus Words",
+  "description": "One sharp word at a time with a moving frame.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/focus-words.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useId, useState } from \"react\";\nimport { LayoutGroup, motion, useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\nimport { spring } from \"@/registry/fenix-ui/lib/motion\";\n\ntype FocusWordsProps = {\n  text: string;\n  interval?: number;\n  blur?: number;\n  color?: string;\n  className?: string;\n};\n\nfunction FocusWords({ text, interval = 1400, blur = 4, color = \"var(--primary)\", className }: FocusWordsProps) {\n  const words = text.split(\" \");\n  const id = useId();\n  const reduce = useReducedMotion();\n  const [active, setActive] = useState(0);\n  useEffect(() => {\n    if (reduce) return;\n    const timer = window.setInterval(() => setActive((value) => (value + 1) % words.length), interval);\n    return () => window.clearInterval(timer);\n  }, [words.length, interval, reduce]);\n\n  return (\n    <LayoutGroup id={id}>\n      <span data-slot=\"focus-words\" aria-label={text} className={cn(\"inline-flex flex-wrap gap-x-[0.3em]\", className)}>\n        {words.map((word, index) => {\n          const focused = reduce || index === active;\n          return (\n            <span key={index} aria-hidden=\"true\" className=\"relative inline-block px-[0.12em]\">\n              <span className=\"transition-[filter,opacity] duration-[var(--fenix-duration-smooth)] ease-spring\" style={{ filter: focused ? \"blur(0px)\" : `blur(${blur}px)`, opacity: focused ? 1 : 0.55 }}>\n                {word}\n              </span>\n              {!reduce && index === active && (\n                <motion.span layoutId=\"focus-frame\" transition={spring.smooth} className=\"pointer-events-none absolute inset-[-0.08em] rounded-[0.15em] border-2\" style={{ borderColor: color }} />\n              )}\n            </span>\n          );\n        })}\n      </span>\n    </LayoutGroup>\n  );\n}\n\nexport { FocusWords };\n",
+      "type": "registry:component",
+      "target": "@components/effects/focus-words.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

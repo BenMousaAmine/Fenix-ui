@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-stack",
+  "title": "Card Stack",
+  "description": "Stack of cards that cycles on its own and pauses on hover.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/card-stack.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState, type ReactNode } from \"react\";\nimport { motion, useReducedMotion } from \"motion/react\";\nimport { ChevronRight } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\ntype StackItem = { id: string; content: ReactNode };\n\ntype CardStackProps = {\n  items: ReadonlyArray<StackItem>;\n  interval?: number;\n  offset?: number;\n  scale?: number;\n  label?: string;\n  className?: string;\n};\n\nfunction CardStack({ items, interval = 4000, offset = 12, scale = 0.06, label = \"Card stack\", className }: CardStackProps) {\n  const [order, setOrder] = useState(() => items.map((item) => item.id));\n  const [paused, setPaused] = useState(false);\n  const reduce = useReducedMotion();\n\n  const next = () => setOrder((current) => [...current.slice(1), ...current.slice(0, 1)]);\n\n  useEffect(() => {\n    if (reduce || paused || items.length < 2) return;\n    const timer = window.setInterval(next, interval);\n    return () => window.clearInterval(timer);\n  }, [reduce, paused, interval, items.length]);\n\n  const visible = order.slice(0, 4);\n\n  return (\n    <section\n      aria-roledescription=\"stack\"\n      aria-label={label}\n      data-slot=\"card-stack\"\n      className={cn(\"relative\", className)}\n      onMouseEnter={() => setPaused(true)}\n      onMouseLeave={() => setPaused(false)}\n      onFocus={() => setPaused(true)}\n      onBlur={() => setPaused(false)}\n    >\n      <div className=\"relative\" style={{ paddingTop: offset * (visible.length - 1) }}>\n        {order.map((id) => {\n          const item = items.find((entry) => entry.id === id);\n          const depth = order.indexOf(id);\n          if (!item) return null;\n          const shown = depth < 4;\n          return (\n            <motion.div\n              key={id}\n              aria-hidden={depth > 0 || undefined}\n              className={cn(\"rounded-3xl border border-border bg-card shadow-lg\", depth === 0 ? \"relative\" : \"absolute inset-x-0 bottom-0\")}\n              style={{ zIndex: items.length - depth, transformOrigin: \"top center\" }}\n              initial={false}\n              animate={{ y: -depth * offset, scale: 1 - depth * scale, opacity: shown ? 1 - depth * 0.12 : 0 }}\n              transition={reduce ? { duration: 0 } : { type: \"spring\", stiffness: 300, damping: 30 }}\n            >\n              <motion.div initial={false} animate={{ opacity: depth === 0 ? 1 : 0 }} transition={reduce ? { duration: 0 } : { duration: 0.2 }}>\n                {item.content}\n              </motion.div>\n            </motion.div>\n          );\n        })}\n      </div>\n      <button\n        type=\"button\"\n        onClick={next}\n        aria-label=\"Next card\"\n        className=\"absolute -bottom-12 right-0 flex size-9 items-center justify-center rounded-full border border-border bg-card text-muted-foreground shadow-xs outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50\"\n      >\n        <ChevronRight className=\"size-4\" aria-hidden=\"true\" />\n      </button>\n    </section>\n  );\n}\n\nexport { CardStack };\n",
+      "type": "registry:component",
+      "target": "@components/effects/card-stack.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

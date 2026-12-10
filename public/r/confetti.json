@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "confetti",
+  "title": "Confetti",
+  "description": "Confetti from a button or from code.",
+  "dependencies": [
+    "canvas-confetti@1.9.4",
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/confetti.tsx",
+      "content": "\"use client\";\n\nimport type { MouseEvent, ReactElement } from \"react\";\nimport confetti, { type Options } from \"canvas-confetti\";\nimport { useRender } from \"@base-ui/react/use-render\";\nimport { mergeProps } from \"@base-ui/react/merge-props\";\n\nconst brandColors = [\"#2b6bff\", \"#7c5cff\", \"#22b8cf\", \"#f5b301\", \"#f06595\"];\n\nfunction fireConfetti(options: Options = {}): void {\n  void confetti({ particleCount: 90, spread: 70, startVelocity: 38, ticks: 220, colors: brandColors, disableForReducedMotion: true, ...options });\n}\n\nfunction fireFromElement(element: Element, options: Options = {}): void {\n  const rect = element.getBoundingClientRect();\n  fireConfetti({ origin: { x: (rect.left + rect.width / 2) / window.innerWidth, y: (rect.top + rect.height / 2) / window.innerHeight }, ...options });\n}\n\ntype ConfettiTriggerProps = {\n  render: ReactElement;\n  options?: Options;\n};\n\nfunction ConfettiTrigger({ render, options }: ConfettiTriggerProps) {\n  return useRender({\n    render,\n    props: mergeProps<\"button\">({ onClick: (event: MouseEvent<HTMLButtonElement>) => fireFromElement(event.currentTarget, options) }, {}),\n  });\n}\n\nexport { ConfettiTrigger, fireConfetti, fireFromElement };\n",
+      "type": "registry:component",
+      "target": "@components/effects/confetti.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

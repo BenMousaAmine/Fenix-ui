@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "highlighter",
+  "title": "Highlighter",
+  "description": "Hand-drawn highlight, underline, circle or box.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/highlighter.tsx",
+      "content": "\"use client\";\n\nimport { useRef, type ReactNode } from \"react\";\nimport { motion, useInView } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\nimport { spring } from \"@/registry/fenix-ui/lib/motion\";\n\ntype HighlightKind = \"marker\" | \"underline\" | \"circle\" | \"box\";\n\ntype HighlighterProps = {\n  children: ReactNode;\n  kind?: HighlightKind;\n  color?: string;\n  delay?: number;\n  className?: string;\n};\n\nconst paths: Record<Exclude<HighlightKind, \"marker\">, string> = {\n  underline: \"M2 30 C 40 26, 80 33, 120 28 S 180 26, 198 30\",\n  circle: \"M100 4 C 160 4, 198 14, 196 22 C 194 32, 150 38, 100 37 C 40 37, 4 31, 4 21 C 4 10, 50 3, 108 6\",\n  box: \"M4 5 L 196 3 L 197 36 L 3 37 Z\",\n};\n\nfunction Highlighter({ children, kind = \"marker\", color = \"var(--fenix-blue-9)\", delay = 0, className }: HighlighterProps) {\n  const ref = useRef<HTMLSpanElement>(null);\n  const inView = useInView(ref, { once: true, amount: 0.8 });\n\n  if (kind === \"marker\") {\n    return (\n      <span ref={ref} data-slot=\"highlighter\" className={cn(\"relative isolate inline-block\", className)}>\n        <motion.span\n          aria-hidden=\"true\"\n          className=\"absolute inset-x-[-0.15em] bottom-[0.05em] top-[0.45em] -z-10 origin-left rounded-[0.2em] opacity-35\"\n          style={{ background: color }}\n          initial={{ scaleX: 0 }}\n          animate={{ scaleX: inView ? 1 : 0 }}\n          transition={{ ...spring.sheet, delay }}\n        />\n        {children}\n      </span>\n    );\n  }\n\n  return (\n    <span ref={ref} data-slot=\"highlighter\" className={cn(\"relative inline-block\", className)}>\n      {children}\n      <svg aria-hidden=\"true\" viewBox=\"0 0 200 40\" preserveAspectRatio=\"none\" className=\"pointer-events-none absolute inset-x-[-6%] inset-y-[-12%] h-[124%] w-[112%] overflow-visible\">\n        <motion.path\n          d={paths[kind]}\n          fill=\"none\"\n          stroke={color}\n          strokeWidth={kind === \"underline\" ? 3 : 2.5}\n          strokeLinecap=\"round\"\n          vectorEffect=\"non-scaling-stroke\"\n          initial={{ pathLength: 0 }}\n          animate={{ pathLength: inView ? 1 : 0 }}\n          transition={{ duration: 0.9, ease: [0.23, 1, 0.32, 1], delay }}\n        />\n      </svg>\n    </span>\n  );\n}\n\nexport { Highlighter };\n",
+      "type": "registry:component",
+      "target": "@components/effects/highlighter.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

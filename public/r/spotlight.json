@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spotlight",
+  "title": "Spotlight",
+  "description": "Beam of light that enters from one side of the hero.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/spotlight.tsx",
+      "content": "\"use client\";\n\nimport { motion, useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype SpotlightProps = {\n  color?: string;\n  side?: \"left\" | \"right\";\n  intensity?: number;\n  className?: string;\n};\n\nfunction Spotlight({ color = \"white\", side = \"left\", intensity = 0.22, className }: SpotlightProps) {\n  const reduce = useReducedMotion();\n  const left = side === \"left\";\n  return (\n    <div aria-hidden=\"true\" data-slot=\"spotlight\" className={cn(\"pointer-events-none absolute inset-0 -z-10 overflow-hidden\", className)}>\n      <motion.span\n        className=\"absolute -top-[55%] h-[150%] w-[85%] blur-[48px]\"\n        style={{\n          [left ? \"left\" : \"right\"]: \"-18%\",\n          rotate: left ? -32 : 32,\n          background: `radial-gradient(ellipse 48% 16% at 50% 50%, ${color} 0%, transparent 72%)`,\n        }}\n        initial={reduce ? false : { opacity: 0, x: left ? -160 : 160, y: -90 }}\n        animate={{ opacity: intensity * 4, x: 0, y: 0 }}\n        transition={{ duration: 1.8, ease: [0.32, 0.72, 0, 1], delay: 0.25 }}\n      />\n      <motion.span\n        className=\"absolute -top-[40%] h-[120%] w-[60%] blur-[60px]\"\n        style={{\n          [left ? \"left\" : \"right\"]: \"2%\",\n          rotate: left ? -26 : 26,\n          background: `radial-gradient(ellipse 45% 12% at 50% 50%, ${color} 0%, transparent 70%)`,\n        }}\n        initial={reduce ? false : { opacity: 0 }}\n        animate={{ opacity: intensity * 2 }}\n        transition={{ duration: 2.4, ease: \"easeOut\", delay: 0.6 }}\n      />\n    </div>\n  );\n}\n\nexport { Spotlight };\n",
+      "type": "registry:component",
+      "target": "@components/effects/spotlight.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field",
+  "title": "Field",
+  "description": "Label, description and error connected to the control.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/ui/field.tsx",
+      "content": "\"use client\";\n\nimport { Field as FieldPrimitive } from \"@base-ui/react/field\";\nimport { cn } from \"@/lib/utils\";\n\nfunction Field({ className, ...props }: FieldPrimitive.Root.Props) {\n  return <FieldPrimitive.Root data-slot=\"field\" className={cn(\"flex w-full flex-col gap-1.5\", className)} {...props} />;\n}\n\nfunction FieldLabel({ className, ...props }: FieldPrimitive.Label.Props) {\n  return (\n    <FieldPrimitive.Label\n      data-slot=\"field-label\"\n      className={cn(\n        \"text-body-sm font-medium text-foreground data-disabled:opacity-[var(--fenix-opacity-disabled)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction FieldDescription({ className, ...props }: FieldPrimitive.Description.Props) {\n  return (\n    <FieldPrimitive.Description\n      data-slot=\"field-description\"\n      className={cn(\"text-footnote text-muted-foreground\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction FieldError({ className, ...props }: FieldPrimitive.Error.Props) {\n  return (\n    <FieldPrimitive.Error\n      data-slot=\"field-error\"\n      className={cn(\"text-footnote font-medium text-danger-text\", className)}\n      {...props}\n    />\n  );\n}\n\nexport { Field, FieldDescription, FieldError, FieldLabel };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

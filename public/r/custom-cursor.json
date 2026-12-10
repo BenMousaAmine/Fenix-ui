@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "custom-cursor",
+  "title": "Custom Cursor",
+  "description": "Custom cursor that grows over links and shows a label.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/custom-cursor.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState, type ReactNode, type RefObject } from \"react\";\nimport { motion, useMotionValue, useSpring } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\nimport { springSpecs, toPhysics } from \"@/registry/fenix-ui/lib/motion\";\n\ntype CustomCursorProps = {\n  scope?: RefObject<HTMLElement | null>;\n  className?: string;\n};\n\nconst follow = toPhysics(springSpecs.micro);\n\nfunction CustomCursor({ scope, className }: CustomCursorProps) {\n  const x = useMotionValue(-100);\n  const y = useMotionValue(-100);\n  const sx = useSpring(x, follow);\n  const sy = useSpring(y, follow);\n  const [enabled, setEnabled] = useState(false);\n  const [visible, setVisible] = useState(false);\n  const [hovering, setHovering] = useState(false);\n  const [label, setLabel] = useState<ReactNode>(null);\n\n  useEffect(() => {\n    const fine = window.matchMedia(\"(pointer: fine)\");\n    const reduce = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n    const sync = () => setEnabled(fine.matches && !reduce.matches);\n    sync();\n    fine.addEventListener(\"change\", sync);\n    reduce.addEventListener(\"change\", sync);\n    return () => {\n      fine.removeEventListener(\"change\", sync);\n      reduce.removeEventListener(\"change\", sync);\n    };\n  }, []);\n\n  useEffect(() => {\n    if (!enabled) return;\n    const target: HTMLElement | Window = scope?.current ?? window;\n    const root = scope?.current ?? document.documentElement;\n    root.style.cursor = \"none\";\n    const onMove = (event: Event) => {\n      const pointer = event as PointerEvent;\n      x.set(pointer.clientX);\n      y.set(pointer.clientY);\n      setVisible(true);\n      const element = (pointer.target as HTMLElement | null)?.closest<HTMLElement>(\"a, button, [data-cursor]\");\n      setHovering(Boolean(element));\n      setLabel(element?.dataset.cursor ?? null);\n    };\n    const onLeave = () => setVisible(false);\n    target.addEventListener(\"pointermove\", onMove);\n    target.addEventListener(\"pointerleave\", onLeave);\n    return () => {\n      root.style.cursor = \"\";\n      target.removeEventListener(\"pointermove\", onMove);\n      target.removeEventListener(\"pointerleave\", onLeave);\n    };\n  }, [enabled, scope, x, y]);\n\n  if (!enabled) return null;\n\n  return (\n    <motion.div\n      aria-hidden=\"true\"\n      data-slot=\"custom-cursor\"\n      className={cn(\"pointer-events-none fixed left-0 top-0 z-[var(--fenix-z-tooltip)] flex items-center justify-center rounded-full border border-foreground/40 bg-foreground/10 text-caption font-medium text-background mix-blend-difference backdrop-blur-[2px]\", className)}\n      style={{ x: sx, y: sy, translateX: \"-50%\", translateY: \"-50%\" }}\n      animate={{ width: label ? 72 : hovering ? 44 : 18, height: label ? 72 : hovering ? 44 : 18, opacity: visible ? 1 : 0, backgroundColor: label ? \"var(--foreground)\" : undefined }}\n      transition={{ type: \"spring\", ...toPhysics(springSpecs.snappy) }}\n    >\n      {label}\n    </motion.div>\n  );\n}\n\nexport { CustomCursor };\n",
+      "type": "registry:component",
+      "target": "@components/effects/custom-cursor.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

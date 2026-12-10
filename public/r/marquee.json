@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marquee",
+  "title": "Marquee",
+  "description": "Continuous horizontal or vertical scrolling.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/marquee.tsx",
+      "content": "import type { CSSProperties, ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype MarqueeProps = {\n  children: ReactNode;\n  reverse?: boolean;\n  vertical?: boolean;\n  pauseOnHover?: boolean;\n  fade?: boolean;\n  duration?: number;\n  gap?: string;\n  repeat?: number;\n  className?: string;\n  label?: string;\n};\n\nfunction Marquee({ children, reverse = false, vertical = false, pauseOnHover = true, fade = true, duration = 30, gap = \"1rem\", repeat = 2, className, label }: MarqueeProps) {\n  const mask = vertical\n    ? \"linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent)\"\n    : \"linear-gradient(to right, transparent, #000 10%, #000 90%, transparent)\";\n  return (\n    <div\n      data-slot=\"marquee\"\n      role={label ? \"region\" : undefined}\n      aria-label={label}\n      className={cn(\"group/marquee flex overflow-hidden\", vertical ? \"flex-col\" : \"flex-row\", className)}\n      style={{ \"--marquee-gap\": gap, \"--marquee-duration\": `${duration}s`, gap, maskImage: fade ? mask : undefined, WebkitMaskImage: fade ? mask : undefined } as CSSProperties}\n    >\n      {Array.from({ length: repeat }, (_, index) => (\n        <div\n          key={index}\n          aria-hidden={index > 0 || undefined}\n          data-fenix-motion\n          className={cn(\n            \"flex shrink-0 justify-around gap-(--marquee-gap)\",\n            vertical ? \"flex-col [animation:fenix-marquee-y_var(--marquee-duration)_linear_infinite]\" : \"flex-row [animation:fenix-marquee-x_var(--marquee-duration)_linear_infinite]\",\n            reverse && \"[animation-direction:reverse]\",\n            pauseOnHover && \"group-hover/marquee:[animation-play-state:paused]\",\n          )}\n        >\n          {children}\n        </div>\n      ))}\n    </div>\n  );\n}\n\nexport { Marquee };\n",
+      "type": "registry:component",
+      "target": "@components/effects/marquee.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

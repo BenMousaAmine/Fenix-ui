@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wobble-card",
+  "title": "Wobble Card",
+  "description": "Elastic card that follows the pointer.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/wobble-card.tsx",
+      "content": "\"use client\";\n\nimport { useRef, type PointerEvent, type ReactNode } from \"react\";\nimport { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type HTMLMotionProps } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\nimport { spring, springSpecs, toPhysics } from \"@/registry/fenix-ui/lib/motion\";\n\nconst wobbleSpring = toPhysics(springSpecs.delight);\n\ntype WobbleCardProps = Omit<HTMLMotionProps<\"div\">, \"children\"> & {\n  children?: ReactNode;\n  strength?: number;\n};\n\nfunction WobbleCard({ className, strength = 14, children, style, onPointerMove, onPointerLeave, ...props }: WobbleCardProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const reduce = useReducedMotion();\n  const x = useSpring(useMotionValue(0), wobbleSpring);\n  const y = useSpring(useMotionValue(0), wobbleSpring);\n  const innerX = useTransform(x, (value) => value * -0.6);\n  const innerY = useTransform(y, (value) => value * -0.6);\n\n  const handleMove = (event: PointerEvent<HTMLDivElement>) => {\n    onPointerMove?.(event);\n    if (reduce || !ref.current) return;\n    const rect = ref.current.getBoundingClientRect();\n    x.set(((event.clientX - rect.left) / rect.width - 0.5) * strength);\n    y.set(((event.clientY - rect.top) / rect.height - 0.5) * strength);\n  };\n\n  const handleLeave = (event: PointerEvent<HTMLDivElement>) => {\n    onPointerLeave?.(event);\n    x.set(0);\n    y.set(0);\n  };\n\n  return (\n    <motion.div\n      ref={ref}\n      data-slot=\"wobble-card\"\n      onPointerMove={handleMove}\n      onPointerLeave={handleLeave}\n      whileTap={reduce ? undefined : { scale: 0.97 }}\n      transition={spring.release}\n      style={{ x, y, ...style }}\n      className={cn(\"relative overflow-hidden rounded-2xl border border-border bg-card\", className)}\n      {...props}\n    >\n      <motion.div style={{ x: innerX, y: innerY }} className=\"size-full\">\n        {children}\n      </motion.div>\n    </motion.div>\n  );\n}\n\nexport { WobbleCard };\n",
+      "type": "registry:component",
+      "target": "@components/effects/wobble-card.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

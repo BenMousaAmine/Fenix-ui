@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "depth-stack",
+  "title": "Depth Stack",
+  "description": "Cards in depth to scroll through with the wheel or arrow keys.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/depth-stack.tsx",
+      "content": "\"use client\";\n\nimport { useRef, useState, type KeyboardEvent, type ReactNode, type WheelEvent } from \"react\";\nimport { motion } from \"motion/react\";\nimport { ChevronDown, ChevronUp } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { spring } from \"@/registry/fenix-ui/lib/motion\";\n\ntype DepthStackProps<T> = {\n  items: ReadonlyArray<T>;\n  renderItem: (item: T) => ReactNode;\n  getKey: (item: T) => string;\n  className?: string;\n  label?: string;\n};\n\nfunction DepthStack<T>({ items, renderItem, getKey, className, label = \"Depth stack\" }: DepthStackProps<T>) {\n  const [active, setActive] = useState(0);\n  const lastWheel = useRef(0);\n  const go = (step: number) => setActive((value) => Math.max(0, Math.min(items.length - 1, value + step)));\n\n  const onWheel = (event: WheelEvent<HTMLDivElement>) => {\n    const now = Date.now();\n    if (now - lastWheel.current < 450 || Math.abs(event.deltaY) < 12) return;\n    lastWheel.current = now;\n    go(event.deltaY > 0 ? 1 : -1);\n  };\n\n  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {\n    if (event.key === \"ArrowDown\" || event.key === \"ArrowRight\") go(1);\n    if (event.key === \"ArrowUp\" || event.key === \"ArrowLeft\") go(-1);\n  };\n\n  return (\n    <div className={cn(\"flex items-center gap-4\", className)}>\n      <div\n        data-slot=\"depth-stack\"\n        role=\"group\"\n        aria-label={`${label}, ${active + 1} of ${items.length}`}\n        tabIndex={0}\n        onWheel={onWheel}\n        onKeyDown={onKeyDown}\n        className=\"relative size-full rounded-3xl outline-none perspective-[1200px] focus-visible:ring-3 focus-visible:ring-ring/50\"\n        style={{ marginTop: Math.min(items.length - 1, 3) * 16 }}\n      >\n        {items.map((item, index) => {\n          const depth = index - active;\n          const passed = depth < 0;\n          return (\n            <motion.div\n              key={getKey(item)}\n              className=\"absolute inset-0\"\n              aria-hidden={depth !== 0}\n              initial={false}\n              animate={{\n                y: passed ? 60 : depth * -16,\n                scale: passed ? 1.08 : 1 - depth * 0.06,\n                opacity: passed ? 0 : depth > 3 ? 0 : 1 - depth * 0.18,\n                filter: depth > 0 ? `blur(${Math.min(depth, 3)}px)` : \"blur(0px)\",\n              }}\n              transition={spring.smooth}\n              style={{ zIndex: items.length - index, pointerEvents: depth === 0 ? \"auto\" : \"none\" }}\n            >\n              {renderItem(item)}\n            </motion.div>\n          );\n        })}\n      </div>\n      <div className=\"flex flex-col gap-2\">\n        <button\n          type=\"button\"\n          aria-label=\"Previous card\"\n          onClick={() => go(-1)}\n          disabled={active === 0}\n          className=\"flex size-9 items-center justify-center rounded-full border border-border bg-card shadow-xs outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-40\"\n        >\n          <ChevronUp className=\"size-4\" />\n        </button>\n        <button\n          type=\"button\"\n          aria-label=\"Next card\"\n          onClick={() => go(1)}\n          disabled={active === items.length - 1}\n          className=\"flex size-9 items-center justify-center rounded-full border border-border bg-card shadow-xs outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-40\"\n        >\n          <ChevronDown className=\"size-4\" />\n        </button>\n      </div>\n    </div>\n  );\n}\n\nexport { DepthStack };\n",
+      "type": "registry:component",
+      "target": "@components/effects/depth-stack.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

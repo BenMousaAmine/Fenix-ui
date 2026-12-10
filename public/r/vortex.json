@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "vortex",
+  "title": "Vortex",
+  "description": "Particles that spin in a vortex and leave a trail.",
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/use-canvas-loop"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/vortex.tsx",
+      "content": "\"use client\";\n\nimport { useRef } from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { useCanvasLoop } from \"@/registry/fenix-ui/hooks/use-canvas-loop\";\n\ntype Particle = { angle: number; radius: number; speed: number; drift: number; hue: number; size: number };\n\ntype VortexProps = {\n  count?: number;\n  hue?: number;\n  spread?: number;\n  className?: string;\n};\n\nfunction Vortex({ count = 300, hue = 262, spread = 90, className }: VortexProps) {\n  const canvas = useRef<HTMLCanvasElement>(null);\n  const particles = useRef<Array<Particle>>([]);\n\n  useCanvasLoop(canvas, ({ context, width, height, delta, still, resized }) => {\n    const reach = Math.hypot(width, height) / 2;\n    if (resized || particles.current.length !== count) {\n      particles.current = Array.from({ length: count }, () => ({\n        angle: Math.random() * Math.PI * 2,\n        radius: 20 + Math.random() * reach,\n        speed: 0.0002 + Math.random() * 0.0006,\n        drift: 0.004 + Math.random() * 0.012,\n        hue: hue + (Math.random() - 0.5) * spread,\n        size: 0.6 + Math.random() * 1.6,\n      }));\n      context.clearRect(0, 0, width, height);\n    }\n    context.globalCompositeOperation = \"destination-out\";\n    context.fillStyle = still ? \"rgba(0,0,0,1)\" : \"rgba(0,0,0,0.08)\";\n    context.fillRect(0, 0, width, height);\n    context.globalCompositeOperation = \"lighter\";\n    const cx = width / 2;\n    const cy = height / 2;\n    for (const particle of particles.current) {\n      if (!still) {\n        particle.angle += particle.speed * delta * (reach / Math.max(particle.radius, 30));\n        particle.radius -= particle.drift * delta;\n        if (particle.radius < 12) {\n          particle.radius = reach;\n          particle.angle = Math.random() * Math.PI * 2;\n        }\n      }\n      const x = cx + Math.cos(particle.angle) * particle.radius;\n      const y = cy + Math.sin(particle.angle) * particle.radius * 0.62;\n      const light = Math.min(1, 1.2 - particle.radius / reach);\n      context.fillStyle = `oklch(${0.55 + light * 0.3} 0.2 ${particle.hue} / ${0.35 + light * 0.6})`;\n      context.beginPath();\n      context.arc(x, y, particle.size, 0, Math.PI * 2);\n      context.fill();\n    }\n    context.globalCompositeOperation = \"source-over\";\n  });\n\n  return <canvas ref={canvas} aria-hidden=\"true\" data-slot=\"vortex\" className={cn(\"pointer-events-none absolute inset-0 -z-10 size-full\", className)} />;\n}\n\nexport { Vortex };\n",
+      "type": "registry:component",
+      "target": "@components/effects/vortex.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "expandable-card",
+  "title": "Expandable Card",
+  "description": "Card that expands into a dialog with a shared element.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/expandable-card.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useId, useRef, useState, type ReactNode } from \"react\";\nimport { AnimatePresence, motion } from \"motion/react\";\nimport { X } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { spring } from \"@/registry/fenix-ui/lib/motion\";\n\ntype ExpandableCardProps = {\n  preview: ReactNode;\n  children: ReactNode;\n  label: string;\n  className?: string;\n  panelClassName?: string;\n  closeLabel?: string;\n};\n\nfunction ExpandableCard({ preview, children, label, className, panelClassName, closeLabel = \"Close\" }: ExpandableCardProps) {\n  const [open, setOpen] = useState(false);\n  const layoutId = useId();\n  const triggerRef = useRef<HTMLButtonElement>(null);\n  const closeRef = useRef<HTMLButtonElement>(null);\n\n  useEffect(() => {\n    if (!open) return;\n    const previousOverflow = document.body.style.overflow;\n    document.body.style.overflow = \"hidden\";\n    closeRef.current?.focus();\n    const onKeyDown = (event: KeyboardEvent) => {\n      if (event.key === \"Escape\") setOpen(false);\n    };\n    window.addEventListener(\"keydown\", onKeyDown);\n    return () => {\n      document.body.style.overflow = previousOverflow;\n      window.removeEventListener(\"keydown\", onKeyDown);\n      triggerRef.current?.focus();\n    };\n  }, [open]);\n\n  return (\n    <>\n      <motion.button\n        ref={triggerRef}\n        type=\"button\"\n        layoutId={layoutId}\n        transition={spring.smooth}\n        aria-haspopup=\"dialog\"\n        aria-expanded={open}\n        onClick={() => setOpen(true)}\n        className={cn(\"block w-full overflow-hidden rounded-2xl border border-border bg-card text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50\", className)}\n      >\n        {preview}\n      </motion.button>\n      <AnimatePresence>\n        {open && (\n          <>\n            <motion.div\n              key=\"expandable-backdrop\"\n              className=\"fixed inset-0 z-[var(--fenix-z-overlay)] bg-scrim\"\n              initial={{ opacity: 0 }}\n              animate={{ opacity: 1 }}\n              exit={{ opacity: 0 }}\n              transition={spring.effect}\n              onClick={() => setOpen(false)}\n            />\n            <div className=\"pointer-events-none fixed inset-0 z-[var(--fenix-z-modal)] grid place-items-center p-4\">\n              <motion.div\n                layoutId={layoutId}\n                transition={spring.smooth}\n                role=\"dialog\"\n                aria-modal=\"true\"\n                aria-label={label}\n                data-material=\"frosted-thick\"\n                className={cn(\"pointer-events-auto relative max-h-[85dvh] w-full max-w-lg overflow-y-auto rounded-3xl\", panelClassName)}\n              >\n                {preview}\n                <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ ...spring.smooth, delay: 0.08 }}>\n                  {children}\n                </motion.div>\n                <button\n                  ref={closeRef}\n                  type=\"button\"\n                  onClick={() => setOpen(false)}\n                  className=\"absolute right-3 top-3 flex size-8 items-center justify-center rounded-full bg-background/70 text-foreground outline-none backdrop-blur-md hover:bg-background focus-visible:ring-3 focus-visible:ring-ring/50\"\n                >\n                  <X className=\"size-4\" />\n                  <span className=\"sr-only\">{closeLabel}</span>\n                </button>\n              </motion.div>\n            </div>\n          </>\n        )}\n      </AnimatePresence>\n    </>\n  );\n}\n\nexport { ExpandableCard };\n",
+      "type": "registry:component",
+      "target": "@components/effects/expandable-card.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "horizontal-scroll",
+  "title": "Horizontal Scroll",
+  "description": "Section that scrolls sideways as you scroll down.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/horizontal-scroll.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type ReactNode } from \"react\";\nimport { motion, useReducedMotion, useScroll, useTransform } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype HorizontalScrollProps = {\n  children: ReactNode;\n  className?: string;\n  trackClassName?: string;\n};\n\nfunction HorizontalScroll({ children, className, trackClassName }: HorizontalScrollProps) {\n  const section = useRef<HTMLDivElement>(null);\n  const track = useRef<HTMLDivElement>(null);\n  const reduce = useReducedMotion();\n  const [distance, setDistance] = useState(0);\n  const { scrollYProgress } = useScroll({ target: section, offset: [\"start start\", \"end end\"] });\n  const x = useTransform(scrollYProgress, [0, 1], [0, -distance]);\n\n  useEffect(() => {\n    const measure = () => {\n      if (!track.current || !section.current) return;\n      setDistance(Math.max(0, track.current.scrollWidth - section.current.clientWidth));\n    };\n    measure();\n    const observer = new ResizeObserver(measure);\n    if (track.current) observer.observe(track.current);\n    return () => observer.disconnect();\n  }, []);\n\n  if (reduce) {\n    return (\n      <div data-slot=\"horizontal-scroll\" className={cn(\"overflow-x-auto\", className)}>\n        <div className={cn(\"flex w-max gap-6\", trackClassName)}>{children}</div>\n      </div>\n    );\n  }\n\n  return (\n    <div ref={section} data-slot=\"horizontal-scroll\" className={cn(\"relative\", className)} style={{ height: `calc(100vh + ${distance}px)` }}>\n      <div className=\"sticky top-0 flex h-screen items-center overflow-hidden\">\n        <motion.div ref={track} style={{ x }} className={cn(\"flex w-max gap-6 will-change-transform\", trackClassName)}>\n          {children}\n        </motion.div>\n      </div>\n    </div>\n  );\n}\n\nexport { HorizontalScroll };\n",
+      "type": "registry:component",
+      "target": "@components/effects/horizontal-scroll.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

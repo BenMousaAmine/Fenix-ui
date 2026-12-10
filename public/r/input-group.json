@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-group",
+  "title": "Input Group",
+  "description": "Field with icons, text and buttons before and after, a single border and a single focus ring, also in glass.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/ui/input-group.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { Input as InputPrimitive } from \"@base-ui/react/input\";\nimport { cn } from \"@/lib/utils\";\nimport { Button, type ButtonProps } from \"@/registry/fenix-ui/ui/button\";\n\nconst groupSizes = {\n  sm: \"h-8 text-footnote\",\n  md: \"h-9 text-body-sm\",\n  lg: \"h-11 rounded-xl text-body\",\n} as const;\n\ntype InputGroupProps = ComponentProps<\"div\"> & {\n  size?: keyof typeof groupSizes;\n  appearance?: \"default\" | \"filled\" | \"glass\";\n};\n\nfunction InputGroup({ className, size = \"md\", appearance = \"default\", ...props }: InputGroupProps) {\n  return (\n    <div\n      data-slot=\"input-group\"\n      data-size={size}\n      data-material={appearance === \"glass\" ? \"frosted-thin\" : undefined}\n      role=\"group\"\n      className={cn(\n        \"flex w-full min-w-0 items-center overflow-hidden rounded-lg border border-input bg-card text-foreground shadow-xs transition-[border-color,box-shadow,background-color] duration-150 hover:border-fenix-gray-8 has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/40 has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]]:ring-3 has-[input[aria-invalid=true]]:ring-destructive/20 has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-[var(--fenix-opacity-disabled)]\",\n        appearance === \"filled\" && \"border-transparent bg-muted shadow-none hover:border-transparent hover:bg-fenix-gray-4 has-[input:focus-visible]:bg-card\",\n        appearance === \"glass\" && \"border-[var(--m-rim)] bg-[var(--m-bg)] shadow-[inset_0_1px_3px_rgb(0_0_0/0.14)] hover:border-[var(--m-rim)] [&_input]:placeholder:text-foreground/55\",\n        groupSizes[size],\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction InputGroupInput({ className, ...props }: InputPrimitive.Props) {\n  return (\n    <InputPrimitive\n      data-slot=\"input-group-input\"\n      className={cn(\n        \"h-full w-full min-w-0 flex-1 bg-transparent px-3 text-inherit outline-none placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground disabled:cursor-not-allowed\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\ntype InputGroupAddonProps = ComponentProps<\"div\"> & {\n  align?: \"start\" | \"end\";\n  variant?: \"icon\" | \"text\";\n};\n\nfunction InputGroupAddon({ className, align = \"start\", variant = \"icon\", ...props }: InputGroupAddonProps) {\n  return (\n    <div\n      data-slot=\"input-group-addon\"\n      data-align={align}\n      data-variant={variant}\n      className={cn(\n        \"flex h-full shrink-0 select-none items-center gap-1.5 text-muted-foreground [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0\",\n        variant === \"icon\" && (align === \"start\" ? \"-mr-1.5 pl-3\" : \"-ml-1.5 pr-1\"),\n        variant === \"icon\" && align === \"end\" && \"[&:not(:has(button))]:pr-3\",\n        variant === \"text\" && \"bg-muted/60 px-3\",\n        variant === \"text\" && (align === \"start\" ? \"border-r border-input\" : \"border-l border-input\"),\n        align === \"start\" ? \"order-first\" : \"order-last\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction InputGroupButton({ variant = \"ghost\", size = \"icon-xs\", className, ...props }: ButtonProps) {\n  return <Button data-slot=\"input-group-button\" variant={variant} size={size} className={cn(\"shrink-0\", className)} {...props} />;\n}\n\nexport { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

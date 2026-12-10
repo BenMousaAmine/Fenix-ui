@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "link-preview",
+  "title": "Link Preview",
+  "description": "Link with a card preview: image, title and description.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/hover-card"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/link-preview.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { ArrowUpRight } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { HoverCard, HoverCardContent, HoverCardTrigger } from \"@/registry/fenix-ui/ui/hover-card\";\n\nexport type LinkPreviewData = {\n  title: string;\n  description?: string;\n  site?: string;\n  image?: string;\n  art?: ReactNode;\n};\n\ntype LinkPreviewProps = {\n  href: string;\n  preview: LinkPreviewData;\n  children: ReactNode;\n  className?: string;\n};\n\nfunction LinkPreview({ href, preview, children, className }: LinkPreviewProps) {\n  return (\n    <HoverCard>\n      <HoverCardTrigger\n        href={href}\n        render={<a />}\n        delay={250}\n        className={cn(\"font-medium text-primary underline decoration-primary/40 underline-offset-4 outline-none transition-colors hover:decoration-primary focus-visible:rounded-sm focus-visible:ring-3 focus-visible:ring-ring/50\", className)}\n      >\n        {children}\n      </HoverCardTrigger>\n      <HoverCardContent side=\"top\" className=\"w-80 overflow-hidden p-0\">\n        <div className=\"aspect-[1.91/1] w-full overflow-hidden bg-muted\">\n          {preview.image ? <img src={preview.image} alt=\"\" className=\"size-full object-cover\" /> : preview.art}\n        </div>\n        <div className=\"flex flex-col gap-1 p-4\">\n          {preview.site && (\n            <span className=\"flex items-center gap-1 text-caption text-muted-foreground\">\n              {preview.site}\n              <ArrowUpRight className=\"size-3\" aria-hidden=\"true\" />\n            </span>\n          )}\n          <span className=\"text-body-sm font-semibold\">{preview.title}</span>\n          {preview.description && <span className=\"line-clamp-2 text-footnote text-muted-foreground\">{preview.description}</span>}\n        </div>\n      </HoverCardContent>\n    </HoverCard>\n  );\n}\n\nexport { LinkPreview };\n",
+      "type": "registry:component",
+      "target": "@components/effects/link-preview.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

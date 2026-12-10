@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pixel-card",
+  "title": "Pixel Card",
+  "description": "Card that fills with pixels from the center on hover.",
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/use-canvas-loop"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/pixel-card.tsx",
+      "content": "\"use client\";\n\nimport { useRef, type ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { readPalette, useCanvasLoop } from \"@/registry/fenix-ui/hooks/use-canvas-loop\";\n\ntype Pixel = { x: number; y: number; color: number; delay: number; value: number; speed: number };\n\ntype PixelCardProps = {\n  children?: ReactNode;\n  colors?: ReadonlyArray<string>;\n  gap?: number;\n  className?: string;\n};\n\nfunction PixelCard({ children, colors = [\"var(--fenix-blue-7)\", \"var(--fenix-cyan-7)\", \"var(--fenix-purple-7)\"], gap = 6, className }: PixelCardProps) {\n  const canvas = useRef<HTMLCanvasElement>(null);\n  const palette = useRef<HTMLDivElement>(null);\n  const state = useRef({ pixels: [] as Array<Pixel>, colors: [] as Array<string>, active: false, since: 0 });\n\n  useCanvasLoop(canvas, ({ context, width, height, time, delta, still, resized }) => {\n    const current = state.current;\n    if (resized) {\n      current.colors = readPalette(palette.current);\n      const cx = width / 2;\n      const cy = height / 2;\n      current.pixels = [];\n      for (let x = 0; x < width; x += gap) {\n        for (let y = 0; y < height; y += gap) {\n          current.pixels.push({ x, y, color: Math.floor(Math.random() * Math.max(1, current.colors.length)), delay: Math.hypot(x - cx, y - cy) * 1.6, value: 0, speed: 0.002 + Math.random() * 0.004 });\n        }\n      }\n    }\n    if (current.active && current.since < 0) current.since = time;\n    const elapsed = still ? Infinity : time - current.since;\n    context.clearRect(0, 0, width, height);\n    for (const pixel of current.pixels) {\n      const target = current.active ? (elapsed > pixel.delay ? 0.25 + 0.75 * Math.abs(Math.sin(time * pixel.speed)) : 0) : 0;\n      pixel.value = still ? target : pixel.value + (target - pixel.value) * Math.min(1, delta * 0.012);\n      if (pixel.value < 0.02) continue;\n      const size = 2 * pixel.value;\n      context.globalAlpha = pixel.value;\n      context.fillStyle = current.colors[pixel.color] ?? \"#6b8cff\";\n      context.fillRect(pixel.x + (2 - size) / 2, pixel.y + (2 - size) / 2, size, size);\n    }\n    context.globalAlpha = 1;\n  });\n\n  const activate = (active: boolean) => {\n    state.current.active = active;\n    state.current.since = -1;\n  };\n\n  return (\n    <div\n      data-slot=\"pixel-card\"\n      className={cn(\"group/pixel relative isolate overflow-hidden rounded-3xl border border-border bg-card\", className)}\n      onPointerEnter={() => activate(true)}\n      onPointerLeave={() => activate(false)}\n      onFocus={() => activate(true)}\n      onBlur={() => activate(false)}\n    >\n      <div ref={palette} aria-hidden=\"true\" className=\"hidden\">\n        {colors.map((color) => (\n          <span key={color} style={{ color }} />\n        ))}\n      </div>\n      <canvas ref={canvas} aria-hidden=\"true\" className=\"pointer-events-none absolute inset-0 -z-10 size-full\" />\n      {children}\n    </div>\n  );\n}\n\nexport { PixelCard };\n",
+      "type": "registry:component",
+      "target": "@components/effects/pixel-card.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

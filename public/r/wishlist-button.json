@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wishlist-button",
+  "title": "Wishlist Button",
+  "description": "Wishlist heart with a particle burst.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/wishlist-button.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { AnimatePresence, motion } from \"motion/react\";\nimport { Heart } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { spring } from \"@/registry/fenix-ui/lib/motion\";\n\ntype WishlistButtonProps = {\n  label: string;\n  defaultSaved?: boolean;\n  saved?: boolean;\n  onChange?: (saved: boolean) => void;\n  size?: \"sm\" | \"md\";\n  className?: string;\n};\n\nfunction WishlistButton({ label, defaultSaved = false, saved: controlled, onChange, size = \"md\", className }: WishlistButtonProps) {\n  const [internal, setInternal] = useState(defaultSaved);\n  const saved = controlled ?? internal;\n  const [burst, setBurst] = useState(0);\n\n  const toggle = () => {\n    const next = !saved;\n    if (controlled === undefined) setInternal(next);\n    if (next) setBurst((value) => value + 1);\n    onChange?.(next);\n  };\n\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"wishlist-button\"\n      aria-pressed={saved}\n      aria-label={saved ? `Remove ${label} from wishlist` : `Save ${label} to wishlist`}\n      onClick={toggle}\n      className={cn(\"relative flex items-center justify-center rounded-full bg-background/80 text-foreground shadow-sm outline-none backdrop-blur transition-colors hover:bg-background focus-visible:ring-3 focus-visible:ring-ring/50\", size === \"sm\" ? \"size-8\" : \"size-10\", className)}\n    >\n      <motion.span key={saved ? \"on\" : \"off\"} initial={{ scale: saved ? 0.4 : 1 }} animate={{ scale: 1 }} transition={spring.delight} className=\"flex\">\n        <Heart className={cn(size === \"sm\" ? \"size-4\" : \"size-5\", saved && \"fill-fenix-red-9 text-fenix-red-9\")} />\n      </motion.span>\n      <AnimatePresence>\n        {burst > 0 && saved && (\n          <motion.span key={burst} aria-hidden=\"true\" className=\"pointer-events-none absolute inset-0\">\n            {Array.from({ length: 6 }, (_, index) => {\n              const angle = (index / 6) * Math.PI * 2;\n              return (\n                <motion.span\n                  key={index}\n                  className=\"absolute left-1/2 top-1/2 size-1.5 rounded-full bg-fenix-red-9\"\n                  initial={{ x: \"-50%\", y: \"-50%\", opacity: 1, scale: 1 }}\n                  animate={{ x: `calc(-50% + ${Math.cos(angle) * 18}px)`, y: `calc(-50% + ${Math.sin(angle) * 18}px)`, opacity: 0, scale: 0.4 }}\n                  transition={{ duration: 0.5, ease: \"easeOut\" }}\n                />\n              );\n            })}\n          </motion.span>\n        )}\n      </AnimatePresence>\n    </button>\n  );\n}\n\nexport { WishlistButton };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/wishlist-button.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

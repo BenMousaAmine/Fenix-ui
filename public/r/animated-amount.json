@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-amount",
+  "title": "Animated Amount",
+  "description": "Amount that rolls to the new value and can be hidden.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/fintech-demo-data"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/animated-amount.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState } from \"react\";\nimport { animate, useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\nimport { money } from \"@/registry/fenix-ui/blocks/fintech-demo-data\";\n\ntype AnimatedAmountProps = {\n  value: number;\n  currency?: string;\n  hidden?: boolean;\n  sign?: boolean;\n  className?: string;\n};\n\nfunction AnimatedAmount({ value, currency = \"USD\", hidden = false, sign = false, className }: AnimatedAmountProps) {\n  const [display, setDisplay] = useState(value);\n  const previous = useRef(value);\n  const reduce = useReducedMotion();\n\n  useEffect(() => {\n    const from = previous.current;\n    previous.current = value;\n    if (reduce || from === value) {\n      setDisplay(value);\n      return;\n    }\n    const controls = animate(from, value, { duration: 0.6, ease: [0.22, 1, 0.36, 1], onUpdate: (latest) => setDisplay(Math.round(latest * 100) / 100) });\n    return () => controls.stop();\n  }, [value, reduce]);\n\n  return (\n    <span data-slot=\"animated-amount\" className={cn(\"tabular-nums\", className)}>\n      {hidden ? <span aria-label=\"Amount hidden\">•••••</span> : money(display, currency, { sign })}\n    </span>\n  );\n}\n\nexport { AnimatedAmount };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/animated-amount.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

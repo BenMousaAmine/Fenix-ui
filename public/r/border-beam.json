@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "border-beam",
+  "title": "Border Beam",
+  "description": "Beam of light that travels along the border.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/border-beam.tsx",
+      "content": "import type { CSSProperties } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype BorderBeamProps = {\n  className?: string;\n  color?: string;\n  arc?: number;\n  width?: number;\n  duration?: number;\n  reverse?: boolean;\n};\n\nfunction BorderBeam({ className, color = \"var(--primary)\", arc = 70, width = 1.5, duration = 6, reverse = false }: BorderBeamProps) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      data-slot=\"border-beam\"\n      data-fenix-motion\n      className={cn(\"pointer-events-none absolute inset-0 rounded-[inherit] [animation:fenix-rotate-angle_var(--beam-duration)_linear_infinite]\", reverse && \"[animation-direction:reverse]\", className)}\n      style={\n        {\n          \"--beam-duration\": `${duration}s`,\n          padding: width,\n          background: `conic-gradient(from var(--fenix-angle), transparent 0deg ${360 - arc}deg, ${color} 360deg)`,\n          mask: \"linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)\",\n          WebkitMask: \"linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)\",\n          WebkitMaskComposite: \"xor\",\n        } as CSSProperties\n      }\n    />\n  );\n}\n\nexport { BorderBeam };\n",
+      "type": "registry:component",
+      "target": "@components/effects/border-beam.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

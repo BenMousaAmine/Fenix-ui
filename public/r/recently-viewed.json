@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "recently-viewed",
+  "title": "Recently Viewed",
+  "description": "Carousel of recently viewed products.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/cart",
+    "@fenix-ui/commerce-demo-data",
+    "@fenix-ui/product-card",
+    "@fenix-ui/button",
+    "@fenix-ui/quick-view"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/recently-viewed.tsx",
+      "content": "\"use client\";\n\nimport { useRef, useState } from \"react\";\nimport { ChevronLeft, ChevronRight } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { useCartOptional } from \"@/registry/fenix-ui/blocks/cart\";\nimport { products as catalog, type Product } from \"@/registry/fenix-ui/blocks/commerce-demo-data\";\nimport { ProductCard } from \"@/registry/fenix-ui/blocks/product-card\";\nimport { QuickView } from \"@/registry/fenix-ui/blocks/quick-view\";\nimport { Button } from \"@/registry/fenix-ui/ui/button\";\n\ntype RecentlyViewedProps = {\n  title?: string;\n  products?: ReadonlyArray<Product>;\n  productHref?: (product: Product) => string;\n  className?: string;\n};\n\nfunction RecentlyViewed({ title = \"Recently viewed\", products = catalog.slice(2, 9), productHref, className }: RecentlyViewedProps) {\n  const cart = useCartOptional();\n  const scroller = useRef<HTMLUListElement>(null);\n  const [items, setItems] = useState(() => [...products]);\n  const [quick, setQuick] = useState<Product | null>(null);\n  const scroll = (direction: 1 | -1) => scroller.current?.scrollBy({ left: direction * scroller.current.clientWidth * 0.8, behavior: \"smooth\" });\n\n  if (items.length === 0) return null;\n\n  return (\n    <section data-slot=\"recently-viewed\" aria-label={title} className={cn(\"flex flex-col gap-4\", className)}>\n      <div className=\"flex items-center justify-between gap-3\">\n        <h2 className=\"text-title-sm\">{title}</h2>\n        <div className=\"flex items-center gap-1\">\n          <Button variant=\"link\" size=\"sm\" onClick={() => setItems([])}>\n            Clear\n          </Button>\n          <Button variant=\"outline\" size=\"icon-sm\" aria-label=\"Scroll left\" onClick={() => scroll(-1)}>\n            <ChevronLeft />\n          </Button>\n          <Button variant=\"outline\" size=\"icon-sm\" aria-label=\"Scroll right\" onClick={() => scroll(1)}>\n            <ChevronRight />\n          </Button>\n        </div>\n      </div>\n      <ul ref={scroller} className=\"-mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-2 [scrollbar-width:none]\">\n        {items.map((product) => (\n          <li key={product.id} className=\"w-44 shrink-0 snap-start sm:w-52\">\n            <ProductCard product={product} href={productHref?.(product)} onQuickView={setQuick} onAdd={cart ? (item, color) => (item.sizes ? setQuick(item) : cart.add(item, { color })) : undefined} />\n          </li>\n        ))}\n      </ul>\n      <QuickView product={quick} detailsHref={quick && productHref ? productHref(quick) : undefined} onOpenChange={(open) => !open && setQuick(null)} />\n    </section>\n  );\n}\n\nexport { RecentlyViewed };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/recently-viewed.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

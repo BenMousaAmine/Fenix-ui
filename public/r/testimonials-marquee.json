@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "testimonials-marquee",
+  "title": "Testimonials Marquee",
+  "description": "Two moving rows of testimonials.",
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/section-heading",
+    "@fenix-ui/testimonial-card",
+    "@fenix-ui/marquee"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/testimonials-marquee.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\nimport { BlockContainer, SectionHeading } from \"@/registry/fenix-ui/blocks/section-heading\";\nimport { TestimonialCard, demoTestimonials, type Testimonial } from \"@/registry/fenix-ui/blocks/testimonial-card\";\nimport { Marquee } from \"@/registry/fenix-ui/effects/marquee\";\n\ntype TestimonialsMarqueeProps = {\n  eyebrow?: string;\n  title?: string;\n  description?: string;\n  testimonials?: ReadonlyArray<Testimonial>;\n  className?: string;\n};\n\nfunction TestimonialsMarquee({\n  eyebrow = \"What people say\",\n  title = \"Thousands of teams, one opinion\",\n  description = \"Real reviews, collected after at least three months of use.\",\n  testimonials = demoTestimonials,\n  className,\n}: TestimonialsMarqueeProps) {\n  const half = Math.ceil(testimonials.length / 2);\n  return (\n    <section data-slot=\"testimonials-marquee\" className={cn(\"overflow-hidden py-20 sm:py-28\", className)}>\n      <BlockContainer>\n        <SectionHeading eyebrow={eyebrow} title={title} description={description} />\n      </BlockContainer>\n      <div className=\"mt-14 flex flex-col gap-4\">\n        <Marquee duration={60} gap=\"1rem\" fade pauseOnHover label=\"Testimonials, first row\">\n          {testimonials.slice(0, half).map((testimonial) => (\n            <TestimonialCard key={testimonial.name} testimonial={testimonial} className=\"w-80 shrink-0 sm:w-96\" />\n          ))}\n        </Marquee>\n        <Marquee duration={60} gap=\"1rem\" reverse fade pauseOnHover label=\"Testimonials, second row\">\n          {testimonials.slice(half).map((testimonial) => (\n            <TestimonialCard key={testimonial.name} testimonial={testimonial} className=\"w-80 shrink-0 sm:w-96\" />\n          ))}\n        </Marquee>\n      </div>\n    </section>\n  );\n}\n\nexport { TestimonialsMarquee };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/testimonials-marquee.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

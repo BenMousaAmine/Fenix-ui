@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast",
+  "title": "Toast",
+  "description": "Glass notifications with swipe, actions and promises.",
+  "dependencies": [
+    "sonner",
+    "next-themes",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/spinner"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/ui/toast.tsx",
+      "content": "\"use client\";\n\nimport type { CSSProperties } from \"react\";\nimport { useTheme } from \"next-themes\";\nimport { CircleAlert, CircleCheck, Info, TriangleAlert } from \"lucide-react\";\nimport { Toaster as Sonner, toast, type ToasterProps } from \"sonner\";\nimport { Spinner } from \"@/registry/fenix-ui/ui/spinner\";\n\nfunction Toaster({ ...props }: ToasterProps) {\n  const { theme = \"system\" } = useTheme();\n  return (\n    <Sonner\n      theme={theme as ToasterProps[\"theme\"]}\n      className=\"toaster group\"\n      gap={10}\n      icons={{\n        success: <CircleCheck className=\"size-4 text-success\" />,\n        info: <Info className=\"size-4 text-info\" />,\n        warning: <TriangleAlert className=\"size-4 text-warning-text\" />,\n        error: <CircleAlert className=\"size-4 text-destructive\" />,\n        loading: <Spinner />,\n      }}\n      style={\n        {\n          \"--normal-bg\": \"color-mix(in oklch, var(--card) 72%, transparent)\",\n          \"--normal-text\": \"var(--foreground)\",\n          \"--normal-border\": \"var(--fenix-material-rim)\",\n          \"--border-radius\": \"var(--radius-xl)\",\n        } as CSSProperties\n      }\n      toastOptions={{\n        classNames: {\n          toast:\n            \"!font-sans !shadow-lg backdrop-blur-[16px] backdrop-saturate-150 [&_[data-title]]:!text-body-sm [&_[data-title]]:!font-medium [&_[data-description]]:!text-footnote [&_[data-description]]:!text-muted-foreground\",\n          actionButton: \"!rounded-md !bg-primary !text-primary-foreground\",\n          cancelButton: \"!rounded-md !bg-muted !text-foreground\",\n        },\n      }}\n      {...props}\n    />\n  );\n}\n\nexport { toast, Toaster };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

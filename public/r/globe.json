@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "globe",
+  "title": "Globe",
+  "description": "Draggable 3D globe with office locations.",
+  "dependencies": [
+    "cobe@2.0.1",
+    "next-themes",
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/globe.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef } from \"react\";\nimport createGlobe, { type Marker } from \"cobe\";\nimport { useTheme } from \"next-themes\";\nimport { useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype GlobeProps = {\n  className?: string;\n  markers?: Marker[];\n  speed?: number;\n};\n\nconst defaultMarkers: Marker[] = [\n  { location: [45.4642, 9.19], size: 0.08 },\n  { location: [41.9028, 12.4964], size: 0.06 },\n  { location: [40.7128, -74.006], size: 0.08 },\n  { location: [51.5072, -0.1276], size: 0.06 },\n  { location: [35.6762, 139.6503], size: 0.07 },\n  { location: [-33.8688, 151.2093], size: 0.05 },\n];\n\nfunction Globe({ className, markers = defaultMarkers, speed = 0.004 }: GlobeProps) {\n  const canvasRef = useRef<HTMLCanvasElement>(null);\n  const drag = useRef<{ x: number; phi: number } | null>(null);\n  const { resolvedTheme } = useTheme();\n  const reduce = useReducedMotion();\n  const dark = resolvedTheme === \"dark\";\n\n  useEffect(() => {\n    const canvas = canvasRef.current;\n    if (!canvas) return;\n    let phi = 0;\n    let frame = 0;\n    let visible = true;\n    const ratio = Math.min(window.devicePixelRatio || 1, 2);\n    const size = canvas.offsetWidth;\n    const globe = createGlobe(canvas, {\n      devicePixelRatio: ratio,\n      width: size * ratio,\n      height: size * ratio,\n      phi,\n      theta: 0.25,\n      dark: dark ? 1 : 0,\n      diffuse: 1.2,\n      mapSamples: 16000,\n      mapBrightness: dark ? 5 : 9,\n      baseColor: dark ? [0.18, 0.2, 0.28] : [1, 1, 1],\n      markerColor: [0.17, 0.42, 1],\n      glowColor: dark ? [0.12, 0.16, 0.3] : [0.86, 0.9, 1],\n      markers,\n      opacity: 0.95,\n    });\n\n    const loop = () => {\n      if (visible && !document.hidden) {\n        if (!drag.current && !reduce) phi += speed;\n        globe.update({ phi });\n      }\n      frame = requestAnimationFrame(loop);\n    };\n    frame = requestAnimationFrame(loop);\n\n    const onDown = (event: PointerEvent) => {\n      drag.current = { x: event.clientX, phi };\n      canvas.setPointerCapture(event.pointerId);\n    };\n    const onMove = (event: PointerEvent) => {\n      if (!drag.current) return;\n      phi = drag.current.phi + (event.clientX - drag.current.x) / 180;\n    };\n    const onUp = () => {\n      drag.current = null;\n    };\n    canvas.addEventListener(\"pointerdown\", onDown);\n    canvas.addEventListener(\"pointermove\", onMove);\n    canvas.addEventListener(\"pointerup\", onUp);\n    canvas.addEventListener(\"pointercancel\", onUp);\n    const intersection = new IntersectionObserver(([entry]) => {\n      visible = entry?.isIntersecting ?? true;\n    });\n    intersection.observe(canvas);\n\n    return () => {\n      cancelAnimationFrame(frame);\n      intersection.disconnect();\n      canvas.removeEventListener(\"pointerdown\", onDown);\n      canvas.removeEventListener(\"pointermove\", onMove);\n      canvas.removeEventListener(\"pointerup\", onUp);\n      canvas.removeEventListener(\"pointercancel\", onUp);\n      globe.destroy();\n    };\n  }, [dark, markers, speed, reduce]);\n\n  return (\n    <div data-slot=\"globe\" className={cn(\"relative mx-auto aspect-square w-full max-w-[32rem]\", className)}>\n      <canvas ref={canvasRef} aria-label=\"Globe with office locations\" role=\"img\" className=\"size-full cursor-grab touch-none active:cursor-grabbing [contain:layout_paint_size]\" />\n    </div>\n  );\n}\n\nexport { Globe };\n",
+      "type": "registry:component",
+      "target": "@components/effects/globe.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

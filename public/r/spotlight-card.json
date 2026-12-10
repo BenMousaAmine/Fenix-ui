@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spotlight-card",
+  "title": "Spotlight Card",
+  "description": "Card with a light that follows the cursor.",
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/use-pointer-vars"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/spotlight-card.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, CSSProperties } from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { usePointerVars } from \"@/registry/fenix-ui/hooks/use-pointer-vars\";\n\ntype SpotlightCardProps = ComponentProps<\"div\"> & {\n  color?: string;\n  radius?: number;\n};\n\nfunction SpotlightCard({ className, color = \"color-mix(in oklch, var(--primary) 24%, transparent)\", radius = 280, onPointerMove, children, style, ...props }: SpotlightCardProps) {\n  const handlePointer = usePointerVars<HTMLDivElement>(onPointerMove);\n  return (\n    <div\n      data-slot=\"spotlight-card\"\n      onPointerMove={handlePointer}\n      className={cn(\"group/spotlight relative isolate overflow-hidden rounded-2xl border border-border bg-card\", className)}\n      style={style}\n      {...props}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-[var(--fenix-duration-snappy)] group-hover/spotlight:opacity-100\"\n        style={{ background: `radial-gradient(${radius}px circle at var(--mx, 50%) var(--my, 50%), ${color}, transparent 70%)` } as CSSProperties}\n      />\n      {children}\n    </div>\n  );\n}\n\nexport { SpotlightCard };\n",
+      "type": "registry:component",
+      "target": "@components/effects/spotlight-card.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

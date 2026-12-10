@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "social-avatar",
+  "title": "Social Avatar",
+  "description": "Avatar with story ring and name with a verified check.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/social-demo-data"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/social-avatar.tsx",
+      "content": "import type { CSSProperties } from \"react\";\nimport { BadgeCheck } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport type { SocialUser } from \"@/registry/fenix-ui/blocks/social-demo-data\";\n\nconst sizes = { xs: \"size-6 text-[9px]\", sm: \"size-8 text-caption\", md: \"size-10 text-footnote\", lg: \"size-14 text-body-sm\", xl: \"size-24 text-title\" } as const;\n\nfunction initials(name: string): string {\n  return name\n    .split(\" \")\n    .map((part) => part[0])\n    .slice(0, 2)\n    .join(\"\")\n    .toUpperCase();\n}\n\nfunction SocialAvatar({ user, size = \"md\", ring, className }: { user: SocialUser; size?: keyof typeof sizes; ring?: \"unseen\" | \"seen\"; className?: string }) {\n  const avatar = (\n    <span aria-hidden=\"true\" className={cn(\"flex shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,oklch(0.75_0.12_var(--hue)),oklch(0.5_0.16_calc(var(--hue)_+_40)))] font-semibold text-white\", sizes[size], ring && \"ring-2 ring-background\", !ring && className)} style={{ \"--hue\": user.hue } as CSSProperties}>\n      {initials(user.name)}\n    </span>\n  );\n  if (!ring) return avatar;\n  return <span className={cn(\"rounded-full p-[3px]\", ring === \"unseen\" ? \"bg-[conic-gradient(from_200deg,oklch(0.7_0.2_40),oklch(0.62_0.24_350),oklch(0.6_0.22_300),oklch(0.7_0.2_40))]\" : \"bg-fenix-gray-6\", className)}>{avatar}</span>;\n}\n\nfunction UserName({ user, className }: { user: SocialUser; className?: string }) {\n  return (\n    <span className={cn(\"inline-flex min-w-0 items-center gap-1 font-semibold\", className)}>\n      <span className=\"truncate\">{user.name}</span>\n      {user.verified && <BadgeCheck className=\"size-4 shrink-0 fill-primary text-primary-foreground\" aria-label=\"Verified account\" />}\n    </span>\n  );\n}\n\nexport { SocialAvatar, UserName };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/social-avatar.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

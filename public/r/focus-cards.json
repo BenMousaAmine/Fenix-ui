@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "focus-cards",
+  "title": "Focus Cards",
+  "description": "Grid where the other cards blur.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/focus-cards.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nfunction FocusCards({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"focus-cards\"\n      className={cn(\n        \"grid gap-4 *:transition-[filter,scale,opacity] *:duration-[var(--fenix-duration-smooth)] *:ease-spring [&:has(>*:hover)>*:not(:hover)]:scale-[0.98] [&:has(>*:hover)>*:not(:hover)]:opacity-60 [&:has(>*:hover)>*:not(:hover)]:blur-[3px] motion-reduce:[&:has(>*:hover)>*:not(:hover)]:scale-100\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { FocusCards };\n",
+      "type": "registry:component",
+      "target": "@components/effects/focus-cards.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

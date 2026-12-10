@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-features",
+  "title": "Scroll Features",
+  "description": "Features told on scroll with a sticky image.",
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/product-mock",
+    "@fenix-ui/section-heading",
+    "@fenix-ui/scroll-story"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/scroll-features.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { ProductMock } from \"@/registry/fenix-ui/blocks/product-mock\";\nimport { BlockContainer, SectionHeading } from \"@/registry/fenix-ui/blocks/section-heading\";\nimport { ScrollStory } from \"@/registry/fenix-ui/effects/scroll-story\";\n\ntype ScrollFeature = { id: string; title: string; text: string; media: ReactNode };\n\ntype ScrollFeaturesProps = {\n  eyebrow?: string;\n  title?: string;\n  description?: string;\n  steps?: ReadonlyArray<ScrollFeature>;\n  className?: string;\n};\n\nfunction MediaFrame({ children, hue }: { children: ReactNode; hue: number }) {\n  return (\n    <div className=\"flex size-full items-center justify-center p-8\" style={{ background: `radial-gradient(120% 90% at 0% 0%, oklch(0.75 0.14 ${hue} / 0.35), transparent 60%), var(--muted)` }}>\n      {children}\n    </div>\n  );\n}\n\nconst defaultSteps: ReadonlyArray<ScrollFeature> = [\n  { id: \"collect\", title: \"Collect data from every channel\", text: \"Online store, retail and marketplaces flow into a single table, updated every minute.\", media: <MediaFrame hue={262}><ProductMock variant=\"table\" /></MediaFrame> },\n  { id: \"understand\", title: \"Understand what's happening\", text: \"Charts and segments show you who buys what and when, without writing a single formula.\", media: <MediaFrame hue={200}><ProductMock variant=\"dashboard\" /></MediaFrame> },\n  { id: \"act\", title: \"Act before your competitors do\", text: \"Campaigns and promotions launch on their own when a customer's behavior changes.\", media: <MediaFrame hue={320}><ProductMock variant=\"editor\" /></MediaFrame> },\n];\n\nfunction ScrollFeatures({\n  eyebrow = \"From data to action\",\n  title = \"Three steps, zero spreadsheets\",\n  description = \"Scroll to see how a team that uses Fenix every day works.\",\n  steps = defaultSteps,\n  className,\n}: ScrollFeaturesProps) {\n  return (\n    <section data-slot=\"scroll-features\" className={cn(\"py-20 sm:py-28\", className)}>\n      <BlockContainer>\n        <SectionHeading eyebrow={eyebrow} title={title} description={description} align=\"start\" />\n        <ScrollStory steps={steps} className=\"mt-8\" />\n      </BlockContainer>\n    </section>\n  );\n}\n\nexport { ScrollFeatures };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/scroll-features.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

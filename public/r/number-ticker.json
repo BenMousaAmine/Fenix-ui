@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-ticker",
+  "title": "Number Ticker",
+  "description": "Number with digits that roll like an odometer, in any format.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/number-ticker.tsx",
+      "content": "\"use client\";\n\nimport { motion, useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype NumberTickerProps = {\n  value: number;\n  format?: Intl.NumberFormatOptions;\n  locale?: string;\n  className?: string;\n};\n\nconst digits = [\"0\", \"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\"];\n\nfunction Digit({ digit, still }: { digit: number; still: boolean }) {\n  return (\n    <span className=\"relative inline-block h-[1lh] w-[1ch] overflow-hidden\">\n      <motion.span\n        className=\"absolute inset-x-0 top-0 flex flex-col\"\n        initial={false}\n        animate={{ y: `${-digit * 10}%` }}\n        transition={still ? { duration: 0 } : { type: \"spring\", stiffness: 210, damping: 26, mass: 0.8 }}\n      >\n        {digits.map((value) => (\n          <span key={value} className=\"h-[1lh] text-center\">\n            {value}\n          </span>\n        ))}\n      </motion.span>\n    </span>\n  );\n}\n\nfunction NumberTicker({ value, format, locale = \"en-US\", className }: NumberTickerProps) {\n  const still = Boolean(useReducedMotion());\n  const text = new Intl.NumberFormat(locale, format).format(value);\n  const characters = Array.from(text);\n  const digitCount = characters.filter((character) => /\\d/.test(character)).length;\n  let seen = 0;\n  return (\n    <span data-slot=\"number-ticker\" className={cn(\"inline-flex tabular-nums leading-none\", className)}>\n      <span className=\"sr-only\">{text}</span>\n      <span aria-hidden=\"true\" className=\"inline-flex\">\n        {characters.map((character, index) => {\n          if (!/\\d/.test(character)) {\n            return (\n              <span key={`symbol-${index}-${character}`} className=\"inline-block h-[1lh]\">\n                {character}\n              </span>\n            );\n          }\n          const place = digitCount - seen;\n          seen += 1;\n          return <Digit key={`digit-${place}`} digit={Number(character)} still={still} />;\n        })}\n      </span>\n    </span>\n  );\n}\n\nexport { NumberTicker };\n",
+      "type": "registry:component",
+      "target": "@components/effects/number-ticker.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

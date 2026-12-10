@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glitch-text",
+  "title": "Glitch Text",
+  "description": "Text with RGB glitch.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/glitch-text.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\n\ntype GlitchTextProps = {\n  text: string;\n  className?: string;\n  hoverOnly?: boolean;\n};\n\nfunction GlitchText({ text, className, hoverOnly = false }: GlitchTextProps) {\n  const layer = \"pointer-events-none absolute inset-0 select-none [animation-duration:0.9s] [animation-iteration-count:infinite] [animation-timing-function:steps(2,end)]\";\n  return (\n    <span data-slot=\"glitch-text\" data-fenix-motion className={cn(\"group/glitch relative inline-block\", className)}>\n      <span className=\"relative\">{text}</span>\n      <span\n        aria-hidden=\"true\"\n        className={cn(layer, \"[animation-name:fenix-glitch-a] text-[oklch(0.7_0.25_25)] mix-blend-screen dark:mix-blend-screen\", hoverOnly && \"[animation-play-state:paused] opacity-0 group-hover/glitch:opacity-100 group-hover/glitch:[animation-play-state:running]\")}\n      >\n        {text}\n      </span>\n      <span\n        aria-hidden=\"true\"\n        className={cn(layer, \"[animation-name:fenix-glitch-b] text-[oklch(0.75_0.18_200)] mix-blend-screen\", hoverOnly && \"[animation-play-state:paused] opacity-0 group-hover/glitch:opacity-100 group-hover/glitch:[animation-play-state:running]\")}\n      >\n        {text}\n      </span>\n    </span>\n  );\n}\n\nexport { GlitchText };\n",
+      "type": "registry:component",
+      "target": "@components/effects/glitch-text.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

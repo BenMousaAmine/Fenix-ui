@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "community",
+  "title": "Community",
+  "description": "Community numbers and a wall of faces.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/section-heading",
+    "@fenix-ui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/community.tsx",
+      "content": "import type { LucideIcon } from \"lucide-react\";\nimport { CalendarDays, GitPullRequest, MessagesSquare, Star } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { BlockContainer, SectionHeading } from \"@/registry/fenix-ui/blocks/section-heading\";\nimport { buttonVariants } from \"@/registry/fenix-ui/ui/button\";\n\ntype CommunityStat = { icon: LucideIcon; value: string; label: string };\n\ntype CommunityProps = {\n  eyebrow?: string;\n  title?: string;\n  description?: string;\n  stats?: ReadonlyArray<CommunityStat>;\n  primary?: { label: string; href: string };\n  secondary?: { label: string; href: string };\n  contributors?: number;\n  className?: string;\n};\n\nfunction Community({\n  eyebrow = \"Community\",\n  title = \"Built in public, together with you\",\n  description = \"Thousands of developers share plugins, themes and solutions. Join the conversation.\",\n  stats = [\n    { icon: Star, value: \"24.8k\", label: \"stars on the repository\" },\n    { icon: MessagesSquare, value: \"12,400\", label: \"members in the chat\" },\n    { icon: GitPullRequest, value: \"640\", label: \"people have contributed\" },\n    { icon: CalendarDays, value: \"Monthly\", label: \"open online meetups\" },\n  ],\n  primary = { label: \"Join the chat\", href: \"#\" },\n  secondary = { label: \"Contribute code\", href: \"#\" },\n  contributors = 48,\n  className,\n}: CommunityProps) {\n  return (\n    <section data-slot=\"community\" className={cn(\"py-20 sm:py-28\", className)}>\n      <BlockContainer>\n        <SectionHeading eyebrow={eyebrow} title={title} description={description}>\n          <a href={primary.href} className={buttonVariants({ size: \"lg\" })}>\n            {primary.label}\n          </a>\n          <a href={secondary.href} className={buttonVariants({ size: \"lg\", variant: \"outline\" })}>\n            {secondary.label}\n          </a>\n        </SectionHeading>\n        <dl className=\"mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4\">\n          {stats.map((stat) => (\n            <div key={stat.label} className=\"flex flex-col gap-2 rounded-3xl border border-border bg-card p-6\">\n              <dt className=\"order-2 text-body-sm text-muted-foreground\">{stat.label}</dt>\n              <dd className=\"order-1 flex flex-col gap-2 text-title-lg tabular-nums\">\n                <stat.icon className=\"size-5 text-primary\" aria-hidden=\"true\" />\n                {stat.value}\n              </dd>\n            </div>\n          ))}\n        </dl>\n        <div className=\"mt-10 flex flex-wrap justify-center gap-1.5\" role=\"img\" aria-label={`${contributors} faces from the community`}>\n          {Array.from({ length: contributors }, (_, index) => (\n            <span\n              key={index}\n              aria-hidden=\"true\"\n              className=\"size-9 rounded-full ring-2 ring-background transition-transform duration-150 hover:z-10 hover:scale-125\"\n              style={{ background: `linear-gradient(135deg, oklch(0.75 0.13 ${(index * 47) % 360}), oklch(0.5 0.15 ${(index * 47 + 60) % 360}))` }}\n            />\n          ))}\n        </div>\n      </BlockContainer>\n    </section>\n  );\n}\n\nexport { Community };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/community.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

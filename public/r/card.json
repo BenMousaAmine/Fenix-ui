@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "title": "Card",
+  "description": "Card with 4 variants and 7 materials, also interactive.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/ui/card.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype CardMaterial = \"solid\" | \"tinted\" | \"frosted-thin\" | \"frosted-regular\" | \"frosted-thick\" | \"liquid-regular\" | \"liquid-clear\";\n\ntype CardVariant = \"default\" | \"outline\" | \"elevated\" | \"dashed\";\n\nconst cardVariants: Record<CardVariant, string> = {\n  default: \"\",\n  outline: \"shadow-none\",\n  elevated: \"border-transparent shadow-lg\",\n  dashed: \"border-dashed bg-transparent shadow-none\",\n};\n\ntype CardProps = ComponentProps<\"div\"> & {\n  material?: CardMaterial;\n  variant?: CardVariant;\n  interactive?: boolean;\n};\n\nfunction Card({ className, material = \"solid\", variant = \"default\", interactive = false, ...props }: CardProps) {\n  return (\n    <div\n      data-slot=\"card\"\n      data-material={material}\n      data-variant={variant}\n      data-refraction={material.startsWith(\"liquid\") ? \"auto\" : undefined}\n      data-interactive={interactive || undefined}\n      className={cn(\n        \"flex flex-col gap-5 rounded-2xl py-5 shadow-xs\",\n        cardVariants[variant],\n        interactive &&\n          \"transition-[translate,box-shadow] duration-[var(--fenix-duration-snappy)] ease-spring hover:-translate-y-0.5 hover:shadow-md motion-reduce:hover:translate-y-0\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction CardHeader({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-header\"\n      className={cn(\"grid auto-rows-min grid-rows-[auto_auto] items-start gap-1 px-5 has-data-[slot=card-action]:grid-cols-[1fr_auto]\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction CardTitle({ className, ...props }: ComponentProps<\"div\">) {\n  return <div data-slot=\"card-title\" className={cn(\"text-title-sm\", className)} {...props} />;\n}\n\nfunction CardDescription({ className, ...props }: ComponentProps<\"div\">) {\n  return <div data-slot=\"card-description\" className={cn(\"text-body-sm text-muted-foreground\", className)} {...props} />;\n}\n\nfunction CardAction({ className, ...props }: ComponentProps<\"div\">) {\n  return <div data-slot=\"card-action\" className={cn(\"col-start-2 row-span-2 row-start-1 self-start justify-self-end\", className)} {...props} />;\n}\n\nfunction CardContent({ className, ...props }: ComponentProps<\"div\">) {\n  return <div data-slot=\"card-content\" className={cn(\"px-5\", className)} {...props} />;\n}\n\nfunction CardFooter({ className, ...props }: ComponentProps<\"div\">) {\n  return <div data-slot=\"card-footer\" className={cn(\"flex items-center gap-2 px-5\", className)} {...props} />;\n}\n\nexport { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "roll-text",
+  "title": "Roll Text",
+  "description": "Letters that roll on hover.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/roll-text.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\n\ntype RollTextProps = {\n  text: string;\n  className?: string;\n  stagger?: number;\n};\n\nfunction RollText({ text, className, stagger = 18 }: RollTextProps) {\n  return (\n    <span data-slot=\"roll-text\" aria-label={text} className={cn(\"group/roll inline-flex overflow-hidden leading-[1.15]\", className)}>\n      {Array.from(text).map((char, index) => (\n        <span key={index} aria-hidden=\"true\" className=\"relative inline-flex flex-col\">\n          <span\n            className=\"whitespace-pre transition-transform duration-[var(--fenix-duration-snappy)] ease-spring group-hover/roll:-translate-y-full group-focus-visible/roll:-translate-y-full motion-reduce:transition-none\"\n            style={{ transitionDelay: `${index * stagger}ms` }}\n          >\n            {char}\n          </span>\n          <span\n            className=\"absolute left-0 top-full whitespace-pre transition-transform duration-[var(--fenix-duration-snappy)] ease-spring group-hover/roll:-translate-y-full group-focus-visible/roll:-translate-y-full motion-reduce:transition-none\"\n            style={{ transitionDelay: `${index * stagger}ms` }}\n          >\n            {char}\n          </span>\n        </span>\n      ))}\n    </span>\n  );\n}\n\nexport { RollText };\n",
+      "type": "registry:component",
+      "target": "@components/effects/roll-text.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

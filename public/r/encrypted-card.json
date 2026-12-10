@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "encrypted-card",
+  "title": "Encrypted Card",
+  "description": "Random characters under the cursor.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/encrypted-card.tsx",
+      "content": "\"use client\";\n\nimport { useRef, useState, type ComponentProps, type PointerEvent } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nconst CHARSET = \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789\";\n\nfunction randomString(length: number): string {\n  let result = \"\";\n  for (let index = 0; index < length; index += 1) result += CHARSET.charAt(Math.floor(Math.random() * CHARSET.length));\n  return result;\n}\n\ntype EncryptedCardProps = ComponentProps<\"div\"> & {\n  color?: string;\n  density?: number;\n};\n\nfunction EncryptedCard({ className, color = \"var(--primary)\", density = 1600, children, onPointerMove, ...props }: EncryptedCardProps) {\n  const [noise, setNoise] = useState(\"\");\n  const last = useRef(0);\n\n  const handleMove = (event: PointerEvent<HTMLDivElement>) => {\n    onPointerMove?.(event);\n    const element = event.currentTarget;\n    const rect = element.getBoundingClientRect();\n    element.style.setProperty(\"--mx\", `${event.clientX - rect.left}px`);\n    element.style.setProperty(\"--my\", `${event.clientY - rect.top}px`);\n    const now = performance.now();\n    if (now - last.current < 60) return;\n    last.current = now;\n    setNoise(randomString(density));\n  };\n\n  const mask = \"radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), #000 20%, transparent 70%)\";\n\n  return (\n    <div\n      data-slot=\"encrypted-card\"\n      onPointerMove={handleMove}\n      className={cn(\"group/encrypted relative isolate overflow-hidden rounded-2xl border border-border bg-card\", className)}\n      {...props}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-[var(--fenix-duration-snappy)] group-hover/encrypted:opacity-100\"\n        style={{ maskImage: mask, WebkitMaskImage: mask }}\n      >\n        <div className=\"absolute inset-0 opacity-80\" style={{ background: `linear-gradient(135deg, ${color}, var(--chart-4))` }} />\n        <p className=\"absolute inset-0 break-words font-mono text-caption leading-4 text-white/80 mix-blend-overlay\">{noise}</p>\n      </div>\n      {children}\n    </div>\n  );\n}\n\nexport { EncryptedCard };\n",
+      "type": "registry:component",
+      "target": "@components/effects/encrypted-card.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

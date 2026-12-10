@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "intro-loader",
+  "title": "Intro Loader",
+  "description": "Full-screen intro loader with a percentage.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/intro-loader.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState, type ReactNode } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype IntroLoaderProps = {\n  children?: ReactNode;\n  duration?: number;\n  once?: boolean;\n  storageKey?: string;\n  className?: string;\n  label?: string;\n};\n\nfunction IntroLoader({ children, duration = 1600, once = true, storageKey = \"fenix-intro\", className, label = \"Loading\" }: IntroLoaderProps) {\n  const reduce = useReducedMotion();\n  const [visible, setVisible] = useState(true);\n  const [progress, setProgress] = useState(0);\n\n  useEffect(() => {\n    let seen = false;\n    try {\n      seen = once && window.sessionStorage.getItem(storageKey) === \"1\";\n    } catch {\n      seen = false;\n    }\n    if (seen) {\n      setVisible(false);\n      return;\n    }\n    const total = reduce ? 300 : duration;\n    const start = performance.now();\n    let frame = 0;\n    const tick = (now: number) => {\n      const value = Math.min(1, (now - start) / total);\n      setProgress(Math.round(value * 100));\n      if (value < 1) frame = requestAnimationFrame(tick);\n      else {\n        try {\n          window.sessionStorage.setItem(storageKey, \"1\");\n        } catch {\n          setVisible(false);\n        }\n        setVisible(false);\n      }\n    };\n    frame = requestAnimationFrame(tick);\n    return () => cancelAnimationFrame(frame);\n  }, [duration, once, storageKey, reduce]);\n\n  return (\n    <AnimatePresence>\n      {visible && (\n        <motion.div\n          role=\"status\"\n          aria-label={label}\n          data-slot=\"intro-loader\"\n          className={cn(\"fixed inset-0 z-[var(--fenix-z-toast)] flex flex-col items-center justify-center gap-6 bg-fenix-black text-fenix-white\", className)}\n          exit={reduce ? { opacity: 0 } : { y: \"-100%\", transition: { duration: 0.7, ease: [0.77, 0, 0.175, 1] } }}\n        >\n          {children}\n          <span className=\"font-mono text-display-sm tabular-nums\">{progress}%</span>\n          <span className=\"h-px w-48 overflow-hidden bg-white/20\">\n            <span className=\"block h-full bg-white\" style={{ width: `${progress}%` }} />\n          </span>\n        </motion.div>\n      )}\n    </AnimatePresence>\n  );\n}\n\nexport { IntroLoader };\n",
+      "type": "registry:component",
+      "target": "@components/effects/intro-loader.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

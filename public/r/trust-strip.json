@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trust-strip",
+  "title": "Trust Strip",
+  "description": "Ratings and certifications below the CTA.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/section-heading"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/trust-strip.tsx",
+      "content": "import { Award, Lock, ShieldCheck, Star } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { BlockContainer } from \"@/registry/fenix-ui/blocks/section-heading\";\n\ntype Rating = { source: string; score: string; reviews: string };\n\ntype TrustStripProps = {\n  ratings?: ReadonlyArray<Rating>;\n  badges?: ReadonlyArray<string>;\n  className?: string;\n};\n\nconst badgeIcons = [ShieldCheck, Lock, Award];\n\nfunction TrustStrip({\n  ratings = [\n    { source: \"Verified reviews\", score: \"4.9\", reviews: \"1,240 reviews\" },\n    { source: \"App stores\", score: \"4.8\", reviews: \"3,500 ratings\" },\n  ],\n  badges = [\"SOC 2 Type II\", \"GDPR\", \"ISO 27001\"],\n  className,\n}: TrustStripProps) {\n  return (\n    <section data-slot=\"trust-strip\" className={cn(\"py-10\", className)}>\n      <BlockContainer>\n        <div className=\"flex flex-col items-center justify-center gap-6 rounded-2xl border border-border bg-card px-6 py-5 sm:flex-row sm:gap-10\">\n          {ratings.map((rating) => (\n            <div key={rating.source} className=\"flex items-center gap-3\">\n              <span className=\"text-title font-semibold tabular-nums\">{rating.score}</span>\n              <span className=\"flex flex-col\">\n                <span className=\"flex gap-0.5 text-fenix-amber-9\" aria-label={`${rating.score} out of 5`}>\n                  {Array.from({ length: 5 }, (_, index) => (\n                    <Star key={index} aria-hidden=\"true\" className=\"size-3 fill-current\" />\n                  ))}\n                </span>\n                <span className=\"text-caption text-muted-foreground\">\n                  {rating.source} · {rating.reviews}\n                </span>\n              </span>\n            </div>\n          ))}\n          <span aria-hidden=\"true\" className=\"hidden h-8 w-px bg-border sm:block\" />\n          <ul className=\"flex flex-wrap items-center justify-center gap-2\">\n            {badges.map((badge, index) => {\n              const Icon = badgeIcons[index % badgeIcons.length] ?? ShieldCheck;\n              return (\n                <li key={badge} className=\"inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-caption font-medium text-muted-foreground\">\n                  <Icon className=\"size-3.5 text-success-text\" />\n                  {badge}\n                </li>\n              );\n            })}\n          </ul>\n        </div>\n      </BlockContainer>\n    </section>\n  );\n}\n\nexport { TrustStrip };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/trust-strip.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

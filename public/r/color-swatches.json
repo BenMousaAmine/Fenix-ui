@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-swatches",
+  "title": "Color Swatches",
+  "description": "Color picker with an animated ring and sold out variants.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/commerce-demo-data"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/color-swatches.tsx",
+      "content": "\"use client\";\n\nimport { motion } from \"motion/react\";\nimport { Check } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport type { ProductColor } from \"@/registry/fenix-ui/blocks/commerce-demo-data\";\nimport { spring } from \"@/registry/fenix-ui/lib/motion\";\n\ntype ColorSwatchesProps = {\n  colors: ReadonlyArray<ProductColor>;\n  value: string;\n  onValueChange: (name: string) => void;\n  unavailable?: ReadonlyArray<string>;\n  size?: \"sm\" | \"md\";\n  showLabel?: boolean;\n  className?: string;\n};\n\nfunction isLight(hex: string): boolean {\n  const value = Number.parseInt(hex.replace(\"#\", \"\"), 16);\n  const r = (value >> 16) & 255;\n  const g = (value >> 8) & 255;\n  const b = value & 255;\n  return r * 0.299 + g * 0.587 + b * 0.114 > 170;\n}\n\nfunction ColorSwatches({ colors, value, onValueChange, unavailable = [], size = \"md\", showLabel = true, className }: ColorSwatchesProps) {\n  return (\n    <div data-slot=\"color-swatches\" className={cn(\"flex flex-col gap-2\", className)}>\n      {showLabel && (\n        <p className=\"text-body-sm\">\n          <span className=\"text-muted-foreground\">Color: </span>\n          <span className=\"font-medium\">{value}</span>\n        </p>\n      )}\n      <div role=\"radiogroup\" aria-label=\"Color\" className=\"flex flex-wrap gap-2\">\n        {colors.map((color) => {\n          const selected = color.name === value;\n          const disabled = unavailable.includes(color.name);\n          return (\n            <button\n              key={color.name}\n              type=\"button\"\n              role=\"radio\"\n              aria-checked={selected}\n              aria-label={disabled ? `${color.name}, sold out` : color.name}\n              disabled={disabled}\n              title={color.name}\n              onClick={() => onValueChange(color.name)}\n              className={cn(\"relative rounded-full p-0.5 outline-none ring-offset-background transition-shadow focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed\", size === \"sm\" ? \"size-7\" : \"size-10\")}\n            >\n              {selected && <motion.span layoutId={`swatch-ring-${colors.map((item) => item.name).join(\"\")}`} transition={spring.snappy} className=\"absolute inset-0 rounded-full ring-2 ring-foreground\" />}\n              <span className={cn(\"relative flex size-full items-center justify-center rounded-full border border-black/10 dark:border-white/25\", disabled && \"opacity-40\")} style={{ background: color.hex }}>\n                {selected && <Check className={cn(\"size-1/2\", isLight(color.hex) ? \"text-black/70\" : \"text-white\")} aria-hidden=\"true\" />}\n                {disabled && <span aria-hidden=\"true\" className=\"absolute inset-x-0 top-1/2 h-px -rotate-45 bg-foreground/70\" />}\n              </span>\n            </button>\n          );\n        })}\n      </div>\n    </div>\n  );\n}\n\nexport { ColorSwatches };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/color-swatches.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-tilt",
+  "title": "Scroll Tilt",
+  "description": "Tilted element that straightens on scroll.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/scroll-tilt.tsx",
+      "content": "\"use client\";\n\nimport { useRef, type ReactNode } from \"react\";\nimport { motion, useReducedMotion, useScroll, useTransform } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype ScrollTiltProps = {\n  children: ReactNode;\n  className?: string;\n  angle?: number;\n};\n\nfunction ScrollTilt({ children, className, angle = 22 }: ScrollTiltProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const reduce = useReducedMotion();\n  const { scrollYProgress } = useScroll({ target: ref, offset: [\"start end\", \"center center\"] });\n  const rotateX = useTransform(scrollYProgress, [0, 1], [angle, 0]);\n  const scale = useTransform(scrollYProgress, [0, 1], [0.9, 1]);\n  const y = useTransform(scrollYProgress, [0, 1], [60, 0]);\n  return (\n    <div ref={ref} data-slot=\"scroll-tilt\" className={cn(\"perspective-[1200px]\", className)}>\n      <motion.div style={reduce ? undefined : { rotateX, scale, y }} className=\"origin-bottom will-change-transform\">\n        {children}\n      </motion.div>\n    </div>\n  );\n}\n\nexport { ScrollTilt };\n",
+      "type": "registry:component",
+      "target": "@components/effects/scroll-tilt.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "meteors",
+  "title": "Meteors",
+  "description": "Meteors crossing the background.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/meteors.tsx",
+      "content": "import type { CSSProperties } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype MeteorsProps = {\n  count?: number;\n  angle?: number;\n  className?: string;\n  color?: string;\n};\n\nfunction Meteors({ count = 18, angle = 215, className, color = \"var(--foreground)\" }: MeteorsProps) {\n  return (\n    <div aria-hidden=\"true\" data-slot=\"meteors\" data-fenix-motion className={cn(\"pointer-events-none absolute inset-0 -z-10 overflow-hidden\", className)}>\n      {Array.from({ length: count }, (_, index) => {\n        const left = (index * 37) % 100;\n        const delay = ((index * 53) % 70) / 10;\n        const duration = 3 + ((index * 29) % 50) / 10;\n        return (\n          <span\n            key={index}\n            className=\"absolute top-[-5%] size-0.5 rounded-full [animation:fenix-meteor_var(--meteor-duration)_linear_infinite]\"\n            style={\n              {\n                left: `${left}%`,\n                background: color,\n                boxShadow: `0 0 0 1px color-mix(in oklch, ${color} 10%, transparent)`,\n                \"--meteor-angle\": `${angle}deg`,\n                \"--meteor-duration\": `${duration}s`,\n                animationDelay: `${delay}s`,\n              } as CSSProperties\n            }\n          >\n            <span className=\"absolute top-1/2 h-px w-20 -translate-y-1/2\" style={{ background: `linear-gradient(90deg, ${color}, transparent)` }} />\n          </span>\n        );\n      })}\n    </div>\n  );\n}\n\nexport { Meteors };\n",
+      "type": "registry:component",
+      "target": "@components/effects/meteors.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

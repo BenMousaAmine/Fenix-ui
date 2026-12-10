@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-lens",
+  "title": "Glass Lens",
+  "description": "Glass lens to drag over content, also with the arrow keys.",
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/glass-surface",
+    "@fenix-ui/glass-optics"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/glass-lens.tsx",
+      "content": "\"use client\";\n\nimport { useRef, useState, type KeyboardEvent, type PointerEvent } from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { GlassSurface } from \"@/registry/fenix-ui/components/glass-surface\";\nimport type { GlassOptics } from \"@/registry/fenix-ui/lib/glass-optics\";\n\ntype GlassLensProps = {\n  size?: number;\n  initial?: { x: number; y: number };\n  optics?: Partial<GlassOptics>;\n  label?: string;\n  className?: string;\n};\n\nfunction GlassLens({ size = 160, initial = { x: 0.5, y: 0.5 }, optics, label = \"Lens\", className }: GlassLensProps) {\n  const [position, setPosition] = useState(initial);\n  const drag = useRef<{ x: number; y: number; start: { x: number; y: number }; width: number; height: number } | null>(null);\n  const lens: Partial<GlassOptics> = { refraction: 1.7, thickness: size * 0.32, bevel: size * 0.42, dispersion: 0.45, frost: 0, specular: 0.7, tint: 0.02, saturation: 1.25, zoom: 0.35, ...optics };\n\n  const clamp = (value: number) => Math.min(1, Math.max(0, value));\n\n  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {\n    const parent = event.currentTarget.parentElement;\n    if (!parent) return;\n    const rect = parent.getBoundingClientRect();\n    event.currentTarget.setPointerCapture(event.pointerId);\n    drag.current = { x: event.clientX, y: event.clientY, start: position, width: rect.width, height: rect.height };\n  };\n\n  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {\n    const current = drag.current;\n    if (!current) return;\n    setPosition({ x: clamp(current.start.x + (event.clientX - current.x) / current.width), y: clamp(current.start.y + (event.clientY - current.y) / current.height) });\n  };\n\n  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {\n    const parent = event.currentTarget.parentElement;\n    if (!parent) return;\n    const step = event.shiftKey ? 40 : 10;\n    const moves: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };\n    const move = moves[event.key];\n    if (!move) return;\n    event.preventDefault();\n    const rect = parent.getBoundingClientRect();\n    setPosition((current) => ({ x: clamp(current.x + move[0] / rect.width), y: clamp(current.y + move[1] / rect.height) }));\n  };\n\n  return (\n    <div\n      role=\"button\"\n      tabIndex={0}\n      aria-label={`${label}: drag it or use the arrow keys to move it`}\n      onPointerDown={onPointerDown}\n      onPointerMove={onPointerMove}\n      onPointerUp={() => {\n        drag.current = null;\n      }}\n      onPointerCancel={() => {\n        drag.current = null;\n      }}\n      onKeyDown={onKeyDown}\n      className={cn(\"absolute z-10 -translate-x-1/2 -translate-y-1/2 cursor-grab touch-none rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/60 active:cursor-grabbing\", className)}\n      style={{ left: `${position.x * 100}%`, top: `${position.y * 100}%`, width: size, height: size }}\n    >\n      <GlassSurface radius={size / 2} optics={lens} className=\"size-full\" />\n    </div>\n  );\n}\n\nexport { GlassLens };\n",
+      "type": "registry:component",
+      "target": "@components/effects/glass-lens.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

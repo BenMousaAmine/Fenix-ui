@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timeline",
+  "title": "Timeline",
+  "description": "Vertical timeline with icons, tones and times.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/ui/timeline.tsx",
+      "content": "import type { ComponentProps, ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nconst tones = {\n  neutral: \"bg-card text-muted-foreground ring-border\",\n  primary: \"bg-fenix-blue-3 text-fenix-blue-11 ring-fenix-blue-6\",\n  success: \"bg-success-soft text-success-text ring-fenix-green-6\",\n  warning: \"bg-warning-soft text-warning-text ring-fenix-amber-6\",\n  danger: \"bg-danger-soft text-danger-text ring-fenix-red-6\",\n} as const;\n\nfunction Timeline({ className, ...props }: ComponentProps<\"ol\">) {\n  return <ol data-slot=\"timeline\" className={cn(\"flex flex-col\", className)} {...props} />;\n}\n\ntype TimelineItemProps = Omit<ComponentProps<\"li\">, \"title\"> & {\n  title: ReactNode;\n  time?: ReactNode;\n  icon?: ReactNode;\n  tone?: keyof typeof tones;\n};\n\nfunction TimelineItem({ title, time, icon, tone = \"neutral\", className, children, ...props }: TimelineItemProps) {\n  return (\n    <li data-slot=\"timeline-item\" className={cn(\"group/timeline relative flex gap-3 pb-6 last:pb-0\", className)} {...props}>\n      <span aria-hidden=\"true\" className=\"absolute left-4 top-9 h-[calc(100%-2.5rem)] w-px -translate-x-1/2 bg-border group-last/timeline:hidden\" />\n      <span aria-hidden=\"true\" className={cn(\"relative flex size-8 shrink-0 items-center justify-center rounded-full ring-1 [&_svg]:size-4\", tones[tone])}>\n        {icon ?? <span className=\"size-2 rounded-full bg-current\" />}\n      </span>\n      <div className=\"flex min-w-0 flex-1 flex-col gap-1 pt-1\">\n        <div className=\"flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5\">\n          <p className=\"text-body-sm font-medium\">{title}</p>\n          {time && <span className=\"text-caption tabular-nums text-muted-foreground\">{time}</span>}\n        </div>\n        {children && <div className=\"text-body-sm text-muted-foreground\">{children}</div>}\n      </div>\n    </li>\n  );\n}\n\nexport { Timeline, TimelineItem };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

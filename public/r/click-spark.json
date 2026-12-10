@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "click-spark",
+  "title": "Click Spark",
+  "description": "Sparks that burst from the click point.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/click-spark.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, type ReactNode } from \"react\";\nimport { useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype Spark = { x: number; y: number; angle: number; start: number };\n\ntype ClickSparkProps = {\n  children: ReactNode;\n  color?: string;\n  count?: number;\n  radius?: number;\n  length?: number;\n  duration?: number;\n  className?: string;\n};\n\nfunction ClickSpark({ children, color = \"var(--primary)\", count = 8, radius = 22, length = 10, duration = 420, className }: ClickSparkProps) {\n  const wrapper = useRef<HTMLDivElement>(null);\n  const canvas = useRef<HTMLCanvasElement>(null);\n  const sparks = useRef<Array<Spark>>([]);\n  const frame = useRef(0);\n  const reduce = useReducedMotion();\n\n  useEffect(() => {\n    const node = canvas.current;\n    const parent = wrapper.current;\n    if (!node || !parent) return;\n    const observer = new ResizeObserver(([entry]) => {\n      if (!entry) return;\n      const dpr = Math.min(window.devicePixelRatio || 1, 2);\n      node.width = Math.round(entry.contentRect.width * dpr);\n      node.height = Math.round(entry.contentRect.height * dpr);\n      node.getContext(\"2d\")?.setTransform(dpr, 0, 0, dpr, 0, 0);\n    });\n    observer.observe(parent);\n    return () => {\n      observer.disconnect();\n      window.cancelAnimationFrame(frame.current);\n    };\n  }, []);\n\n  const draw = (time: number) => {\n    const node = canvas.current;\n    const context = node?.getContext(\"2d\");\n    if (!node || !context) return;\n    context.clearRect(0, 0, node.width, node.height);\n    const resolved = getComputedStyle(node).color;\n    context.strokeStyle = resolved;\n    context.lineWidth = 2;\n    context.lineCap = \"round\";\n    sparks.current = sparks.current.filter((spark) => {\n      const progress = (time - spark.start) / duration;\n      if (progress >= 1) return false;\n      const ease = 1 - Math.pow(1 - progress, 3);\n      const distance = ease * radius;\n      const size = length * (1 - ease);\n      context.globalAlpha = 1 - progress;\n      context.beginPath();\n      context.moveTo(spark.x + Math.cos(spark.angle) * distance, spark.y + Math.sin(spark.angle) * distance);\n      context.lineTo(spark.x + Math.cos(spark.angle) * (distance + size), spark.y + Math.sin(spark.angle) * (distance + size));\n      context.stroke();\n      return true;\n    });\n    context.globalAlpha = 1;\n    frame.current = sparks.current.length ? window.requestAnimationFrame(draw) : 0;\n  };\n\n  return (\n    <div\n      ref={wrapper}\n      data-slot=\"click-spark\"\n      className={cn(\"relative\", className)}\n      onPointerDown={(event) => {\n        if (reduce) return;\n        const rect = event.currentTarget.getBoundingClientRect();\n        const now = performance.now();\n        for (let index = 0; index < count; index += 1) {\n          sparks.current.push({ x: event.clientX - rect.left, y: event.clientY - rect.top, angle: (Math.PI * 2 * index) / count, start: now });\n        }\n        if (!frame.current) frame.current = window.requestAnimationFrame(draw);\n      }}\n    >\n      {children}\n      <canvas ref={canvas} aria-hidden=\"true\" className=\"pointer-events-none absolute inset-0 z-10 size-full\" style={{ color }} />\n    </div>\n  );\n}\n\nexport { ClickSpark };\n",
+      "type": "registry:component",
+      "target": "@components/effects/click-spark.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

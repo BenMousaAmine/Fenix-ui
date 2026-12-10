@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-panel",
+  "title": "Action Panel",
+  "description": "Panel with a setting and its action, also in a danger version.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/action-panel.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype ActionPanelProps = {\n  title: ReactNode;\n  description?: ReactNode;\n  action: ReactNode;\n  tone?: \"default\" | \"danger\";\n  children?: ReactNode;\n  className?: string;\n};\n\nfunction ActionPanel({ title, description, action, tone = \"default\", children, className }: ActionPanelProps) {\n  return (\n    <section data-slot=\"action-panel\" data-tone={tone} className={cn(\"flex flex-col gap-4 rounded-2xl border bg-card p-5 sm:flex-row sm:items-center sm:justify-between\", tone === \"danger\" ? \"border-fenix-red-6/60 bg-danger-soft/40\" : \"border-border\", className)}>\n      <div className=\"flex min-w-0 flex-col gap-1\">\n        <h3 className={cn(\"text-body font-medium\", tone === \"danger\" && \"text-danger-text\")}>{title}</h3>\n        {description && <p className=\"text-body-sm text-muted-foreground\">{description}</p>}\n        {children}\n      </div>\n      <div className=\"flex shrink-0 items-center gap-2\">{action}</div>\n    </section>\n  );\n}\n\nfunction ActionPanelGroup({ title, description, children, className }: { title?: ReactNode; description?: ReactNode; children: ReactNode; className?: string }) {\n  return (\n    <div data-slot=\"action-panel-group\" className={cn(\"flex flex-col gap-3\", className)}>\n      {(title || description) && (\n        <div className=\"flex flex-col gap-1\">\n          {title && <h2 className=\"text-title-sm\">{title}</h2>}\n          {description && <p className=\"text-body-sm text-muted-foreground\">{description}</p>}\n        </div>\n      )}\n      {children}\n    </div>\n  );\n}\n\nexport { ActionPanel, ActionPanelGroup };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/action-panel.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

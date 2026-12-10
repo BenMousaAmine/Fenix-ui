@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gradient-text",
+  "title": "Gradient Text",
+  "description": "Text with an animated gradient.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/gradient-text.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype GradientTextProps = ComponentProps<\"span\"> & {\n  colors?: string[];\n  animated?: boolean;\n  duration?: number;\n};\n\nconst defaultColors = [\"var(--fenix-blue-9)\", \"var(--chart-4)\", \"var(--chart-2)\", \"var(--fenix-blue-9)\"];\n\nfunction GradientText({ className, colors = defaultColors, animated = true, duration = 6, style, ...props }: GradientTextProps) {\n  return (\n    <span\n      data-slot=\"gradient-text\"\n      data-fenix-motion={animated || undefined}\n      className={cn(\"bg-clip-text text-transparent [-webkit-background-clip:text]\", animated && \"[animation:fenix-gradient-pan_var(--gradient-text-duration)_linear_infinite]\", className)}\n      style={{ backgroundImage: `linear-gradient(90deg, ${colors.join(\", \")})`, backgroundSize: animated ? \"200% auto\" : \"100% auto\", [\"--gradient-text-duration\" as string]: `${duration}s`, ...style }}\n      {...props}\n    />\n  );\n}\n\nexport { GradientText };\n",
+      "type": "registry:component",
+      "target": "@components/effects/gradient-text.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

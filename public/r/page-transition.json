@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-transition",
+  "title": "Page Transition",
+  "description": "Page transition with React View Transition.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/page-transition.tsx",
+      "content": "\"use client\";\n\nimport { ViewTransition, type ReactNode } from \"react\";\n\ntype PageTransitionProps = {\n  children: ReactNode;\n  variant?: \"fade\" | \"slide\" | \"scale\";\n  name?: string;\n};\n\nfunction PageTransition({ children, variant = \"fade\", name }: PageTransitionProps) {\n  const className = `fenix-${variant}`;\n  return (\n    <ViewTransition name={name} default={className} enter={className} exit={className}>\n      {children}\n    </ViewTransition>\n  );\n}\n\nexport { PageTransition };\n",
+      "type": "registry:component",
+      "target": "@components/effects/page-transition.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

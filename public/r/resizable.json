@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "resizable",
+  "title": "Resizable",
+  "description": "Panels resizable by dragging or from the keyboard.",
+  "dependencies": [
+    "lucide-react",
+    "react-resizable-panels"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/ui/resizable.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps } from \"react\";\nimport { GripVertical } from \"lucide-react\";\nimport { Group, Panel, Separator } from \"react-resizable-panels\";\nimport { cn } from \"@/lib/utils\";\n\nfunction ResizablePanelGroup({ className, ...props }: ComponentProps<typeof Group>) {\n  return <Group data-slot=\"resizable-panel-group\" className={cn(\"size-full\", className)} {...props} />;\n}\n\nfunction ResizablePanel({ className, ...props }: ComponentProps<typeof Panel>) {\n  return <Panel data-slot=\"resizable-panel\" className={cn(\"min-w-0\", className)} {...props} />;\n}\n\ntype ResizableHandleProps = ComponentProps<typeof Separator> & {\n  withHandle?: boolean;\n};\n\nfunction ResizableHandle({ withHandle = false, className, ...props }: ResizableHandleProps) {\n  return (\n    <Separator\n      data-slot=\"resizable-handle\"\n      className={cn(\n        \"relative flex w-px shrink-0 items-center justify-center bg-border outline-none transition-colors duration-150 after:absolute after:inset-y-0 after:left-1/2 after:w-2 after:-translate-x-1/2 hover:bg-fenix-gray-7 focus-visible:bg-ring data-[separator=active]:bg-primary aria-[orientation=horizontal]:h-px aria-[orientation=horizontal]:w-full aria-[orientation=horizontal]:after:inset-x-0 aria-[orientation=horizontal]:after:inset-y-auto aria-[orientation=horizontal]:after:left-0 aria-[orientation=horizontal]:after:top-1/2 aria-[orientation=horizontal]:after:h-2 aria-[orientation=horizontal]:after:w-full aria-[orientation=horizontal]:after:-translate-y-1/2 aria-[orientation=horizontal]:after:translate-x-0 [&[aria-orientation=horizontal]>div]:rotate-90\",\n        className,\n      )}\n      {...props}\n    >\n      {withHandle && (\n        <div className=\"z-10 flex h-6 w-3.5 items-center justify-center rounded-sm border border-border bg-card shadow-xs\">\n          <GripVertical className=\"size-2.5 text-muted-foreground\" />\n        </div>\n      )}\n    </Separator>\n  );\n}\n\nexport { ResizableHandle, ResizablePanel, ResizablePanelGroup };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

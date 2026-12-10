@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ticker",
+  "title": "Ticker",
+  "description": "Quote ticker that flashes on every change.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/marquee"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/ticker.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState } from \"react\";\nimport { useReducedMotion } from \"motion/react\";\nimport { TrendingDown, TrendingUp } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { Marquee } from \"@/registry/fenix-ui/effects/marquee\";\n\ntype Quote = { symbol: string; price: number; change: number };\n\ntype TickerProps = {\n  quotes?: ReadonlyArray<Quote>;\n  live?: boolean;\n  interval?: number;\n  className?: string;\n};\n\nconst defaultQuotes: ReadonlyArray<Quote> = [\n  { symbol: \"NASDAQ\", price: 19218.6, change: 0.42 },\n  { symbol: \"EUR/USD\", price: 1.0842, change: -0.11 },\n  { symbol: \"BTC\", price: 84250, change: 3.12 },\n  { symbol: \"GOLD\", price: 2484.6, change: 0.28 },\n  { symbol: \"KO\", price: 62.4, change: -0.27 },\n  { symbol: \"ASML\", price: 712.6, change: 1.84 },\n  { symbol: \"S&P 500\", price: 5932.1, change: 0.36 },\n  { symbol: \"BRENT\", price: 72.18, change: -1.04 },\n  { symbol: \"ETH\", price: 3120.5, change: 2.21 },\n];\n\nfunction format(symbol: string, value: number): string {\n  const digits = symbol.includes(\"/\") ? 4 : 2;\n  return value.toLocaleString(\"en-US\", { maximumFractionDigits: digits, minimumFractionDigits: digits, useGrouping: \"always\" });\n}\n\nfunction QuoteItem({ quote }: { quote: Quote }) {\n  const previous = useRef(quote.price);\n  const [flash, setFlash] = useState<\"up\" | \"down\" | null>(null);\n\n  useEffect(() => {\n    if (quote.price === previous.current) return;\n    setFlash(quote.price > previous.current ? \"up\" : \"down\");\n    previous.current = quote.price;\n    const timer = window.setTimeout(() => setFlash(null), 700);\n    return () => window.clearTimeout(timer);\n  }, [quote.price]);\n\n  const up = quote.change >= 0;\n  return (\n    <span className={cn(\"flex items-center gap-2 rounded-lg px-2 py-1 text-footnote transition-colors duration-500\", flash === \"up\" && \"bg-success-soft\", flash === \"down\" && \"bg-danger-soft\")}>\n      <span className=\"font-semibold\">{quote.symbol}</span>\n      <span className=\"tabular-nums\">{format(quote.symbol, quote.price)}</span>\n      <span className={cn(\"flex items-center gap-0.5 tabular-nums\", up ? \"text-success-text\" : \"text-danger-text\")}>\n        {up ? <TrendingUp className=\"size-3\" aria-hidden=\"true\" /> : <TrendingDown className=\"size-3\" aria-hidden=\"true\" />}\n        {quote.change.toLocaleString(\"en-US\", { maximumFractionDigits: 2, minimumFractionDigits: 2, signDisplay: \"always\" })}%\n      </span>\n    </span>\n  );\n}\n\nfunction Ticker({ quotes: initial = defaultQuotes, live = true, interval = 2200, className }: TickerProps) {\n  const reduce = useReducedMotion();\n  const [quotes, setQuotes] = useState(initial);\n  const step = useRef(0);\n\n  useEffect(() => {\n    if (!live || reduce) return;\n    const timer = window.setInterval(() => {\n      step.current += 1;\n      const tick = step.current;\n      setQuotes((current) =>\n        current.map((quote, index) => {\n          if ((index + tick) % 3 !== 0) return quote;\n          const delta = Math.sin(tick * 1.3 + index) * 0.0018;\n          const price = Math.round(quote.price * (1 + delta) * 10000) / 10000;\n          return { ...quote, price, change: Math.round((quote.change + delta * 100) * 100) / 100 };\n        }),\n      );\n    }, interval);\n    return () => window.clearInterval(timer);\n  }, [live, reduce, interval]);\n\n  return (\n    <div data-slot=\"ticker\" className={cn(\"border-y border-border bg-card py-1.5\", className)}>\n      <Marquee label=\"Market quotes\" duration={40} gap=\"1.5rem\">\n        {quotes.map((quote) => (\n          <QuoteItem key={quote.symbol} quote={quote} />\n        ))}\n      </Marquee>\n      <p className=\"sr-only\">Demo data, updated every few seconds.</p>\n    </div>\n  );\n}\n\nexport { Ticker };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/ticker.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

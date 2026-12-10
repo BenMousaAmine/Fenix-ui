@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "direction-aware-card",
+  "title": "Direction Aware Card",
+  "description": "Overlay that enters from the side of the cursor.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/direction-aware-card.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, PointerEvent, ReactNode } from \"react\";\nimport { motion, useAnimate } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\nimport { spring } from \"@/registry/fenix-ui/lib/motion\";\n\ntype DirectionAwareCardProps = ComponentProps<\"div\"> & {\n  overlay: ReactNode;\n  overlayClassName?: string;\n};\n\nfunction edgeOffset(event: PointerEvent<HTMLDivElement>): { x: string; y: string } {\n  const rect = event.currentTarget.getBoundingClientRect();\n  const x = (event.clientX - rect.left - rect.width / 2) / (rect.width / 2);\n  const y = (event.clientY - rect.top - rect.height / 2) / (rect.height / 2);\n  if (Math.abs(x) > Math.abs(y)) return { x: x > 0 ? \"100%\" : \"-100%\", y: \"0%\" };\n  return { x: \"0%\", y: y > 0 ? \"100%\" : \"-100%\" };\n}\n\nfunction DirectionAwareCard({ className, overlay, overlayClassName, children, onPointerEnter, onPointerLeave, ...props }: DirectionAwareCardProps) {\n  const [scope, animate] = useAnimate<HTMLDivElement>();\n\n  const handleEnter = async (event: PointerEvent<HTMLDivElement>) => {\n    onPointerEnter?.(event);\n    const from = edgeOffset(event);\n    await animate(scope.current, { x: from.x, y: from.y }, { duration: 0 });\n    animate(scope.current, { x: \"0%\", y: \"0%\" }, spring.snappy);\n  };\n\n  const handleLeave = (event: PointerEvent<HTMLDivElement>) => {\n    onPointerLeave?.(event);\n    const to = edgeOffset(event);\n    animate(scope.current, { x: to.x, y: to.y }, spring.snappy);\n  };\n\n  return (\n    <div\n      data-slot=\"direction-aware-card\"\n      onPointerEnter={handleEnter}\n      onPointerLeave={handleLeave}\n      className={cn(\"relative isolate overflow-hidden rounded-2xl border border-border bg-card\", className)}\n      {...props}\n    >\n      {children}\n      <motion.div ref={scope} initial={{ x: \"0%\", y: \"100%\" }} className={cn(\"absolute inset-0 z-10\", overlayClassName)}>\n        {overlay}\n      </motion.div>\n    </div>\n  );\n}\n\nexport { DirectionAwareCard };\n",
+      "type": "registry:component",
+      "target": "@components/effects/direction-aware-card.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "press",
+  "title": "Press",
+  "description": "Press quotes and awards.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/section-heading"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/press.tsx",
+      "content": "import { Award, Trophy } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { BlockContainer } from \"@/registry/fenix-ui/blocks/section-heading\";\n\ntype Quote = { outlet: string; style: string; text: string };\n\ntype PressProps = {\n  title?: string;\n  quotes?: ReadonlyArray<Quote>;\n  awards?: ReadonlyArray<{ title: string; year: string }>;\n  className?: string;\n};\n\nfunction Press({\n  title = \"In the press\",\n  quotes = [\n    { outlet: \"The Digital Daily\", style: \"font-serif italic\", text: \"The tool small businesses have been waiting on for years.\" },\n    { outlet: \"TECHWEEK\", style: \"font-mono uppercase tracking-widest\", text: \"As simple as a spreadsheet, as powerful as an ERP.\" },\n    { outlet: \"Startup Europe\", style: \"font-semibold tracking-tight\", text: \"One of ten companies to watch in 2026.\" },\n  ],\n  awards = [\n    { title: \"Product of the year\", year: \"2025\" },\n    { title: \"Best user experience\", year: \"2025\" },\n    { title: \"Most promising startup\", year: \"2024\" },\n  ],\n  className,\n}: PressProps) {\n  return (\n    <section data-slot=\"press\" className={cn(\"py-20\", className)}>\n      <BlockContainer>\n        <h2 className=\"text-center text-footnote font-medium uppercase tracking-widest text-muted-foreground\">{title}</h2>\n        <div className=\"mt-10 grid gap-6 md:grid-cols-3\">\n          {quotes.map((quote) => (\n            <figure key={quote.outlet} className=\"flex flex-col gap-4 rounded-3xl border border-border bg-card p-6\">\n              <blockquote className=\"text-body-lg text-pretty\">&ldquo;{quote.text}&rdquo;</blockquote>\n              <figcaption className={cn(\"mt-auto text-body-sm text-muted-foreground\", quote.style)}>{quote.outlet}</figcaption>\n            </figure>\n          ))}\n        </div>\n        <ul className=\"mt-10 flex flex-wrap items-center justify-center gap-4\">\n          {awards.map((award, index) => {\n            const Icon = index === 0 ? Trophy : Award;\n            return (\n              <li key={award.title} className=\"flex items-center gap-3 rounded-2xl border border-border px-4 py-3\">\n                <Icon className=\"size-6 text-fenix-amber-9\" aria-hidden=\"true\" />\n                <span className=\"flex flex-col\">\n                  <span className=\"text-body-sm font-medium\">{award.title}</span>\n                  <span className=\"text-caption text-muted-foreground\">{award.year}</span>\n                </span>\n              </li>\n            );\n          })}\n        </ul>\n      </BlockContainer>\n    </section>\n  );\n}\n\nexport { Press };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/press.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

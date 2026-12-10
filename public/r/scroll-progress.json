@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-progress",
+  "title": "Scroll Progress",
+  "description": "Reading progress bar for the page or a container.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/scroll-progress.tsx",
+      "content": "\"use client\";\n\nimport type { RefObject } from \"react\";\nimport { motion, useReducedMotion, useScroll, useSpring } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype ScrollProgressProps = {\n  container?: RefObject<HTMLElement | null>;\n  target?: RefObject<HTMLElement | null>;\n  fixed?: boolean;\n  className?: string;\n};\n\nfunction ScrollProgress({ container, target, fixed = true, className }: ScrollProgressProps) {\n  const reduce = useReducedMotion();\n  const { scrollYProgress } = useScroll(container ? { container } : target ? { target, offset: [\"start start\", \"end end\"] } : undefined);\n  const smooth = useSpring(scrollYProgress, { stiffness: 220, damping: 32, mass: 0.4 });\n  return (\n    <motion.div\n      aria-hidden=\"true\"\n      data-slot=\"scroll-progress\"\n      className={cn(\"left-0 right-0 top-0 z-[var(--fenix-z-sticky)] h-1 origin-left bg-linear-to-r from-primary via-fenix-purple-9 to-fenix-pink-9\", fixed ? \"fixed\" : \"sticky\", className)}\n      style={{ scaleX: reduce ? scrollYProgress : smooth }}\n    />\n  );\n}\n\nexport { ScrollProgress };\n",
+      "type": "registry:component",
+      "target": "@components/effects/scroll-progress.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

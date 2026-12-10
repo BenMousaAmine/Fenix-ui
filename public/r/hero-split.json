@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero-split",
+  "title": "Hero Split",
+  "description": "Split hero with key points and a product screen with a border beam.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/product-mock",
+    "@fenix-ui/section-heading",
+    "@fenix-ui/border-beam",
+    "@fenix-ui/reveal",
+    "@fenix-ui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/hero-split.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { ArrowRight, Check } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { ProductMock } from \"@/registry/fenix-ui/blocks/product-mock\";\nimport { BlockContainer } from \"@/registry/fenix-ui/blocks/section-heading\";\nimport { BorderBeam } from \"@/registry/fenix-ui/effects/border-beam\";\nimport { Reveal } from \"@/registry/fenix-ui/effects/reveal\";\nimport { buttonVariants } from \"@/registry/fenix-ui/ui/button\";\n\ntype HeroSplitProps = {\n  eyebrow?: string;\n  title?: ReactNode;\n  description?: ReactNode;\n  bullets?: ReadonlyArray<string>;\n  primary?: { label: string; href: string };\n  secondary?: { label: string; href: string };\n  media?: ReactNode;\n  className?: string;\n};\n\nfunction HeroSplit({\n  eyebrow = \"For operations teams\",\n  title = \"All of your team's work, in one place\",\n  description = \"Plan, assign and track every task. Fenix connects email, calendar and docs, so nobody has to ask where things stand anymore.\",\n  bullets = [\"Set up in 10 minutes\", \"Import from Excel and Notion\", \"Data hosted in the US\"],\n  primary = { label: \"Get started for free\", href: \"#\" },\n  secondary = { label: \"Talk to us\", href: \"#\" },\n  media,\n  className,\n}: HeroSplitProps) {\n  return (\n    <section data-slot=\"hero-split\" className={cn(\"relative isolate overflow-hidden py-20 sm:py-28\", className)}>\n      <BlockContainer className=\"grid items-center gap-14 lg:grid-cols-[1fr_1.15fr]\">\n        <div className=\"flex flex-col items-start\">\n          <Reveal>\n            <p className=\"font-mono text-caption uppercase tracking-widest text-primary\">{eyebrow}</p>\n          </Reveal>\n          <Reveal delay={0.06}>\n            <h1 className=\"mt-4 text-balance text-display tracking-tight\">{title}</h1>\n          </Reveal>\n          <Reveal delay={0.12}>\n            <p className=\"mt-6 max-w-xl text-pretty text-body-lg text-muted-foreground\">{description}</p>\n          </Reveal>\n          <Reveal delay={0.18}>\n            <ul className=\"mt-8 flex flex-col gap-2.5\">\n              {bullets.map((bullet) => (\n                <li key={bullet} className=\"flex items-center gap-2.5 text-body\">\n                  <span className=\"flex size-5 items-center justify-center rounded-full bg-success-soft text-success-text\">\n                    <Check className=\"size-3\" />\n                  </span>\n                  {bullet}\n                </li>\n              ))}\n            </ul>\n          </Reveal>\n          <Reveal delay={0.24} className=\"mt-10 flex flex-wrap gap-3\">\n            <a href={primary.href} className={buttonVariants({ size: \"lg\" })}>\n              {primary.label}\n              <ArrowRight />\n            </a>\n            <a href={secondary.href} className={buttonVariants({ size: \"lg\", variant: \"ghost\" })}>\n              {secondary.label}\n            </a>\n          </Reveal>\n        </div>\n        <Reveal variant=\"scale\" delay={0.1} className=\"relative\">\n          <div aria-hidden=\"true\" className=\"absolute -inset-8 -z-10 rounded-[3rem] bg-[radial-gradient(closest-side,color-mix(in_oklch,var(--fenix-blue-9)_25%,transparent),transparent)] blur-2xl\" />\n          <div className=\"relative rounded-[1.25rem] border border-border bg-background/60 p-2 shadow-2xl backdrop-blur\">\n            {media ?? <ProductMock />}\n            <BorderBeam />\n          </div>\n        </Reveal>\n      </BlockContainer>\n    </section>\n  );\n}\n\nexport { HeroSplit };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/hero-split.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

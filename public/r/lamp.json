@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "lamp",
+  "title": "Lamp",
+  "description": "Cone of light from above.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/lamp.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype LampProps = ComponentProps<\"div\"> & {\n  color?: string;\n};\n\nfunction Lamp({ className, color = \"var(--fenix-blue-9)\", children, ...props }: LampProps) {\n  return (\n    <div data-slot=\"lamp\" className={cn(\"relative isolate flex flex-col items-center overflow-hidden bg-fenix-gray-1\", className)} {...props}>\n      <div aria-hidden=\"true\" className=\"pointer-events-none absolute inset-x-0 top-0 -z-10 flex h-80 justify-center\">\n        <div className=\"absolute right-1/2 h-56 w-[28rem]\" style={{ background: `conic-gradient(from 70deg at center top, ${color}, transparent 30%)` }} />\n        <div className=\"absolute left-1/2 h-56 w-[28rem]\" style={{ background: `conic-gradient(from 290deg at center top, transparent 70%, ${color})` }} />\n        <div className=\"absolute top-40 h-40 w-full bg-fenix-gray-1 blur-2xl\" />\n        <div className=\"absolute top-0 h-36 w-[28rem] rounded-full opacity-50 blur-3xl\" style={{ background: color }} />\n        <div className=\"absolute top-0 h-0.5 w-[28rem]\" style={{ background: color, boxShadow: `0 0 24px 4px ${color}` }} />\n      </div>\n      <div className=\"relative z-10 flex w-full flex-col items-center pt-40\">{children}</div>\n    </div>\n  );\n}\n\nexport { Lamp };\n",
+      "type": "registry:component",
+      "target": "@components/effects/lamp.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

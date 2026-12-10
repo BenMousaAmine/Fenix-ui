@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split-flap",
+  "title": "Split Flap",
+  "description": "Split-flap board that flips until it shows the text.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/split-flap.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState } from \"react\";\nimport { AnimatePresence, motion, useInView, useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\nconst CHARSET = \" ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-\";\n\ntype SplitFlapProps = {\n  text: string;\n  className?: string;\n  cellClassName?: string;\n  stepMs?: number;\n};\n\nfunction SplitFlap({ text, className, cellClassName, stepMs = 55 }: SplitFlapProps) {\n  const target = text.toUpperCase();\n  const ref = useRef<HTMLSpanElement>(null);\n  const inView = useInView(ref, { once: true, amount: 0.6 });\n  const reduce = useReducedMotion();\n  const [chars, setChars] = useState(() => Array.from(target, () => \" \"));\n\n  useEffect(() => {\n    if (!inView) return;\n    if (reduce) {\n      setChars(Array.from(target));\n      return;\n    }\n    const timer = window.setInterval(() => {\n      setChars((current) => {\n        let done = true;\n        const next = Array.from(target, (goal, index) => {\n          const now = current[index] ?? \" \";\n          if (now === goal) return now;\n          done = false;\n          const position = CHARSET.indexOf(now);\n          return CHARSET.charAt((position + 1) % CHARSET.length);\n        });\n        if (done) window.clearInterval(timer);\n        return next;\n      });\n    }, stepMs);\n    return () => window.clearInterval(timer);\n  }, [inView, reduce, target, stepMs]);\n\n  return (\n    <span ref={ref} data-slot=\"split-flap\" aria-label={text} className={cn(\"inline-flex gap-1 font-mono\", className)}>\n      {chars.map((char, index) => (\n        <span\n          key={index}\n          aria-hidden=\"true\"\n          className={cn(\"relative inline-flex h-[1.5em] w-[1.1em] items-center justify-center overflow-hidden rounded-[0.18em] bg-fenix-black text-fenix-white perspective-[300px]\", cellClassName)}\n        >\n          <span aria-hidden=\"true\" className=\"absolute inset-x-0 top-1/2 z-10 h-px bg-black/60\" />\n          <AnimatePresence initial={false} mode=\"popLayout\">\n            <motion.span key={char} initial={{ rotateX: -90, opacity: 0.6 }} animate={{ rotateX: 0, opacity: 1 }} exit={{ rotateX: 90, opacity: 0 }} transition={{ duration: 0.06, ease: \"linear\" }} className=\"inline-block origin-center\">\n              {char === \" \" ? \" \" : char}\n            </motion.span>\n          </AnimatePresence>\n        </span>\n      ))}\n    </span>\n  );\n}\n\nexport { SplitFlap };\n",
+      "type": "registry:component",
+      "target": "@components/effects/split-flap.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

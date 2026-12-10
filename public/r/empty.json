@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty",
+  "title": "Empty",
+  "description": "Empty state with icon, text and actions.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/ui/empty.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nfunction Empty({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"empty\"\n      className={cn(\"flex min-w-0 flex-1 flex-col items-center justify-center gap-5 text-balance rounded-2xl border border-dashed border-border p-8 text-center md:p-12\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction EmptyHeader({ className, ...props }: ComponentProps<\"div\">) {\n  return <div data-slot=\"empty-header\" className={cn(\"flex max-w-sm flex-col items-center gap-2\", className)} {...props} />;\n}\n\nfunction EmptyMedia({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"empty-media\"\n      className={cn(\"mb-1 flex size-11 shrink-0 items-center justify-center rounded-xl bg-fenix-blue-3 text-fenix-blue-11 [&_svg:not([class*='size-'])]:size-5\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction EmptyTitle({ className, ...props }: ComponentProps<\"div\">) {\n  return <div data-slot=\"empty-title\" className={cn(\"text-title-sm\", className)} {...props} />;\n}\n\nfunction EmptyDescription({ className, ...props }: ComponentProps<\"p\">) {\n  return <p data-slot=\"empty-description\" className={cn(\"text-body-sm text-muted-foreground\", className)} {...props} />;\n}\n\nfunction EmptyContent({ className, ...props }: ComponentProps<\"div\">) {\n  return <div data-slot=\"empty-content\" className={cn(\"flex flex-wrap items-center justify-center gap-2\", className)} {...props} />;\n}\n\nexport { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

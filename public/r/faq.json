@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "faq",
+  "title": "FAQ",
+  "description": "Frequently asked questions in an accordion.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/section-heading",
+    "@fenix-ui/accordion",
+    "@fenix-ui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/faq.tsx",
+      "content": "import { MessageCircle } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { BlockContainer, SectionHeading } from \"@/registry/fenix-ui/blocks/section-heading\";\nimport { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from \"@/registry/fenix-ui/ui/accordion\";\nimport { buttonVariants } from \"@/registry/fenix-ui/ui/button\";\n\ntype FaqItem = { question: string; answer: string };\n\ntype FaqProps = {\n  eyebrow?: string;\n  title?: string;\n  description?: string;\n  items?: ReadonlyArray<FaqItem>;\n  contact?: { label: string; href: string };\n  className?: string;\n};\n\nfunction Faq({\n  eyebrow = \"FAQ\",\n  title = \"Everything you want to know\",\n  description = \"If the answer isn't here, message us: we reply in 6 minutes on average.\",\n  items = [\n    { question: \"Can I try it without a credit card?\", answer: \"Yes. The 14-day trial doesn't ask for payment details, and at the end you move to the free plan unless you choose otherwise.\" },\n    { question: \"How do I import the data I already have?\", answer: \"You can upload Excel or CSV files, or connect Shopify, WooCommerce and the most popular ERPs. The guided setup shows you a preview before importing.\" },\n    { question: \"Where is my data stored?\", answer: \"On servers in the US, in Virginia and Oregon. We back up every day and keep backups for 30 days.\" },\n    { question: \"Can I cancel anytime?\", answer: \"Yes, in two clicks from Settings. You can export all your data at any time, including for 30 days after you cancel.\" },\n    { question: \"Do you send invoices?\", answer: \"Yes, you get an invoice by email every month, ready for your accountant.\" },\n  ],\n  contact = { label: \"Contact support\", href: \"#\" },\n  className,\n}: FaqProps) {\n  return (\n    <section data-slot=\"faq\" className={cn(\"py-20 sm:py-28\", className)}>\n      <BlockContainer className=\"grid gap-12 lg:grid-cols-[1fr_1.5fr]\">\n        <SectionHeading eyebrow={eyebrow} title={title} description={description} align=\"start\" className=\"lg:sticky lg:top-24 lg:self-start\">\n          <a href={contact.href} className={buttonVariants({ variant: \"outline\" })}>\n            <MessageCircle />\n            {contact.label}\n          </a>\n        </SectionHeading>\n        <Accordion>\n          {items.map((item) => (\n            <AccordionItem key={item.question} value={item.question}>\n              <AccordionTrigger className=\"text-body\">{item.question}</AccordionTrigger>\n              <AccordionContent>{item.answer}</AccordionContent>\n            </AccordionItem>\n          ))}\n        </Accordion>\n      </BlockContainer>\n    </section>\n  );\n}\n\nexport { Faq };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/faq.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

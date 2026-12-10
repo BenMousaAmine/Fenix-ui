@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shimmer-text",
+  "title": "Shimmer Text",
+  "description": "Shine that sweeps across text, for loading states.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/shimmer-text.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype ShimmerTextProps = ComponentProps<\"span\"> & {\n  duration?: number;\n};\n\nfunction ShimmerText({ className, duration = 2, style, ...props }: ShimmerTextProps) {\n  return (\n    <span\n      data-slot=\"shimmer-text\"\n      data-fenix-motion\n      className={cn(\"inline-block bg-clip-text text-transparent [-webkit-background-clip:text] [animation:fenix-text-shimmer_var(--shimmer-duration)_linear_infinite]\", className)}\n      style={{\n        backgroundImage: \"linear-gradient(90deg, var(--muted-foreground) 0%, var(--muted-foreground) 40%, var(--foreground) 50%, var(--muted-foreground) 60%, var(--muted-foreground) 100%)\",\n        backgroundSize: \"200% 100%\",\n        [\"--shimmer-duration\" as string]: `${duration}s`,\n        ...style,\n      }}\n      {...props}\n    />\n  );\n}\n\nexport { ShimmerText };\n",
+      "type": "registry:component",
+      "target": "@components/effects/shimmer-text.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

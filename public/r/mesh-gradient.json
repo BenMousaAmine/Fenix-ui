@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mesh-gradient",
+  "title": "Mesh Gradient",
+  "description": "Animated mesh gradient in CSS.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/mesh-gradient.tsx",
+      "content": "import type { ComponentProps, CSSProperties } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype MeshGradientProps = ComponentProps<\"div\"> & {\n  colors?: string[];\n  duration?: number;\n  blur?: number;\n};\n\nconst defaultColors = [\"var(--fenix-blue-9)\", \"var(--chart-4)\", \"var(--chart-2)\", \"var(--chart-3)\"];\n\nconst blobs = [\n  { left: \"-10%\", top: \"-20%\", size: \"70%\", dx: \"10%\", dy: \"8%\" },\n  { left: \"45%\", top: \"-10%\", size: \"60%\", dx: \"-12%\", dy: \"10%\" },\n  { left: \"10%\", top: \"40%\", size: \"65%\", dx: \"8%\", dy: \"-10%\" },\n  { left: \"55%\", top: \"45%\", size: \"55%\", dx: \"-8%\", dy: \"-6%\" },\n];\n\nfunction MeshGradient({ className, colors = defaultColors, duration = 22, blur = 64, children, ...props }: MeshGradientProps) {\n  return (\n    <div data-slot=\"mesh-gradient\" className={cn(\"relative isolate overflow-hidden\", className)} {...props}>\n      <div aria-hidden=\"true\" data-fenix-motion className=\"absolute inset-0 -z-10\" style={{ filter: `blur(${blur}px) saturate(1.2)` }}>\n        {blobs.map((blob, index) => (\n          <div\n            key={index}\n            className=\"absolute aspect-square rounded-full [animation:fenix-drift_var(--drift-duration)_ease-in-out_infinite]\"\n            style={\n              {\n                left: blob.left,\n                top: blob.top,\n                width: blob.size,\n                background: colors[index % colors.length],\n                \"--drift-x\": blob.dx,\n                \"--drift-y\": blob.dy,\n                \"--drift-duration\": `${duration + index * 4}s`,\n                animationDelay: `${index * -3}s`,\n              } as CSSProperties\n            }\n          />\n        ))}\n      </div>\n      {children}\n    </div>\n  );\n}\n\nexport { MeshGradient };\n",
+      "type": "registry:component",
+      "target": "@components/effects/mesh-gradient.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

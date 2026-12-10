@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-picker",
+  "title": "Date Picker",
+  "description": "Pick a date or a range in a popover.",
+  "dependencies": [
+    "react-day-picker",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/calendar",
+    "@fenix-ui/popover"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/ui/date-picker.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { CalendarDays } from \"lucide-react\";\nimport type { DateRange, Locale } from \"react-day-picker\";\nimport { cn } from \"@/lib/utils\";\nimport { Calendar } from \"@/registry/fenix-ui/ui/calendar\";\nimport { Popover, PopoverContent, PopoverTrigger } from \"@/registry/fenix-ui/ui/popover\";\n\nconst triggerClasses =\n  \"fenix-press flex h-9 w-full min-w-56 select-none items-center gap-2 rounded-lg border border-input bg-card px-3 text-left text-body-sm shadow-xs outline-none hover:border-fenix-gray-8 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 data-popup-open:border-ring [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground\";\n\nfunction formatDate(date: Date, locale?: Partial<Locale>): string {\n  return new Intl.DateTimeFormat(locale?.code, { day: \"numeric\", month: \"short\", year: \"numeric\" }).format(date);\n}\n\ntype DatePickerProps = {\n  value?: Date;\n  onValueChange?: (value: Date | undefined) => void;\n  placeholder?: string;\n  locale?: Partial<Locale>;\n  className?: string;\n  disabled?: boolean;\n};\n\nfunction DatePicker({ value, onValueChange, placeholder = \"Pick a date\", locale, className, disabled }: DatePickerProps) {\n  const [open, setOpen] = useState(false);\n  return (\n    <Popover open={open} onOpenChange={setOpen}>\n      <PopoverTrigger disabled={disabled} className={cn(triggerClasses, className)}>\n        <CalendarDays />\n        <span className={cn(\"flex-1 truncate\", !value && \"text-muted-foreground\")}>{value ? formatDate(value, locale) : placeholder}</span>\n      </PopoverTrigger>\n      <PopoverContent className=\"w-auto p-0\" align=\"start\">\n        <Calendar\n          mode=\"single\"\n          selected={value}\n          onSelect={(next) => {\n            onValueChange?.(next);\n            setOpen(false);\n          }}\n          locale={locale as Locale | undefined}\n          autoFocus\n        />\n      </PopoverContent>\n    </Popover>\n  );\n}\n\ntype DateRangePickerProps = {\n  value?: DateRange;\n  onValueChange?: (value: DateRange | undefined) => void;\n  placeholder?: string;\n  locale?: Partial<Locale>;\n  className?: string;\n  disabled?: boolean;\n  months?: number;\n};\n\nfunction DateRangePicker({ value, onValueChange, placeholder = \"Pick a date range\", locale, className, disabled, months = 2 }: DateRangePickerProps) {\n  const label = value?.from ? (value.to ? `${formatDate(value.from, locale)} – ${formatDate(value.to, locale)}` : formatDate(value.from, locale)) : placeholder;\n  return (\n    <Popover>\n      <PopoverTrigger disabled={disabled} className={cn(triggerClasses, \"min-w-72\", className)}>\n        <CalendarDays />\n        <span className={cn(\"flex-1 truncate\", !value?.from && \"text-muted-foreground\")}>{label}</span>\n      </PopoverTrigger>\n      <PopoverContent className=\"w-auto p-0\" align=\"start\">\n        <Calendar mode=\"range\" selected={value} onSelect={onValueChange} numberOfMonths={months} locale={locale as Locale | undefined} autoFocus />\n      </PopoverContent>\n    </Popover>\n  );\n}\n\nexport { DatePicker, DateRangePicker };\nexport type { DateRange };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

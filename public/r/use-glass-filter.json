@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-glass-filter",
+  "title": "Use Glass Filter",
+  "description": "Hook for refraction support, reduced transparency, dark theme, element size and glass map.",
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/glass-optics"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/hooks/use-glass-filter.ts",
+      "content": "\"use client\";\n\nimport { useEffect, useMemo, useState, useSyncExternalStore, type RefObject } from \"react\";\nimport { buildGlassMap, defaultOptics, type GlassMap, type GlassOptics } from \"@/registry/fenix-ui/lib/glass-optics\";\nimport { canRefract, REFRACTION_BLOCKING_QUERIES, REFRACTION_MAX_AREA } from \"@/registry/fenix-ui/lib/refraction\";\n\nfunction subscribe(onChange: () => void): () => void {\n  const root = document.documentElement;\n  const queries = [...REFRACTION_BLOCKING_QUERIES, \"(prefers-reduced-transparency: reduce)\"].map((query) => window.matchMedia(query));\n  queries.forEach((query) => query.addEventListener(\"change\", onChange));\n  const observer = new MutationObserver(onChange);\n  observer.observe(root, { attributes: true, attributeFilter: [\"data-transparency\", \"class\"] });\n  return () => {\n    queries.forEach((query) => query.removeEventListener(\"change\", onChange));\n    observer.disconnect();\n  };\n}\n\nfunction reducedTransparency(): boolean {\n  return document.documentElement.dataset.transparency === \"reduced\" || window.matchMedia(\"(prefers-reduced-transparency: reduce)\").matches;\n}\n\nexport function useRefractionSupport(): boolean {\n  return useSyncExternalStore(\n    subscribe,\n    () => canRefract(document.documentElement),\n    () => false,\n  );\n}\n\nexport function useReducedTransparency(): boolean {\n  return useSyncExternalStore(subscribe, reducedTransparency, () => false);\n}\n\nexport function useDarkTheme(): boolean {\n  return useSyncExternalStore(\n    subscribe,\n    () => document.documentElement.classList.contains(\"dark\"),\n    () => false,\n  );\n}\n\nexport function useElementSize<T extends HTMLElement>(ref: RefObject<T | null>): { width: number; height: number } {\n  const [size, setSize] = useState({ width: 0, height: 0 });\n  useEffect(() => {\n    const node = ref.current;\n    if (!node) return;\n    const observer = new ResizeObserver(([entry]) => {\n      if (!entry) return;\n      const width = Math.round(entry.borderBoxSize[0]?.inlineSize ?? entry.contentRect.width);\n      const height = Math.round(entry.borderBoxSize[0]?.blockSize ?? entry.contentRect.height);\n      setSize((current) => (current.width === width && current.height === height ? current : { width, height }));\n    });\n    observer.observe(node);\n    return () => observer.disconnect();\n  }, [ref]);\n  return size;\n}\n\nexport function useGlassFilter<T extends HTMLElement>(ref: RefObject<T | null>, radius: number, optics: GlassOptics): { map: GlassMap | null; size: { width: number; height: number } } {\n  const supported = useRefractionSupport();\n  const size = useElementSize(ref);\n  const area = size.width * size.height;\n  const enabled = supported && area > 0 && area <= REFRACTION_MAX_AREA;\n  const { refraction, thickness, bevel, zoom } = optics;\n  const width = Math.max(8, Math.round(size.width / 8) * 8);\n  const height = Math.max(8, Math.round(size.height / 8) * 8);\n  const map = useMemo(\n    () => (enabled ? buildGlassMap(width, height, radius, { ...defaultOptics, refraction, thickness, bevel, zoom }) : null),\n    [enabled, width, height, radius, refraction, thickness, bevel, zoom],\n  );\n  return { map: map && map.href ? map : null, size };\n}\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:hook"
+}

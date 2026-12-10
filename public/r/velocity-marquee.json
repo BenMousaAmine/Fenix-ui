@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "velocity-marquee",
+  "title": "Velocity Marquee",
+  "description": "Marquee that speeds up and changes direction with the scroll velocity.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/velocity-marquee.tsx",
+      "content": "\"use client\";\n\nimport { useRef, type ReactNode } from \"react\";\nimport { motion, useAnimationFrame, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype VelocityRowProps = {\n  children: ReactNode;\n  baseVelocity: number;\n};\n\nfunction wrap(min: number, max: number, value: number): number {\n  const range = max - min;\n  return ((((value - min) % range) + range) % range) + min;\n}\n\nfunction VelocityRow({ children, baseVelocity }: VelocityRowProps) {\n  const position = useMotionValue(0);\n  const reduce = useReducedMotion();\n  const { scrollY } = useScroll();\n  const velocity = useVelocity(scrollY);\n  const smooth = useSpring(velocity, { damping: 50, stiffness: 400 });\n  const factor = useTransform(smooth, [0, 1000], [0, 5], { clamp: false });\n  const x = useTransform(position, (value) => `${wrap(-25, 0, value)}%`);\n  const direction = useRef(1);\n\n  useAnimationFrame((_, delta) => {\n    if (reduce) return;\n    let move = direction.current * baseVelocity * (delta / 1000);\n    const boost = factor.get();\n    if (boost < 0) direction.current = -1;\n    else if (boost > 0) direction.current = 1;\n    move += direction.current * move * boost;\n    position.set(position.get() + move);\n  });\n\n  return (\n    <div className=\"flex overflow-hidden whitespace-nowrap\">\n      <motion.div className=\"flex shrink-0 gap-10 pr-10\" style={{ x }}>\n        {Array.from({ length: 4 }, (_, index) => (\n          <span key={index} aria-hidden={index > 0 || undefined} className=\"shrink-0\">\n            {children}\n          </span>\n        ))}\n      </motion.div>\n    </div>\n  );\n}\n\ntype VelocityMarqueeProps = {\n  rows: ReadonlyArray<ReactNode>;\n  velocity?: number;\n  className?: string;\n};\n\nfunction VelocityMarquee({ rows, velocity = 3, className }: VelocityMarqueeProps) {\n  return (\n    <div data-slot=\"velocity-marquee\" className={cn(\"flex flex-col gap-2 text-display-sm font-semibold tracking-tight\", className)}>\n      {rows.map((row, index) => (\n        <VelocityRow key={index} baseVelocity={index % 2 ? -velocity : velocity}>\n          {row}\n        </VelocityRow>\n      ))}\n    </div>\n  );\n}\n\nexport { VelocityMarquee };\n",
+      "type": "registry:component",
+      "target": "@components/effects/velocity-marquee.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

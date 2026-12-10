@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parallax",
+  "title": "Parallax",
+  "description": "Parallax for blocks and images.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/parallax.tsx",
+      "content": "\"use client\";\n\nimport { useRef, type ReactNode } from \"react\";\nimport { motion, useReducedMotion, useScroll, useTransform } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype ParallaxProps = {\n  children: ReactNode;\n  speed?: number;\n  className?: string;\n};\n\nfunction Parallax({ children, speed = 0.3, className }: ParallaxProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const reduce = useReducedMotion();\n  const { scrollYProgress } = useScroll({ target: ref, offset: [\"start end\", \"end start\"] });\n  const y = useTransform(scrollYProgress, [0, 1], [`${speed * 100}%`, `${-speed * 100}%`]);\n  return (\n    <div ref={ref} data-slot=\"parallax\" className={cn(\"relative\", className)}>\n      <motion.div style={reduce ? undefined : { y }} className=\"size-full will-change-transform\">\n        {children}\n      </motion.div>\n    </div>\n  );\n}\n\ntype ParallaxImageProps = {\n  src: string;\n  alt: string;\n  speed?: number;\n  className?: string;\n};\n\nfunction ParallaxImage({ src, alt, speed = 0.18, className }: ParallaxImageProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const reduce = useReducedMotion();\n  const { scrollYProgress } = useScroll({ target: ref, offset: [\"start end\", \"end start\"] });\n  const y = useTransform(scrollYProgress, [0, 1], [`${-speed * 100}%`, `${speed * 100}%`]);\n  return (\n    <div ref={ref} data-slot=\"parallax-image\" className={cn(\"relative overflow-hidden\", className)}>\n      <motion.img src={src} alt={alt} style={reduce ? undefined : { y, scale: 1 + speed * 2 }} className=\"size-full object-cover\" />\n    </div>\n  );\n}\n\nexport { Parallax, ParallaxImage };\n",
+      "type": "registry:component",
+      "target": "@components/effects/parallax.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

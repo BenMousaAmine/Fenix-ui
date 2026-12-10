@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gradient-border",
+  "title": "Gradient Border",
+  "description": "Border with a rotating conic gradient.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/gradient-border.tsx",
+      "content": "import type { ComponentProps, CSSProperties } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype GradientBorderProps = ComponentProps<\"div\"> & {\n  colors?: string[];\n  width?: number;\n  duration?: number;\n  trigger?: \"always\" | \"hover\";\n  innerClassName?: string;\n};\n\nconst defaultColors = [\"var(--primary)\", \"var(--chart-4)\", \"var(--chart-2)\"];\n\nfunction GradientBorder({ className, innerClassName, colors = defaultColors, width = 1.5, duration = 4, trigger = \"always\", children, style, ...props }: GradientBorderProps) {\n  const stops = [...colors, colors[0] ?? \"var(--primary)\"].join(\", \");\n  return (\n    <div\n      data-slot=\"gradient-border\"\n      data-trigger={trigger}\n      data-fenix-motion\n      className={cn(\n        \"group/gradient-border relative rounded-2xl [animation:fenix-rotate-angle_var(--gradient-border-duration)_linear_infinite] data-[trigger=hover]:[animation-play-state:paused] data-[trigger=hover]:hover:[animation-play-state:running]\",\n        className,\n      )}\n      style={{ padding: width, \"--gradient-border-duration\": `${duration}s`, background: `conic-gradient(from var(--fenix-angle), ${stops})`, ...style } as CSSProperties}\n      {...props}\n    >\n      <div className={cn(\"relative h-full rounded-[inherit] bg-card\", innerClassName)}>{children}</div>\n    </div>\n  );\n}\n\nexport { GradientBorder };\n",
+      "type": "registry:component",
+      "target": "@components/effects/gradient-border.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

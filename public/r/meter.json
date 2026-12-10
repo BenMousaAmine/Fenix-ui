@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "meter",
+  "title": "Meter",
+  "description": "Usage indicator with warning thresholds.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/ui/meter.tsx",
+      "content": "\"use client\";\n\nimport { Meter as MeterPrimitive } from \"@base-ui/react/meter\";\nimport { cn } from \"@/lib/utils\";\n\ntype MeterProps = MeterPrimitive.Root.Props & {\n  label?: string;\n  warnAt?: number;\n  dangerAt?: number;\n};\n\nfunction Meter({ className, label, value, max = 100, warnAt = 75, dangerAt = 90, ...props }: MeterProps) {\n  const ratio = max > 0 ? (value / max) * 100 : 0;\n  const level = ratio >= dangerAt ? \"danger\" : ratio >= warnAt ? \"warning\" : \"normal\";\n  return (\n    <MeterPrimitive.Root\n      data-slot=\"meter\"\n      data-level={level}\n      value={value}\n      max={max}\n      className={cn(\"group/meter grid w-full grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2\", className)}\n      {...props}\n    >\n      {label && <MeterPrimitive.Label className=\"text-body-sm font-medium\">{label}</MeterPrimitive.Label>}\n      <MeterPrimitive.Value className=\"col-start-2 font-mono text-footnote tabular-nums text-muted-foreground\" />\n      <MeterPrimitive.Track className=\"col-span-2 h-2 overflow-hidden rounded-full bg-fenix-gray-5\">\n        <MeterPrimitive.Indicator className=\"block h-full rounded-full bg-primary transition-[width,background-color] duration-[var(--fenix-duration-smooth)] ease-spring group-data-[level=danger]/meter:bg-destructive group-data-[level=warning]/meter:bg-warning\" />\n      </MeterPrimitive.Track>\n    </MeterPrimitive.Root>\n  );\n}\n\nexport { Meter };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

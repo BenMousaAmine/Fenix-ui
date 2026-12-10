@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "grain",
+  "title": "Grain",
+  "description": "Grain texture over any background.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/grain.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\n\nconst NOISE =\n  \"url(\\\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\\\")\";\n\ntype GrainProps = {\n  className?: string;\n  opacity?: number;\n  blend?: \"overlay\" | \"soft-light\" | \"multiply\" | \"normal\";\n};\n\nfunction Grain({ className, opacity = 0.12, blend = \"overlay\" }: GrainProps) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      data-slot=\"grain\"\n      className={cn(\"pointer-events-none absolute inset-0 z-10\", className)}\n      style={{ backgroundImage: NOISE, opacity, mixBlendMode: blend }}\n    />\n  );\n}\n\nexport { Grain };\n",
+      "type": "registry:component",
+      "target": "@components/effects/grain.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-color-text",
+  "title": "Scroll Color Text",
+  "description": "Words that light up as you scroll.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/scroll-color-text.tsx",
+      "content": "\"use client\";\n\nimport { useRef } from \"react\";\nimport { motion, useScroll, useTransform, type MotionValue } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype ScrollColorTextProps = {\n  text: string;\n  className?: string;\n};\n\nfunction Word({ children, progress, range }: { children: string; progress: MotionValue<number>; range: [number, number] }) {\n  const opacity = useTransform(progress, range, [0.18, 1]);\n  return (\n    <motion.span aria-hidden=\"true\" style={{ opacity }} className=\"inline-block\">\n      {children}\n    </motion.span>\n  );\n}\n\nfunction ScrollColorText({ text, className }: ScrollColorTextProps) {\n  const ref = useRef<HTMLParagraphElement>(null);\n  const { scrollYProgress } = useScroll({ target: ref, offset: [\"start 0.85\", \"end 0.4\"] });\n  const words = text.split(\" \");\n  return (\n    <p ref={ref} data-slot=\"scroll-color-text\" aria-label={text} className={cn(\"flex flex-wrap gap-x-[0.28em]\", className)}>\n      {words.map((word, index) => (\n        <Word key={index} progress={scrollYProgress} range={[index / words.length, (index + 1) / words.length]}>\n          {word}\n        </Word>\n      ))}\n    </p>\n  );\n}\n\nexport { ScrollColorText };\n",
+      "type": "registry:component",
+      "target": "@components/effects/scroll-color-text.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

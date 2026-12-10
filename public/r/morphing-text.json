@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "morphing-text",
+  "title": "Morphing Text",
+  "description": "Words that morph into each other.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/morphing-text.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useId, useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype MorphingTextProps = {\n  words: ReadonlyArray<string>;\n  interval?: number;\n  className?: string;\n};\n\nfunction MorphingText({ words, interval = 2600, className }: MorphingTextProps) {\n  const id = useId().replace(/:/g, \"\");\n  const reduce = useReducedMotion();\n  const [index, setIndex] = useState(0);\n  useEffect(() => {\n    if (reduce) return;\n    const timer = window.setInterval(() => setIndex((value) => (value + 1) % words.length), interval);\n    return () => window.clearInterval(timer);\n  }, [words.length, interval, reduce]);\n  const word = words[index] ?? \"\";\n  return (\n    <span data-slot=\"morphing-text\" className={cn(\"relative inline-grid place-items-center\", className)}>\n      <span className=\"sr-only\">{words.join(\", \")}</span>\n      <svg aria-hidden=\"true\" className=\"absolute size-0\">\n        <filter id={`morph-${id}`}>\n          <feColorMatrix in=\"SourceGraphic\" type=\"matrix\" values=\"1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 255 -140\" />\n        </filter>\n      </svg>\n      <span aria-hidden=\"true\" className=\"col-start-1 row-start-1 grid place-items-center\" style={{ filter: `url(#morph-${id})` }}>\n        <AnimatePresence initial={false}>\n          <motion.span\n            key={word}\n            className=\"col-start-1 row-start-1 whitespace-nowrap\"\n            initial={{ opacity: 0, filter: \"blur(12px)\" }}\n            animate={{ opacity: 1, filter: \"blur(0px)\" }}\n            exit={{ opacity: 0, filter: \"blur(12px)\" }}\n            transition={{ duration: 0.9, ease: [0.23, 1, 0.32, 1] }}\n          >\n            {word}\n          </motion.span>\n        </AnimatePresence>\n      </span>\n    </span>\n  );\n}\n\nexport { MorphingText };\n",
+      "type": "registry:component",
+      "target": "@components/effects/morphing-text.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

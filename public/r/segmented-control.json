@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-control",
+  "title": "Segmented Control",
+  "description": "Choice between a few options with a sliding indicator, also in liquid glass.",
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/ui/segmented-control.tsx",
+      "content": "\"use client\";\n\nimport { createContext, useContext, useId, type ReactNode } from \"react\";\nimport { Radio as RadioPrimitive } from \"@base-ui/react/radio\";\nimport { RadioGroup as RadioGroupPrimitive } from \"@base-ui/react/radio-group\";\nimport { motion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\nimport { spring } from \"@/registry/fenix-ui/lib/motion\";\n\ntype SegmentedMaterial = \"solid\" | \"liquid\";\ntype SegmentedSize = \"sm\" | \"md\" | \"lg\";\n\ntype SegmentedContextValue = {\n  layoutId: string;\n  value: unknown;\n  material: SegmentedMaterial;\n  size: SegmentedSize;\n};\n\nconst SegmentedContext = createContext<SegmentedContextValue | null>(null);\n\nfunction useSegmented(): SegmentedContextValue {\n  const context = useContext(SegmentedContext);\n  if (!context) throw new Error(\"SegmentedControlItem must be used inside SegmentedControl.\");\n  return context;\n}\n\ntype SegmentedControlProps<Value> = Omit<RadioGroupPrimitive.Props<Value>, \"value\" | \"onValueChange\"> & {\n  value: Value;\n  onValueChange: (value: Value) => void;\n  material?: SegmentedMaterial;\n  size?: SegmentedSize;\n};\n\nconst sizeClasses: Record<SegmentedSize, string> = {\n  sm: \"h-8 text-footnote\",\n  md: \"h-9 text-body-sm\",\n  lg: \"h-11 text-body\",\n};\n\nfunction SegmentedControl<Value>({\n  className,\n  value,\n  onValueChange,\n  material = \"solid\",\n  size = \"md\",\n  children,\n  ...props\n}: SegmentedControlProps<Value>) {\n  const layoutId = useId();\n  return (\n    <SegmentedContext.Provider value={{ layoutId, value, material, size }}>\n      <RadioGroupPrimitive\n        data-slot=\"segmented-control\"\n        data-material={material === \"liquid\" ? \"liquid-regular\" : undefined}\n        data-refraction={material === \"liquid\" ? \"auto\" : undefined}\n        value={value}\n        onValueChange={(next) => onValueChange(next as Value)}\n        className={cn(\n          \"inline-grid w-fit auto-cols-fr grid-flow-col items-stretch gap-0.5 rounded-xl p-0.5\",\n          material === \"solid\" && \"bg-muted\",\n          sizeClasses[size],\n          className,\n        )}\n        {...props}\n      >\n        {children}\n      </RadioGroupPrimitive>\n    </SegmentedContext.Provider>\n  );\n}\n\ntype SegmentedControlItemProps = Omit<RadioPrimitive.Root.Props, \"children\"> & {\n  children: ReactNode;\n};\n\nfunction SegmentedControlItem({ className, value, children, ...props }: SegmentedControlItemProps) {\n  const context = useSegmented();\n  const selected = Object.is(context.value, value);\n  return (\n    <RadioPrimitive.Root\n      data-slot=\"segmented-control-item\"\n      value={value}\n      className={cn(\n        \"relative inline-flex cursor-default select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-[calc(var(--radius-xl)-2px)] px-3.5 font-medium text-muted-foreground outline-none transition-colors duration-150 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-checked:text-foreground data-disabled:opacity-[var(--fenix-opacity-disabled)] [&_svg]:size-4 [&_svg]:shrink-0\",\n        className,\n      )}\n      {...props}\n    >\n      {selected && (\n        <motion.span\n          layoutId={context.layoutId}\n          transition={spring.snappy}\n          aria-hidden=\"true\"\n          className={cn(\n            \"absolute inset-0 rounded-[inherit] shadow-sm\",\n            context.material === \"solid\" ? \"bg-card\" : \"bg-card/70 ring-1 ring-[var(--fenix-material-rim)]\",\n          )}\n        />\n      )}\n      <span className=\"relative z-10 inline-flex items-center gap-1.5\">{children}</span>\n    </RadioPrimitive.Root>\n  );\n}\n\nexport { SegmentedControl, SegmentedControlItem };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

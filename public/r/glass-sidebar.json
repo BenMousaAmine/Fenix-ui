@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-sidebar",
+  "title": "Glass Sidebar",
+  "description": "macOS style floating sidebar with sections, counts and a highlighted current item.",
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/glass-surface"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/glass-sidebar.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { GlassSurface } from \"@/registry/fenix-ui/components/glass-surface\";\n\nexport type GlassSidebarItem = {\n  id: string;\n  label: string;\n  icon: ReactNode;\n  count?: number;\n};\n\nexport type GlassSidebarSection = {\n  title?: string;\n  items: ReadonlyArray<GlassSidebarItem>;\n};\n\ntype GlassSidebarProps = {\n  sections: ReadonlyArray<GlassSidebarSection>;\n  value: string;\n  onValueChange: (value: string) => void;\n  footer?: ReactNode;\n  label?: string;\n  className?: string;\n};\n\nfunction GlassSidebar({ sections, value, onValueChange, footer, label = \"Sidebar\", className }: GlassSidebarProps) {\n  return (\n    <GlassSurface radius={24} optics={{ thickness: 24, bevel: 20, frost: 4, tint: 0.22 }} className={cn(\"flex w-full max-w-64 flex-col gap-4 p-3\", className)}>\n      <div className=\"flex items-center gap-2 px-1.5 pt-1\" aria-hidden=\"true\">\n        <span className=\"size-3 rounded-full bg-[#ff5f57]\" />\n        <span className=\"size-3 rounded-full bg-[#febc2e]\" />\n        <span className=\"size-3 rounded-full bg-[#28c840]\" />\n      </div>\n      <nav aria-label={label} className=\"flex flex-col gap-4\">\n        {sections.map((section, sectionIndex) => (\n          <div key={section.title ?? sectionIndex} className=\"flex flex-col gap-0.5\">\n            {section.title && <p className=\"px-2.5 pb-1 text-caption font-semibold text-foreground/55\">{section.title}</p>}\n            {section.items.map((item) => {\n              const active = item.id === value;\n              return (\n                <button\n                  key={item.id}\n                  type=\"button\"\n                  aria-current={active ? \"page\" : undefined}\n                  onClick={() => onValueChange(item.id)}\n                  className={cn(\n                    \"flex w-full items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-left text-body-sm outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-4.5 [&_svg]:shrink-0\",\n                    active\n                      ? \"bg-white/45 font-medium shadow-[inset_0_1px_0_rgb(255_255_255/0.7),0_4px_10px_-6px_rgb(0_0_0/0.25)] dark:bg-white/12 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.15)] [&_svg]:text-primary\"\n                      : \"text-foreground/85 hover:bg-white/20 dark:hover:bg-white/6 [&_svg]:text-foreground/60\",\n                  )}\n                >\n                  {item.icon}\n                  <span className=\"min-w-0 flex-1 truncate\">{item.label}</span>\n                  {item.count !== undefined && <span className=\"text-caption tabular-nums text-foreground/55\">{item.count}</span>}\n                </button>\n              );\n            })}\n          </div>\n        ))}\n      </nav>\n      {footer && <div className=\"mt-auto border-t border-white/25 px-1 pt-3 dark:border-white/10\">{footer}</div>}\n    </GlassSurface>\n  );\n}\n\nexport { GlassSidebar };\n",
+      "type": "registry:block",
+      "target": "@components/blocks/glass-sidebar.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

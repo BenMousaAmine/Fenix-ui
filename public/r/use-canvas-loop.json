@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-canvas-loop",
+  "title": "Use Canvas Loop",
+  "description": "Hook for animated canvases: sizing with density up to 2, paused offscreen and in hidden tabs, a single frame with reduced motion.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/hooks/use-canvas-loop.ts",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, type RefObject } from \"react\";\nimport { useReducedMotion } from \"motion/react\";\n\nexport type CanvasFrame = {\n  context: CanvasRenderingContext2D;\n  canvas: HTMLCanvasElement;\n  width: number;\n  height: number;\n  time: number;\n  delta: number;\n  still: boolean;\n  resized: boolean;\n};\n\ntype CanvasLoopOptions = {\n  animate?: boolean;\n};\n\nexport function useCanvasLoop(ref: RefObject<HTMLCanvasElement | null>, draw: (frame: CanvasFrame) => void, { animate = true }: CanvasLoopOptions = {}): void {\n  const reduce = useReducedMotion();\n  const drawRef = useRef(draw);\n\n  useEffect(() => {\n    drawRef.current = draw;\n  });\n\n  useEffect(() => {\n    const canvas = ref.current;\n    const context = canvas?.getContext(\"2d\");\n    if (!canvas || !context) return;\n    const still = Boolean(reduce) || !animate;\n    let width = 0;\n    let height = 0;\n    let frame = 0;\n    let visible = true;\n    let resized = true;\n    const start = performance.now();\n    let last = start;\n\n    const resize = () => {\n      const ratio = Math.min(window.devicePixelRatio || 1, 2);\n      width = canvas.clientWidth;\n      height = canvas.clientHeight;\n      canvas.width = Math.max(1, Math.round(width * ratio));\n      canvas.height = Math.max(1, Math.round(height * ratio));\n      context.setTransform(ratio, 0, 0, ratio, 0, 0);\n      resized = true;\n    };\n\n    const render = (now: number) => {\n      const delta = Math.min(64, now - last);\n      last = now;\n      drawRef.current({ context, canvas, width, height, time: still ? 0 : now - start, delta, still, resized });\n      resized = false;\n    };\n\n    const loop = (now: number) => {\n      if (visible && !document.hidden) render(now);\n      else last = now;\n      frame = requestAnimationFrame(loop);\n    };\n\n    resize();\n    render(performance.now());\n    if (!still) frame = requestAnimationFrame(loop);\n\n    const resizeObserver = new ResizeObserver(() => {\n      resize();\n      if (still) render(performance.now());\n    });\n    resizeObserver.observe(canvas);\n    const intersection = new IntersectionObserver(([entry]) => {\n      visible = entry?.isIntersecting ?? true;\n    });\n    intersection.observe(canvas);\n\n    return () => {\n      cancelAnimationFrame(frame);\n      resizeObserver.disconnect();\n      intersection.disconnect();\n    };\n  }, [ref, reduce, animate]);\n}\n\nexport function readPalette(holder: HTMLElement | null): Array<string> {\n  if (!holder) return [];\n  return Array.from(holder.children).map((child) => getComputedStyle(child).color);\n}\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:hook"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pixel-text",
+  "title": "Pixel Text",
+  "description": "Pixel or LED text on canvas.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/pixel-text.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype PixelTextProps = {\n  text: string;\n  cell?: number;\n  variant?: \"pixel\" | \"led\";\n  className?: string;\n};\n\nfunction PixelText({ text, cell = 8, variant = \"led\", className }: PixelTextProps) {\n  const canvasRef = useRef<HTMLCanvasElement>(null);\n\n  useEffect(() => {\n    const canvas = canvasRef.current;\n    const context = canvas?.getContext(\"2d\", { willReadFrequently: true });\n    if (!canvas || !context) return;\n    const draw = () => {\n      const ratio = Math.min(window.devicePixelRatio || 1, 2);\n      const width = canvas.clientWidth;\n      const height = canvas.clientHeight;\n      const columns = Math.floor(width / cell);\n      const rows = Math.floor(height / cell);\n      const sample = document.createElement(\"canvas\");\n      sample.width = columns;\n      sample.height = rows;\n      const sampleContext = sample.getContext(\"2d\", { willReadFrequently: true });\n      if (!sampleContext) return;\n      sampleContext.fillStyle = \"#000\";\n      sampleContext.textAlign = \"center\";\n      sampleContext.textBaseline = \"middle\";\n      sampleContext.font = `700 ${Math.min(rows * 0.85, (columns / Math.max(text.length, 1)) * 1.6)}px ${getComputedStyle(canvas).fontFamily}`;\n      sampleContext.fillText(text, columns / 2, rows / 2 + 1);\n      const data = sampleContext.getImageData(0, 0, columns, rows).data;\n      canvas.width = width * ratio;\n      canvas.height = height * ratio;\n      context.setTransform(ratio, 0, 0, ratio, 0, 0);\n      context.clearRect(0, 0, width, height);\n      const color = getComputedStyle(canvas).color;\n      const offsetX = (width - columns * cell) / 2;\n      const offsetY = (height - rows * cell) / 2;\n      for (let y = 0; y < rows; y += 1) {\n        for (let x = 0; x < columns; x += 1) {\n          const on = (data[(y * columns + x) * 4 + 3] ?? 0) > 110;\n          const cx = offsetX + x * cell + cell / 2;\n          const cy = offsetY + y * cell + cell / 2;\n          if (variant === \"led\") {\n            context.globalAlpha = on ? 1 : 0.08;\n            context.shadowColor = on ? color : \"transparent\";\n            context.shadowBlur = on ? cell : 0;\n            context.fillStyle = color;\n            context.beginPath();\n            context.arc(cx, cy, cell * 0.36, 0, Math.PI * 2);\n            context.fill();\n          } else if (on) {\n            context.globalAlpha = 1;\n            context.shadowBlur = 0;\n            context.fillStyle = color;\n            context.fillRect(cx - cell / 2 + 0.5, cy - cell / 2 + 0.5, cell - 1, cell - 1);\n          }\n        }\n      }\n      context.globalAlpha = 1;\n      context.shadowBlur = 0;\n    };\n    draw();\n    const resize = new ResizeObserver(draw);\n    resize.observe(canvas);\n    return () => resize.disconnect();\n  }, [text, cell, variant]);\n\n  return (\n    <div data-slot=\"pixel-text\" className={cn(\"relative h-32 w-full\", className)}>\n      <span className=\"sr-only\">{text}</span>\n      <canvas ref={canvasRef} aria-hidden=\"true\" className=\"size-full font-sans text-primary\" />\n    </div>\n  );\n}\n\nexport { PixelText };\n",
+      "type": "registry:component",
+      "target": "@components/effects/pixel-text.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

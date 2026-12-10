@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kinetic-text",
+  "title": "Kinetic Text",
+  "description": "Large text that moves and skews with the scroll.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/kinetic-text.tsx",
+      "content": "\"use client\";\n\nimport { useRef } from \"react\";\nimport { motion, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype KineticTextProps = {\n  text: string;\n  direction?: 1 | -1;\n  className?: string;\n};\n\nfunction KineticText({ text, direction = 1, className }: KineticTextProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const reduce = useReducedMotion();\n  const { scrollYProgress, scrollY } = useScroll({ target: ref, offset: [\"start end\", \"end start\"] });\n  const x = useTransform(scrollYProgress, [0, 1], direction === 1 ? [\"10%\", \"-40%\"] : [\"-40%\", \"10%\"]);\n  const velocity = useVelocity(scrollY);\n  const smooth = useSpring(velocity, { stiffness: 300, damping: 50 });\n  const skew = useTransform(smooth, [-2000, 0, 2000], [-12, 0, 12], { clamp: true });\n  return (\n    <div ref={ref} data-slot=\"kinetic-text\" aria-label={text} className={cn(\"overflow-hidden whitespace-nowrap\", className)}>\n      <motion.div aria-hidden=\"true\" style={reduce ? undefined : { x, skewX: skew }} className=\"inline-block will-change-transform\">\n        {`${text} — ${text} — ${text}`}\n      </motion.div>\n    </div>\n  );\n}\n\nexport { KineticText };\n",
+      "type": "registry:component",
+      "target": "@components/effects/kinetic-text.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

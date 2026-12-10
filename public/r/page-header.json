@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-header",
+  "title": "Page Header",
+  "description": "Header for inner pages with breadcrumb.",
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/section-heading",
+    "@fenix-ui/pattern",
+    "@fenix-ui/breadcrumb"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/page-header.tsx",
+      "content": "import { Fragment, type ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { BlockContainer } from \"@/registry/fenix-ui/blocks/section-heading\";\nimport { Pattern } from \"@/registry/fenix-ui/effects/pattern\";\nimport { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from \"@/registry/fenix-ui/ui/breadcrumb\";\n\ntype Crumb = { label: string; href?: string };\n\ntype PageHeaderProps = {\n  breadcrumbs?: ReadonlyArray<Crumb>;\n  eyebrow?: string;\n  title?: ReactNode;\n  description?: ReactNode;\n  meta?: ReactNode;\n  actions?: ReactNode;\n  align?: \"start\" | \"center\";\n  className?: string;\n};\n\nfunction PageHeader({\n  breadcrumbs = [{ label: \"Home\", href: \"#\" }, { label: \"Company\", href: \"#\" }, { label: \"About\" }],\n  eyebrow = \"About\",\n  title = \"We build tools for people who do real work\",\n  description = \"We're 48 people across New York, Lisbon and Berlin. Since 2019 we've helped small teams work like big ones.\",\n  meta,\n  actions,\n  align = \"start\",\n  className,\n}: PageHeaderProps) {\n  return (\n    <header data-slot=\"page-header\" className={cn(\"relative isolate overflow-hidden border-b border-border py-16 sm:py-20\", className)}>\n      <Pattern variant=\"dots\" size={20} fade=\"radial\" className=\"-z-10 opacity-50\" />\n      <BlockContainer className={cn(\"flex flex-col gap-5\", align === \"center\" && \"items-center text-center\")}>\n        {breadcrumbs.length > 0 && (\n          <Breadcrumb>\n            <BreadcrumbList>\n              {breadcrumbs.map((crumb, index) => (\n                <Fragment key={crumb.label}>\n                  <BreadcrumbItem>{crumb.href ? <BreadcrumbLink href={crumb.href}>{crumb.label}</BreadcrumbLink> : <BreadcrumbPage>{crumb.label}</BreadcrumbPage>}</BreadcrumbItem>\n                  {index < breadcrumbs.length - 1 && <BreadcrumbSeparator />}\n                </Fragment>\n              ))}\n            </BreadcrumbList>\n          </Breadcrumb>\n        )}\n        {eyebrow && <p className=\"font-mono text-caption uppercase tracking-widest text-primary\">{eyebrow}</p>}\n        <h1 className=\"max-w-3xl text-balance text-display tracking-tight\">{title}</h1>\n        {description && <p className=\"max-w-2xl text-pretty text-body-lg text-muted-foreground\">{description}</p>}\n        {meta && <div className=\"flex flex-wrap items-center gap-4 text-footnote text-muted-foreground\">{meta}</div>}\n        {actions && <div className=\"mt-2 flex flex-wrap gap-3\">{actions}</div>}\n      </BlockContainer>\n    </header>\n  );\n}\n\nexport { PageHeader };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/page-header.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

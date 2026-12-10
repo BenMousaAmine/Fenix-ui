@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glow-card",
+  "title": "Glow Card",
+  "description": "Card with a colored glow on hover.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/glow-card.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype GlowCardProps = ComponentProps<\"div\"> & {\n  colors?: string[];\n  always?: boolean;\n  innerClassName?: string;\n};\n\nconst defaultColors = [\"var(--primary)\", \"var(--chart-4)\", \"var(--chart-2)\"];\n\nfunction GlowCard({ className, innerClassName, colors = defaultColors, always = false, children, ...props }: GlowCardProps) {\n  return (\n    <div data-slot=\"glow-card\" className={cn(\"group/glow relative isolate rounded-2xl\", className)} {...props}>\n      <div\n        aria-hidden=\"true\"\n        className={cn(\n          \"absolute -inset-1 -z-10 rounded-[inherit] blur-xl transition-opacity duration-[var(--fenix-duration-smooth)] ease-spring\",\n          always ? \"opacity-60\" : \"opacity-0 group-hover/glow:opacity-70 group-focus-within/glow:opacity-70\",\n        )}\n        style={{ background: `linear-gradient(135deg, ${colors.join(\", \")})` }}\n      />\n      <div className={cn(\"relative h-full rounded-[inherit] border border-border bg-card\", innerClassName)}>{children}</div>\n    </div>\n  );\n}\n\nexport { GlowCard };\n",
+      "type": "registry:component",
+      "target": "@components/effects/glow-card.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

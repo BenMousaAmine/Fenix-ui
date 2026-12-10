@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tilt-card",
+  "title": "Tilt Card",
+  "description": "Card that tilts in 3D with a glare, also with the gyroscope.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/tilt-card.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, type PointerEvent, type ReactNode } from \"react\";\nimport { motion, useMotionValue, useReducedMotion, useSpring, type HTMLMotionProps } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\nimport { spring, springSpecs, toPhysics } from \"@/registry/fenix-ui/lib/motion\";\n\ntype TiltCardProps = Omit<HTMLMotionProps<\"div\">, \"children\"> & {\n  children?: ReactNode;\n  max?: number;\n  glare?: boolean;\n  hoverScale?: number;\n  gyroscope?: boolean;\n};\n\nconst tiltSpring = toPhysics(springSpecs.snappy);\n\nfunction TiltCard({ className, max = 10, glare = true, hoverScale = 1.02, gyroscope = false, children, style, onPointerMove, onPointerLeave, ...props }: TiltCardProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const reduce = useReducedMotion();\n  const rotateX = useSpring(useMotionValue(0), tiltSpring);\n  const rotateY = useSpring(useMotionValue(0), tiltSpring);\n\n  useEffect(() => {\n    if (!gyroscope || reduce || typeof window === \"undefined\" || !(\"DeviceOrientationEvent\" in window)) return;\n    const onOrientation = (event: DeviceOrientationEvent) => {\n      if (event.beta == null || event.gamma == null) return;\n      rotateX.set(Math.max(-max, Math.min(max, (event.beta - 45) / 3)));\n      rotateY.set(Math.max(-max, Math.min(max, event.gamma / 3)));\n    };\n    window.addEventListener(\"deviceorientation\", onOrientation);\n    return () => window.removeEventListener(\"deviceorientation\", onOrientation);\n  }, [gyroscope, reduce, max, rotateX, rotateY]);\n\n  const handleMove = (event: PointerEvent<HTMLDivElement>) => {\n    onPointerMove?.(event);\n    const element = ref.current;\n    if (!element) return;\n    const rect = element.getBoundingClientRect();\n    const px = (event.clientX - rect.left) / rect.width;\n    const py = (event.clientY - rect.top) / rect.height;\n    element.style.setProperty(\"--mx\", `${px * 100}%`);\n    element.style.setProperty(\"--my\", `${py * 100}%`);\n    if (reduce) return;\n    rotateX.set((0.5 - py) * max * 2);\n    rotateY.set((px - 0.5) * max * 2);\n  };\n\n  const handleLeave = (event: PointerEvent<HTMLDivElement>) => {\n    onPointerLeave?.(event);\n    rotateX.set(0);\n    rotateY.set(0);\n  };\n\n  return (\n    <motion.div\n      ref={ref}\n      data-slot=\"tilt-card\"\n      onPointerMove={handleMove}\n      onPointerLeave={handleLeave}\n      whileHover={reduce ? undefined : { scale: hoverScale }}\n      transition={spring.snappy}\n      style={{ rotateX, rotateY, transformPerspective: 900, ...style }}\n      className={cn(\"group/tilt relative isolate overflow-hidden rounded-2xl border border-border bg-card will-change-transform\", className)}\n      {...props}\n    >\n      {children}\n      {glare && (\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 mix-blend-soft-light transition-opacity duration-[var(--fenix-duration-snappy)] group-hover/tilt:opacity-100\"\n          style={{ background: \"radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), oklch(1 0 0 / 0.55), transparent 60%)\" }}\n        />\n      )}\n    </motion.div>\n  );\n}\n\nexport { TiltCard };\n",
+      "type": "registry:component",
+      "target": "@components/effects/tilt-card.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

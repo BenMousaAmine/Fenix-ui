@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "phone-mockup",
+  "title": "Phone Mockup",
+  "description": "CSS 3D phone with real React content on the screen.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/device-screen"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/phone-mockup.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { motion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\nimport { DeviceScreen, useTilt } from \"@/registry/fenix-ui/blocks/device-screen\";\n\ntype PhoneMockupProps = {\n  children: ReactNode;\n  screenWidth?: number;\n  interactive?: boolean;\n  tilt?: boolean;\n  label?: string;\n  className?: string;\n};\n\nfunction PhoneMockup({ children, screenWidth = 390, interactive = false, tilt = true, label = \"Phone preview\", className }: PhoneMockupProps) {\n  const motionTilt = useTilt(tilt ? 8 : 0);\n  return (\n    <figure aria-label={label} className={cn(\"relative mx-auto w-full max-w-[20rem] [perspective:1600px]\", className)} onPointerMove={motionTilt.onPointerMove} onPointerLeave={motionTilt.onPointerLeave}>\n      <motion.div style={{ rotateX: motionTilt.rotateX, rotateY: motionTilt.rotateY }} className=\"relative rounded-[18%/8.4%] bg-[#0b0c10] p-[3.4%] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.6)] ring-1 ring-white/15\">\n        <span aria-hidden=\"true\" className=\"absolute -left-[1.2%] top-[22%] h-[6%] w-[1.2%] rounded-l-full bg-[#2a2d33]\" />\n        <span aria-hidden=\"true\" className=\"absolute -left-[1.2%] top-[31%] h-[10%] w-[1.2%] rounded-l-full bg-[#2a2d33]\" />\n        <span aria-hidden=\"true\" className=\"absolute -right-[1.2%] top-[27%] h-[14%] w-[1.2%] rounded-r-full bg-[#2a2d33]\" />\n        <div className=\"relative overflow-hidden rounded-[15%/7%] bg-background\">\n          <span aria-hidden=\"true\" className=\"absolute left-1/2 top-[1.6%] z-10 h-[3.6%] w-[31%] -translate-x-1/2 rounded-full bg-black\" />\n          <DeviceScreen width={screenWidth} height={Math.round(screenWidth * 2.164)} interactive={interactive}>\n            {children}\n          </DeviceScreen>\n        </div>\n      </motion.div>\n    </figure>\n  );\n}\n\nexport { PhoneMockup };\n",
+      "type": "registry:block",
+      "target": "@components/blocks/phone-mockup.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

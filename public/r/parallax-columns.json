@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parallax-columns",
+  "title": "Parallax Columns",
+  "description": "Columns that scroll at different speeds and directions.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/parallax-columns.tsx",
+      "content": "\"use client\";\n\nimport { useRef, type ReactNode } from \"react\";\nimport { motion, useReducedMotion, useScroll, useTransform } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype ParallaxColumnsProps = {\n  items: ReadonlyArray<ReactNode>;\n  columns?: 2 | 3;\n  distance?: number;\n  className?: string;\n};\n\nfunction ParallaxColumns({ items, columns = 3, distance = 220, className }: ParallaxColumnsProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const reduce = useReducedMotion();\n  const { scrollYProgress } = useScroll({ target: ref, offset: [\"start end\", \"end start\"] });\n  const up = useTransform(scrollYProgress, [0, 1], [distance / 2, -distance]);\n  const down = useTransform(scrollYProgress, [0, 1], [-distance / 2, distance]);\n  const slow = useTransform(scrollYProgress, [0, 1], [distance / 4, -distance / 2]);\n  const motions = [up, down, slow];\n  const groups = Array.from({ length: columns }, (_, column) => items.filter((_, index) => index % columns === column));\n\n  return (\n    <div ref={ref} data-slot=\"parallax-columns\" className={cn(\"grid items-start gap-4 overflow-hidden\", columns === 3 ? \"grid-cols-2 md:grid-cols-3\" : \"grid-cols-2\", className)}>\n      {groups.map((group, column) => (\n        <motion.div key={column} style={reduce ? undefined : { y: motions[column] }} className={cn(\"flex flex-col gap-4\", column === 2 && \"hidden md:flex\")}>\n          {group.map((item, index) => (\n            <div key={index}>{item}</div>\n          ))}\n        </motion.div>\n      ))}\n    </div>\n  );\n}\n\nexport { ParallaxColumns };\n",
+      "type": "registry:component",
+      "target": "@components/effects/parallax-columns.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

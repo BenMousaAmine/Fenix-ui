@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "warp-tunnel",
+  "title": "Warp Tunnel",
+  "description": "Tunnel of perspective grids that move toward the viewer.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/warp-tunnel.tsx",
+      "content": "import type { CSSProperties, ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype WarpTunnelProps = {\n  children?: ReactNode;\n  depth?: number;\n  size?: number;\n  color?: string;\n  speed?: number;\n  className?: string;\n};\n\nconst walls = [\n  { side: \"top\", transform: \"rotateX(-90deg)\", origin: \"50% 0%\", box: \"inset-x-0 top-0\" },\n  { side: \"bottom\", transform: \"rotateX(90deg)\", origin: \"50% 100%\", box: \"inset-x-0 bottom-0\" },\n  { side: \"left\", transform: \"rotateY(90deg)\", origin: \"0% 50%\", box: \"inset-y-0 left-0\" },\n  { side: \"right\", transform: \"rotateY(-90deg)\", origin: \"100% 50%\", box: \"inset-y-0 right-0\" },\n] as const;\n\nfunction WarpTunnel({ children, depth = 900, size = 44, color = \"color-mix(in oklch, var(--primary) 55%, transparent)\", speed = 2.2, className }: WarpTunnelProps) {\n  const grid = `linear-gradient(${color} 1px, transparent 1px), linear-gradient(90deg, ${color} 1px, transparent 1px)`;\n  return (\n    <div data-slot=\"warp-tunnel\" className={cn(\"relative isolate overflow-hidden\", className)}>\n      <div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 [perspective:220px] [mask-image:radial-gradient(circle_at_center,transparent_12%,black_60%)]\">\n        <div className=\"absolute inset-0 [transform-style:preserve-3d]\">\n          {walls.map((wall) => (\n            <div\n              key={wall.side}\n              data-fenix-motion\n              className={cn(\"absolute\", wall.box)}\n              style={\n                {\n                  \"--grid-size\": `${size}px`,\n                  width: wall.side === \"left\" || wall.side === \"right\" ? depth : undefined,\n                  height: wall.side === \"top\" || wall.side === \"bottom\" ? depth : undefined,\n                  transform: wall.transform,\n                  transformOrigin: wall.origin,\n                  backgroundImage: grid,\n                  backgroundSize: `${size}px ${size}px`,\n                  animation: `fenix-grid-scroll ${speed}s linear infinite`,\n                  animationDirection: wall.side === \"bottom\" || wall.side === \"right\" ? \"normal\" : \"reverse\",\n                } as CSSProperties\n              }\n            />\n          ))}\n        </div>\n      </div>\n      {children}\n    </div>\n  );\n}\n\nexport { WarpTunnel };\n",
+      "type": "registry:component",
+      "target": "@components/effects/warp-tunnel.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "title": "Separator",
+  "description": "Horizontal or vertical divider, also with a label.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/ui/separator.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { Separator as SeparatorPrimitive } from \"@base-ui/react/separator\";\nimport { cn } from \"@/lib/utils\";\n\ntype SeparatorProps = SeparatorPrimitive.Props & {\n  label?: ReactNode;\n};\n\nfunction Separator({ className, orientation = \"horizontal\", label, ...props }: SeparatorProps) {\n  if (label && orientation === \"horizontal\") {\n    return (\n      <div data-slot=\"separator-label\" className={cn(\"flex w-full items-center gap-3 text-footnote text-muted-foreground\", className)}>\n        <span aria-hidden=\"true\" className=\"h-px flex-1 bg-border\" />\n        <span className=\"shrink-0\">{label}</span>\n        <span aria-hidden=\"true\" className=\"h-px flex-1 bg-border\" />\n      </div>\n    );\n  }\n  return (\n    <SeparatorPrimitive\n      data-slot=\"separator\"\n      orientation={orientation}\n      className={cn(\"shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch\", className)}\n      {...props}\n    />\n  );\n}\n\nexport { Separator };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

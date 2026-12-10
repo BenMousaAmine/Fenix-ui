@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "how-it-works",
+  "title": "How It Works",
+  "description": "Numbered steps connected by a line.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/section-heading",
+    "@fenix-ui/reveal"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/how-it-works.tsx",
+      "content": "import type { LucideIcon } from \"lucide-react\";\nimport { PlugZap, Rocket, UserPlus } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { BlockContainer, SectionHeading } from \"@/registry/fenix-ui/blocks/section-heading\";\nimport { RevealGroup, RevealItem } from \"@/registry/fenix-ui/effects/reveal\";\n\ntype Step = { icon: LucideIcon; title: string; text: string };\n\ntype HowItWorksProps = {\n  eyebrow?: string;\n  title?: string;\n  description?: string;\n  steps?: ReadonlyArray<Step>;\n  className?: string;\n};\n\nconst defaultSteps: ReadonlyArray<Step> = [\n  { icon: UserPlus, title: \"Create your workspace\", text: \"Sign up with your work email and invite your team in one click.\" },\n  { icon: PlugZap, title: \"Connect your tools\", text: \"Import customers and orders from Excel, Shopify or your ERP.\" },\n  { icon: Rocket, title: \"Let Fenix do the work\", text: \"Reports, reminders and automations run on their own from day one.\" },\n];\n\nfunction HowItWorks({\n  eyebrow = \"Getting started\",\n  title = \"Up and running in three steps\",\n  description = \"No consultants, no installation. Most teams are ready before lunch.\",\n  steps = defaultSteps,\n  className,\n}: HowItWorksProps) {\n  return (\n    <section data-slot=\"how-it-works\" className={cn(\"py-20 sm:py-28\", className)}>\n      <BlockContainer>\n        <SectionHeading eyebrow={eyebrow} title={title} description={description} />\n        <RevealGroup stagger={0.12} className=\"relative mt-16 grid gap-10 md:grid-cols-3 md:gap-6\">\n          <div aria-hidden=\"true\" className=\"absolute left-[16.6%] right-[16.6%] top-6 hidden border-t border-dashed border-border md:block\" />\n          {steps.map((step, index) => (\n            <RevealItem key={step.title} className=\"relative flex flex-col items-center gap-4 text-center\">\n              <span className=\"relative flex size-12 items-center justify-center rounded-2xl border border-border bg-card text-primary shadow-sm\">\n                <step.icon className=\"size-5\" />\n                <span className=\"absolute -right-2 -top-2 flex size-5 items-center justify-center rounded-full bg-primary font-mono text-caption text-primary-foreground\">{index + 1}</span>\n              </span>\n              <h3 className=\"text-title-sm\">{step.title}</h3>\n              <p className=\"max-w-xs text-body-sm text-muted-foreground\">{step.text}</p>\n            </RevealItem>\n          ))}\n        </RevealGroup>\n      </BlockContainer>\n    </section>\n  );\n}\n\nexport { HowItWorks };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/how-it-works.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "testimonials-wall",
+  "title": "Testimonials Wall",
+  "description": "Expandable wall of testimonials in columns.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/section-heading",
+    "@fenix-ui/testimonial-card",
+    "@fenix-ui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/testimonials-wall.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { ChevronDown } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { BlockContainer, SectionHeading } from \"@/registry/fenix-ui/blocks/section-heading\";\nimport { TestimonialCard, demoTestimonials, type Testimonial } from \"@/registry/fenix-ui/blocks/testimonial-card\";\nimport { Button } from \"@/registry/fenix-ui/ui/button\";\n\ntype TestimonialsWallProps = {\n  eyebrow?: string;\n  title?: string;\n  description?: string;\n  testimonials?: ReadonlyArray<Testimonial>;\n  collapsedHeight?: string;\n  className?: string;\n};\n\nfunction TestimonialsWall({\n  eyebrow = \"Testimonials\",\n  title = \"Loved by the people who use it every day\",\n  description = \"More than 2,000 reviews with an average of 4.9 out of 5.\",\n  testimonials = demoTestimonials,\n  collapsedHeight = \"40rem\",\n  className,\n}: TestimonialsWallProps) {\n  const [expanded, setExpanded] = useState(false);\n  return (\n    <section data-slot=\"testimonials-wall\" className={cn(\"py-20 sm:py-28\", className)}>\n      <BlockContainer>\n        <SectionHeading eyebrow={eyebrow} title={title} description={description} />\n        <div className=\"relative mt-14\">\n          <div id=\"testimonials-wall-list\" className=\"overflow-hidden transition-[max-height] duration-500 ease-fenix-out\" style={{ maxHeight: expanded ? \"none\" : collapsedHeight }}>\n            <div className=\"columns-1 gap-4 sm:columns-2 lg:columns-3\">\n              {testimonials.map((testimonial) => (\n                <TestimonialCard key={testimonial.name} testimonial={testimonial} className=\"mb-4 break-inside-avoid\" />\n              ))}\n            </div>\n          </div>\n          {!expanded && (\n            <div className=\"absolute inset-x-0 bottom-0 flex h-48 items-end justify-center bg-linear-to-t from-background via-background/80 to-transparent pb-2\">\n              <Button variant=\"outline\" onClick={() => setExpanded(true)} aria-controls=\"testimonials-wall-list\" aria-expanded={false}>\n                Show all\n                <ChevronDown />\n              </Button>\n            </div>\n          )}\n        </div>\n      </BlockContainer>\n    </section>\n  );\n}\n\nexport { TestimonialsWall };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/testimonials-wall.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slide-to-confirm",
+  "title": "Slide To Confirm",
+  "description": "Slide to confirm with a spring, also from the keyboard.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/slide-to-confirm.tsx",
+      "content": "\"use client\";\n\nimport { useRef, useState } from \"react\";\nimport { animate, motion, useMotionValue, useReducedMotion, useTransform } from \"motion/react\";\nimport { Check, ChevronsRight } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { spring } from \"@/registry/fenix-ui/lib/motion\";\n\ntype SlideToConfirmProps = {\n  label?: string;\n  confirmedLabel?: string;\n  onConfirm?: () => void;\n  className?: string;\n};\n\nconst HANDLE = 48;\n\nfunction SlideToConfirm({ label = \"Slide to confirm\", confirmedLabel = \"Confirmed\", onConfirm, className }: SlideToConfirmProps) {\n  const track = useRef<HTMLDivElement>(null);\n  const x = useMotionValue(0);\n  const [done, setDone] = useState(false);\n  const reduce = useReducedMotion();\n  const range = () => Math.max(0, (track.current?.clientWidth ?? 0) - HANDLE - 8);\n  const textOpacity = useTransform(x, (value) => 1 - Math.min(1, value / Math.max(range(), 1)) * 1.4);\n  const fill = useTransform(x, (value) => value + HANDLE);\n\n  const confirm = () => {\n    if (done) return;\n    setDone(true);\n    void animate(x, range(), reduce ? { duration: 0 } : spring.snappy);\n    onConfirm?.();\n  };\n\n  const reset = () => {\n    setDone(false);\n    void animate(x, 0, reduce ? { duration: 0 } : spring.release);\n  };\n\n  return (\n    <div\n      ref={track}\n      data-slot=\"slide-to-confirm\"\n      data-done={done || undefined}\n      className={cn(\"relative flex h-14 w-full max-w-sm select-none items-center overflow-hidden rounded-full bg-muted p-1 ring-1 ring-border\", className)}\n    >\n      <motion.span aria-hidden=\"true\" className=\"absolute inset-y-1 left-1 rounded-full bg-fenix-blue-4 data-[done]:bg-success-soft\" style={{ width: fill }} data-done={done || undefined} />\n      <motion.span aria-hidden=\"true\" style={{ opacity: done ? 1 : textOpacity }} className=\"pointer-events-none absolute inset-0 flex items-center justify-center pl-12 text-body-sm font-medium text-muted-foreground\">\n        {done ? <span className=\"text-success-text\">{confirmedLabel}</span> : <span>{label}</span>}\n      </motion.span>\n      <motion.button\n        type=\"button\"\n        aria-label={done ? `${confirmedLabel}. Press to undo` : `${label}. Or press Enter`}\n        drag={done ? false : \"x\"}\n        dragConstraints={track}\n        dragElastic={0.04}\n        dragMomentum={false}\n        style={{ x }}\n        onDragEnd={() => {\n          if (x.get() > range() * 0.85) confirm();\n          else void animate(x, 0, reduce ? { duration: 0 } : spring.release);\n        }}\n        onKeyDown={(event) => {\n          if (event.key === \"Enter\" || event.key === \" \" || event.key === \"ArrowRight\") {\n            event.preventDefault();\n            if (done) reset();\n            else confirm();\n          }\n        }}\n        onClick={() => {\n          if (done) reset();\n        }}\n        className={cn(\n          \"relative z-[1] flex shrink-0 cursor-grab items-center justify-center rounded-full shadow-md outline-none ring-1 ring-black/5 focus-visible:ring-3 focus-visible:ring-ring/50 active:cursor-grabbing\",\n          done ? \"bg-success text-success-foreground\" : \"bg-card text-primary\",\n        )}\n        whileTap={reduce ? undefined : { scale: 0.95 }}\n      >\n        <span className=\"flex items-center justify-center\" style={{ width: HANDLE, height: HANDLE }}>\n          {done ? <Check className=\"size-5 stroke-3\" aria-hidden=\"true\" /> : <ChevronsRight className=\"size-5\" aria-hidden=\"true\" />}\n        </span>\n      </motion.button>\n      <span className=\"sr-only\" aria-live=\"polite\">\n        {done ? confirmedLabel : \"\"}\n      </span>\n    </div>\n  );\n}\n\nexport { SlideToConfirm };\n",
+      "type": "registry:component",
+      "target": "@components/effects/slide-to-confirm.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero-parallax",
+  "title": "Hero Parallax",
+  "description": "Rows of cards that straighten and slide with the scroll.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/hero-parallax.tsx",
+      "content": "\"use client\";\n\nimport { useRef, type ReactNode } from \"react\";\nimport { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type ParallaxCard = { id: string; title: string; art: ReactNode };\n\ntype HeroParallaxProps = {\n  cards: ReadonlyArray<ParallaxCard>;\n  children?: ReactNode;\n  className?: string;\n};\n\nfunction Row({ cards, x }: { cards: ReadonlyArray<ParallaxCard>; x?: MotionValue<number> }) {\n  return (\n    <motion.div style={x ? { x } : undefined} className=\"flex gap-6 md:gap-10\">\n      {cards.map((card) => (\n        <motion.div key={card.id} whileHover={{ y: -12 }} className=\"group/card relative h-44 w-72 shrink-0 overflow-hidden rounded-2xl shadow-xl md:h-64 md:w-[26rem]\">\n          <div className=\"absolute inset-0\">{card.art}</div>\n          <div className=\"absolute inset-0 bg-black/0 transition-colors duration-300 group-hover/card:bg-black/50\" />\n          <span className=\"absolute bottom-4 left-4 text-body font-semibold text-white opacity-0 transition-opacity duration-300 group-hover/card:opacity-100\">{card.title}</span>\n        </motion.div>\n      ))}\n    </motion.div>\n  );\n}\n\nfunction HeroParallax({ cards, children, className }: HeroParallaxProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const reduce = useReducedMotion();\n  const { scrollYProgress } = useScroll({ target: ref, offset: [\"start start\", \"end start\"] });\n  const physics = { stiffness: 300, damping: 30 };\n  const forward = useSpring(useTransform(scrollYProgress, [0, 1], [0, 900]), physics);\n  const backward = useSpring(useTransform(scrollYProgress, [0, 1], [0, -900]), physics);\n  const rotateX = useSpring(useTransform(scrollYProgress, [0, 0.2], [15, 0]), physics);\n  const rotateZ = useSpring(useTransform(scrollYProgress, [0, 0.2], [20, 0]), physics);\n  const opacity = useSpring(useTransform(scrollYProgress, [0, 0.2], [0.25, 1]), physics);\n  const y = useSpring(useTransform(scrollYProgress, [0, 0.2], [-560, 260]), physics);\n  const third = Math.ceil(cards.length / 3);\n  const rows = [cards.slice(0, third), cards.slice(third, third * 2), cards.slice(third * 2)];\n\n  return (\n    <div ref={ref} data-slot=\"hero-parallax\" className={cn(\"relative flex flex-col overflow-hidden py-24 [perspective:1000px] [transform-style:preserve-3d]\", reduce ? \"h-auto\" : \"h-[260vh]\", className)}>\n      <div className=\"relative z-10 mx-auto w-full max-w-content px-[var(--fenix-gutter)]\">{children}</div>\n      <motion.div style={reduce ? undefined : { rotateX, rotateZ, translateY: y, opacity }} className=\"mt-16 flex flex-col gap-10\">\n        <Row cards={rows[0] ?? []} x={reduce ? undefined : forward} />\n        <Row cards={rows[1] ?? []} x={reduce ? undefined : backward} />\n        <Row cards={rows[2] ?? []} x={reduce ? undefined : forward} />\n      </motion.div>\n    </div>\n  );\n}\n\nexport { HeroParallax };\n",
+      "type": "registry:component",
+      "target": "@components/effects/hero-parallax.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

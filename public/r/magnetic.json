@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "magnetic",
+  "title": "Magnetic",
+  "description": "Element attracted to the cursor.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/magnetic.tsx",
+      "content": "\"use client\";\n\nimport { useRef, type PointerEvent, type ReactNode } from \"react\";\nimport { motion, useMotionValue, useReducedMotion, useSpring } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\nimport { springSpecs, toPhysics } from \"@/registry/fenix-ui/lib/motion\";\n\ntype MagneticProps = {\n  children: ReactNode;\n  strength?: number;\n  className?: string;\n};\n\nconst pull = toPhysics(springSpecs.release);\n\nfunction Magnetic({ children, strength = 0.35, className }: MagneticProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const reduce = useReducedMotion();\n  const x = useSpring(useMotionValue(0), pull);\n  const y = useSpring(useMotionValue(0), pull);\n\n  const onMove = (event: PointerEvent<HTMLDivElement>) => {\n    if (reduce || event.pointerType !== \"mouse\" || !ref.current) return;\n    const rect = ref.current.getBoundingClientRect();\n    x.set((event.clientX - (rect.left + rect.width / 2)) * strength);\n    y.set((event.clientY - (rect.top + rect.height / 2)) * strength);\n  };\n\n  const onLeave = () => {\n    x.set(0);\n    y.set(0);\n  };\n\n  return (\n    <motion.div ref={ref} data-slot=\"magnetic\" onPointerMove={onMove} onPointerLeave={onLeave} style={{ x, y }} className={cn(\"inline-block\", className)}>\n      {children}\n    </motion.div>\n  );\n}\n\nexport { Magnetic };\n",
+      "type": "registry:component",
+      "target": "@components/effects/magnetic.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

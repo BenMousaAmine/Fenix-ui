@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-expand",
+  "title": "Scroll Expand",
+  "description": "Block that grows to full width.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/scroll-expand.tsx",
+      "content": "\"use client\";\n\nimport { useRef, type ReactNode } from \"react\";\nimport { motion, useReducedMotion, useScroll, useTransform } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype ScrollExpandProps = {\n  children: ReactNode;\n  className?: string;\n  from?: number;\n};\n\nfunction ScrollExpand({ children, className, from = 0.55 }: ScrollExpandProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const reduce = useReducedMotion();\n  const { scrollYProgress } = useScroll({ target: ref, offset: [\"start end\", \"center center\"] });\n  const scale = useTransform(scrollYProgress, [0, 1], [from, 1]);\n  const radius = useTransform(scrollYProgress, [0, 1], [48, 16]);\n  return (\n    <div ref={ref} data-slot=\"scroll-expand\" className={cn(\"flex justify-center\", className)}>\n      <motion.div style={reduce ? { borderRadius: 16 } : { scale, borderRadius: radius }} className=\"w-full origin-center overflow-hidden will-change-transform\">\n        {children}\n      </motion.div>\n    </div>\n  );\n}\n\nexport { ScrollExpand };\n",
+      "type": "registry:component",
+      "target": "@components/effects/scroll-expand.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

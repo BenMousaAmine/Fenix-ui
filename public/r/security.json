@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "security",
+  "title": "Security",
+  "description": "Certifications and security features.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/section-heading",
+    "@fenix-ui/border-beam",
+    "@fenix-ui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/security.tsx",
+      "content": "import type { LucideIcon } from \"lucide-react\";\nimport { ArrowRight, FileLock2, Fingerprint, History, KeyRound, MapPin, ShieldCheck } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { BlockContainer, SectionHeading } from \"@/registry/fenix-ui/blocks/section-heading\";\nimport { BorderBeam } from \"@/registry/fenix-ui/effects/border-beam\";\nimport { buttonVariants } from \"@/registry/fenix-ui/ui/button\";\n\ntype SecurityFeature = { icon: LucideIcon; title: string; text: string };\n\ntype SecurityProps = {\n  eyebrow?: string;\n  title?: string;\n  description?: string;\n  certifications?: ReadonlyArray<{ name: string; detail: string }>;\n  features?: ReadonlyArray<SecurityFeature>;\n  cta?: { label: string; href: string };\n  className?: string;\n};\n\nfunction Security({\n  eyebrow = \"Security\",\n  title = \"Bank-grade protection for your data\",\n  description = \"Controls audited every year by independent firms, on infrastructure hosted in Europe.\",\n  certifications = [\n    { name: \"SOC 2 Type II\", detail: \"Annual audit\" },\n    { name: \"ISO 27001\", detail: \"Certified\" },\n    { name: \"GDPR\", detail: \"Compliant\" },\n    { name: \"PCI DSS\", detail: \"Level 1\" },\n  ],\n  features = [\n    { icon: FileLock2, title: \"Encryption everywhere\", text: \"AES-256 at rest and TLS 1.3 in transit.\" },\n    { icon: KeyRound, title: \"SSO and SCIM\", text: \"Sign in with your company identity provider and keep users in sync.\" },\n    { icon: History, title: \"Audit log\", text: \"Every action tracked and retained for 7 years.\" },\n    { icon: MapPin, title: \"Data in Europe\", text: \"Servers in Frankfurt and Dublin, no transfers outside the EU.\" },\n    { icon: Fingerprint, title: \"Two-factor authentication\", text: \"Required for admin roles.\" },\n    { icon: ShieldCheck, title: \"Penetration testing\", text: \"Every quarter, by an independent firm.\" },\n  ],\n  cta = { label: \"Visit the trust center\", href: \"#\" },\n  className,\n}: SecurityProps) {\n  return (\n    <section data-slot=\"security\" className={cn(\"py-20 sm:py-28\", className)}>\n      <BlockContainer className=\"grid gap-12 lg:grid-cols-[1fr_1.4fr]\">\n        <div className=\"flex flex-col gap-8\">\n          <SectionHeading eyebrow={eyebrow} title={title} description={description} align=\"start\">\n            <a href={cta.href} className={buttonVariants({ variant: \"outline\", size: \"lg\" })}>\n              {cta.label}\n              <ArrowRight />\n            </a>\n          </SectionHeading>\n          <ul className=\"grid grid-cols-2 gap-3\">\n            {certifications.map((certification) => (\n              <li key={certification.name} className=\"relative flex flex-col items-center gap-1 overflow-hidden rounded-2xl border border-border bg-card p-5 text-center\">\n                <ShieldCheck className=\"size-7 text-success-text\" aria-hidden=\"true\" />\n                <span className=\"mt-1 text-body-sm font-semibold\">{certification.name}</span>\n                <span className=\"text-caption text-muted-foreground\">{certification.detail}</span>\n                <BorderBeam duration={8} color=\"var(--fenix-green-9)\" />\n              </li>\n            ))}\n          </ul>\n        </div>\n        <ul className=\"grid content-start gap-x-8 gap-y-10 sm:grid-cols-2\">\n          {features.map((feature) => (\n            <li key={feature.title} className=\"flex gap-4\">\n              <span className=\"flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground\">\n                <feature.icon className=\"size-5\" aria-hidden=\"true\" />\n              </span>\n              <span className=\"flex flex-col gap-1\">\n                <span className=\"text-body font-medium\">{feature.title}</span>\n                <span className=\"text-body-sm text-muted-foreground\">{feature.text}</span>\n              </span>\n            </li>\n          ))}\n        </ul>\n      </BlockContainer>\n    </section>\n  );\n}\n\nexport { Security };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/security.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

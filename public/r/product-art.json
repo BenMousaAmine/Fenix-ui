@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "product-art",
+  "title": "Product Art",
+  "description": "Placeholder product image with gradient and icon, tinted by the selected color.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/commerce-demo-data"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/product-art.tsx",
+      "content": "import type { LucideIcon } from \"lucide-react\";\nimport { Backpack, Coffee, Footprints, Gem, Glasses, Headphones, Lamp, Shirt, Umbrella, Watch } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport type { ProductIcon } from \"@/registry/fenix-ui/blocks/commerce-demo-data\";\n\nconst icons: Record<ProductIcon, LucideIcon> = {\n  shirt: Shirt,\n  shoe: Footprints,\n  watch: Watch,\n  backpack: Backpack,\n  glasses: Glasses,\n  headphones: Headphones,\n  mug: Coffee,\n  lamp: Lamp,\n  umbrella: Umbrella,\n  gem: Gem,\n};\n\ntype ProductArtProps = {\n  icon: ProductIcon;\n  hue: number;\n  tint?: string;\n  angle?: number;\n  label?: string;\n  className?: string;\n  iconClassName?: string;\n};\n\nfunction ProductArt({ icon, hue, tint, angle = 0, label, className, iconClassName }: ProductArtProps) {\n  const Icon = icons[icon];\n  return (\n    <div\n      role={label ? \"img\" : undefined}\n      aria-label={label}\n      aria-hidden={label ? undefined : true}\n      data-slot=\"product-art\"\n      className={cn(\"relative flex aspect-square items-center justify-center overflow-hidden rounded-2xl\", className)}\n      style={{ background: `radial-gradient(80% 70% at ${30 + angle * 20}% 20%, oklch(0.96 0.03 ${hue}), oklch(0.86 0.06 ${hue}) 60%, oklch(0.78 0.08 ${hue + 20}))` }}\n    >\n      <span aria-hidden=\"true\" className=\"absolute bottom-[14%] h-[6%] w-1/2 rounded-[50%] bg-black/15 blur-md\" />\n      <Icon className={cn(\"relative size-1/2 drop-shadow-[0_12px_18px_rgb(0_0_0/0.18)]\", iconClassName)} strokeWidth={1.25} style={{ color: tint ?? `oklch(0.42 0.09 ${hue})`, rotate: `${angle * 8}deg` }} />\n    </div>\n  );\n}\n\nexport { ProductArt };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/product-art.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

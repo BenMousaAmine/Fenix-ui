@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split-text",
+  "title": "Split Text",
+  "description": "Text split into words or letters that enter one by one.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/split-text.tsx",
+      "content": "\"use client\";\n\nimport { motion, type Variants } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\nimport { spring } from \"@/registry/fenix-ui/lib/motion\";\n\ntype SplitBy = \"words\" | \"chars\";\ntype SplitVariant = \"rise\" | \"fade\" | \"blur\" | \"mask\";\n\ntype SplitTextProps = {\n  text: string;\n  by?: SplitBy;\n  variant?: SplitVariant;\n  stagger?: number;\n  delay?: number;\n  once?: boolean;\n  className?: string;\n  as?: \"span\" | \"p\" | \"h1\" | \"h2\" | \"h3\";\n};\n\nconst pieces: Record<SplitVariant, Variants> = {\n  rise: { hidden: { opacity: 0, y: \"0.5em\" }, visible: { opacity: 1, y: 0 } },\n  fade: { hidden: { opacity: 0 }, visible: { opacity: 1 } },\n  blur: { hidden: { opacity: 0, filter: \"blur(8px)\" }, visible: { opacity: 1, filter: \"blur(0px)\" } },\n  mask: { hidden: { y: \"110%\" }, visible: { y: 0 } },\n};\n\nfunction SplitText({ text, by = \"words\", variant = \"rise\", stagger, delay = 0, once = true, className, as = \"span\" }: SplitTextProps) {\n  const Tag = motion[as];\n  const tokens = by === \"words\" ? text.split(/(\\s+)/) : Array.from(text);\n  const step = stagger ?? (by === \"words\" ? 0.06 : 0.025);\n  return (\n    <Tag\n      data-slot=\"split-text\"\n      aria-label={text}\n      className={cn(\"inline-block\", className)}\n      initial=\"hidden\"\n      whileInView=\"visible\"\n      viewport={{ once, amount: 0.5 }}\n      transition={{ staggerChildren: step, delayChildren: delay }}\n    >\n      {tokens.map((token, index) =>\n        /^\\s+$/.test(token) ? (\n          <span key={index} aria-hidden=\"true\">\n            {token}\n          </span>\n        ) : (\n          <span key={index} aria-hidden=\"true\" className={cn(\"inline-block\", variant === \"mask\" && \"overflow-hidden pb-[0.1em] align-bottom\")}>\n            <motion.span className=\"inline-block whitespace-pre\" variants={pieces[variant]} transition={spring.smooth}>\n              {token}\n            </motion.span>\n          </span>\n        ),\n      )}\n    </Tag>\n  );\n}\n\nexport { SplitText };\n",
+      "type": "registry:component",
+      "target": "@components/effects/split-text.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

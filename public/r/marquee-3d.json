@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marquee-3d",
+  "title": "Marquee 3D",
+  "description": "Columns of cards tilted in 3D that scroll in opposite directions.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/marquee-3d.tsx",
+      "content": "import type { CSSProperties, ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype Marquee3dProps = {\n  items: ReadonlyArray<ReactNode>;\n  columns?: number;\n  duration?: number;\n  label?: string;\n  className?: string;\n};\n\nfunction Marquee3d({ items, columns = 4, duration = 26, label, className }: Marquee3dProps) {\n  const groups = Array.from({ length: columns }, (_, column) => items.filter((_, index) => index % columns === column));\n  return (\n    <div\n      data-slot=\"marquee-3d\"\n      role={label ? \"region\" : undefined}\n      aria-label={label}\n      className={cn(\"relative h-[32rem] overflow-hidden [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_80%)]\", className)}\n    >\n      <div className=\"absolute left-1/2 top-1/2 flex w-[140%] -translate-x-1/2 -translate-y-1/2 justify-center gap-4 [transform:translate(-50%,-50%)_rotateX(52deg)_rotateZ(-42deg)] [transform-style:preserve-3d]\">\n        {groups.map((group, column) => (\n          <div key={column} className=\"flex w-56 shrink-0 flex-col overflow-visible\" style={{ \"--marquee-gap\": \"1rem\" } as CSSProperties}>\n            {[0, 1].map((copy) => (\n              <div\n                key={copy}\n                aria-hidden={copy > 0 || undefined}\n                data-fenix-motion\n                className=\"flex flex-col gap-4 pb-4\"\n                style={{ animation: `fenix-marquee-y ${duration + column * 4}s linear infinite`, animationDirection: column % 2 ? \"reverse\" : \"normal\" }}\n              >\n                {group.map((item, index) => (\n                  <div key={index}>{item}</div>\n                ))}\n              </div>\n            ))}\n          </div>\n        ))}\n      </div>\n    </div>\n  );\n}\n\nexport { Marquee3d };\n",
+      "type": "registry:component",
+      "target": "@components/effects/marquee-3d.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "draggable-card",
+  "title": "Draggable Card",
+  "description": "Draggable card that bounces off the edges.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/draggable-card.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode, RefObject } from \"react\";\nimport { motion, useReducedMotion, type HTMLMotionProps } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\nimport { gesture, spring } from \"@/registry/fenix-ui/lib/motion\";\n\ntype DraggableCardProps = Omit<HTMLMotionProps<\"div\">, \"children\"> & {\n  children?: ReactNode;\n  constraints?: RefObject<HTMLElement | null>;\n};\n\nfunction DraggableCard({ className, constraints, children, ...props }: DraggableCardProps) {\n  const reduce = useReducedMotion();\n  return (\n    <motion.div\n      data-slot=\"draggable-card\"\n      drag\n      dragConstraints={constraints}\n      dragElastic={gesture.elastic}\n      dragTransition={{ power: 0.35, timeConstant: 260, bounceStiffness: 420, bounceDamping: 26 }}\n      whileDrag={reduce ? undefined : { scale: 1.04, rotate: -2, boxShadow: \"var(--fenix-shadow-xl)\" }}\n      whileHover={reduce ? undefined : { scale: 1.01 }}\n      transition={spring.release}\n      className={cn(\"cursor-grab touch-none select-none rounded-2xl border border-border bg-card shadow-md active:cursor-grabbing\", className)}\n      {...props}\n    >\n      {children}\n    </motion.div>\n  );\n}\n\nexport { DraggableCard };\n",
+      "type": "registry:component",
+      "target": "@components/effects/draggable-card.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

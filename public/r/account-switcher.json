@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "account-switcher",
+  "title": "Account Switcher",
+  "description": "Menu to switch between accounts with their balances.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/fintech-demo-data",
+    "@fenix-ui/dropdown-menu"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/account-switcher.tsx",
+      "content": "\"use client\";\n\nimport { Check, ChevronsUpDown, CreditCard, Landmark, LineChart, PiggyBank, Plus } from \"lucide-react\";\nimport type { LucideIcon } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { accounts as demo, money, type Account } from \"@/registry/fenix-ui/blocks/fintech-demo-data\";\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from \"@/registry/fenix-ui/ui/dropdown-menu\";\n\nconst kindIcon: Record<Account[\"kind\"], LucideIcon> = { checking: Landmark, savings: PiggyBank, card: CreditCard, investments: LineChart };\n\nfunction AccountMark({ account, className }: { account: Account; className?: string }) {\n  const Icon = kindIcon[account.kind];\n  return (\n    <span aria-hidden=\"true\" className={cn(\"flex size-9 shrink-0 items-center justify-center rounded-xl text-white\", className)} style={{ background: `linear-gradient(135deg, oklch(0.62 0.17 ${account.hue}), oklch(0.48 0.17 ${account.hue + 30}))` }}>\n      <Icon className=\"size-[50%]\" />\n    </span>\n  );\n}\n\ntype AccountSwitcherProps = {\n  accounts?: ReadonlyArray<Account>;\n  value: string;\n  onValueChange: (id: string) => void;\n  onAdd?: () => void;\n  className?: string;\n};\n\nfunction AccountSwitcher({ accounts = demo, value, onValueChange, onAdd, className }: AccountSwitcherProps) {\n  const current = accounts.find((account) => account.id === value) ?? accounts[0];\n  if (!current) return null;\n  const total = accounts.filter((account) => account.currency === \"USD\").reduce((sum, account) => sum + account.balance, 0);\n\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger data-slot=\"account-switcher\" className={cn(\"flex w-full items-center gap-3 rounded-2xl border border-border bg-card p-2 pr-3 text-left outline-none transition-colors hover:bg-accent/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-[popup-open]:bg-accent/50\", className)}>\n        <AccountMark account={current} />\n        <span className=\"flex min-w-0 flex-1 flex-col\">\n          <span className=\"truncate text-body-sm font-medium\">{current.name}</span>\n          <span className=\"truncate text-caption tabular-nums text-muted-foreground\">{money(current.balance, current.currency)}</span>\n        </span>\n        <ChevronsUpDown className=\"size-4 text-muted-foreground\" aria-hidden=\"true\" />\n      </DropdownMenuTrigger>\n      <DropdownMenuContent className=\"w-(--anchor-width) min-w-72\">\n        <DropdownMenuGroup>\n          <DropdownMenuLabel className=\"flex justify-between\">\n            <span>Your accounts</span>\n            <span className=\"tabular-nums\">{money(total)}</span>\n          </DropdownMenuLabel>\n          {accounts.map((account) => (\n            <DropdownMenuItem key={account.id} onClick={() => onValueChange(account.id)} className=\"gap-3 py-2\">\n              <AccountMark account={account} className=\"size-8 rounded-lg\" />\n              <span className=\"flex min-w-0 flex-1 flex-col\">\n                <span className=\"truncate\">{account.name}</span>\n                <span className=\"text-caption tabular-nums text-muted-foreground\">{money(account.balance, account.currency)}</span>\n              </span>\n              {account.id === current.id && <Check className=\"size-4 text-primary\" aria-label=\"Selected\" />}\n            </DropdownMenuItem>\n          ))}\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuItem onClick={onAdd} className=\"gap-3\">\n          <Plus className=\"size-4\" aria-hidden=\"true\" />\n          Open a new account\n        </DropdownMenuItem>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}\n\nexport { AccountMark, AccountSwitcher };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/account-switcher.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

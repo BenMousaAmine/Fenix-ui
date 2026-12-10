@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ripple",
+  "title": "Ripple",
+  "description": "Pulsing concentric circles.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/ripple.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\n\ntype RippleProps = {\n  className?: string;\n  circles?: number;\n  size?: number;\n  color?: string;\n};\n\nfunction Ripple({ className, circles = 6, size = 180, color = \"var(--primary)\" }: RippleProps) {\n  return (\n    <div aria-hidden=\"true\" data-slot=\"ripple\" data-fenix-motion className={cn(\"pointer-events-none absolute inset-0 -z-10 overflow-hidden\", className)}>\n      {Array.from({ length: circles }, (_, index) => (\n        <div\n          key={index}\n          className=\"absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border [animation:fenix-ripple_3.6s_var(--fenix-ease-out)_infinite]\"\n          style={{\n            width: size + index * 90,\n            height: size + index * 90,\n            borderColor: `color-mix(in oklch, ${color} ${55 - index * 7}%, transparent)`,\n            background: `color-mix(in oklch, ${color} ${14 - index * 2}%, transparent)`,\n            animationDelay: `${index * 0.35}s`,\n          }}\n        />\n      ))}\n    </div>\n  );\n}\n\nexport { Ripple };\n",
+      "type": "registry:component",
+      "target": "@components/effects/ripple.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

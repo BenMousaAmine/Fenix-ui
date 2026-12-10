@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-menu-bar",
+  "title": "Glass Menu Bar",
+  "description": "Glass menu bar with app name, menus, status and clock.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/glass-surface"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/glass-menu-bar.tsx",
+      "content": "\"use client\";\n\nimport { useSyncExternalStore, type ReactNode } from \"react\";\nimport { BatteryMedium, Search, Wifi } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { GlassSurface } from \"@/registry/fenix-ui/components/glass-surface\";\n\nfunction subscribe(onChange: () => void): () => void {\n  const timer = window.setInterval(onChange, 15_000);\n  return () => window.clearInterval(timer);\n}\n\nfunction useMinute(): number {\n  return useSyncExternalStore(\n    subscribe,\n    () => Math.floor(Date.now() / 60_000),\n    () => 0,\n  );\n}\n\nconst clock = new Intl.DateTimeFormat(\"en-US\", { weekday: \"short\", day: \"numeric\", month: \"short\", hour: \"2-digit\", minute: \"2-digit\" });\nconst hours = new Intl.DateTimeFormat(\"en-US\", { hour: \"2-digit\", minute: \"2-digit\" });\n\ntype GlassMenuBarProps = {\n  app?: string;\n  menus?: ReadonlyArray<string>;\n  logo?: ReactNode;\n  battery?: number;\n  className?: string;\n};\n\nfunction GlassMenuBar({ app = \"Notes\", menus = [\"File\", \"Edit\", \"View\", \"Window\", \"Help\"], logo, battery = 82, className }: GlassMenuBarProps) {\n  const minute = useMinute();\n  return (\n    <GlassSurface radius={16} optics={{ thickness: 14, bevel: 12, frost: 3, tint: 0.2, dispersion: 0.2 }} className={cn(\"flex h-10 w-full items-center gap-1 px-3 text-body-sm\", className)}>\n      <nav aria-label=\"App menu\" className=\"flex min-w-0 items-center gap-0.5\">\n        {logo && <span className=\"mr-1 flex size-6 items-center justify-center [&_svg]:size-4\">{logo}</span>}\n        <span className=\"px-2 font-semibold\">{app}</span>\n        <span className=\"hidden min-w-0 items-center gap-0.5 sm:flex\">\n          {menus.map((menu) => (\n            <button key={menu} type=\"button\" className=\"rounded-md px-2 py-0.5 text-foreground/85 outline-none hover:bg-foreground/10 focus-visible:ring-3 focus-visible:ring-ring/50\">\n              {menu}\n            </button>\n          ))}\n        </span>\n      </nav>\n      <div className=\"ml-auto flex shrink-0 items-center gap-3 text-foreground/85\">\n        <span className=\"hidden items-center gap-1 tabular-nums sm:flex\">\n          <BatteryMedium className=\"size-4.5\" aria-hidden=\"true\" />\n          <span className=\"sr-only\">Battery at</span>\n          {battery}%\n        </span>\n        <span className=\"flex items-center\">\n          <Wifi className=\"size-4\" aria-hidden=\"true\" />\n          <span className=\"sr-only\">Wi-Fi connected</span>\n        </span>\n        <button type=\"button\" aria-label=\"Search\" className=\"rounded-md p-0.5 outline-none hover:bg-foreground/10 focus-visible:ring-3 focus-visible:ring-ring/50\">\n          <Search className=\"size-4\" />\n        </button>\n        <time className=\"text-right tabular-nums sm:min-w-[8.5rem]\">\n          <span className=\"hidden first-letter:uppercase sm:inline-block\">{minute ? clock.format(new Date(minute * 60_000)) : \"\"}</span>\n          <span className=\"sm:hidden\">{minute ? hours.format(new Date(minute * 60_000)) : \"\"}</span>\n        </time>\n      </div>\n    </GlassSurface>\n  );\n}\n\nexport { GlassMenuBar };\n",
+      "type": "registry:block",
+      "target": "@components/blocks/glass-menu-bar.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

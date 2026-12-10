@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feature-grid",
+  "title": "Feature Grid",
+  "description": "Feature grid with icons.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/section-heading",
+    "@fenix-ui/reveal"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/feature-grid.tsx",
+      "content": "import type { LucideIcon } from \"lucide-react\";\nimport { Bell, Bolt, Globe, KeyRound, LineChart, Workflow } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { BlockContainer, SectionHeading } from \"@/registry/fenix-ui/blocks/section-heading\";\nimport { RevealGroup, RevealItem } from \"@/registry/fenix-ui/effects/reveal\";\n\ntype Feature = { icon: LucideIcon; title: string; text: string };\n\ntype FeatureGridProps = {\n  eyebrow?: string;\n  title?: string;\n  description?: string;\n  features?: ReadonlyArray<Feature>;\n  className?: string;\n};\n\nconst defaultFeatures: ReadonlyArray<Feature> = [\n  { icon: Bolt, title: \"Genuinely fast\", text: \"Every screen opens in under 100 ms, even with millions of rows.\" },\n  { icon: Workflow, title: \"Automations\", text: \"If-then rules that move, assign and notify for you.\" },\n  { icon: LineChart, title: \"Ready-made reports\", text: \"Charts that update themselves and can be shared with a link.\" },\n  { icon: Bell, title: \"Smart alerts\", text: \"We only ping you when something truly needs your attention.\" },\n  { icon: KeyRound, title: \"Secure access\", text: \"SSO, granular roles and a log of every action taken in the workspace.\" },\n  { icon: Globe, title: \"Wherever you are\", text: \"Web, iOS and Android apps always in sync, even offline.\" },\n];\n\nfunction FeatureGrid({\n  eyebrow = \"Features\",\n  title = \"Everything you need, nothing you don't\",\n  description = \"Six tools designed to work together, so you don't have to stitch ten different apps together.\",\n  features = defaultFeatures,\n  className,\n}: FeatureGridProps) {\n  return (\n    <section data-slot=\"feature-grid\" className={cn(\"py-20 sm:py-28\", className)}>\n      <BlockContainer>\n        <SectionHeading eyebrow={eyebrow} title={title} description={description} />\n        <RevealGroup className=\"mt-16 grid overflow-hidden rounded-3xl border border-border sm:grid-cols-2 lg:grid-cols-3\">\n          {features.map((feature) => (\n            <RevealItem key={feature.title} className=\"group/feature -mb-px -mr-px flex flex-col gap-3 border-b border-r border-border bg-card p-8 transition-colors duration-200 hover:bg-accent/40\">\n              <span className=\"flex size-10 items-center justify-center rounded-xl bg-fenix-blue-3 text-fenix-blue-11 transition-transform duration-[var(--fenix-duration-snappy)] ease-spring group-hover/feature:-translate-y-0.5 group-hover/feature:scale-105 motion-reduce:transform-none\">\n                <feature.icon className=\"size-5\" />\n              </span>\n              <h3 className=\"mt-2 text-title-sm\">{feature.title}</h3>\n              <p className=\"text-body-sm text-muted-foreground\">{feature.text}</p>\n            </RevealItem>\n          ))}\n        </RevealGroup>\n      </BlockContainer>\n    </section>\n  );\n}\n\nexport { FeatureGrid };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/feature-grid.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

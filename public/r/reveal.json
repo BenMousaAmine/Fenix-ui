@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reveal",
+  "title": "Reveal",
+  "description": "Scroll entrances, single or staggered.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/reveal.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { motion, type HTMLMotionProps, type Variants } from \"motion/react\";\nimport { spring, stagger as defaultStagger } from \"@/registry/fenix-ui/lib/motion\";\n\ntype RevealVariant = \"fade\" | \"up\" | \"down\" | \"blur\" | \"scale\";\n\nconst variants: Record<RevealVariant, Variants> = {\n  fade: { hidden: { opacity: 0 }, visible: { opacity: 1 } },\n  up: { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0 } },\n  down: { hidden: { opacity: 0, y: -24 }, visible: { opacity: 1, y: 0 } },\n  blur: { hidden: { opacity: 0, y: 8, filter: \"blur(10px)\" }, visible: { opacity: 1, y: 0, filter: \"blur(0px)\" } },\n  scale: { hidden: { opacity: 0, scale: 0.95 }, visible: { opacity: 1, scale: 1 } },\n};\n\ntype RevealProps = Omit<HTMLMotionProps<\"div\">, \"children\"> & {\n  children?: ReactNode;\n  variant?: RevealVariant;\n  delay?: number;\n  once?: boolean;\n  amount?: number;\n};\n\nfunction Reveal({ variant = \"up\", delay = 0, once = true, amount = 0.3, children, ...props }: RevealProps) {\n  return (\n    <motion.div\n      data-slot=\"reveal\"\n      initial=\"hidden\"\n      whileInView=\"visible\"\n      viewport={{ once, amount }}\n      variants={variants[variant]}\n      transition={{ ...spring.smooth, delay }}\n      {...props}\n    >\n      {children}\n    </motion.div>\n  );\n}\n\ntype RevealGroupProps = Omit<HTMLMotionProps<\"div\">, \"children\"> & {\n  children?: ReactNode;\n  stagger?: number;\n  once?: boolean;\n  amount?: number;\n};\n\nfunction RevealGroup({ stagger = defaultStagger, once = true, amount = 0.2, children, ...props }: RevealGroupProps) {\n  return (\n    <motion.div\n      data-slot=\"reveal-group\"\n      initial=\"hidden\"\n      whileInView=\"visible\"\n      viewport={{ once, amount }}\n      variants={{ hidden: {}, visible: { transition: { staggerChildren: stagger } } }}\n      {...props}\n    >\n      {children}\n    </motion.div>\n  );\n}\n\ntype RevealItemProps = Omit<HTMLMotionProps<\"div\">, \"children\"> & {\n  children?: ReactNode;\n  variant?: RevealVariant;\n};\n\nfunction RevealItem({ variant = \"up\", children, ...props }: RevealItemProps) {\n  return (\n    <motion.div data-slot=\"reveal-item\" variants={variants[variant]} transition={spring.smooth} {...props}>\n      {children}\n    </motion.div>\n  );\n}\n\nexport { Reveal, RevealGroup, RevealItem };\n",
+      "type": "registry:component",
+      "target": "@components/effects/reveal.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

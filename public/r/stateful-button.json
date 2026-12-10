@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stateful-button",
+  "title": "Stateful Button",
+  "description": "Button that goes from loading to success or error and back.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/button",
+    "@fenix-ui/spinner"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/stateful-button.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type ReactNode } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"motion/react\";\nimport { Check, X } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { spring } from \"@/registry/fenix-ui/lib/motion\";\nimport { buttonVariants, type ButtonProps } from \"@/registry/fenix-ui/ui/button\";\nimport { Spinner } from \"@/registry/fenix-ui/ui/spinner\";\n\ntype State = \"idle\" | \"loading\" | \"success\" | \"error\";\n\ntype StatefulButtonProps = {\n  action: () => Promise<unknown>;\n  children: ReactNode;\n  loadingLabel?: string;\n  successLabel?: string;\n  errorLabel?: string;\n  resetAfter?: number;\n  variant?: ButtonProps[\"variant\"];\n  size?: ButtonProps[\"size\"];\n  className?: string;\n};\n\nfunction StatefulButton({ action, children, loadingLabel = \"One moment…\", successLabel = \"Done\", errorLabel = \"Try again\", resetAfter = 1800, variant, size, className }: StatefulButtonProps) {\n  const [state, setState] = useState<State>(\"idle\");\n  const timer = useRef<number | undefined>(undefined);\n  const reduce = useReducedMotion();\n\n  useEffect(() => () => window.clearTimeout(timer.current), []);\n\n  const run = async () => {\n    if (state === \"loading\") return;\n    window.clearTimeout(timer.current);\n    setState(\"loading\");\n    try {\n      await action();\n      setState(\"success\");\n    } catch {\n      setState(\"error\");\n    }\n    timer.current = window.setTimeout(() => setState(\"idle\"), resetAfter);\n  };\n\n  const content: Record<State, ReactNode> = {\n    idle: children,\n    loading: (\n      <>\n        <Spinner label={loadingLabel} />\n        {loadingLabel}\n      </>\n    ),\n    success: (\n      <>\n        <Check className=\"stroke-3\" aria-hidden=\"true\" />\n        {successLabel}\n      </>\n    ),\n    error: (\n      <>\n        <X className=\"stroke-3\" aria-hidden=\"true\" />\n        {errorLabel}\n      </>\n    ),\n  };\n\n  return (\n    <motion.button\n      type=\"button\"\n      layout={!reduce}\n      transition={spring.snappy}\n      onClick={() => void run()}\n      aria-busy={state === \"loading\" || undefined}\n      data-state={state}\n      className={cn(\n        buttonVariants({ variant, size }),\n        \"overflow-hidden\",\n        state === \"success\" && \"bg-success text-success-foreground hover:bg-success\",\n        state === \"error\" && \"bg-destructive text-destructive-foreground hover:bg-destructive\",\n        className,\n      )}\n    >\n      <AnimatePresence mode=\"popLayout\" initial={false}>\n        <motion.span\n          key={state}\n          initial={reduce ? false : { opacity: 0, y: 10, filter: \"blur(4px)\" }}\n          animate={{ opacity: 1, y: 0, filter: \"blur(0px)\" }}\n          exit={reduce ? undefined : { opacity: 0, y: -10, filter: \"blur(4px)\" }}\n          transition={spring.snappy}\n          className=\"inline-flex items-center gap-2\"\n        >\n          {content[state]}\n        </motion.span>\n      </AnimatePresence>\n      <span className=\"sr-only\" aria-live=\"polite\">\n        {state === \"success\" ? successLabel : state === \"error\" ? errorLabel : \"\"}\n      </span>\n    </motion.button>\n  );\n}\n\nexport { StatefulButton };\n",
+      "type": "registry:component",
+      "target": "@components/effects/stateful-button.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

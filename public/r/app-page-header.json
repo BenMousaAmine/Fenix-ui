@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-page-header",
+  "title": "App Page Header",
+  "description": "App page header with actions, metadata and tabs.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/app-page-header.tsx",
+      "content": "import type { ReactElement, ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype HeaderTab = { label: string; href: string; count?: number };\n\ntype AppPageHeaderProps = {\n  title: ReactNode;\n  description?: ReactNode;\n  meta?: ReactNode;\n  actions?: ReactNode;\n  tabs?: ReadonlyArray<HeaderTab>;\n  activeTab?: string;\n  renderLink?: (href: string, children: ReactNode, props: { className: string; \"aria-current\"?: \"page\" }) => ReactElement;\n  className?: string;\n};\n\nconst defaultLink: NonNullable<AppPageHeaderProps[\"renderLink\"]> = (href, children, props) => (\n  <a href={href} {...props}>\n    {children}\n  </a>\n);\n\nfunction AppPageHeader({ title, description, meta, actions, tabs, activeTab, renderLink = defaultLink, className }: AppPageHeaderProps) {\n  return (\n    <div data-slot=\"app-page-header\" className={cn(\"flex flex-col gap-4 border-b border-border px-4 pt-6 md:px-6\", !tabs && \"pb-6\", className)}>\n      <div className=\"flex flex-wrap items-start justify-between gap-4\">\n        <div className=\"flex min-w-0 flex-col gap-1\">\n          <h1 className=\"text-title-lg\">{title}</h1>\n          {description && <p className=\"text-body-sm text-muted-foreground\">{description}</p>}\n          {meta && <div className=\"mt-1 flex flex-wrap items-center gap-3 text-footnote text-muted-foreground\">{meta}</div>}\n        </div>\n        {actions && <div className=\"flex flex-wrap items-center gap-2\">{actions}</div>}\n      </div>\n      {tabs && (\n        <nav aria-label=\"Page sections\" className=\"-mb-px flex gap-1 overflow-x-auto [scrollbar-width:none]\">\n          {tabs.map((tab) => {\n            const active = tab.href === activeTab;\n            return (\n              <span key={tab.href} className=\"shrink-0\">\n                {renderLink(\n                  tab.href,\n                  <>\n                    {tab.label}\n                    {tab.count !== undefined && <span className=\"rounded-full bg-muted px-1.5 text-caption tabular-nums text-muted-foreground\">{tab.count}</span>}\n                  </>,\n                  {\n                    className: cn(\n                      \"flex items-center gap-2 border-b-2 px-3 pb-3 pt-1 text-body-sm font-medium outline-none transition-colors focus-visible:text-foreground\",\n                      active ? \"border-primary text-foreground\" : \"border-transparent text-muted-foreground hover:text-foreground\",\n                    ),\n                    ...(active ? { \"aria-current\": \"page\" as const } : {}),\n                  },\n                )}\n              </span>\n            );\n          })}\n        </nav>\n      )}\n    </div>\n  );\n}\n\nexport { AppPageHeader };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/app-page-header.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

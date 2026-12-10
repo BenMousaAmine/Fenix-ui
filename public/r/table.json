@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table",
+  "title": "Table",
+  "description": "Table with 4 styles (lines, striped, grid, borderless) and 3 densities.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/ui/table.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/utils\";\n\nconst tableVariants = cva(\"w-full caption-bottom text-body-sm\", {\n  variants: {\n    variant: {\n      lines: \"\",\n      striped:\n        \"[&_tbody_tr]:border-0 [&_tbody_tr:nth-child(even)]:bg-muted/50 [&_tbody_tr:nth-child(even)>[data-pinned]]:bg-[color-mix(in_oklab,var(--muted)_50%,var(--card))]\",\n      grid: \"[&_td]:border-r [&_td]:border-border [&_td:last-child]:border-r-0 [&_th]:border-r [&_th]:border-border [&_th:last-child]:border-r-0\",\n      plain: \"[&_tr]:border-0\",\n    },\n    density: {\n      compact: \"[&_td]:py-1.5 [&_th]:h-8\",\n      normal: \"\",\n      comfortable: \"[&_td]:py-4 [&_th]:h-12\",\n    },\n  },\n  defaultVariants: {\n    variant: \"lines\",\n    density: \"normal\",\n  },\n});\n\ntype TableVariants = VariantProps<typeof tableVariants>;\ntype TableVariant = NonNullable<TableVariants[\"variant\"]>;\ntype TableDensity = NonNullable<TableVariants[\"density\"]>;\n\nfunction Table({ className, variant, density, ...props }: ComponentProps<\"table\"> & TableVariants) {\n  return (\n    <div data-slot=\"table-container\" className=\"relative w-full overflow-x-auto\">\n      <table data-slot=\"table\" data-variant={variant ?? \"lines\"} className={cn(tableVariants({ variant, density }), className)} {...props} />\n    </div>\n  );\n}\n\nfunction TableHeader({ className, ...props }: ComponentProps<\"thead\">) {\n  return <thead data-slot=\"table-header\" className={cn(\"[&_tr]:border-b [&_tr]:border-border\", className)} {...props} />;\n}\n\nfunction TableBody({ className, ...props }: ComponentProps<\"tbody\">) {\n  return <tbody data-slot=\"table-body\" className={cn(\"[&_tr:last-child]:border-0\", className)} {...props} />;\n}\n\nfunction TableFooter({ className, ...props }: ComponentProps<\"tfoot\">) {\n  return <tfoot data-slot=\"table-footer\" className={cn(\"border-t border-border bg-muted/50 font-medium [&>tr]:last:border-b-0\", className)} {...props} />;\n}\n\nfunction TableRow({ className, ...props }: ComponentProps<\"tr\">) {\n  return (\n    <tr\n      data-slot=\"table-row\"\n      className={cn(\"border-b border-border transition-colors duration-150 hover:bg-muted/50 data-[state=selected]:bg-fenix-blue-2\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction TableHead({ className, ...props }: ComponentProps<\"th\">) {\n  return (\n    <th\n      data-slot=\"table-head\"\n      className={cn(\"h-10 whitespace-nowrap px-3 text-left align-middle text-footnote font-medium text-muted-foreground [&:has([role=checkbox])]:w-10 [&:has([role=checkbox])]:pr-0\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction TableCell({ className, ...props }: ComponentProps<\"td\">) {\n  return (\n    <td\n      data-slot=\"table-cell\"\n      className={cn(\"whitespace-nowrap px-3 py-2.5 align-middle tabular-nums [&:has([role=checkbox])]:pr-0\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction TableCaption({ className, ...props }: ComponentProps<\"caption\">) {\n  return <caption data-slot=\"table-caption\" className={cn(\"mt-4 text-footnote text-muted-foreground\", className)} {...props} />;\n}\n\nexport { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow, tableVariants };\nexport type { TableDensity, TableVariant };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

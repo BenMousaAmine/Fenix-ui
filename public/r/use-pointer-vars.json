@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-pointer-vars",
+  "title": "Use Pointer Vars",
+  "description": "Writes the pointer position to CSS variables.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/hooks/use-pointer-vars.ts",
+      "content": "\"use client\";\n\nimport { useCallback, type PointerEvent, type PointerEventHandler } from \"react\";\n\nexport function usePointerVars<T extends HTMLElement>(onPointerMove?: PointerEventHandler<T>): PointerEventHandler<T> {\n  return useCallback(\n    (event: PointerEvent<T>) => {\n      const element = event.currentTarget;\n      const rect = element.getBoundingClientRect();\n      const x = event.clientX - rect.left;\n      const y = event.clientY - rect.top;\n      element.style.setProperty(\"--mx\", `${x}px`);\n      element.style.setProperty(\"--my\", `${y}px`);\n      element.style.setProperty(\"--px\", (x / rect.width).toFixed(3));\n      element.style.setProperty(\"--py\", (y / rect.height).toFixed(3));\n      onPointerMove?.(event);\n    },\n    [onPointerMove],\n  );\n}\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:hook"
+}

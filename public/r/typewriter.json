@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "typewriter",
+  "title": "Typewriter",
+  "description": "Typewriter text that cycles through several words.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/typewriter.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype TypewriterProps = {\n  words: ReadonlyArray<string>;\n  typeSpeed?: number;\n  deleteSpeed?: number;\n  pause?: number;\n  loop?: boolean;\n  className?: string;\n  caretClassName?: string;\n};\n\nfunction Typewriter({ words, typeSpeed = 70, deleteSpeed = 40, pause = 1600, loop = true, className, caretClassName }: TypewriterProps) {\n  const reduce = useReducedMotion();\n  const [index, setIndex] = useState(0);\n  const [text, setText] = useState(\"\");\n  const [deleting, setDeleting] = useState(false);\n  const word = words[index % words.length] ?? \"\";\n\n  useEffect(() => {\n    if (reduce) return;\n    const done = !deleting && text === word;\n    const empty = deleting && text === \"\";\n    const last = !loop && index === words.length - 1;\n    if (done && last) return;\n    const delay = done ? pause : deleting ? deleteSpeed : typeSpeed + Math.random() * 40;\n    const timer = window.setTimeout(() => {\n      if (done) setDeleting(true);\n      else if (empty) {\n        setDeleting(false);\n        setIndex((value) => value + 1);\n      } else setText(deleting ? word.slice(0, text.length - 1) : word.slice(0, text.length + 1));\n    }, delay);\n    return () => window.clearTimeout(timer);\n  }, [text, deleting, word, index, words.length, loop, pause, typeSpeed, deleteSpeed, reduce]);\n\n  return (\n    <span data-slot=\"typewriter\" className={cn(\"inline-flex items-baseline\", className)} aria-live=\"polite\">\n      <span className=\"sr-only\">{word}</span>\n      <span aria-hidden=\"true\">{reduce ? word : text}</span>\n      <span aria-hidden=\"true\" data-fenix-motion className={cn(\"ml-0.5 inline-block h-[1em] w-[0.08em] translate-y-[0.12em] bg-current [animation:fenix-caret_1s_steps(1)_infinite]\", caretClassName)} />\n    </span>\n  );\n}\n\nexport { Typewriter };\n",
+      "type": "registry:component",
+      "target": "@components/effects/typewriter.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flickering-grid",
+  "title": "Flickering Grid",
+  "description": "Grid of small squares that flicker gently.",
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/use-canvas-loop"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/flickering-grid.tsx",
+      "content": "\"use client\";\n\nimport { useRef } from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { useCanvasLoop } from \"@/registry/fenix-ui/hooks/use-canvas-loop\";\n\ntype FlickeringGridProps = {\n  square?: number;\n  gap?: number;\n  chance?: number;\n  maxOpacity?: number;\n  className?: string;\n};\n\nfunction FlickeringGrid({ square = 4, gap = 6, chance = 0.25, maxOpacity = 0.35, className }: FlickeringGridProps) {\n  const canvas = useRef<HTMLCanvasElement>(null);\n  const cells = useRef<Float32Array>(new Float32Array(0));\n  const columns = useRef(0);\n\n  useCanvasLoop(canvas, ({ context, width, height, delta, resized }) => {\n    const step = square + gap;\n    if (resized) {\n      columns.current = Math.ceil(width / step);\n      const rows = Math.ceil(height / step);\n      cells.current = Float32Array.from({ length: columns.current * rows }, () => Math.random() * maxOpacity);\n    }\n    const list = cells.current;\n    const flips = chance * (delta / 16);\n    for (let index = 0; index < list.length; index += 1) {\n      if (Math.random() < flips * 0.06) list[index] = Math.random() * maxOpacity;\n    }\n    context.clearRect(0, 0, width, height);\n    context.fillStyle = getComputedStyle(context.canvas).color;\n    for (let index = 0; index < list.length; index += 1) {\n      const column = index % columns.current;\n      const row = Math.floor(index / columns.current);\n      context.globalAlpha = list[index] ?? 0;\n      context.fillRect(column * step, row * step, square, square);\n    }\n    context.globalAlpha = 1;\n  });\n\n  return <canvas ref={canvas} aria-hidden=\"true\" data-slot=\"flickering-grid\" className={cn(\"pointer-events-none absolute inset-0 -z-10 size-full text-primary\", className)} />;\n}\n\nexport { FlickeringGrid };\n",
+      "type": "registry:component",
+      "target": "@components/effects/flickering-grid.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

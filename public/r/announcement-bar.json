@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "announcement-bar",
+  "title": "Announcement Bar",
+  "description": "Dismissible announcement bar that remembers the choice.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/announcement-bar.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { AnimatePresence, motion } from \"motion/react\";\nimport { ArrowRight, X } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { spring } from \"@/registry/fenix-ui/lib/motion\";\n\ntype AnnouncementBarProps = {\n  badge?: string;\n  message?: string;\n  href?: string;\n  linkLabel?: string;\n  dismissible?: boolean;\n  storageKey?: string | null;\n  className?: string;\n};\n\nfunction AnnouncementBar({\n  badge = \"New\",\n  message = \"Fenix 2.0 is here: Liquid Glass materials and new animations.\",\n  href = \"#\",\n  linkLabel = \"See what's new\",\n  dismissible = true,\n  storageKey = \"fenix-announcement\",\n  className,\n}: AnnouncementBarProps) {\n  const [open, setOpen] = useState(true);\n\n  useEffect(() => {\n    if (!storageKey) return;\n    try {\n      if (window.localStorage.getItem(storageKey) === \"closed\") setOpen(false);\n    } catch {\n      setOpen(true);\n    }\n  }, [storageKey]);\n\n  const close = () => {\n    setOpen(false);\n    if (!storageKey) return;\n    try {\n      window.localStorage.setItem(storageKey, \"closed\");\n    } catch {\n      setOpen(false);\n    }\n  };\n\n  return (\n    <AnimatePresence initial={false}>\n      {open && (\n        <motion.div\n          data-slot=\"announcement-bar\"\n          role=\"region\"\n          aria-label=\"Announcement\"\n          initial={{ height: 0, opacity: 0 }}\n          animate={{ height: \"auto\", opacity: 1 }}\n          exit={{ height: 0, opacity: 0 }}\n          transition={spring.smooth}\n          className={cn(\"relative overflow-hidden bg-fenix-black text-fenix-white\", className)}\n        >\n          <div aria-hidden=\"true\" className=\"absolute inset-0 bg-[radial-gradient(60%_120%_at_50%_0%,color-mix(in_oklch,var(--fenix-blue-9)_45%,transparent),transparent)]\" />\n          <div className=\"relative mx-auto flex max-w-content items-center justify-center gap-3 px-12 py-2.5 text-footnote\">\n            <span className=\"hidden rounded-full bg-white/15 px-2 py-0.5 text-caption font-medium sm:inline\">{badge}</span>\n            <span className=\"truncate\">{message}</span>\n            <a href={href} className=\"group/link inline-flex shrink-0 items-center gap-1 font-medium underline-offset-4 hover:underline\">\n              {linkLabel}\n              <ArrowRight className=\"size-3.5 transition-transform duration-150 group-hover/link:translate-x-0.5\" />\n            </a>\n          </div>\n          {dismissible && (\n            <button type=\"button\" onClick={close} aria-label=\"Dismiss announcement\" className=\"absolute right-2 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-white/70 outline-none transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-3 focus-visible:ring-white/40\">\n              <X className=\"size-4\" />\n            </button>\n          )}\n        </motion.div>\n      )}\n    </AnimatePresence>\n  );\n}\n\nexport { AnnouncementBar };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/announcement-bar.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

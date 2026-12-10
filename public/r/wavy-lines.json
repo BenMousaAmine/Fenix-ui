@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wavy-lines",
+  "title": "Wavy Lines",
+  "description": "Wavy, blurred lines that flow on canvas.",
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/use-canvas-loop"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/wavy-lines.tsx",
+      "content": "\"use client\";\n\nimport { useRef } from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { readPalette, useCanvasLoop } from \"@/registry/fenix-ui/hooks/use-canvas-loop\";\n\ntype WavyLinesProps = {\n  colors?: ReadonlyArray<string>;\n  amplitude?: number;\n  speed?: number;\n  blur?: number;\n  className?: string;\n};\n\nfunction WavyLines({ colors = [\"var(--primary)\", \"var(--fenix-cyan-9)\", \"var(--fenix-purple-9)\", \"var(--fenix-pink-9)\", \"var(--fenix-teal-9)\"], amplitude = 60, speed = 1, blur = 6, className }: WavyLinesProps) {\n  const canvas = useRef<HTMLCanvasElement>(null);\n  const palette = useRef<HTMLDivElement>(null);\n  const resolved = useRef<Array<string>>([]);\n  const tick = useRef(0);\n\n  useCanvasLoop(canvas, ({ context, width, height, time, resized }) => {\n    if (resized || tick.current++ % 60 === 0) resolved.current = readPalette(palette.current);\n    context.clearRect(0, 0, width, height);\n    context.lineWidth = 34;\n    context.lineCap = \"round\";\n    context.filter = `blur(${blur}px)`;\n    context.globalAlpha = 0.55;\n    const t = (time / 1000) * speed;\n    resolved.current.forEach((color, index) => {\n      context.strokeStyle = color;\n      context.beginPath();\n      for (let x = -40; x <= width + 40; x += 8) {\n        const y =\n          height / 2 +\n          Math.sin(x * 0.004 + t * 0.6 + index * 1.3) * amplitude +\n          Math.sin(x * 0.011 - t * 0.9 + index * 0.7) * amplitude * 0.35 +\n          (index - (resolved.current.length - 1) / 2) * 18;\n        if (x === -40) context.moveTo(x, y);\n        else context.lineTo(x, y);\n      }\n      context.stroke();\n    });\n    context.filter = \"none\";\n    context.globalAlpha = 1;\n  });\n\n  return (\n    <>\n      <div ref={palette} aria-hidden=\"true\" className=\"hidden\">\n        {colors.map((color) => (\n          <span key={color} style={{ color }} />\n        ))}\n      </div>\n      <canvas ref={canvas} aria-hidden=\"true\" data-slot=\"wavy-lines\" className={cn(\"pointer-events-none absolute inset-0 -z-10 size-full\", className)} />\n    </>\n  );\n}\n\nexport { WavyLines };\n",
+      "type": "registry:component",
+      "target": "@components/effects/wavy-lines.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

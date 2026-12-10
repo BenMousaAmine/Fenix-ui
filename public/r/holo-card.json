@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "holo-card",
+  "title": "Holo Card",
+  "description": "Holographic card with foil that changes with the angle.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/holo-card.tsx",
+      "content": "\"use client\";\n\nimport { useRef, type PointerEvent, type ReactNode } from \"react\";\nimport { motion, useMotionValue, useReducedMotion, useSpring, type HTMLMotionProps } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\nimport { springSpecs, toPhysics } from \"@/registry/fenix-ui/lib/motion\";\n\nconst holoSpring = toPhysics(springSpecs.smooth);\n\nconst foil =\n  \"repeating-linear-gradient(115deg, oklch(0.78 0.16 20) 0%, oklch(0.85 0.15 85) 7%, oklch(0.82 0.16 150) 14%, oklch(0.78 0.14 220) 21%, oklch(0.72 0.18 300) 28%, oklch(0.78 0.16 20) 35%)\";\n\nconst sparkle =\n  \"repeating-radial-gradient(circle at 30% 30%, oklch(1 0 0 / 0.5) 0 1px, transparent 1px 7px), repeating-radial-gradient(circle at 70% 60%, oklch(1 0 0 / 0.35) 0 1px, transparent 1px 11px)\";\n\ntype HoloCardProps = Omit<HTMLMotionProps<\"div\">, \"children\"> & {\n  children?: ReactNode;\n  max?: number;\n};\n\nfunction HoloCard({ className, max = 14, children, style, onPointerMove, onPointerLeave, ...props }: HoloCardProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const reduce = useReducedMotion();\n  const rotateX = useSpring(useMotionValue(0), holoSpring);\n  const rotateY = useSpring(useMotionValue(0), holoSpring);\n\n  const handleMove = (event: PointerEvent<HTMLDivElement>) => {\n    onPointerMove?.(event);\n    const element = ref.current;\n    if (!element) return;\n    const rect = element.getBoundingClientRect();\n    const px = (event.clientX - rect.left) / rect.width;\n    const py = (event.clientY - rect.top) / rect.height;\n    element.style.setProperty(\"--px\", px.toFixed(3));\n    element.style.setProperty(\"--py\", py.toFixed(3));\n    if (reduce) return;\n    rotateX.set((0.5 - py) * max * 2);\n    rotateY.set((px - 0.5) * max * 2);\n  };\n\n  const handleLeave = (event: PointerEvent<HTMLDivElement>) => {\n    onPointerLeave?.(event);\n    rotateX.set(0);\n    rotateY.set(0);\n  };\n\n  return (\n    <motion.div\n      ref={ref}\n      data-slot=\"holo-card\"\n      onPointerMove={handleMove}\n      onPointerLeave={handleLeave}\n      style={{ rotateX, rotateY, transformPerspective: 800, ...style }}\n      className={cn(\"group/holo relative isolate overflow-hidden rounded-2xl border border-white/15 bg-fenix-black text-fenix-white shadow-lg will-change-transform\", className)}\n      {...props}\n    >\n      {children}\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 opacity-30 mix-blend-color-dodge transition-opacity duration-[var(--fenix-duration-smooth)] group-hover/holo:opacity-80\"\n        style={{\n          backgroundImage: `${sparkle}, ${foil}`,\n          backgroundSize: \"auto, 300% 300%\",\n          backgroundPosition: \"0 0, calc(var(--px, 0.5) * 100%) calc(var(--py, 0.5) * 100%)\",\n        }}\n      />\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 opacity-0 mix-blend-overlay transition-opacity duration-[var(--fenix-duration-snappy)] group-hover/holo:opacity-100\"\n        style={{ background: \"radial-gradient(farthest-corner circle at calc(var(--px, 0.5) * 100%) calc(var(--py, 0.5) * 100%), oklch(1 0 0 / 0.8) 0%, oklch(1 0 0 / 0.15) 35%, transparent 70%)\" }}\n      />\n    </motion.div>\n  );\n}\n\nexport { HoloCard };\n",
+      "type": "registry:component",
+      "target": "@components/effects/holo-card.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

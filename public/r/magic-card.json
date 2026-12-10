@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "magic-card",
+  "title": "Magic Card",
+  "description": "Border that lights up near the cursor.",
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/use-pointer-vars"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/magic-card.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { usePointerVars } from \"@/registry/fenix-ui/hooks/use-pointer-vars\";\n\ntype MagicCardProps = ComponentProps<\"div\"> & {\n  color?: string;\n  radius?: number;\n  innerClassName?: string;\n};\n\nfunction MagicCard({ className, innerClassName, color = \"var(--primary)\", radius = 260, onPointerMove, children, ...props }: MagicCardProps) {\n  const handlePointer = usePointerVars<HTMLDivElement>(onPointerMove);\n  return (\n    <div\n      data-slot=\"magic-card\"\n      onPointerMove={handlePointer}\n      className={cn(\"group/magic relative rounded-2xl p-px\", className)}\n      style={{ background: `radial-gradient(${radius}px circle at var(--mx, -999px) var(--my, -999px), ${color}, var(--border) 55%)` }}\n      {...props}\n    >\n      <div className={cn(\"relative isolate h-full overflow-hidden rounded-[calc(var(--radius-2xl)-1px)] bg-card\", innerClassName)}>\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-[var(--fenix-duration-snappy)] group-hover/magic:opacity-100\"\n          style={{ background: `radial-gradient(${radius * 0.8}px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklch, ${color} 14%, transparent), transparent 70%)` }}\n        />\n        {children}\n      </div>\n    </div>\n  );\n}\n\nexport { MagicCard };\n",
+      "type": "registry:component",
+      "target": "@components/effects/magic-card.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

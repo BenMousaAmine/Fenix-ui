@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "swipe-row",
+  "title": "Swipe Row",
+  "description": "Row that reveals actions when swiped, with a button for keyboard and screen readers.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/swipe-row.tsx",
+      "content": "\"use client\";\n\nimport { useRef, useState, type ReactNode } from \"react\";\nimport { animate, motion, useMotionValue, useReducedMotion } from \"motion/react\";\nimport { MoreHorizontal } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { spring } from \"@/registry/fenix-ui/lib/motion\";\n\nexport type SwipeAction = {\n  id: string;\n  label: string;\n  icon: ReactNode;\n  tone?: \"neutral\" | \"primary\" | \"danger\";\n  onSelect: () => void;\n};\n\nconst tones = {\n  neutral: \"bg-fenix-gray-9 text-white\",\n  primary: \"bg-primary text-primary-foreground\",\n  danger: \"bg-destructive text-destructive-foreground\",\n} as const;\n\nconst ACTION = 76;\n\ntype SwipeRowProps = {\n  actions: ReadonlyArray<SwipeAction>;\n  children: ReactNode;\n  label: string;\n  className?: string;\n};\n\nfunction SwipeRow({ actions, children, label, className }: SwipeRowProps) {\n  const x = useMotionValue(0);\n  const [open, setOpen] = useState(false);\n  const reduce = useReducedMotion();\n  const width = actions.length * ACTION;\n  const first = useRef<HTMLButtonElement>(null);\n  const transition = reduce ? { duration: 0 } : spring.snappy;\n\n  const settle = (next: boolean) => {\n    setOpen(next);\n    void animate(x, next ? -width : 0, transition);\n  };\n\n  return (\n    <div data-slot=\"swipe-row\" data-open={open || undefined} className={cn(\"relative overflow-hidden rounded-2xl bg-muted\", className)}>\n      <div className=\"absolute inset-y-0 right-0 flex\" style={{ width }} aria-hidden={!open}>\n        {actions.map((action, index) => (\n          <button\n            key={action.id}\n            ref={index === 0 ? first : undefined}\n            type=\"button\"\n            tabIndex={open ? 0 : -1}\n            onClick={() => {\n              action.onSelect();\n              settle(false);\n            }}\n            className={cn(\"flex h-full flex-col items-center justify-center gap-1 text-caption font-medium outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-white/70 [&_svg]:size-4.5\", tones[action.tone ?? \"neutral\"])}\n            style={{ width: ACTION }}\n          >\n            {action.icon}\n            {action.label}\n          </button>\n        ))}\n      </div>\n      <motion.div\n        drag=\"x\"\n        dragDirectionLock\n        dragConstraints={{ left: -width, right: 0 }}\n        dragElastic={{ left: 0.12, right: 0.02 }}\n        dragMomentum={false}\n        style={{ x }}\n        onDragEnd={(_, info) => settle(x.get() < -width / 2 || info.velocity.x < -400)}\n        onKeyDown={(event) => {\n          if (event.key === \"Escape\" && open) settle(false);\n        }}\n        className=\"relative flex touch-pan-y items-center gap-3 rounded-[inherit] bg-card px-4 py-3 ring-1 ring-inset ring-border\"\n      >\n        <div className=\"min-w-0 flex-1\">{children}</div>\n        <button\n          type=\"button\"\n          aria-expanded={open}\n          aria-label={open ? `Close actions for ${label}` : `Actions for ${label}`}\n          onClick={() => {\n            settle(!open);\n            if (!open) window.setTimeout(() => first.current?.focus(), 60);\n          }}\n          className=\"flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50\"\n        >\n          <MoreHorizontal className=\"size-4\" aria-hidden=\"true\" />\n        </button>\n      </motion.div>\n    </div>\n  );\n}\n\nexport { SwipeRow };\n",
+      "type": "registry:component",
+      "target": "@components/effects/swipe-row.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

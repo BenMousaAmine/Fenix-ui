@@ -1,0 +1,84 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "template-workspace",
+  "title": "Template Workspace",
+  "description": "SaaS app: overview, customers with details, integrations and webhooks, billing and settings.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/app-shell",
+    "@fenix-ui/toast",
+    "@fenix-ui/template-link",
+    "@fenix-ui/dashboard-overview",
+    "@fenix-ui/trial-banner",
+    "@fenix-ui/resource-list",
+    "@fenix-ui/button",
+    "@fenix-ui/resource-detail",
+    "@fenix-ui/app-page-header",
+    "@fenix-ui/connected-integrations",
+    "@fenix-ui/event-log",
+    "@fenix-ui/webhooks",
+    "@fenix-ui/plan-usage",
+    "@fenix-ui/settings-billing",
+    "@fenix-ui/audit-log",
+    "@fenix-ui/settings-account",
+    "@fenix-ui/settings-api-keys",
+    "@fenix-ui/settings-layout",
+    "@fenix-ui/settings-notifications",
+    "@fenix-ui/settings-profile",
+    "@fenix-ui/settings-team"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/templates/workspace/workspace-shell.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport Link from \"next/link\";\nimport { useRouter } from \"next/navigation\";\nimport { CreditCard, LayoutDashboard, Plug, Plus, Settings, Upload, Users } from \"lucide-react\";\nimport { AppShell, type NavSection } from \"@/registry/fenix-ui/blocks/app-shell\";\nimport { Toaster, toast } from \"@/registry/fenix-ui/ui/toast\";\nimport { TemplateBase, useTemplateHref, useTemplatePath } from \"@/registry/fenix-ui/templates/template-link\";\n\nconst titles: Record<string, string> = {\n  \"/\": \"Overview\",\n  \"/customers\": \"Customers\",\n  \"/customers/detail\": \"Customer details\",\n  \"/integrations\": \"Integrations\",\n  \"/billing\": \"Billing\",\n  \"/settings\": \"Settings\",\n};\n\nfunction Frame({ children }: { children: ReactNode }) {\n  const to = useTemplateHref();\n  const path = useTemplatePath();\n  const router = useRouter();\n  const nav: ReadonlyArray<NavSection> = [\n    {\n      label: \"General\",\n      items: [\n        { label: \"Overview\", href: to(\"/\"), icon: LayoutDashboard },\n        { label: \"Customers\", href: to(\"/customers\"), icon: Users, badge: \"64\" },\n      ],\n    },\n    {\n      label: \"Workspace\",\n      items: [\n        { label: \"Integrations\", href: to(\"/integrations\"), icon: Plug },\n        { label: \"Billing\", href: to(\"/billing\"), icon: CreditCard },\n        { label: \"Settings\", href: to(\"/settings\"), icon: Settings },\n      ],\n    },\n  ];\n  const active = path.startsWith(\"/customers\") ? to(\"/customers\") : to(path);\n  const crumbs = path === \"/customers/detail\" ? [{ label: \"Fenix Studio\", href: to(\"/\") }, { label: \"Customers\", href: to(\"/customers\") }, { label: \"Lumen Inc.\" }] : [{ label: \"Fenix Studio\", href: to(\"/\") }, { label: titles[path] ?? \"Page\" }];\n  return (\n    <AppShell\n      nav={nav}\n      activeHref={active}\n      breadcrumbs={crumbs}\n      renderLink={(target) => <Link href={target} />}\n      onNavigate={(target) => router.push(target)}\n      commands={[\n        { label: \"New customer\", icon: Plus, shortcut: \"⌘N\", onSelect: () => toast.success(\"New customer created\") },\n        { label: \"Import from CSV\", icon: Upload, onSelect: () => router.push(to(\"/customers\")) },\n        { label: \"Open billing\", icon: CreditCard, onSelect: () => router.push(to(\"/billing\")) },\n      ]}\n    >\n      {children}\n    </AppShell>\n  );\n}\n\nfunction WorkspaceShell({ base, children }: { base: string; children: ReactNode }) {\n  return (\n    <TemplateBase base={base}>\n      <Frame>{children}</Frame>\n      <Toaster position=\"bottom-right\" />\n    </TemplateBase>\n  );\n}\n\nexport { WorkspaceShell };\n",
+      "type": "registry:component",
+      "target": "@components/templates/workspace/workspace-shell.tsx"
+    },
+    {
+      "path": "registry/fenix-ui/templates/workspace/layout.tsx",
+      "content": "import type { Metadata } from \"next\";\nimport type { ReactNode } from \"react\";\nimport { WorkspaceShell } from \"@/registry/fenix-ui/templates/workspace/workspace-shell\";\n\nexport const metadata: Metadata = {\n  title: { default: \"Fenix Studio\", template: \"%s · Fenix Studio\" },\n  description: \"Your team's workspace.\",\n};\n\nexport default function WorkspaceLayout({ children }: { children: ReactNode }) {\n  return <WorkspaceShell base=\"/workspace\">{children}</WorkspaceShell>;\n}\n",
+      "type": "registry:page",
+      "target": "app/workspace/layout.tsx"
+    },
+    {
+      "path": "registry/fenix-ui/templates/workspace/workspace-overview.tsx",
+      "content": "\"use client\";\n\nimport { DashboardOverview } from \"@/registry/fenix-ui/blocks/dashboard-overview\";\nimport { TrialBanner } from \"@/registry/fenix-ui/blocks/trial-banner\";\n\nexport default function WorkspaceOverview() {\n  return (\n    <div className=\"flex flex-col\">\n      <TrialBanner />\n      <DashboardOverview />\n    </div>\n  );\n}\n",
+      "type": "registry:page",
+      "target": "app/workspace/page.tsx"
+    },
+    {
+      "path": "registry/fenix-ui/templates/workspace/workspace-customers.tsx",
+      "content": "\"use client\";\n\nimport { ArrowUpRight } from \"lucide-react\";\nimport { ResourceList } from \"@/registry/fenix-ui/blocks/resource-list\";\nimport { buttonVariants } from \"@/registry/fenix-ui/ui/button\";\nimport { TemplateLink } from \"@/registry/fenix-ui/templates/template-link\";\n\nexport default function WorkspaceCustomers() {\n  return (\n    <div className=\"flex flex-col\">\n      <div className=\"flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/30 px-4 py-3 md:px-6\">\n        <p className=\"text-footnote text-muted-foreground\">Open a customer's details to see history, notes and invoices.</p>\n        <TemplateLink href=\"/customers/detail\" className={buttonVariants({ size: \"sm\", variant: \"outline\" })}>\n          Lumen Inc. details\n          <ArrowUpRight />\n        </TemplateLink>\n      </div>\n      <ResourceList />\n    </div>\n  );\n}\n",
+      "type": "registry:page",
+      "target": "app/workspace/customers/page.tsx"
+    },
+    {
+      "path": "registry/fenix-ui/templates/workspace/workspace-customer-detail.tsx",
+      "content": "\"use client\";\n\nimport { ResourceDetail } from \"@/registry/fenix-ui/blocks/resource-detail\";\n\nexport default function WorkspaceCustomerDetail() {\n  return <ResourceDetail />;\n}\n",
+      "type": "registry:page",
+      "target": "app/workspace/customers/detail/page.tsx"
+    },
+    {
+      "path": "registry/fenix-ui/templates/workspace/workspace-integrations.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Plus } from \"lucide-react\";\nimport { AppPageHeader } from \"@/registry/fenix-ui/blocks/app-page-header\";\nimport { ConnectedIntegrations } from \"@/registry/fenix-ui/blocks/connected-integrations\";\nimport { EventLog } from \"@/registry/fenix-ui/blocks/event-log\";\nimport { Webhooks } from \"@/registry/fenix-ui/blocks/webhooks\";\nimport { Button } from \"@/registry/fenix-ui/ui/button\";\nimport { toast } from \"@/registry/fenix-ui/ui/toast\";\n\nexport default function WorkspaceIntegrations() {\n  const [tab, setTab] = useState(\"apps\");\n  return (\n    <div className=\"flex flex-col\">\n      <AppPageHeader\n        title=\"Integrations\"\n        description=\"Connected apps, webhooks for your systems and live events.\"\n        actions={\n          <Button size=\"sm\" onClick={() => toast(\"Opening the integrations directory\")}>\n            <Plus />\n            Browse apps\n          </Button>\n        }\n        tabs={[\n          { label: \"Connected apps\", href: \"apps\" },\n          { label: \"Webhooks\", href: \"webhooks\" },\n          { label: \"Events\", href: \"events\" },\n        ]}\n        activeTab={tab}\n        renderLink={(href, children, props) => (\n          <button type=\"button\" onClick={() => setTab(href)} {...props}>\n            {children}\n          </button>\n        )}\n      />\n      <div className=\"p-4 md:p-6\">\n        {tab === \"apps\" && <ConnectedIntegrations />}\n        {tab === \"webhooks\" && <Webhooks />}\n        {tab === \"events\" && <EventLog />}\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:page",
+      "target": "app/workspace/integrations/page.tsx"
+    },
+    {
+      "path": "registry/fenix-ui/templates/workspace/workspace-billing.tsx",
+      "content": "\"use client\";\n\nimport { AppPageHeader } from \"@/registry/fenix-ui/blocks/app-page-header\";\nimport { PlanUsage } from \"@/registry/fenix-ui/blocks/plan-usage\";\nimport { SettingsBilling } from \"@/registry/fenix-ui/blocks/settings-billing\";\n\nexport default function WorkspaceBilling() {\n  return (\n    <div className=\"flex flex-col\">\n      <AppPageHeader title=\"Billing\" description=\"Plan, monthly usage, payment methods and invoices.\" />\n      <div className=\"flex flex-col gap-6 p-4 md:p-6\">\n        <PlanUsage />\n        <SettingsBilling />\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:page",
+      "target": "app/workspace/billing/page.tsx"
+    },
+    {
+      "path": "registry/fenix-ui/templates/workspace/workspace-settings.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { BarChart3, Bell, History, KeyRound, User, Users } from \"lucide-react\";\nimport { AuditLog } from \"@/registry/fenix-ui/blocks/audit-log\";\nimport { SettingsAccount } from \"@/registry/fenix-ui/blocks/settings-account\";\nimport { SettingsApiKeys } from \"@/registry/fenix-ui/blocks/settings-api-keys\";\nimport { SettingsLayout } from \"@/registry/fenix-ui/blocks/settings-layout\";\nimport { SettingsNotifications } from \"@/registry/fenix-ui/blocks/settings-notifications\";\nimport { SettingsProfile } from \"@/registry/fenix-ui/blocks/settings-profile\";\nimport { SettingsTeam } from \"@/registry/fenix-ui/blocks/settings-team\";\n\nconst sections = [\n  { id: \"profile\", label: \"Profile\", icon: User },\n  { id: \"account\", label: \"Account and security\", icon: KeyRound },\n  { id: \"team\", label: \"Team\", icon: Users },\n  { id: \"notifications\", label: \"Notifications\", icon: Bell },\n  { id: \"api\", label: \"API keys\", icon: BarChart3 },\n  { id: \"activity\", label: \"Audit log\", icon: History },\n];\n\nexport default function WorkspaceSettings() {\n  const [section, setSection] = useState(\"profile\");\n  return (\n    <SettingsLayout sections={sections} value={section} onValueChange={setSection}>\n      {section === \"profile\" && <SettingsProfile />}\n      {section === \"account\" && <SettingsAccount />}\n      {section === \"team\" && <SettingsTeam />}\n      {section === \"notifications\" && <SettingsNotifications />}\n      {section === \"api\" && <SettingsApiKeys />}\n      {section === \"activity\" && <AuditLog />}\n    </SettingsLayout>\n  );\n}\n",
+      "type": "registry:page",
+      "target": "app/workspace/settings/page.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

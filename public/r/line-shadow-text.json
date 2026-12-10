@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "line-shadow-text",
+  "title": "Line Shadow Text",
+  "description": "Text with an animated striped shadow.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/line-shadow-text.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\n\ntype LineShadowTextProps = {\n  text: string;\n  color?: string;\n  className?: string;\n};\n\nfunction LineShadowText({ text, color = \"var(--primary)\", className }: LineShadowTextProps) {\n  return (\n    <span data-slot=\"line-shadow-text\" className={cn(\"relative inline-block\", className)}>\n      <span className=\"relative z-10\">{text}</span>\n      <span\n        aria-hidden=\"true\"\n        data-fenix-motion\n        className=\"absolute left-[0.05em] top-[0.05em] -z-0 bg-clip-text text-transparent [-webkit-background-clip:text] [animation:fenix-line-shadow_14s_linear_infinite]\"\n        style={{ backgroundImage: `repeating-linear-gradient(45deg, ${color} 0 2px, transparent 2px 5px)`, backgroundSize: \"200% 200%\" }}\n      >\n        {text}\n      </span>\n    </span>\n  );\n}\n\nexport { LineShadowText };\n",
+      "type": "registry:component",
+      "target": "@components/effects/line-shadow-text.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

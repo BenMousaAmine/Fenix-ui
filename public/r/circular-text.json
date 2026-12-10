@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "circular-text",
+  "title": "Circular Text",
+  "description": "Text laid out in a rotating circle.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/circular-text.tsx",
+      "content": "import { useId, type ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype CircularTextProps = {\n  text: string;\n  size?: number;\n  duration?: number;\n  reverse?: boolean;\n  className?: string;\n  children?: ReactNode;\n};\n\nfunction CircularText({ text, size = 160, duration = 18, reverse = false, className, children }: CircularTextProps) {\n  const id = useId().replace(/:/g, \"\");\n  return (\n    <div data-slot=\"circular-text\" className={cn(\"relative grid place-items-center\", className)} style={{ width: size, height: size }}>\n      <svg\n        viewBox=\"0 0 100 100\"\n        aria-label={text}\n        role=\"img\"\n        data-fenix-motion\n        className={cn(\"absolute inset-0 size-full [animation:fenix-spin_var(--circular-duration)_linear_infinite]\", reverse && \"[animation-direction:reverse]\")}\n        style={{ [\"--circular-duration\" as string]: `${duration}s` }}\n      >\n        <defs>\n          <path id={`circle-${id}`} d=\"M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0\" />\n        </defs>\n        <text className=\"fill-current font-mono text-[9.5px] font-medium uppercase tracking-[0.32em]\">\n          <textPath href={`#circle-${id}`}>{text}</textPath>\n        </text>\n      </svg>\n      {children}\n    </div>\n  );\n}\n\nexport { CircularText };\n",
+      "type": "registry:component",
+      "target": "@components/effects/circular-text.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

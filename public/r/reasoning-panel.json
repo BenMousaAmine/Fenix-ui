@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reasoning-panel",
+  "title": "Reasoning Panel",
+  "description": "Collapsible reasoning with time and steps that appear while it thinks.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/shimmer-text"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/reasoning-panel.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { AnimatePresence, motion } from \"motion/react\";\nimport { Brain, ChevronDown } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { ShimmerText } from \"@/registry/fenix-ui/effects/shimmer-text\";\nimport { spring } from \"@/registry/fenix-ui/lib/motion\";\n\ntype ReasoningPanelProps = {\n  steps: ReadonlyArray<string>;\n  seconds?: number;\n  thinking?: boolean;\n  defaultOpen?: boolean;\n  className?: string;\n};\n\nfunction ReasoningPanel({ steps, seconds, thinking = false, defaultOpen = false, className }: ReasoningPanelProps) {\n  const [open, setOpen] = useState(defaultOpen || thinking);\n  const [elapsed, setElapsed] = useState(0);\n  const [shown, setShown] = useState(thinking ? 1 : steps.length);\n\n  useEffect(() => {\n    if (!thinking) {\n      setShown(steps.length);\n      setOpen(defaultOpen);\n      return;\n    }\n    setOpen(true);\n    setElapsed(0);\n    setShown(1);\n    const started = Date.now();\n    const clock = window.setInterval(() => setElapsed(Math.floor((Date.now() - started) / 1000)), 250);\n    const reveal = window.setInterval(() => setShown((current) => Math.min(steps.length, current + 1)), 700);\n    return () => {\n      window.clearInterval(clock);\n      window.clearInterval(reveal);\n    };\n  }, [thinking, steps.length, defaultOpen]);\n\n  const label = thinking ? `Thinking… ${elapsed}s` : `Thought for ${seconds ?? elapsed}s`;\n\n  return (\n    <div data-slot=\"reasoning-panel\" className={cn(\"flex flex-col\", className)}>\n      <button type=\"button\" aria-expanded={open} onClick={() => setOpen((value) => !value)} className=\"flex w-fit items-center gap-1.5 rounded-lg py-1 text-footnote text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50\">\n        <Brain className={cn(\"size-4\", thinking && \"text-primary\")} aria-hidden=\"true\" />\n        {thinking ? <ShimmerText duration={1.6}>{label}</ShimmerText> : <span>{label}</span>}\n        <ChevronDown className={cn(\"size-3.5 transition-transform\", open && \"rotate-180\")} aria-hidden=\"true\" />\n      </button>\n      <AnimatePresence initial={false}>\n        {open && (\n          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: \"auto\", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring.smooth} className=\"overflow-hidden\">\n            <ol className=\"ml-2 mt-1 flex flex-col gap-2 border-l border-border py-1 pl-4\">\n              {steps.slice(0, shown).map((step, index) => (\n                <motion.li key={step} initial={{ opacity: 0, x: -4 }} animate={{ opacity: 1, x: 0 }} transition={spring.snappy} className=\"relative text-footnote text-muted-foreground\">\n                  <span aria-hidden=\"true\" className={cn(\"absolute -left-[1.3rem] top-1.5 size-1.5 rounded-full\", thinking && index === shown - 1 ? \"bg-primary\" : \"bg-fenix-gray-7\")} />\n                  {step}\n                </motion.li>\n              ))}\n            </ol>\n          </motion.div>\n        )}\n      </AnimatePresence>\n    </div>\n  );\n}\n\nexport { ReasoningPanel };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/reasoning-panel.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

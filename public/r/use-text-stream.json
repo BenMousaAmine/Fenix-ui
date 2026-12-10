@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-text-stream",
+  "title": "Use Text Stream",
+  "description": "Hook that reveals text word by word, with stop and respect for reduced motion.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/hooks/use-text-stream.ts",
+      "content": "\"use client\";\n\nimport { useCallback, useEffect, useRef, useState } from \"react\";\n\ntype StreamOptions = { speed?: number; onDone?: (text: string) => void };\n\nfunction useTextStream() {\n  const [text, setText] = useState(\"\");\n  const [streaming, setStreaming] = useState(false);\n  const timer = useRef<number | null>(null);\n  const full = useRef(\"\");\n  const position = useRef(0);\n  const done = useRef<StreamOptions[\"onDone\"]>(undefined);\n\n  const clear = () => {\n    if (timer.current !== null) window.clearInterval(timer.current);\n    timer.current = null;\n  };\n\n  const stop = useCallback(() => {\n    clear();\n    setStreaming(false);\n    const partial = full.current.slice(0, position.current);\n    done.current?.(partial);\n    done.current = undefined;\n    return partial;\n  }, []);\n\n  const start = useCallback((value: string, options: StreamOptions = {}) => {\n    clear();\n    full.current = value;\n    position.current = 0;\n    done.current = options.onDone;\n    const reduce = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n    if (reduce) {\n      position.current = value.length;\n      setText(value);\n      setStreaming(false);\n      options.onDone?.(value);\n      done.current = undefined;\n      return;\n    }\n    setText(\"\");\n    setStreaming(true);\n    const speed = options.speed ?? 1;\n    timer.current = window.setInterval(() => {\n      const rest = full.current.slice(position.current);\n      const match = rest.match(/^\\s*\\S+\\s?/);\n      const step = Math.max(1, Math.round((match?.[0].length ?? rest.length) * speed));\n      position.current = Math.min(full.current.length, position.current + step);\n      setText(full.current.slice(0, position.current));\n      if (position.current >= full.current.length) {\n        clear();\n        setStreaming(false);\n        done.current?.(full.current);\n        done.current = undefined;\n      }\n    }, 28);\n  }, []);\n\n  const reset = useCallback(() => {\n    clear();\n    full.current = \"\";\n    position.current = 0;\n    done.current = undefined;\n    setText(\"\");\n    setStreaming(false);\n  }, []);\n\n  useEffect(() => clear, []);\n\n  return { text, streaming, start, stop, reset };\n}\n\nexport { useTextStream };\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:hook"
+}

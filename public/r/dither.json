@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dither",
+  "title": "Dither",
+  "description": "Dithered background with Paper Shaders.",
+  "dependencies": [
+    "@paper-design/shaders-react@0.0.82",
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/dither.tsx",
+      "content": "\"use client\";\n\nimport { useRef, type ComponentProps } from \"react\";\nimport { Dithering } from \"@paper-design/shaders-react\";\nimport { useInView, useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype DitherShape = \"simplex\" | \"warp\" | \"dots\" | \"wave\" | \"ripple\" | \"swirl\" | \"sphere\";\ntype DitherType = \"random\" | \"2x2\" | \"4x4\" | \"8x8\";\n\ntype DitherProps = ComponentProps<\"div\"> & {\n  shape?: DitherShape;\n  type?: DitherType;\n  colorBack?: string;\n  colorFront?: string;\n  size?: number;\n  speed?: number;\n};\n\nfunction Dither({ className, shape = \"warp\", type = \"4x4\", colorBack = \"#0b1020\", colorFront = \"#2b6bff\", size = 2, speed = 0.6, children, ...props }: DitherProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const inView = useInView(ref, { amount: 0.05 });\n  const reduce = useReducedMotion();\n  return (\n    <div ref={ref} data-slot=\"dither\" className={cn(\"relative isolate overflow-hidden\", className)} style={{ background: colorBack }} {...props}>\n      <Dithering\n        aria-hidden=\"true\"\n        shape={shape}\n        type={type}\n        colorBack={colorBack}\n        colorFront={colorFront}\n        size={size}\n        speed={inView && !reduce ? speed : 0}\n        style={{ position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\", zIndex: -1 }}\n      />\n      {children}\n    </div>\n  );\n}\n\nexport { Dither };\n",
+      "type": "registry:component",
+      "target": "@components/effects/dither.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

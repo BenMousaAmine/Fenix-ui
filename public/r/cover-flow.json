@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cover-flow",
+  "title": "Cover Flow",
+  "description": "3D carousel of covers.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/cover-flow.tsx",
+      "content": "\"use client\";\n\nimport { useState, type KeyboardEvent, type ReactNode } from \"react\";\nimport { motion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\nimport { spring } from \"@/registry/fenix-ui/lib/motion\";\n\ntype CoverFlowProps<T> = {\n  items: ReadonlyArray<T>;\n  renderItem: (item: T, active: boolean) => ReactNode;\n  getKey: (item: T) => string;\n  getLabel: (item: T) => string;\n  initialIndex?: number;\n  className?: string;\n  itemClassName?: string;\n};\n\nfunction CoverFlow<T>({ items, renderItem, getKey, getLabel, initialIndex, className, itemClassName }: CoverFlowProps<T>) {\n  const [active, setActive] = useState(initialIndex ?? Math.floor(items.length / 2));\n  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {\n    if (event.key === \"ArrowRight\") setActive((value) => Math.min(items.length - 1, value + 1));\n    if (event.key === \"ArrowLeft\") setActive((value) => Math.max(0, value - 1));\n  };\n  return (\n    <div\n      data-slot=\"cover-flow\"\n      role=\"listbox\"\n      aria-label=\"Cover flow\"\n      aria-activedescendant={`cover-${active}`}\n      tabIndex={0}\n      onKeyDown={onKeyDown}\n      className={cn(\"relative flex h-72 items-center justify-center overflow-hidden rounded-3xl outline-none perspective-[1400px] focus-visible:ring-3 focus-visible:ring-ring/50\", className)}\n    >\n      {items.map((item, index) => {\n        const offset = index - active;\n        const distance = Math.abs(offset);\n        return (\n          <motion.button\n            key={getKey(item)}\n            id={`cover-${index}`}\n            type=\"button\"\n            role=\"option\"\n            aria-selected={offset === 0}\n            aria-label={getLabel(item)}\n            tabIndex={-1}\n            onClick={() => setActive(index)}\n            className={cn(\"absolute aspect-square w-48 overflow-hidden rounded-2xl shadow-xl outline-none\", itemClassName)}\n            initial={false}\n            animate={{\n              x: `${offset * 58}%`,\n              rotateY: offset === 0 ? 0 : offset > 0 ? -48 : 48,\n              z: -distance * 140,\n              scale: offset === 0 ? 1 : 0.86,\n              opacity: distance > 3 ? 0 : 1,\n            }}\n            transition={spring.smooth}\n            style={{ zIndex: 100 - distance }}\n          >\n            {renderItem(item, offset === 0)}\n          </motion.button>\n        );\n      })}\n    </div>\n  );\n}\n\nexport { CoverFlow };\n",
+      "type": "registry:component",
+      "target": "@components/effects/cover-flow.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

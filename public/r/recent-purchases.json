@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "recent-purchases",
+  "title": "Recent Purchases",
+  "description": "Subtle notifications of recent purchases.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/commerce-demo-data",
+    "@fenix-ui/product-art"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/recent-purchases.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"motion/react\";\nimport { X } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { products } from \"@/registry/fenix-ui/blocks/commerce-demo-data\";\nimport { ProductArt } from \"@/registry/fenix-ui/blocks/product-art\";\nimport { spring } from \"@/registry/fenix-ui/lib/motion\";\n\ntype Purchase = { name: string; city: string; productId: string; ago: string };\n\ntype RecentPurchasesProps = {\n  purchases?: ReadonlyArray<Purchase>;\n  interval?: number;\n  visibleFor?: number;\n  placement?: \"fixed\" | \"inline\";\n  className?: string;\n};\n\nconst defaultPurchases: ReadonlyArray<Purchase> = [\n  { name: \"Mark\", city: \"New York\", productId: \"p2\", ago: \"2 min ago\" },\n  { name: \"Emma\", city: \"Chicago\", productId: \"p6\", ago: \"5 min ago\" },\n  { name: \"Luke\", city: \"San Diego\", productId: \"p1\", ago: \"8 min ago\" },\n  { name: \"Sarah\", city: \"Austin\", productId: \"p7\", ago: \"12 min ago\" },\n];\n\nfunction RecentPurchases({ purchases = defaultPurchases, interval = 9000, visibleFor = 5000, placement = \"fixed\", className }: RecentPurchasesProps) {\n  const reduce = useReducedMotion();\n  const [index, setIndex] = useState(0);\n  const [visible, setVisible] = useState(false);\n  const [dismissed, setDismissed] = useState(false);\n\n  useEffect(() => {\n    if (dismissed) return;\n    const show = window.setTimeout(() => setVisible(true), 1200);\n    const cycle = window.setInterval(() => {\n      setVisible(true);\n      setIndex((current) => (current + 1) % purchases.length);\n    }, interval);\n    return () => {\n      window.clearTimeout(show);\n      window.clearInterval(cycle);\n    };\n  }, [dismissed, interval, purchases.length]);\n\n  useEffect(() => {\n    if (!visible) return;\n    const hide = window.setTimeout(() => setVisible(false), visibleFor);\n    return () => window.clearTimeout(hide);\n  }, [visible, index, visibleFor]);\n\n  const purchase = purchases[index];\n  const product = products.find((item) => item.id === purchase?.productId);\n\n  return (\n    <AnimatePresence>\n      {visible && !dismissed && purchase && product && (\n        <motion.div\n          key={index}\n          role=\"status\"\n          aria-live=\"polite\"\n          data-slot=\"recent-purchases\"\n          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 20, scale: 0.96 }}\n          animate={{ opacity: 1, y: 0, scale: 1 }}\n          exit={reduce ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}\n          transition={spring.sheet}\n          data-material=\"frosted-thick\"\n          className={cn(\"z-[var(--fenix-z-toast)] flex w-[min(22rem,calc(100vw-2rem))] items-center gap-3 rounded-2xl p-3 pr-10 shadow-xl\", placement === \"fixed\" ? \"fixed bottom-4 left-4\" : \"relative\", className)}\n        >\n          <ProductArt icon={product.icon} hue={product.hue} className=\"size-14 shrink-0 rounded-xl\" />\n          <p className=\"text-footnote\">\n            <strong className=\"font-medium\">\n              {purchase.name} from {purchase.city}\n            </strong>{\" \"}\n            bought <span className=\"font-medium\">{product.name}</span>\n            <span className=\"block text-caption text-muted-foreground\">{purchase.ago}</span>\n          </p>\n          <button type=\"button\" aria-label=\"Close\" onClick={() => setDismissed(true)} className=\"absolute right-2 top-2 flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground\">\n            <X className=\"size-3.5\" />\n          </button>\n        </motion.div>\n      )}\n    </AnimatePresence>\n  );\n}\n\nexport { RecentPurchases };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/recent-purchases.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

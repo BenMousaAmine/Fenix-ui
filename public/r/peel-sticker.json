@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "peel-sticker",
+  "title": "Peel Sticker",
+  "description": "Sticker with a corner that peels off.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/peel-sticker.tsx",
+      "content": "import type { ComponentProps, CSSProperties } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype PeelStickerProps = ComponentProps<\"div\"> & {\n  peel?: number;\n};\n\nfunction PeelSticker({ className, peel = 34, children, style, ...props }: PeelStickerProps) {\n  return (\n    <div\n      data-slot=\"peel-sticker\"\n      className={cn(\"group/peel relative isolate [--peel:0px] hover:[--peel:var(--peel-size)] focus-within:[--peel:var(--peel-size)]\", className)}\n      style={{ \"--peel-size\": `${peel}px`, ...style } as CSSProperties}\n      {...props}\n    >\n      <div\n        className=\"relative h-full overflow-hidden rounded-2xl border border-border bg-card shadow-md transition-[clip-path] duration-[var(--fenix-duration-snappy)] ease-spring\"\n        style={{ clipPath: \"polygon(0 0, 100% 0, 100% calc(100% - var(--peel)), calc(100% - var(--peel)) 100%, 0 100%)\" }}\n      >\n        {children}\n      </div>\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute bottom-0 right-0 size-(--peel) rounded-tl-lg shadow-[-3px_-3px_8px_oklch(0_0_0/0.18)] transition-[width,height] duration-[var(--fenix-duration-snappy)] ease-spring\"\n        style={{ background: \"linear-gradient(135deg, var(--fenix-gray-2) 0%, var(--fenix-gray-5) 50%, transparent 50%)\" }}\n      />\n    </div>\n  );\n}\n\nexport { PeelSticker };\n",
+      "type": "registry:component",
+      "target": "@components/effects/peel-sticker.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

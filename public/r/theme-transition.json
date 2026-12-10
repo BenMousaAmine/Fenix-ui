@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-transition",
+  "title": "Theme Transition",
+  "description": "Theme switch with a circle that opens from the button, using View Transitions.",
+  "dependencies": [
+    "next-themes",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/theme-transition.tsx",
+      "content": "\"use client\";\n\nimport { useSyncExternalStore } from \"react\";\nimport { flushSync } from \"react-dom\";\nimport { useTheme } from \"next-themes\";\nimport { Moon, Sun } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nconst css = `::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}`;\n\nconst subscribe = () => () => undefined;\n\ntype ViewTransitionDocument = Document & {\n  startViewTransition?: (update: () => void) => { ready: Promise<void> };\n};\n\ntype ThemeTransitionToggleProps = {\n  className?: string;\n  duration?: number;\n};\n\nfunction ThemeTransitionToggle({ className, duration = 520 }: ThemeTransitionToggleProps) {\n  const { resolvedTheme, setTheme } = useTheme();\n  const mounted = useSyncExternalStore(\n    subscribe,\n    () => true,\n    () => false,\n  );\n  const dark = mounted && resolvedTheme === \"dark\";\n\n  const toggle = (button: HTMLButtonElement) => {\n    const next = dark ? \"light\" : \"dark\";\n    const doc = document as ViewTransitionDocument;\n    const reduce = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n    if (!doc.startViewTransition || reduce) {\n      setTheme(next);\n      return;\n    }\n    const rect = button.getBoundingClientRect();\n    const x = rect.left + rect.width / 2;\n    const y = rect.top + rect.height / 2;\n    const reach = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));\n    const transition = doc.startViewTransition(() => {\n      flushSync(() => setTheme(next));\n    });\n    void transition.ready.then(() => {\n      document.documentElement.animate(\n        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },\n        { duration, easing: \"cubic-bezier(0.32, 0.72, 0, 1)\", pseudoElement: \"::view-transition-new(root)\" },\n      );\n    });\n  };\n\n  return (\n    <>\n      <style href=\"fenix-theme-transition\" precedence=\"default\">\n        {css}\n      </style>\n      <button\n        type=\"button\"\n        aria-label={dark ? \"Switch to light theme\" : \"Switch to dark theme\"}\n        onClick={(event) => toggle(event.currentTarget)}\n        className={cn(\n          \"fenix-press relative flex size-10 items-center justify-center overflow-hidden rounded-full border border-border bg-card text-foreground shadow-xs outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50\",\n          className,\n        )}\n      >\n        <Sun aria-hidden=\"true\" className={cn(\"absolute size-4.5 transition-[rotate,scale,opacity] duration-[var(--fenix-duration-smooth)] ease-spring\", dark ? \"rotate-90 scale-0 opacity-0\" : \"rotate-0 scale-100 opacity-100\")} />\n        <Moon aria-hidden=\"true\" className={cn(\"absolute size-4.5 transition-[rotate,scale,opacity] duration-[var(--fenix-duration-smooth)] ease-spring\", dark ? \"rotate-0 scale-100 opacity-100\" : \"-rotate-90 scale-0 opacity-0\")} />\n      </button>\n    </>\n  );\n}\n\nexport { ThemeTransitionToggle };\n",
+      "type": "registry:component",
+      "target": "@components/effects/theme-transition.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

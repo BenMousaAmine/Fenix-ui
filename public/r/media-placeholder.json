@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "media-placeholder",
+  "title": "Media Placeholder",
+  "description": "Landscape generated from a seed, in place of real photos.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/media-placeholder.tsx",
+      "content": "import { useId } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype MediaPlaceholderProps = {\n  seed: number;\n  label?: string;\n  className?: string;\n};\n\nfunction random(seed: number) {\n  let value = (seed % 2147483646) + 1;\n  return () => {\n    value = (value * 16807) % 2147483647;\n    return value / 2147483647;\n  };\n}\n\nfunction MediaPlaceholder({ seed, label, className }: MediaPlaceholderProps) {\n  const id = useId().replace(/:/g, \"\");\n  const next = random(seed);\n  const hue = Math.round(next() * 360);\n  const dusk = next() > 0.5;\n  const sunX = Math.round(20 + next() * 60);\n  const sunY = Math.round(dusk ? 52 + next() * 10 : 18 + next() * 18);\n  const ridges = Array.from({ length: 3 }, (_, layer) => {\n    const base = 58 + layer * 12;\n    const points = Array.from({ length: 7 }, (_, index) => `${index * (100 / 6)},${Math.round(base - next() * (24 - layer * 6))}`);\n    return { d: `M0,100 L${points.join(\" L\")} L100,100 Z`, light: 0.62 - layer * 0.14 };\n  });\n  return (\n    <svg data-slot=\"media-placeholder\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"xMidYMid slice\" role={label ? \"img\" : undefined} aria-label={label} aria-hidden={label ? undefined : true} className={cn(\"size-full\", className)}>\n      <defs>\n        <linearGradient id={`${id}-sky`} x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0\" stopColor={`oklch(${dusk ? 0.55 : 0.78} 0.1 ${(hue + 200) % 360})`} />\n          <stop offset=\"1\" stopColor={`oklch(${dusk ? 0.8 : 0.93} 0.09 ${(hue + 40) % 360})`} />\n        </linearGradient>\n        <radialGradient id={`${id}-sun`}>\n          <stop offset=\"0\" stopColor=\"oklch(0.97 0.06 80)\" />\n          <stop offset=\"1\" stopColor=\"oklch(0.97 0.06 80 / 0)\" />\n        </radialGradient>\n      </defs>\n      <rect width=\"100\" height=\"100\" fill={`url(#${id}-sky)`} />\n      <circle cx={sunX} cy={sunY} r=\"22\" fill={`url(#${id}-sun)`} />\n      <circle cx={sunX} cy={sunY} r=\"5\" fill=\"oklch(0.98 0.04 85)\" />\n      {ridges.map((ridge, index) => (\n        <path key={index} d={ridge.d} fill={`oklch(${ridge.light} 0.07 ${(hue + 180 + index * 12) % 360})`} />\n      ))}\n    </svg>\n  );\n}\n\nexport { MediaPlaceholder };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/media-placeholder.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

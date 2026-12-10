@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "model-picker",
+  "title": "Model Picker",
+  "description": "Model picker with intelligence, speed and context.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/ai-demo-data",
+    "@fenix-ui/dropdown-menu"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/model-picker.tsx",
+      "content": "\"use client\";\n\nimport { Check, ChevronDown, Sparkles } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { models as demo, type Model } from \"@/registry/fenix-ui/blocks/ai-demo-data\";\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from \"@/registry/fenix-ui/ui/dropdown-menu\";\n\nfunction Dots({ value, label }: { value: number; label: string }) {\n  return (\n    <span className=\"flex items-center gap-1.5 text-caption text-muted-foreground\" aria-label={`${label}: ${value} of 3`}>\n      {label}\n      <span className=\"flex gap-0.5\" aria-hidden=\"true\">\n        {[1, 2, 3].map((dot) => (\n          <span key={dot} className={cn(\"size-1.5 rounded-full\", dot <= value ? \"bg-primary\" : \"bg-fenix-gray-6\")} />\n        ))}\n      </span>\n    </span>\n  );\n}\n\ntype ModelPickerProps = {\n  models?: ReadonlyArray<Model>;\n  value: string;\n  onValueChange: (id: string) => void;\n  className?: string;\n};\n\nfunction ModelPicker({ models = demo, value, onValueChange, className }: ModelPickerProps) {\n  const current = models.find((model) => model.id === value) ?? models[0];\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger data-slot=\"model-picker\" aria-label={`Model: ${current?.name ?? \"\"}`} className={cn(\"inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-body-sm font-medium outline-none transition-colors hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 data-[popup-open]:bg-accent\", className)}>\n        <Sparkles className=\"size-4 text-primary\" aria-hidden=\"true\" />\n        {current?.name}\n        <ChevronDown className=\"size-3.5 text-muted-foreground\" aria-hidden=\"true\" />\n      </DropdownMenuTrigger>\n      <DropdownMenuContent className=\"w-80\">\n        <DropdownMenuGroup>\n          <DropdownMenuLabel>Model</DropdownMenuLabel>\n          {models.map((model) => (\n            <DropdownMenuItem key={model.id} onClick={() => onValueChange(model.id)} className=\"flex-col items-stretch gap-1 py-2\">\n              <span className=\"flex items-center gap-2\">\n                <span className=\"font-medium\">{model.name}</span>\n                {model.badge && <span className=\"rounded-full bg-fenix-blue-3 px-1.5 py-px text-[10px] font-semibold text-fenix-blue-11\">{model.badge}</span>}\n                {model.id === current?.id && <Check className=\"ml-auto size-4 text-primary\" aria-label=\"Selected\" />}\n              </span>\n              <span className=\"text-caption text-muted-foreground\">{model.description}</span>\n              <span className=\"flex flex-wrap gap-x-4 gap-y-1\">\n                <Dots value={model.intelligence} label=\"Intelligence\" />\n                <Dots value={model.speed} label=\"Speed\" />\n                <span className=\"text-caption text-muted-foreground\">{model.context}</span>\n              </span>\n            </DropdownMenuItem>\n          ))}\n        </DropdownMenuGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}\n\nexport { ModelPicker };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/model-picker.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "template-startup",
+  "title": "Template Startup",
+  "description": "SaaS marketing site: home, pricing, changelog, blog with article, contact and sign in.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/announcement-bar",
+    "@fenix-ui/footer",
+    "@fenix-ui/landing-navbar",
+    "@fenix-ui/toast",
+    "@fenix-ui/template-link",
+    "@fenix-ui/cta",
+    "@fenix-ui/faq",
+    "@fenix-ui/feature-grid",
+    "@fenix-ui/feature-tabs",
+    "@fenix-ui/hero-product",
+    "@fenix-ui/how-it-works",
+    "@fenix-ui/integrations-orbit",
+    "@fenix-ui/logo-cloud",
+    "@fenix-ui/pricing",
+    "@fenix-ui/stats",
+    "@fenix-ui/testimonials-wall",
+    "@fenix-ui/pricing-calculator",
+    "@fenix-ui/pricing-table",
+    "@fenix-ui/trust-strip",
+    "@fenix-ui/changelog",
+    "@fenix-ui/newsletter",
+    "@fenix-ui/blog",
+    "@fenix-ui/article-page",
+    "@fenix-ui/book-demo",
+    "@fenix-ui/contact",
+    "@fenix-ui/auth-layout",
+    "@fenix-ui/login-form"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/templates/startup/startup-shell.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { AnnouncementBar } from \"@/registry/fenix-ui/blocks/announcement-bar\";\nimport { Footer } from \"@/registry/fenix-ui/blocks/footer\";\nimport { LandingNavbar } from \"@/registry/fenix-ui/blocks/landing-navbar\";\nimport { Toaster } from \"@/registry/fenix-ui/ui/toast\";\nimport { TemplateBase, useTemplateHref, useTemplatePath } from \"@/registry/fenix-ui/templates/template-link\";\n\nfunction Frame({ children }: { children: ReactNode }) {\n  const to = useTemplateHref();\n  const path = useTemplatePath();\n  if (path === \"/login\") return <main id=\"content\">{children}</main>;\n  return (\n    <>\n      <AnnouncementBar badge=\"New\" message=\"AI automations are here: see what changes\" href={to(\"/changelog\")} linkLabel=\"Changelog\" storageKey={null} />\n      <LandingNavbar\n        brand=\"Orbit\"\n        links={[\n          { label: \"Product\", href: to(\"/\") },\n          { label: \"Pricing\", href: to(\"/pricing\") },\n          { label: \"Changelog\", href: to(\"/changelog\") },\n          { label: \"Blog\", href: to(\"/blog\") },\n          { label: \"Contact\", href: to(\"/contact\") },\n        ]}\n        signIn={{ label: \"Sign in\", href: to(\"/login\") }}\n        cta={{ label: \"Try for free\", href: to(\"/login\") }}\n      />\n      <main id=\"content\">{children}</main>\n      <Footer\n        brand=\"Orbit\"\n        tagline=\"The operations platform for teams that sell online. Made in the USA.\"\n        columns={[\n          { title: \"Product\", links: [{ label: \"Features\", href: to(\"/\") }, { label: \"Pricing\", href: to(\"/pricing\") }, { label: \"Changelog\", href: to(\"/changelog\"), badge: \"New\" }] },\n          { title: \"Resources\", links: [{ label: \"Blog\", href: to(\"/blog\") }, { label: \"Guides\", href: to(\"/blog/article\") }, { label: \"Status\", href: \"#\" }] },\n          { title: \"Company\", links: [{ label: \"Contact\", href: to(\"/contact\") }, { label: \"Careers\", href: \"#\" }, { label: \"Privacy\", href: \"#\" }] },\n        ]}\n        legal=\"Orbit Inc. · 123 Market Street, New York, NY 10001\"\n        bigWordmark\n      />\n    </>\n  );\n}\n\nfunction StartupShell({ base, children }: { base: string; children: ReactNode }) {\n  return (\n    <TemplateBase base={base}>\n      <Frame>{children}</Frame>\n      <Toaster position=\"bottom-right\" />\n    </TemplateBase>\n  );\n}\n\nexport { StartupShell };\n",
+      "type": "registry:component",
+      "target": "@components/templates/startup/startup-shell.tsx"
+    },
+    {
+      "path": "registry/fenix-ui/templates/startup/startup-plans.ts",
+      "content": "function plansFor(signupHref: string, salesHref: string) {\n  return [\n    { id: \"starter\", name: \"Starter\", description: \"For teams getting started that want order from day one.\", monthly: 0, yearly: 0, cta: { label: \"Get started for free\", href: signupHref }, features: [\"Up to 3 people\", \"1,000 orders per month\", \"Basic reports\", \"Email support\"] },\n    { id: \"pro\", name: \"Pro\", description: \"For growing teams that automate.\", monthly: 24, yearly: 19, cta: { label: \"Try Pro for 14 days\", href: signupHref }, features: [\"Unlimited people\", \"Unlimited orders\", \"Advanced automations\", \"Premium integrations\", \"Live chat support\"], featured: true },\n    { id: \"enterprise\", name: \"Enterprise\", description: \"For companies with specific requirements.\", monthly: null, yearly: null, priceLabel: \"Custom\", cta: { label: \"Talk to sales\", href: salesHref }, features: [\"SSO and SCIM\", \"Dedicated contract and SLA\", \"Data in the region of your choice\", \"Account manager\"] },\n  ];\n}\n\nexport { plansFor };\n",
+      "type": "registry:component",
+      "target": "@components/templates/startup/startup-plans.ts"
+    },
+    {
+      "path": "registry/fenix-ui/templates/startup/layout.tsx",
+      "content": "import type { Metadata } from \"next\";\nimport type { ReactNode } from \"react\";\nimport { StartupShell } from \"@/registry/fenix-ui/templates/startup/startup-shell\";\n\nexport const metadata: Metadata = {\n  title: { default: \"Orbit\", template: \"%s · Orbit\" },\n  description: \"The operations platform for teams that sell online.\",\n};\n\nexport default function StartupLayout({ children }: { children: ReactNode }) {\n  return <StartupShell base=\"/startup\">{children}</StartupShell>;\n}\n",
+      "type": "registry:page",
+      "target": "app/startup/layout.tsx"
+    },
+    {
+      "path": "registry/fenix-ui/templates/startup/startup-home.tsx",
+      "content": "\"use client\";\n\nimport { Cta } from \"@/registry/fenix-ui/blocks/cta\";\nimport { Faq } from \"@/registry/fenix-ui/blocks/faq\";\nimport { FeatureGrid } from \"@/registry/fenix-ui/blocks/feature-grid\";\nimport { FeatureTabs } from \"@/registry/fenix-ui/blocks/feature-tabs\";\nimport { HeroProduct } from \"@/registry/fenix-ui/blocks/hero-product\";\nimport { HowItWorks } from \"@/registry/fenix-ui/blocks/how-it-works\";\nimport { IntegrationsOrbit } from \"@/registry/fenix-ui/blocks/integrations-orbit\";\nimport { LogoCloud } from \"@/registry/fenix-ui/blocks/logo-cloud\";\nimport { Pricing } from \"@/registry/fenix-ui/blocks/pricing\";\nimport { Stats } from \"@/registry/fenix-ui/blocks/stats\";\nimport { TestimonialsWall } from \"@/registry/fenix-ui/blocks/testimonials-wall\";\nimport { plansFor } from \"@/registry/fenix-ui/templates/startup/startup-plans\";\nimport { useTemplateHref } from \"@/registry/fenix-ui/templates/template-link\";\n\nexport default function StartupHome() {\n  const to = useTemplateHref();\n  return (\n    <>\n      <HeroProduct\n        title=\"Orders, customers and inventory in one place\"\n        description=\"Orbit connects your store, carriers and accounting. Your team works faster and customers wait less.\"\n        primary={{ label: \"Try free for 14 days\", href: to(\"/login\") }}\n        secondary={{ label: \"See pricing\", href: to(\"/pricing\") }}\n      />\n      <LogoCloud />\n      <FeatureGrid />\n      <FeatureTabs />\n      <HowItWorks />\n      <Stats />\n      <IntegrationsOrbit />\n      <TestimonialsWall />\n      <Pricing plans={plansFor(to(\"/login\"), to(\"/contact\"))} />\n      <Faq contact={{ label: \"Message us\", href: to(\"/contact\") }} />\n      <Cta primary={{ label: \"Get started for free\", href: to(\"/login\") }} secondary={{ label: \"Talk to us\", href: to(\"/contact\") }} />\n    </>\n  );\n}\n",
+      "type": "registry:page",
+      "target": "app/startup/page.tsx"
+    },
+    {
+      "path": "registry/fenix-ui/templates/startup/startup-pricing.tsx",
+      "content": "\"use client\";\n\nimport { Cta } from \"@/registry/fenix-ui/blocks/cta\";\nimport { Faq } from \"@/registry/fenix-ui/blocks/faq\";\nimport { Pricing } from \"@/registry/fenix-ui/blocks/pricing\";\nimport { PricingCalculator } from \"@/registry/fenix-ui/blocks/pricing-calculator\";\nimport { PricingTable } from \"@/registry/fenix-ui/blocks/pricing-table\";\nimport { TrustStrip } from \"@/registry/fenix-ui/blocks/trust-strip\";\nimport { plansFor } from \"@/registry/fenix-ui/templates/startup/startup-plans\";\nimport { useTemplateHref } from \"@/registry/fenix-ui/templates/template-link\";\n\nexport default function StartupPricing() {\n  const to = useTemplateHref();\n  return (\n    <>\n      <Pricing eyebrow=\"Pricing\" title=\"A plan for every stage\" description=\"Try Pro free for 14 days. No card required.\" plans={plansFor(to(\"/login\"), to(\"/contact\"))} />\n      <TrustStrip />\n      <PricingTable />\n      <PricingCalculator />\n      <Faq\n        eyebrow=\"Billing\"\n        title=\"Pricing questions\"\n        items={[\n          { question: \"Can I change plans anytime?\", answer: \"Yes. You upgrade right away and only pay the difference for the remaining days.\" },\n          { question: \"Do you send invoices?\", answer: \"Yes. Every payment comes with an invoice that includes your company name and tax ID.\" },\n          { question: \"Are there discounts for nonprofits and schools?\", answer: \"50% off every plan. Message us from the contact page.\" },\n          { question: \"What happens if I go over the limits?\", answer: \"We let you know first. No sudden lockouts and no hidden fees.\" },\n        ]}\n        contact={{ label: \"Talk to sales\", href: to(\"/contact\") }}\n      />\n      <Cta primary={{ label: \"Get started for free\", href: to(\"/login\") }} secondary={{ label: \"Book a demo\", href: to(\"/contact\") }} />\n    </>\n  );\n}\n",
+      "type": "registry:page",
+      "target": "app/startup/pricing/page.tsx"
+    },
+    {
+      "path": "registry/fenix-ui/templates/startup/startup-changelog.tsx",
+      "content": "\"use client\";\n\nimport { Changelog } from \"@/registry/fenix-ui/blocks/changelog\";\nimport { Newsletter } from \"@/registry/fenix-ui/blocks/newsletter\";\n\nexport default function StartupChangelog() {\n  return (\n    <>\n      <Changelog />\n      <Newsletter title=\"What's new, once a month\" description=\"We write when we ship something worth trying.\" />\n    </>\n  );\n}\n",
+      "type": "registry:page",
+      "target": "app/startup/changelog/page.tsx"
+    },
+    {
+      "path": "registry/fenix-ui/templates/startup/startup-blog.tsx",
+      "content": "\"use client\";\n\nimport { Blog } from \"@/registry/fenix-ui/blocks/blog\";\nimport { Newsletter } from \"@/registry/fenix-ui/blocks/newsletter\";\nimport { useTemplateHref } from \"@/registry/fenix-ui/templates/template-link\";\n\nexport default function StartupBlog() {\n  const to = useTemplateHref();\n  return (\n    <>\n      <Blog postHref={() => to(\"/blog/article\")} allHref={to(\"/blog\")} />\n      <Newsletter />\n    </>\n  );\n}\n",
+      "type": "registry:page",
+      "target": "app/startup/blog/page.tsx"
+    },
+    {
+      "path": "registry/fenix-ui/templates/startup/startup-article.tsx",
+      "content": "\"use client\";\n\nimport { ArticlePage } from \"@/registry/fenix-ui/blocks/article-page\";\nimport { Cta } from \"@/registry/fenix-ui/blocks/cta\";\nimport { useTemplateHref } from \"@/registry/fenix-ui/templates/template-link\";\n\nexport default function StartupArticle() {\n  const to = useTemplateHref();\n  return (\n    <>\n      <ArticlePage\n        related={[\n          { title: \"How we cut returns by 30%\", href: to(\"/blog\"), category: \"Customers\", hue: 150 },\n          { title: \"Automations: five recipes to copy\", href: to(\"/blog\"), category: \"Guides\", hue: 30 },\n          { title: \"How we work remotely\", href: to(\"/blog\"), category: \"Team\", hue: 262 },\n        ]}\n      />\n      <Cta title=\"Want to try Orbit on your store?\" primary={{ label: \"Get started for free\", href: to(\"/login\") }} secondary={{ label: \"Back to the blog\", href: to(\"/blog\") }} />\n    </>\n  );\n}\n",
+      "type": "registry:page",
+      "target": "app/startup/blog/article/page.tsx"
+    },
+    {
+      "path": "registry/fenix-ui/templates/startup/startup-contact.tsx",
+      "content": "\"use client\";\n\nimport { BookDemo } from \"@/registry/fenix-ui/blocks/book-demo\";\nimport { Contact } from \"@/registry/fenix-ui/blocks/contact\";\n\nexport default function StartupContact() {\n  return (\n    <>\n      <Contact />\n      <BookDemo />\n    </>\n  );\n}\n",
+      "type": "registry:page",
+      "target": "app/startup/contact/page.tsx"
+    },
+    {
+      "path": "registry/fenix-ui/templates/startup/startup-login.tsx",
+      "content": "\"use client\";\n\nimport { useRouter } from \"next/navigation\";\nimport { ArrowLeft } from \"lucide-react\";\nimport { AuthLayout } from \"@/registry/fenix-ui/blocks/auth-layout\";\nimport { LoginForm } from \"@/registry/fenix-ui/blocks/login-form\";\nimport { toast } from \"@/registry/fenix-ui/ui/toast\";\nimport { TemplateLink, useTemplateHref } from \"@/registry/fenix-ui/templates/template-link\";\n\nexport default function StartupLogin() {\n  const router = useRouter();\n  const to = useTemplateHref();\n  return (\n    <AuthLayout brand=\"Orbit\" quote={{ text: \"Within two weeks we stopped chasing orders across three different Excel sheets.\", author: \"Martha Gill\", role: \"Founder, Gill Atelier\" }}>\n      <div className=\"flex flex-col gap-6\">\n        <TemplateLink href=\"/\" className=\"inline-flex w-fit items-center gap-1.5 text-footnote text-muted-foreground hover:text-foreground\">\n          <ArrowLeft className=\"size-3.5\" aria-hidden=\"true\" />\n          Back to site\n        </TemplateLink>\n        <LoginForm\n          signupHref={to(\"/login\")}\n          onLogin={async () => {\n            await new Promise((resolve) => setTimeout(resolve, 600));\n            toast.success(\"Signed in\");\n            router.push(to(\"/\"));\n          }}\n        />\n      </div>\n    </AuthLayout>\n  );\n}\n",
+      "type": "registry:page",
+      "target": "app/startup/login/page.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

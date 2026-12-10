@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "integrations-orbit",
+  "title": "Integrations Orbit",
+  "description": "Logos orbiting around the product.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/demo-logos",
+    "@fenix-ui/section-heading",
+    "@fenix-ui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/integrations-orbit.tsx",
+      "content": "import type { CSSProperties } from \"react\";\nimport { ArrowRight, Zap } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { demoBrands, type DemoBrand } from \"@/registry/fenix-ui/blocks/demo-logos\";\nimport { BlockContainer, SectionHeading } from \"@/registry/fenix-ui/blocks/section-heading\";\nimport { buttonVariants } from \"@/registry/fenix-ui/ui/button\";\n\ntype IntegrationsOrbitProps = {\n  eyebrow?: string;\n  title?: string;\n  description?: string;\n  cta?: { label: string; href: string };\n  brands?: ReadonlyArray<DemoBrand>;\n  className?: string;\n};\n\nfunction Ring({ brands, radius, duration, reverse = false }: { brands: ReadonlyArray<DemoBrand>; radius: number; duration: number; reverse?: boolean }) {\n  const spin = { animation: `fenix-spin ${duration}s linear infinite${reverse ? \" reverse\" : \"\"}` } satisfies CSSProperties;\n  const counter = { animation: `fenix-spin ${duration}s linear infinite${reverse ? \"\" : \" reverse\"}` } satisfies CSSProperties;\n  return (\n    <div aria-hidden=\"true\" data-fenix-motion className=\"absolute left-1/2 top-1/2 rounded-full border border-border\" style={{ width: radius * 2, height: radius * 2, marginLeft: -radius, marginTop: -radius, ...spin }}>\n      {brands.map((brand, index) => {\n        const angle = (index / brands.length) * Math.PI * 2;\n        return (\n          <span key={brand.name} className=\"absolute\" style={{ left: Math.round(radius + Math.cos(angle) * radius - 24), top: Math.round(radius + Math.sin(angle) * radius - 24) }}>\n            <span data-fenix-motion className=\"flex size-12 items-center justify-center rounded-2xl border border-border bg-card text-foreground shadow-sm\" style={counter}>\n              <svg viewBox=\"0 0 24 24\" className=\"size-6 fill-current\">\n                {brand.mark}\n              </svg>\n            </span>\n          </span>\n        );\n      })}\n    </div>\n  );\n}\n\nfunction IntegrationsOrbit({\n  eyebrow = \"Integrations\",\n  title = \"Connects to the tools you already use\",\n  description = \"Over 80 native integrations, plus open APIs and webhooks for everything else. Your data stays in sync both ways.\",\n  cta = { label: \"View all integrations\", href: \"#\" },\n  brands = demoBrands,\n  className,\n}: IntegrationsOrbitProps) {\n  return (\n    <section data-slot=\"integrations-orbit\" className={cn(\"overflow-hidden py-20 sm:py-28\", className)}>\n      <BlockContainer className=\"grid items-center gap-12 lg:grid-cols-2\">\n        <SectionHeading eyebrow={eyebrow} title={title} description={description} align=\"start\">\n          <a href={cta.href} className={buttonVariants({ variant: \"outline\", size: \"lg\" })}>\n            {cta.label}\n            <ArrowRight />\n          </a>\n        </SectionHeading>\n        <div className=\"relative mx-auto aspect-square w-full max-w-[30rem] scale-[0.8] sm:scale-100\" role=\"img\" aria-label={`Integrations with ${brands.map((brand) => brand.name).join(\", \")}`}>\n          <div aria-hidden=\"true\" className=\"absolute inset-[18%] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklch,var(--fenix-blue-9)_22%,transparent),transparent)]\" />\n          <Ring brands={brands.slice(0, 4)} radius={110} duration={40} />\n          <Ring brands={brands.slice(4, 10)} radius={210} duration={60} reverse />\n          <span aria-hidden=\"true\" className=\"absolute left-1/2 top-1/2 flex size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-3xl bg-primary text-primary-foreground shadow-glow\">\n            <Zap className=\"size-9\" />\n          </span>\n        </div>\n      </BlockContainer>\n    </section>\n  );\n}\n\nexport { IntegrationsOrbit };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/integrations-orbit.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

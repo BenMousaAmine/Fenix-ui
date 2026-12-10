@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progressive-blur",
+  "title": "Progressive Blur",
+  "description": "Blur that gradually increases toward the edge.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/progressive-blur.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\n\ntype ProgressiveBlurProps = {\n  side?: \"top\" | \"bottom\" | \"left\" | \"right\";\n  layers?: number;\n  strength?: number;\n  className?: string;\n};\n\nconst directions = { top: \"to top\", bottom: \"to bottom\", left: \"to left\", right: \"to right\" } as const;\n\nfunction ProgressiveBlur({ side = \"bottom\", layers = 6, strength = 1, className }: ProgressiveBlurProps) {\n  const step = 100 / layers;\n  return (\n    <div aria-hidden=\"true\" data-slot=\"progressive-blur\" className={cn(\"pointer-events-none absolute\", side === \"top\" && \"inset-x-0 top-0 h-1/3\", side === \"bottom\" && \"inset-x-0 bottom-0 h-1/3\", side === \"left\" && \"inset-y-0 left-0 w-1/3\", side === \"right\" && \"inset-y-0 right-0 w-1/3\", className)}>\n      {Array.from({ length: layers }, (_, index) => {\n        const start = index * step;\n        const mask = `linear-gradient(${directions[side]}, transparent ${start}%, black ${start + step}%, black ${Math.min(100, start + step * 2)}%, transparent ${Math.min(100, start + step * 3)}%)`;\n        const blur = `blur(${Math.pow(2, index) * 0.5 * strength}px)`;\n        return <span key={index} className=\"absolute inset-0\" style={{ maskImage: mask, WebkitMaskImage: mask, backdropFilter: blur, WebkitBackdropFilter: blur }} />;\n      })}\n    </div>\n  );\n}\n\nexport { ProgressiveBlur };\n",
+      "type": "registry:component",
+      "target": "@components/effects/progressive-blur.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

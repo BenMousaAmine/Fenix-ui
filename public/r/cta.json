@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cta",
+  "title": "CTA",
+  "description": "Closing band with the main action.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/section-heading",
+    "@fenix-ui/grain",
+    "@fenix-ui/pattern",
+    "@fenix-ui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/cta.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { ArrowRight } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { BlockContainer } from \"@/registry/fenix-ui/blocks/section-heading\";\nimport { Grain } from \"@/registry/fenix-ui/effects/grain\";\nimport { Pattern } from \"@/registry/fenix-ui/effects/pattern\";\nimport { buttonVariants } from \"@/registry/fenix-ui/ui/button\";\n\ntype CtaProps = {\n  title?: ReactNode;\n  description?: ReactNode;\n  primary?: { label: string; href: string };\n  secondary?: { label: string; href: string };\n  note?: string;\n  className?: string;\n};\n\nfunction Cta({\n  title = \"Ready to work better starting Monday?\",\n  description = \"Set up your workspace in two minutes. We'll help you import your data.\",\n  primary = { label: \"Get started for free\", href: \"#\" },\n  secondary = { label: \"Book a demo\", href: \"#\" },\n  note = \"No credit card required · Cancel anytime\",\n  className,\n}: CtaProps) {\n  return (\n    <section data-slot=\"cta\" className={cn(\"py-20 sm:py-28\", className)}>\n      <BlockContainer>\n        <div className=\"relative isolate overflow-hidden rounded-[2rem] bg-fenix-black px-6 py-20 text-center text-fenix-white sm:px-16\">\n          <div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_50%_120%,oklch(0.6_0.22_262/0.9),transparent),radial-gradient(40%_60%_at_10%_0%,oklch(0.65_0.2_300/0.5),transparent),radial-gradient(40%_60%_at_90%_0%,oklch(0.7_0.15_200/0.45),transparent)]\" />\n          <Pattern variant=\"grid\" size={40} color=\"rgb(255 255 255 / 0.08)\" fade=\"radial\" />\n          <Grain opacity={0.15} className=\"-z-10\" />\n          <h2 className=\"mx-auto max-w-3xl text-balance text-display tracking-tight\">{title}</h2>\n          <p className=\"mx-auto mt-6 max-w-xl text-pretty text-body-lg text-white/75\">{description}</p>\n          <div className=\"mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row\">\n            <a href={primary.href} className={cn(buttonVariants({ size: \"lg\" }), \"bg-white text-black hover:bg-white/90\")}>\n              {primary.label}\n              <ArrowRight />\n            </a>\n            <a href={secondary.href} className={cn(buttonVariants({ size: \"lg\", variant: \"ghost\" }), \"text-white hover:bg-white/10\")}>\n              {secondary.label}\n            </a>\n          </div>\n          {note && <p className=\"mt-6 text-footnote text-white/55\">{note}</p>}\n        </div>\n      </BlockContainer>\n    </section>\n  );\n}\n\nexport { Cta };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/cta.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

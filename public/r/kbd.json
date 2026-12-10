@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd",
+  "title": "Kbd",
+  "description": "Shortcut keys, solid or glass.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/ui/kbd.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nfunction Kbd({ className, material = \"solid\", ...props }: ComponentProps<\"kbd\"> & { material?: \"solid\" | \"glass\" }) {\n  return (\n    <kbd\n      data-slot=\"kbd\"\n      data-material={material === \"glass\" ? \"frosted-thin\" : undefined}\n      className={cn(\n        \"pointer-events-none inline-flex h-5 min-w-5 select-none items-center justify-center gap-1 rounded-md border border-border bg-card px-1.5 font-mono text-caption font-medium text-muted-foreground shadow-[inset_0_-1px_0_var(--border)] [&_svg:not([class*='size-'])]:size-3\",\n        material === \"glass\" && \"border-[var(--m-rim)] bg-[var(--m-bg)] text-foreground/80 shadow-[inset_0_-1px_0_var(--m-rim)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction KbdGroup({ className, ...props }: ComponentProps<\"span\">) {\n  return <span data-slot=\"kbd-group\" className={cn(\"inline-flex items-center gap-1\", className)} {...props} />;\n}\n\nexport { Kbd, KbdGroup };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

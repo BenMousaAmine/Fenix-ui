@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flip-words",
+  "title": "Flip Words",
+  "description": "Word that changes letter by letter with a container that adapts.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/flip-words.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype FlipWordsProps = {\n  words: ReadonlyArray<string>;\n  interval?: number;\n  className?: string;\n};\n\nfunction FlipWords({ words, interval = 2600, className }: FlipWordsProps) {\n  const [index, setIndex] = useState(0);\n  const reduce = useReducedMotion();\n  const word = words[index] ?? \"\";\n\n  useEffect(() => {\n    if (reduce || words.length < 2) return;\n    const timer = window.setInterval(() => setIndex((current) => (current + 1) % words.length), interval);\n    return () => window.clearInterval(timer);\n  }, [reduce, words.length, interval]);\n\n  return (\n    <motion.span layout={!reduce} data-slot=\"flip-words\" className={cn(\"relative inline-flex overflow-hidden whitespace-nowrap rounded-xl bg-fenix-blue-3 px-3 align-bottom text-fenix-blue-11\", className)} transition={{ type: \"spring\", stiffness: 380, damping: 32 }}>\n      <span className=\"sr-only\">{words.join(\", \")}</span>\n      <AnimatePresence mode=\"popLayout\" initial={false}>\n        <motion.span key={word} aria-hidden=\"true\" className=\"inline-block\">\n          {Array.from(word).map((letter, position) => (\n            <motion.span\n              key={`${word}-${position}`}\n              className=\"inline-block\"\n              initial={reduce ? false : { opacity: 0, y: 14, filter: \"blur(8px)\" }}\n              animate={{ opacity: 1, y: 0, filter: \"blur(0px)\" }}\n              exit={reduce ? undefined : { opacity: 0, y: -14, filter: \"blur(8px)\", transition: { duration: 0.18 } }}\n              transition={{ delay: position * 0.03, type: \"spring\", stiffness: 420, damping: 30 }}\n            >\n              {letter === \" \" ? \" \" : letter}\n            </motion.span>\n          ))}\n        </motion.span>\n      </AnimatePresence>\n    </motion.span>\n  );\n}\n\nexport { FlipWords };\n",
+      "type": "registry:component",
+      "target": "@components/effects/flip-words.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

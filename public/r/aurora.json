@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aurora",
+  "title": "Aurora",
+  "description": "Moving bands of light.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/aurora.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype AuroraProps = ComponentProps<\"div\"> & {\n  colors?: string[];\n  duration?: number;\n};\n\nconst defaultColors = [\"var(--fenix-blue-9)\", \"var(--chart-2)\", \"var(--chart-4)\", \"var(--fenix-blue-7)\", \"var(--chart-2)\"];\n\nfunction Aurora({ className, colors = defaultColors, duration = 60, children, ...props }: AuroraProps) {\n  const bands = colors.map((color, index) => `${color} ${10 + index * 5}%`).join(\", \");\n  const stripes = \"repeating-linear-gradient(100deg, var(--background) 0%, var(--background) 7%, transparent 10%, transparent 12%, var(--background) 16%)\";\n  const mask = \"radial-gradient(ellipse at 100% 0%, #000 10%, transparent 70%)\";\n  return (\n    <div data-slot=\"aurora\" className={cn(\"relative isolate overflow-hidden bg-background\", className)} {...props}>\n      <div\n        aria-hidden=\"true\"\n        data-fenix-motion\n        className=\"pointer-events-none absolute -inset-[10px] -z-10 opacity-70 blur-[10px] will-change-transform [animation:fenix-aurora_var(--aurora-duration)_linear_infinite] dark:opacity-75\"\n        style={{\n          \"--aurora-duration\": `${duration}s`,\n          backgroundImage: `${stripes}, repeating-linear-gradient(100deg, ${bands})`,\n          backgroundSize: \"300% 200%\",\n          backgroundPosition: \"50% 50%, 50% 50%\",\n          maskImage: mask,\n          WebkitMaskImage: mask,\n        } as React.CSSProperties}\n      />\n      {children}\n    </div>\n  );\n}\n\nexport { Aurora };\n",
+      "type": "registry:component",
+      "target": "@components/effects/aurora.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

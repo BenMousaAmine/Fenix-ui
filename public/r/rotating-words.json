@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rotating-words",
+  "title": "Rotating Words",
+  "description": "Word that rotates with animated width.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/rotating-words.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\nimport { spring } from \"@/registry/fenix-ui/lib/motion\";\n\ntype RotatingWordsProps = {\n  words: ReadonlyArray<string>;\n  interval?: number;\n  className?: string;\n  wordClassName?: string;\n};\n\nfunction RotatingWords({ words, interval = 2400, className, wordClassName }: RotatingWordsProps) {\n  const [index, setIndex] = useState(0);\n  const reduce = useReducedMotion();\n  useEffect(() => {\n    if (reduce) return;\n    const timer = window.setInterval(() => setIndex((value) => (value + 1) % words.length), interval);\n    return () => window.clearInterval(timer);\n  }, [words.length, interval, reduce]);\n  const word = words[index] ?? \"\";\n  return (\n    <motion.span data-slot=\"rotating-words\" layout transition={spring.smooth} className={cn(\"relative inline-flex overflow-hidden align-bottom\", className)}>\n      <span className=\"sr-only\">{words.join(\", \")}</span>\n      <AnimatePresence mode=\"popLayout\" initial={false}>\n        <motion.span\n          key={word}\n          aria-hidden=\"true\"\n          initial={{ y: \"100%\", opacity: 0, filter: \"blur(4px)\" }}\n          animate={{ y: 0, opacity: 1, filter: \"blur(0px)\" }}\n          exit={{ y: \"-100%\", opacity: 0, filter: \"blur(4px)\" }}\n          transition={spring.smooth}\n          className={cn(\"inline-block whitespace-nowrap\", wordClassName)}\n        >\n          {word}\n        </motion.span>\n      </AnimatePresence>\n    </motion.span>\n  );\n}\n\nexport { RotatingWords };\n",
+      "type": "registry:component",
+      "target": "@components/effects/rotating-words.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

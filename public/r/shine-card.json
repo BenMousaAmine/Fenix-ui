@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shine-card",
+  "title": "Shine Card",
+  "description": "Glare that sweeps across the card.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/shine-card.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype ShineCardProps = ComponentProps<\"div\"> & {\n  shineColor?: string;\n};\n\nfunction ShineCard({ className, shineColor = \"oklch(1 0 0 / 0.5)\", children, ...props }: ShineCardProps) {\n  return (\n    <div data-slot=\"shine-card\" className={cn(\"group/shine relative isolate overflow-hidden rounded-2xl border border-border bg-card\", className)} {...props}>\n      {children}\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute -inset-[20%] translate-x-[-110%] group-hover/shine:translate-x-[110%] group-hover/shine:transition-transform group-hover/shine:duration-[900ms] group-hover/shine:ease-[var(--fenix-ease-out)] motion-reduce:hidden\"\n        style={{ background: `linear-gradient(105deg, transparent 40%, ${shineColor} 50%, transparent 60%)` }}\n      />\n    </div>\n  );\n}\n\nexport { ShineCard };\n",
+      "type": "registry:component",
+      "target": "@components/effects/shine-card.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

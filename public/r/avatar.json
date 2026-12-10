@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "title": "Avatar",
+  "description": "Profile picture in 6 sizes, round or square, with status and a group with +N.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/ui/avatar.tsx",
+      "content": "\"use client\";\n\nimport { Children, type ComponentProps } from \"react\";\nimport { Avatar as AvatarPrimitive } from \"@base-ui/react/avatar\";\nimport { cn } from \"@/lib/utils\";\n\ntype AvatarSize = \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\";\ntype AvatarShape = \"circle\" | \"square\";\n\nconst sizes: Record<AvatarSize, string> = {\n  xs: \"size-6 text-[0.625rem]\",\n  sm: \"size-7 text-caption\",\n  md: \"size-9 text-footnote\",\n  lg: \"size-12 text-body\",\n  xl: \"size-16 text-title-sm\",\n  \"2xl\": \"size-20 text-title\",\n};\n\nconst squareRadius: Record<AvatarSize, string> = {\n  xs: \"rounded-md\",\n  sm: \"rounded-md\",\n  md: \"rounded-lg\",\n  lg: \"rounded-xl\",\n  xl: \"rounded-2xl\",\n  \"2xl\": \"rounded-3xl\",\n};\n\ntype AvatarProps = AvatarPrimitive.Root.Props & { size?: AvatarSize; shape?: AvatarShape };\n\nfunction Avatar({ className, size = \"md\", shape = \"circle\", ...props }: AvatarProps) {\n  return (\n    <AvatarPrimitive.Root\n      data-slot=\"avatar\"\n      data-size={size}\n      data-shape={shape}\n      className={cn(\n        \"relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full bg-muted align-middle\",\n        sizes[size],\n        shape === \"square\" && squareRadius[size],\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props) {\n  return <AvatarPrimitive.Image data-slot=\"avatar-image\" className={cn(\"size-full object-cover\", className)} {...props} />;\n}\n\nfunction AvatarFallback({ className, ...props }: AvatarPrimitive.Fallback.Props) {\n  return (\n    <AvatarPrimitive.Fallback\n      data-slot=\"avatar-fallback\"\n      className={cn(\"flex size-full items-center justify-center bg-fenix-blue-4 font-medium text-fenix-blue-11\", className)}\n      {...props}\n    />\n  );\n}\n\ntype AvatarGroupProps = ComponentProps<\"div\"> & {\n  max?: number;\n  size?: AvatarSize;\n};\n\nfunction AvatarGroup({ className, max, size = \"md\", children, ...props }: AvatarGroupProps) {\n  const items = Children.toArray(children);\n  const visible = max && items.length > max ? items.slice(0, max) : items;\n  const hidden = items.length - visible.length;\n  return (\n    <div\n      data-slot=\"avatar-group\"\n      className={cn(\"flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background\", className)}\n      {...props}\n    >\n      {visible}\n      {hidden > 0 && (\n        <span\n          data-slot=\"avatar\"\n          role=\"img\"\n          aria-label={`${hidden} more ${hidden === 1 ? \"person\" : \"people\"}`}\n          className={cn(\"relative inline-flex shrink-0 items-center justify-center rounded-full bg-muted font-medium tabular-nums text-muted-foreground ring-2 ring-background\", sizes[size])}\n        >\n          +{hidden}\n        </span>\n      )}\n    </div>\n  );\n}\n\nfunction AvatarStatus({ className, status = \"online\", ...props }: ComponentProps<\"span\"> & { status?: \"online\" | \"busy\" | \"away\" }) {\n  return (\n    <span\n      data-slot=\"avatar-status\"\n      data-status={status}\n      className={cn(\n        \"absolute bottom-0 right-0 size-2.5 rounded-full ring-2 ring-background data-[status=away]:bg-warning data-[status=busy]:bg-destructive data-[status=online]:bg-success\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Avatar, AvatarFallback, AvatarGroup, AvatarImage, AvatarStatus };\nexport type { AvatarShape, AvatarSize };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

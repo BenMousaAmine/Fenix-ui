@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "particles",
+  "title": "Particles",
+  "description": "Canvas particles attracted to the cursor.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/particles.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef } from \"react\";\nimport { useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype ParticlesProps = {\n  className?: string;\n  quantity?: number;\n  attraction?: number;\n  size?: number;\n  speed?: number;\n};\n\ntype Particle = { x: number; y: number; vx: number; vy: number; r: number; alpha: number };\n\nfunction Particles({ className, quantity = 90, attraction = 0.04, size = 1.4, speed = 0.25 }: ParticlesProps) {\n  const canvasRef = useRef<HTMLCanvasElement>(null);\n  const reduce = useReducedMotion();\n\n  useEffect(() => {\n    const canvas = canvasRef.current;\n    const context = canvas?.getContext(\"2d\");\n    if (!canvas || !context) return;\n    const pointer = { x: -9999, y: -9999 };\n    let particles: Particle[] = [];\n    let width = 0;\n    let height = 0;\n    let frame = 0;\n    let visible = true;\n\n    const resize = () => {\n      const ratio = Math.min(window.devicePixelRatio || 1, 2);\n      width = canvas.clientWidth;\n      height = canvas.clientHeight;\n      canvas.width = width * ratio;\n      canvas.height = height * ratio;\n      context.setTransform(ratio, 0, 0, ratio, 0, 0);\n      particles = Array.from({ length: quantity }, () => ({\n        x: Math.random() * width,\n        y: Math.random() * height,\n        vx: (Math.random() - 0.5) * speed,\n        vy: (Math.random() - 0.5) * speed,\n        r: size * (0.5 + Math.random()),\n        alpha: 0.25 + Math.random() * 0.6,\n      }));\n    };\n\n    const draw = () => {\n      context.clearRect(0, 0, width, height);\n      context.fillStyle = getComputedStyle(canvas).color;\n      for (const particle of particles) {\n        if (!reduce) {\n          const dx = pointer.x - particle.x;\n          const dy = pointer.y - particle.y;\n          const distance = Math.hypot(dx, dy);\n          if (distance < 160) {\n            particle.vx += (dx / distance) * attraction * 0.1;\n            particle.vy += (dy / distance) * attraction * 0.1;\n          }\n          particle.vx *= 0.985;\n          particle.vy *= 0.985;\n          particle.x = (particle.x + particle.vx + speed * 0.2 + width) % width;\n          particle.y = (particle.y + particle.vy + height) % height;\n        }\n        context.globalAlpha = particle.alpha;\n        context.beginPath();\n        context.arc(particle.x, particle.y, particle.r, 0, Math.PI * 2);\n        context.fill();\n      }\n      context.globalAlpha = 1;\n    };\n\n    const loop = () => {\n      if (visible && !document.hidden) draw();\n      frame = requestAnimationFrame(loop);\n    };\n\n    const onPointerMove = (event: PointerEvent) => {\n      const rect = canvas.getBoundingClientRect();\n      pointer.x = event.clientX - rect.left;\n      pointer.y = event.clientY - rect.top;\n    };\n\n    resize();\n    draw();\n    if (!reduce) frame = requestAnimationFrame(loop);\n    const resizeObserver = new ResizeObserver(() => {\n      resize();\n      draw();\n    });\n    resizeObserver.observe(canvas);\n    const intersection = new IntersectionObserver(([entry]) => {\n      visible = entry?.isIntersecting ?? true;\n    });\n    intersection.observe(canvas);\n    window.addEventListener(\"pointermove\", onPointerMove, { passive: true });\n\n    return () => {\n      cancelAnimationFrame(frame);\n      resizeObserver.disconnect();\n      intersection.disconnect();\n      window.removeEventListener(\"pointermove\", onPointerMove);\n    };\n  }, [quantity, attraction, size, speed, reduce]);\n\n  return <canvas ref={canvasRef} aria-hidden=\"true\" data-slot=\"particles\" className={cn(\"pointer-events-none absolute inset-0 -z-10 size-full text-foreground/70\", className)} />;\n}\n\nexport { Particles };\n",
+      "type": "registry:component",
+      "target": "@components/effects/particles.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

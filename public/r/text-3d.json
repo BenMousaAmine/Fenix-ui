@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-3d",
+  "title": "Text 3D",
+  "description": "Extruded text that tilts with the cursor.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/text-3d.tsx",
+      "content": "\"use client\";\n\nimport { useRef, type PointerEvent } from \"react\";\nimport { motion, useMotionValue, useReducedMotion, useSpring } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\nimport { springSpecs, toPhysics } from \"@/registry/fenix-ui/lib/motion\";\n\ntype Text3DProps = {\n  text: string;\n  depth?: number;\n  color?: string;\n  className?: string;\n};\n\nconst tilt = toPhysics(springSpecs.smooth);\n\nfunction Text3D({ text, depth = 10, color = \"var(--fenix-blue-11)\", className }: Text3DProps) {\n  const ref = useRef<HTMLSpanElement>(null);\n  const reduce = useReducedMotion();\n  const rotateX = useSpring(useMotionValue(12), tilt);\n  const rotateY = useSpring(useMotionValue(-12), tilt);\n  const shadow = Array.from({ length: depth }, (_, index) => `${index + 1}px ${index + 1}px 0 color-mix(in oklch, ${color} ${100 - index * 6}%, black)`).join(\", \");\n\n  const onMove = (event: PointerEvent<HTMLSpanElement>) => {\n    if (reduce || !ref.current) return;\n    const rect = ref.current.getBoundingClientRect();\n    rotateY.set(((event.clientX - rect.left) / rect.width - 0.5) * 30);\n    rotateX.set((0.5 - (event.clientY - rect.top) / rect.height) * 24);\n  };\n\n  return (\n    <span ref={ref} data-slot=\"text-3d\" onPointerMove={onMove} className={cn(\"inline-block perspective-[700px]\", className)}>\n      <motion.span className=\"inline-block font-bold tracking-tight\" style={{ rotateX, rotateY, textShadow: shadow }}>\n        {text}\n      </motion.span>\n    </span>\n  );\n}\n\nexport { Text3D };\n",
+      "type": "registry:component",
+      "target": "@components/effects/text-3d.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pixelate-image",
+  "title": "Pixelate Image",
+  "description": "Image that resolves from large pixels to sharp.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/pixelate-image.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef } from \"react\";\nimport { useInView, useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype PixelateImageProps = {\n  src: string;\n  alt: string;\n  from?: number;\n  duration?: number;\n  className?: string;\n};\n\nfunction PixelateImage({ src, alt, from = 48, duration = 1200, className }: PixelateImageProps) {\n  const canvasRef = useRef<HTMLCanvasElement>(null);\n  const inView = useInView(canvasRef, { once: true, amount: 0.5 });\n  const reduce = useReducedMotion();\n\n  useEffect(() => {\n    const canvas = canvasRef.current;\n    const context = canvas?.getContext(\"2d\");\n    if (!canvas || !context) return;\n    const image = new Image();\n    const source = document.createElement(\"canvas\");\n    let frame = 0;\n    const draw = (block: number) => {\n      const ratio = Math.min(window.devicePixelRatio || 1, 2);\n      const width = canvas.clientWidth * ratio;\n      const height = canvas.clientHeight * ratio;\n      canvas.width = width;\n      canvas.height = height;\n      const scale = Math.min(source.width / width, source.height / height);\n      const sw = width * scale;\n      const sh = height * scale;\n      const sx = (source.width - sw) / 2;\n      const sy = (source.height - sh) / 2;\n      if (block <= 1) {\n        context.imageSmoothingEnabled = true;\n        context.drawImage(source, sx, sy, sw, sh, 0, 0, width, height);\n        return;\n      }\n      const small = Math.max(1, Math.round(width / block));\n      const smallHeight = Math.max(1, Math.round(height / block));\n      context.imageSmoothingEnabled = false;\n      context.drawImage(source, sx, sy, sw, sh, 0, 0, small, smallHeight);\n      context.drawImage(canvas, 0, 0, small, smallHeight, 0, 0, width, height);\n    };\n    image.onload = () => {\n      source.width = image.naturalWidth || image.width;\n      source.height = image.naturalHeight || image.height;\n      source.getContext(\"2d\")?.drawImage(image, 0, 0, source.width, source.height);\n      if (!inView || reduce) {\n        draw(inView || reduce ? 1 : from);\n        return;\n      }\n      const start = performance.now();\n      const tick = (now: number) => {\n        const progress = Math.min(1, (now - start) / duration);\n        const steps = [from, from / 2, from / 4, from / 8, from / 16, 1];\n        const block = steps[Math.min(steps.length - 1, Math.floor(progress * steps.length))] ?? 1;\n        draw(block);\n        if (progress < 1) frame = requestAnimationFrame(tick);\n      };\n      frame = requestAnimationFrame(tick);\n    };\n    image.src = src;\n    return () => cancelAnimationFrame(frame);\n  }, [src, from, duration, inView, reduce]);\n\n  return <canvas ref={canvasRef} role=\"img\" aria-label={alt} data-slot=\"pixelate-image\" className={cn(\"size-full\", className)} />;\n}\n\nexport { PixelateImage };\n",
+      "type": "registry:component",
+      "target": "@components/effects/pixelate-image.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

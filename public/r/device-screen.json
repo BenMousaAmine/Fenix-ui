@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "device-screen",
+  "title": "Device Screen",
+  "description": "Screen that scales real React content and tilts with the pointer, for mockups.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/device-screen.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type PointerEvent, type ReactNode } from \"react\";\nimport { useMotionValue, useReducedMotion, useSpring } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype DeviceScreenProps = {\n  width: number;\n  height: number;\n  interactive?: boolean;\n  className?: string;\n  children: ReactNode;\n};\n\nfunction DeviceScreen({ width, height, interactive = false, className, children }: DeviceScreenProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const [scale, setScale] = useState<number | null>(null);\n  useEffect(() => {\n    const node = ref.current;\n    if (!node) return;\n    const observer = new ResizeObserver(([entry]) => {\n      if (entry) setScale(entry.contentRect.width / width);\n    });\n    observer.observe(node);\n    return () => observer.disconnect();\n  }, [width]);\n  return (\n    <div ref={ref} data-slot=\"device-screen\" className={cn(\"relative w-full overflow-hidden\", className)} style={{ aspectRatio: `${width} / ${height}` }}>\n      <div\n        inert={!interactive}\n        className=\"absolute left-0 top-0 origin-top-left overflow-hidden\"\n        style={{ width, height, transform: `scale(${scale ?? 1})`, visibility: scale ? \"visible\" : \"hidden\" }}\n      >\n        {children}\n      </div>\n    </div>\n  );\n}\n\nfunction useTilt(strength: number) {\n  const reduce = useReducedMotion();\n  const x = useMotionValue(0);\n  const y = useMotionValue(0);\n  const rotateX = useSpring(y, { stiffness: 160, damping: 20 });\n  const rotateY = useSpring(x, { stiffness: 160, damping: 20 });\n  const onPointerMove = (event: PointerEvent<HTMLElement>) => {\n    if (reduce || event.pointerType !== \"mouse\") return;\n    const rect = event.currentTarget.getBoundingClientRect();\n    x.set(((event.clientX - rect.left) / rect.width - 0.5) * strength * 2);\n    y.set(-((event.clientY - rect.top) / rect.height - 0.5) * strength * 1.4);\n  };\n  const onPointerLeave = () => {\n    x.set(0);\n    y.set(0);\n  };\n  return { rotateX, rotateY, onPointerMove, onPointerLeave };\n}\n\nexport { DeviceScreen, useTilt };\n",
+      "type": "registry:block",
+      "target": "@components/blocks/device-screen.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

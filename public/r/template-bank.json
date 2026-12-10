@@ -1,0 +1,71 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "template-bank",
+  "title": "Template Bank",
+  "description": "Fintech app: account, cards, payments and exchange, investments and invoices, with bottom tabs on mobile.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/toast",
+    "@fenix-ui/template-link",
+    "@fenix-ui/account-switcher",
+    "@fenix-ui/balance-card",
+    "@fenix-ui/budget",
+    "@fenix-ui/fintech-demo-data",
+    "@fenix-ui/spending-categories",
+    "@fenix-ui/transaction-list",
+    "@fenix-ui/card-controls",
+    "@fenix-ui/currency-converter",
+    "@fenix-ui/send-money",
+    "@fenix-ui/portfolio",
+    "@fenix-ui/ticker",
+    "@fenix-ui/invoice-editor"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/templates/bank/bank-shell.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport type { LucideIcon } from \"lucide-react\";\nimport { ArrowLeftRight, CreditCard, FileText, Home, LineChart, LogOut } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { Toaster } from \"@/registry/fenix-ui/ui/toast\";\nimport { TemplateBase, TemplateLink, useTemplatePath } from \"@/registry/fenix-ui/templates/template-link\";\n\nconst nav: ReadonlyArray<{ label: string; short: string; href: string; icon: LucideIcon }> = [\n  { label: \"Account\", short: \"Account\", href: \"/\", icon: Home },\n  { label: \"Cards\", short: \"Cards\", href: \"/cards\", icon: CreditCard },\n  { label: \"Payments and exchange\", short: \"Pay\", href: \"/payments\", icon: ArrowLeftRight },\n  { label: \"Investments\", short: \"Invest\", href: \"/investments\", icon: LineChart },\n  { label: \"Invoices\", short: \"Invoices\", href: \"/invoices\", icon: FileText },\n];\n\nfunction Frame({ children }: { children: ReactNode }) {\n  const path = useTemplatePath();\n  const current = nav.find((item) => item.href === path) ?? nav[0];\n  return (\n    <div className=\"min-h-dvh md:grid md:grid-cols-[15rem_1fr]\">\n      <aside className=\"sticky top-0 hidden h-dvh flex-col gap-6 border-r border-border bg-muted/30 p-4 md:flex\">\n        <TemplateLink href=\"/\" className=\"flex items-center gap-2 px-2 pt-1\">\n          <span aria-hidden=\"true\" className=\"flex size-8 items-center justify-center rounded-xl bg-linear-to-br from-[oklch(0.65_0.17_150)] to-[oklch(0.5_0.15_190)] text-body-sm font-bold text-white\">\n            F\n          </span>\n          <span className=\"text-body font-semibold\">Fenix Bank</span>\n        </TemplateLink>\n        <nav aria-label=\"Sections\" className=\"flex flex-col gap-1\">\n          {nav.map((item) => (\n            <TemplateLink key={item.href} href={item.href} aria-current={item.href === path ? \"page\" : undefined} className=\"flex items-center gap-3 rounded-xl px-3 py-2 text-body-sm text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground aria-[current=page]:bg-accent aria-[current=page]:font-medium aria-[current=page]:text-foreground\">\n              <item.icon className=\"size-4\" aria-hidden=\"true\" />\n              {item.label}\n            </TemplateLink>\n          ))}\n        </nav>\n        <div className=\"mt-auto flex items-center gap-3 rounded-2xl border border-border bg-card p-3\">\n          <span aria-hidden=\"true\" className=\"flex size-9 items-center justify-center rounded-full bg-fenix-blue-3 text-footnote font-semibold text-fenix-blue-11\">\n            EC\n          </span>\n          <span className=\"flex min-w-0 flex-1 flex-col\">\n            <span className=\"truncate text-body-sm font-medium\">Emma Carter</span>\n            <span className=\"truncate text-caption text-muted-foreground\">Personal account</span>\n          </span>\n          <button type=\"button\" aria-label=\"Sign out\" className=\"flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground\">\n            <LogOut className=\"size-4\" />\n          </button>\n        </div>\n      </aside>\n      <div className=\"flex min-w-0 flex-col pb-20 md:pb-0\">\n        <header data-material=\"frosted-regular\" className=\"sticky top-0 z-[var(--fenix-z-sticky)] flex h-14 items-center gap-3 rounded-none border-x-0 border-t-0 px-4 shadow-none md:px-8\">\n          <h1 className=\"text-body font-semibold\">{current?.label}</h1>\n          <span aria-hidden=\"true\" className=\"ml-auto flex size-8 items-center justify-center rounded-full bg-fenix-blue-3 text-caption font-semibold text-fenix-blue-11 md:hidden\">\n            EC\n          </span>\n        </header>\n        <main id=\"content\" className=\"mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8 md:py-8\">\n          {children}\n        </main>\n      </div>\n      <nav aria-label=\"Sections\" data-material=\"frosted-thick\" className=\"fixed inset-x-0 bottom-0 z-[var(--fenix-z-sticky)] grid grid-cols-5 rounded-none border-x-0 border-b-0 px-1 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 shadow-none md:hidden\">\n        {nav.map((item) => {\n          const active = item.href === path;\n          return (\n            <TemplateLink key={item.href} href={item.href} aria-current={active ? \"page\" : undefined} className={cn(\"flex flex-col items-center gap-0.5 rounded-xl py-1 text-[11px] font-medium transition-colors\", active ? \"text-primary\" : \"text-muted-foreground\")}>\n              <span className={cn(\"flex h-7 w-12 items-center justify-center rounded-full transition-colors\", active && \"bg-fenix-blue-3\")}>\n                <item.icon className=\"size-5\" aria-hidden=\"true\" />\n              </span>\n              {item.short}\n            </TemplateLink>\n          );\n        })}\n      </nav>\n    </div>\n  );\n}\n\nfunction BankShell({ base, children }: { base: string; children: ReactNode }) {\n  return (\n    <TemplateBase base={base}>\n      <Frame>{children}</Frame>\n      <Toaster position=\"top-center\" />\n    </TemplateBase>\n  );\n}\n\nexport { BankShell };\n",
+      "type": "registry:component",
+      "target": "@components/templates/bank/bank-shell.tsx"
+    },
+    {
+      "path": "registry/fenix-ui/templates/bank/layout.tsx",
+      "content": "import type { Metadata } from \"next\";\nimport type { ReactNode } from \"react\";\nimport { BankShell } from \"@/registry/fenix-ui/templates/bank/bank-shell\";\n\nexport const metadata: Metadata = {\n  title: { default: \"Fenix Bank\", template: \"%s · Fenix Bank\" },\n  description: \"Your account, cards and investments in one place.\",\n};\n\nexport default function BankLayout({ children }: { children: ReactNode }) {\n  return <BankShell base=\"/bank\">{children}</BankShell>;\n}\n",
+      "type": "registry:page",
+      "target": "app/bank/layout.tsx"
+    },
+    {
+      "path": "registry/fenix-ui/templates/bank/bank-account.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { useRouter } from \"next/navigation\";\nimport { ArrowDownLeft, ArrowUpRight, MoreHorizontal, Repeat } from \"lucide-react\";\nimport { AccountSwitcher } from \"@/registry/fenix-ui/blocks/account-switcher\";\nimport { BalanceCard } from \"@/registry/fenix-ui/blocks/balance-card\";\nimport { Budget } from \"@/registry/fenix-ui/blocks/budget\";\nimport { accounts, type Account } from \"@/registry/fenix-ui/blocks/fintech-demo-data\";\nimport { SpendingCategories } from \"@/registry/fenix-ui/blocks/spending-categories\";\nimport { TransactionList } from \"@/registry/fenix-ui/blocks/transaction-list\";\nimport { useTemplateHref } from \"@/registry/fenix-ui/templates/template-link\";\n\nexport default function BankAccount() {\n  const [accountId, setAccountId] = useState(\"a1\");\n  const router = useRouter();\n  const to = useTemplateHref();\n  const account = accounts.find((item) => item.id === accountId) ?? (accounts[0] as Account);\n  return (\n    <div className=\"grid gap-6 lg:grid-cols-[minmax(0,24rem)_1fr]\">\n      <div className=\"flex flex-col gap-4\">\n        <AccountSwitcher value={accountId} onValueChange={setAccountId} />\n        <BalanceCard\n          key={account.id}\n          account={account}\n          actions={[\n            { label: \"Send\", icon: ArrowUpRight, onClick: () => router.push(to(\"/payments\")) },\n            { label: \"Receive\", icon: ArrowDownLeft },\n            { label: \"Exchange\", icon: Repeat, onClick: () => router.push(to(\"/payments\")) },\n            { label: \"More\", icon: MoreHorizontal },\n          ]}\n        />\n        <Budget />\n      </div>\n      <div className=\"flex min-w-0 flex-col gap-6\">\n        <SpendingCategories />\n        <TransactionList />\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:page",
+      "target": "app/bank/page.tsx"
+    },
+    {
+      "path": "registry/fenix-ui/templates/bank/bank-cards.tsx",
+      "content": "\"use client\";\n\nimport { CardControls } from \"@/registry/fenix-ui/blocks/card-controls\";\n\nexport default function BankCards() {\n  return <CardControls />;\n}\n",
+      "type": "registry:page",
+      "target": "app/bank/cards/page.tsx"
+    },
+    {
+      "path": "registry/fenix-ui/templates/bank/bank-payments.tsx",
+      "content": "\"use client\";\n\nimport { CurrencyConverter } from \"@/registry/fenix-ui/blocks/currency-converter\";\nimport { SendMoney } from \"@/registry/fenix-ui/blocks/send-money\";\n\nexport default function BankPayments() {\n  return (\n    <div className=\"grid items-start gap-6 lg:grid-cols-2\">\n      <SendMoney className=\"max-w-none\" />\n      <CurrencyConverter />\n    </div>\n  );\n}\n",
+      "type": "registry:page",
+      "target": "app/bank/payments/page.tsx"
+    },
+    {
+      "path": "registry/fenix-ui/templates/bank/bank-investments.tsx",
+      "content": "\"use client\";\n\nimport { Portfolio } from \"@/registry/fenix-ui/blocks/portfolio\";\nimport { Ticker } from \"@/registry/fenix-ui/blocks/ticker\";\n\nexport default function BankInvestments() {\n  return (\n    <div className=\"flex flex-col gap-6\">\n      <Ticker className=\"-mx-4 md:-mx-8\" />\n      <Portfolio />\n    </div>\n  );\n}\n",
+      "type": "registry:page",
+      "target": "app/bank/investments/page.tsx"
+    },
+    {
+      "path": "registry/fenix-ui/templates/bank/bank-invoices.tsx",
+      "content": "\"use client\";\n\nimport { InvoiceEditor } from \"@/registry/fenix-ui/blocks/invoice-editor\";\n\nexport default function BankInvoices() {\n  return <InvoiceEditor />;\n}\n",
+      "type": "registry:page",
+      "target": "app/bank/invoices/page.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

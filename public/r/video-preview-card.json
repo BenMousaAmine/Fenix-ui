@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "video-preview-card",
+  "title": "Video Preview Card",
+  "description": "Video that plays on hover.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/video-preview-card.tsx",
+      "content": "\"use client\";\n\nimport { useRef, type ComponentProps, type ReactNode } from \"react\";\nimport { useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype VideoPreviewCardProps = Omit<ComponentProps<\"div\">, \"children\"> & {\n  src: string;\n  poster?: string;\n  children?: ReactNode;\n};\n\nfunction VideoPreviewCard({ className, src, poster, children, ...props }: VideoPreviewCardProps) {\n  const video = useRef<HTMLVideoElement>(null);\n  const reduce = useReducedMotion();\n  const play = () => {\n    if (reduce) return;\n    void video.current?.play().catch(() => undefined);\n  };\n  const stop = () => {\n    const element = video.current;\n    if (!element) return;\n    element.pause();\n    element.currentTime = 0;\n  };\n  return (\n    <div\n      data-slot=\"video-preview-card\"\n      onPointerEnter={play}\n      onPointerLeave={stop}\n      onFocus={play}\n      onBlur={stop}\n      className={cn(\"group/video relative isolate overflow-hidden rounded-2xl border border-border bg-muted\", className)}\n      {...props}\n    >\n      <video ref={video} src={src} poster={poster} muted loop playsInline preload=\"metadata\" aria-hidden=\"true\" className=\"absolute inset-0 -z-10 size-full object-cover\" />\n      {children}\n    </div>\n  );\n}\n\nexport { VideoPreviewCard };\n",
+      "type": "registry:component",
+      "target": "@components/effects/video-preview-card.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

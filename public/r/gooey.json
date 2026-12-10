@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gooey",
+  "title": "Gooey",
+  "description": "SVG filter that merges nearby elements.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/gooey.tsx",
+      "content": "import { useId, type ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype GooeyProps = ComponentProps<\"div\"> & {\n  strength?: number;\n};\n\nfunction Gooey({ className, strength = 10, children, style, ...props }: GooeyProps) {\n  const id = useId().replace(/:/g, \"\");\n  return (\n    <div data-slot=\"gooey\" className={cn(\"relative\", className)} {...props}>\n      <svg aria-hidden=\"true\" className=\"absolute size-0\">\n        <filter id={`goo-${id}`}>\n          <feGaussianBlur in=\"SourceGraphic\" stdDeviation={strength} result=\"blur\" />\n          <feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9\" result=\"goo\" />\n          <feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\" />\n        </filter>\n      </svg>\n      <div style={{ filter: `url(#goo-${id})`, ...style }}>{children}</div>\n    </div>\n  );\n}\n\nexport { Gooey };\n",
+      "type": "registry:component",
+      "target": "@components/effects/gooey.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

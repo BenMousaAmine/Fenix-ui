@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-beam",
+  "title": "Animated Beam",
+  "description": "Animated line that connects two elements.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/effects/animated-beam.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useId, useState, type RefObject } from \"react\";\nimport { motion, useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype AnimatedBeamProps = {\n  containerRef: RefObject<HTMLElement | null>;\n  fromRef: RefObject<HTMLElement | null>;\n  toRef: RefObject<HTMLElement | null>;\n  curvature?: number;\n  reverse?: boolean;\n  duration?: number;\n  delay?: number;\n  className?: string;\n  colorStart?: string;\n  colorEnd?: string;\n};\n\nfunction AnimatedBeam({\n  containerRef,\n  fromRef,\n  toRef,\n  curvature = 0,\n  reverse = false,\n  duration = 4,\n  delay = 0,\n  className,\n  colorStart = \"var(--primary)\",\n  colorEnd = \"var(--chart-4)\",\n}: AnimatedBeamProps) {\n  const id = useId().replace(/:/g, \"\");\n  const reduce = useReducedMotion();\n  const [path, setPath] = useState(\"\");\n  const [box, setBox] = useState({ width: 0, height: 0 });\n\n  useEffect(() => {\n    const update = () => {\n      const container = containerRef.current;\n      const from = fromRef.current;\n      const to = toRef.current;\n      if (!container || !from || !to) return;\n      const c = container.getBoundingClientRect();\n      const a = from.getBoundingClientRect();\n      const b = to.getBoundingClientRect();\n      const startX = a.left - c.left + a.width / 2;\n      const startY = a.top - c.top + a.height / 2;\n      const endX = b.left - c.left + b.width / 2;\n      const endY = b.top - c.top + b.height / 2;\n      const controlY = (startY + endY) / 2 - curvature;\n      setBox({ width: c.width, height: c.height });\n      setPath(`M ${startX},${startY} Q ${(startX + endX) / 2},${controlY} ${endX},${endY}`);\n    };\n    update();\n    const observer = new ResizeObserver(update);\n    if (containerRef.current) observer.observe(containerRef.current);\n    return () => observer.disconnect();\n  }, [containerRef, fromRef, toRef, curvature]);\n\n  const from: [string, string] = reverse ? [\"90%\", \"100%\"] : [\"-10%\", \"0%\"];\n  const to: [string, string] = reverse ? [\"-10%\", \"0%\"] : [\"100%\", \"110%\"];\n\n  return (\n    <svg aria-hidden=\"true\" data-slot=\"animated-beam\" width={box.width} height={box.height} viewBox={`0 0 ${box.width} ${box.height}`} className={cn(\"pointer-events-none absolute left-0 top-0\", className)} fill=\"none\">\n      <path d={path} stroke=\"var(--border)\" strokeWidth={2} strokeLinecap=\"round\" />\n      <path d={path} stroke={`url(#beam-${id})`} strokeWidth={2} strokeLinecap=\"round\" />\n      <defs>\n        <motion.linearGradient\n          id={`beam-${id}`}\n          gradientUnits=\"userSpaceOnUse\"\n          initial={{ x1: from[0], x2: from[1], y1: \"0%\", y2: \"0%\" }}\n          animate={reduce ? undefined : { x1: [from[0], to[0]], x2: [from[1], to[1]] }}\n          transition={{ duration, delay, ease: [0.16, 1, 0.3, 1], repeat: Infinity, repeatDelay: 0.4 }}\n        >\n          <stop stopColor={colorStart} stopOpacity=\"0\" />\n          <stop stopColor={colorStart} />\n          <stop offset=\"32.5%\" stopColor={colorEnd} />\n          <stop offset=\"100%\" stopColor={colorEnd} stopOpacity=\"0\" />\n        </motion.linearGradient>\n      </defs>\n    </svg>\n  );\n}\n\nexport { AnimatedBeam };\n",
+      "type": "registry:component",
+      "target": "@components/effects/animated-beam.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

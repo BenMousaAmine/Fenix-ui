@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "purchase-benefits",
+  "title": "Purchase Benefits",
+  "description": "Shipping, returns, payments and support in a row or in cards.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/section-heading"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/purchase-benefits.tsx",
+      "content": "import type { LucideIcon } from \"lucide-react\";\nimport { Headset, Leaf, RotateCcw, ShieldCheck, Truck } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { BlockContainer } from \"@/registry/fenix-ui/blocks/section-heading\";\n\ntype Benefit = { icon: LucideIcon; title: string; text: string };\n\ntype PurchaseBenefitsProps = {\n  benefits?: ReadonlyArray<Benefit>;\n  variant?: \"row\" | \"cards\";\n  className?: string;\n};\n\nconst defaultBenefits: ReadonlyArray<Benefit> = [\n  { icon: Truck, title: \"Free shipping\", text: \"Over $79, in 1–3 days\" },\n  { icon: RotateCcw, title: \"30-day returns\", text: \"Free, no questions asked\" },\n  { icon: ShieldCheck, title: \"Secure payments\", text: \"Cards, PayPal and bank transfer\" },\n  { icon: Headset, title: \"Real support\", text: \"Real people, 7 days a week\" },\n  { icon: Leaf, title: \"Recycled packaging\", text: \"Plastic-free since 2024\" },\n];\n\nfunction PurchaseBenefits({ benefits = defaultBenefits, variant = \"row\", className }: PurchaseBenefitsProps) {\n  return (\n    <section data-slot=\"purchase-benefits\" aria-label=\"Purchase benefits\" className={cn(\"py-10\", className)}>\n      <BlockContainer>\n        <ul className={cn(variant === \"row\" ? \"grid grid-cols-2 gap-x-6 gap-y-8 border-y border-border py-8 md:grid-cols-5\" : \"grid gap-4 sm:grid-cols-2 lg:grid-cols-5\")}>\n          {benefits.map((benefit) => (\n            <li key={benefit.title} className={cn(\"flex gap-3\", variant === \"row\" ? \"flex-col items-center text-center md:flex-row md:items-start md:text-left\" : \"flex-col rounded-3xl border border-border bg-card p-5\")}>\n              <span className=\"flex size-10 shrink-0 items-center justify-center rounded-xl bg-fenix-blue-3 text-fenix-blue-11\">\n                <benefit.icon className=\"size-5\" aria-hidden=\"true\" />\n              </span>\n              <span className=\"flex flex-col\">\n                <span className=\"text-body-sm font-medium\">{benefit.title}</span>\n                <span className=\"text-caption text-muted-foreground\">{benefit.text}</span>\n              </span>\n            </li>\n          ))}\n        </ul>\n      </BlockContainer>\n    </section>\n  );\n}\n\nexport { PurchaseBenefits };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/purchase-benefits.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

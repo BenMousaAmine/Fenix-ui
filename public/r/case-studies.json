@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "case-studies",
+  "title": "Case Studies",
+  "description": "Case studies with results and quotes.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/demo-logos",
+    "@fenix-ui/section-heading",
+    "@fenix-ui/reveal"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/blocks/case-studies.tsx",
+      "content": "import { ArrowUpRight } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { DemoLogo, demoBrands, type DemoBrand } from \"@/registry/fenix-ui/blocks/demo-logos\";\nimport { BlockContainer, SectionHeading } from \"@/registry/fenix-ui/blocks/section-heading\";\nimport { RevealGroup, RevealItem } from \"@/registry/fenix-ui/effects/reveal\";\n\ntype CaseStudy = { brand: DemoBrand; sector: string; metric: string; metricLabel: string; quote: string; href: string; hue: number };\n\ntype CaseStudiesProps = {\n  eyebrow?: string;\n  title?: string;\n  description?: string;\n  cases?: ReadonlyArray<CaseStudy>;\n  className?: string;\n};\n\nconst fallbackBrand: DemoBrand = { name: \"Customer\", mark: <circle cx=\"12\" cy=\"12\" r=\"8\" /> };\n\nconst defaultCases: ReadonlyArray<CaseStudy> = [\n  { brand: demoBrands[0] ?? fallbackBrand, sector: \"E-commerce\", metric: \"+38%\", metricLabel: \"conversions in 3 months\", quote: \"We stopped chasing our data and started using it.\", href: \"#\", hue: 262 },\n  { brand: demoBrands[3] ?? fallbackBrand, sector: \"Logistics\", metric: \"−12 h\", metricLabel: \"of manual work per week\", quote: \"Shipments go out on their own as soon as an order is ready.\", href: \"#\", hue: 200 },\n  { brand: demoBrands[5] ?? fallbackBrand, sector: \"Agency\", metric: \"3×\", metricLabel: \"projects managed per person\", quote: \"We can finally see the margins on every client.\", href: \"#\", hue: 320 },\n];\n\nfunction CaseStudies({\n  eyebrow = \"Case studies\",\n  title = \"Measured results, not promises\",\n  description = \"How some of the companies that chose Fenix work today.\",\n  cases = defaultCases,\n  className,\n}: CaseStudiesProps) {\n  return (\n    <section data-slot=\"case-studies\" className={cn(\"py-20 sm:py-28\", className)}>\n      <BlockContainer>\n        <SectionHeading eyebrow={eyebrow} title={title} description={description} />\n        <RevealGroup className=\"mt-14 grid gap-6 md:grid-cols-3\">\n          {cases.map((item) => (\n            <RevealItem key={item.brand.name}>\n              <a\n                href={item.href}\n                className=\"group/case flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card outline-none transition-[translate,box-shadow] duration-[var(--fenix-duration-snappy)] ease-spring hover:-translate-y-1 hover:shadow-lg focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:hover:translate-y-0\"\n              >\n                <div className=\"flex h-40 items-center justify-center text-white\" style={{ background: `linear-gradient(140deg, oklch(0.66 0.16 ${item.hue}), oklch(0.38 0.15 ${item.hue + 40}))` }}>\n                  <DemoLogo brand={item.brand} className=\"text-title\" />\n                </div>\n                <div className=\"flex flex-1 flex-col gap-3 p-6\">\n                  <span className=\"text-caption font-medium uppercase tracking-wider text-muted-foreground\">{item.sector}</span>\n                  <p className=\"text-display-sm tracking-tight\">{item.metric}</p>\n                  <p className=\"-mt-2 text-body-sm text-muted-foreground\">{item.metricLabel}</p>\n                  <p className=\"text-body-sm\">&ldquo;{item.quote}&rdquo;</p>\n                  <span className=\"mt-auto inline-flex items-center gap-1 pt-2 text-body-sm font-medium text-primary\">\n                    Read the story\n                    <ArrowUpRight className=\"size-4 transition-transform duration-150 group-hover/case:-translate-y-0.5 group-hover/case:translate-x-0.5\" />\n                  </span>\n                </div>\n              </a>\n            </RevealItem>\n          ))}\n        </RevealGroup>\n      </BlockContainer>\n    </section>\n  );\n}\n\nexport { CaseStudies };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/case-studies.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

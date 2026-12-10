@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "title": "Spinner",
+  "description": "Loading indicator as a ring, dots, bars, orbit or pulse.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/ui/spinner.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { LoaderCircle } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\ntype SpinnerVariant = \"ring\" | \"dots\" | \"bars\" | \"orbit\" | \"pulse\";\n\ntype SpinnerProps = ComponentProps<\"svg\"> & {\n  label?: string;\n  variant?: SpinnerVariant;\n};\n\nconst delays = [\"0s\", \"-0.16s\", \"-0.32s\"];\n\nfunction Spinner({ className, label = \"Loading\", variant = \"ring\", ...props }: SpinnerProps) {\n  if (variant === \"ring\") {\n    return (\n      <LoaderCircle\n        role=\"status\"\n        aria-label={label}\n        data-slot=\"spinner\"\n        className={cn(\"size-4 animate-spin motion-reduce:animate-[spin_1.6s_linear_infinite]\", className)}\n        {...props}\n      />\n    );\n  }\n  const base = cn(\"relative inline-flex size-4 shrink-0 items-center justify-center\", className);\n  if (variant === \"dots\") {\n    return (\n      <span role=\"status\" aria-label={label} data-slot=\"spinner\" data-variant=\"dots\" className={cn(base, \"gap-[10%]\")}>\n        {delays.map((delay) => (\n          <span key={delay} className=\"size-[24%] rounded-full bg-current animate-[fenix-dot_1s_ease-in-out_infinite] motion-reduce:animate-[fenix-dot_2.4s_ease-in-out_infinite]\" style={{ animationDelay: delay }} />\n        ))}\n      </span>\n    );\n  }\n  if (variant === \"bars\") {\n    return (\n      <span role=\"status\" aria-label={label} data-slot=\"spinner\" data-variant=\"bars\" className={cn(base, \"gap-[12%]\")}>\n        {delays.map((delay) => (\n          <span key={delay} className=\"h-full w-[18%] rounded-full bg-current animate-[fenix-bar_0.9s_ease-in-out_infinite] motion-reduce:animate-[fenix-bar_2.4s_ease-in-out_infinite]\" style={{ animationDelay: delay }} />\n        ))}\n      </span>\n    );\n  }\n  if (variant === \"orbit\") {\n    return (\n      <span role=\"status\" aria-label={label} data-slot=\"spinner\" data-variant=\"orbit\" className={base}>\n        <span className=\"absolute inset-0 rounded-full border-2 border-current opacity-20\" />\n        <span className=\"absolute inset-0 animate-spin motion-reduce:animate-[spin_2.4s_linear_infinite]\">\n          <span className=\"absolute left-1/2 top-0 size-[28%] -translate-x-1/2 rounded-full bg-current\" />\n        </span>\n      </span>\n    );\n  }\n  return (\n    <span role=\"status\" aria-label={label} data-slot=\"spinner\" data-variant=\"pulse\" className={base}>\n      <span className=\"absolute inset-0 rounded-full bg-current opacity-40 animate-ping motion-reduce:animate-none\" />\n      <span className=\"relative size-[55%] rounded-full bg-current\" />\n    </span>\n  );\n}\n\nexport { Spinner };\nexport type { SpinnerVariant };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
