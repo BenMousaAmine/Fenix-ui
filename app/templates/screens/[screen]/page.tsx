@@ -6,8 +6,6 @@ import { screens, type ScreenSlug } from "@/components/showcase/screens-meta";
 
 type Params = { params: Promise<{ screen: string }> };
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return screens.map((screen) => ({ screen: screen.slug }));
 }

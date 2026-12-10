@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { Suspense, useId, useState, type FormEvent } from "react";
 import { ArrowRight, AtSign, Check, Globe, Rss, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BlockContainer } from "@/registry/fenix-ui/blocks/section-heading";
@@ -23,6 +23,10 @@ const defaultColumns: ReadonlyArray<FooterColumn> = [
   { title: "Resources", links: [{ label: "Documentation", href: "#" }, { label: "Guides", href: "#" }, { label: "Blog", href: "#" }, { label: "Help center", href: "#" }, { label: "System status", href: "#" }] },
   { title: "Legal", links: [{ label: "Privacy", href: "#" }, { label: "Terms", href: "#" }, { label: "Cookies", href: "#" }, { label: "Security", href: "#" }] },
 ];
+
+function CurrentYear() {
+  return new Date().getFullYear();
+}
 
 function Footer({
   brand = "Fenix",
@@ -88,7 +92,11 @@ function Footer({
         </div>
         <div className="mt-14 flex flex-col gap-4 border-t border-border py-6 text-footnote text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {legal}
+            ©{" "}
+            <Suspense fallback={null}>
+              <CurrentYear />
+            </Suspense>{" "}
+            {legal}
           </p>
           <div className="flex items-center gap-4">
             <span className="inline-flex items-center gap-1.5">

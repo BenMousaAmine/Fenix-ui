@@ -16,8 +16,6 @@ import { SiteHeader } from "@/components/showcase/site-header";
 
 type Params = { params: Promise<{ category: string; name: string }> };
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return documentedCategories.flatMap((category) => componentItems[category].map((name) => ({ category, name })));
 }

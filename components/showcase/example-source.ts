@@ -25,6 +25,7 @@ function loadHighlighter() {
 }
 
 export async function highlight(code: string): Promise<CodeLines> {
+  "use cache";
   const shiki = await loadHighlighter();
   return shiki.codeToTokensBase(code, { lang: "tsx", theme }).map((line) => line.map((token) => ({ content: token.content, color: token.color })));
 }
@@ -34,5 +35,6 @@ export function toInstalled(code: string): string {
 }
 
 export async function exampleSource(file: string): Promise<string> {
+  "use cache";
   return toInstalled(await readFile(path.join(process.cwd(), "components/docs/examples", `${file}.tsx`), "utf8"));
 }

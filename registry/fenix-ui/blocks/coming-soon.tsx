@@ -54,16 +54,17 @@ function ComingSoon({
   className,
 }: ComingSoonProps) {
   const id = useId();
-  const [target] = useState(() => (launch ?? new Date(Date.now() + 12 * 86_400_000 + 5 * 3_600_000)).getTime());
   const [parts, setParts] = useState<Parts | null>(null);
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "loading" | "done">("idle");
 
+  const end = launch?.getTime();
   useEffect(() => {
+    const target = end ?? Date.now() + 12 * 86_400_000 + 5 * 3_600_000;
     setParts(partsUntil(target));
     const timer = window.setInterval(() => setParts(partsUntil(target)), 1000);
     return () => window.clearInterval(timer);
-  }, [target]);
+  }, [end]);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ComponentProps } from "react";
+import { Suspense, useEffect, useRef, type ComponentProps } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { DayPicker, getDefaultClassNames, type DayButton, type Locale } from "react-day-picker";
 import { cn } from "@/lib/utils";
@@ -11,59 +11,61 @@ type CalendarProps = ComponentProps<typeof DayPicker>;
 function Calendar({ className, classNames, showOutsideDays = true, captionLayout = "label", locale, formatters, components, ...props }: CalendarProps) {
   const defaults = getDefaultClassNames();
   return (
-    <DayPicker
-      showOutsideDays={showOutsideDays}
-      className={cn("group/calendar p-3 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(9)]", className)}
-      captionLayout={captionLayout}
-      locale={locale}
-      formatters={{
-        formatMonthDropdown: (date) => date.toLocaleString(locale?.code, { month: "short" }),
-        ...formatters,
-      }}
-      classNames={{
-        root: cn("w-fit", defaults.root),
-        months: cn("relative flex flex-col gap-4 md:flex-row", defaults.months),
-        month: cn("flex w-full flex-col gap-4", defaults.month),
-        nav: cn("absolute inset-x-0 top-0 flex w-full items-center justify-between gap-1", defaults.nav),
-        button_previous: cn(buttonVariants({ variant: "ghost", size: "icon-sm" }), "size-(--cell-size) select-none p-0 aria-disabled:opacity-50", defaults.button_previous),
-        button_next: cn(buttonVariants({ variant: "ghost", size: "icon-sm" }), "size-(--cell-size) select-none p-0 aria-disabled:opacity-50", defaults.button_next),
-        month_caption: cn("flex h-(--cell-size) w-full items-center justify-center px-(--cell-size)", defaults.month_caption),
-        dropdowns: cn("flex h-(--cell-size) w-full items-center justify-center gap-1.5 text-body-sm font-medium", defaults.dropdowns),
-        dropdown_root: cn("relative rounded-(--cell-radius)", defaults.dropdown_root),
-        dropdown: cn("absolute inset-0 bg-popover opacity-0", defaults.dropdown),
-        caption_label: cn(
-          "select-none font-medium capitalize",
-          captionLayout === "label" ? "text-body-sm" : "flex items-center gap-1 rounded-(--cell-radius) text-body-sm [&>svg]:size-3.5 [&>svg]:text-muted-foreground",
-          defaults.caption_label,
-        ),
-        month_grid: cn("w-full border-collapse", defaults.month_grid),
-        weekdays: cn("flex", defaults.weekdays),
-        weekday: cn("flex-1 select-none rounded-(--cell-radius) text-caption font-normal capitalize text-muted-foreground", defaults.weekday),
-        week: cn("mt-1 flex w-full", defaults.week),
-        week_number_header: cn("w-(--cell-size) select-none", defaults.week_number_header),
-        week_number: cn("select-none text-caption text-muted-foreground", defaults.week_number),
-        day: cn("group/day relative aspect-square h-full w-full select-none p-0 text-center", defaults.day),
-        range_start: cn("rounded-l-(--cell-radius) bg-fenix-blue-3", defaults.range_start),
-        range_middle: cn("rounded-none bg-fenix-blue-3", defaults.range_middle),
-        range_end: cn("rounded-r-(--cell-radius) bg-fenix-blue-3", defaults.range_end),
-        today: cn(defaults.today),
-        outside: cn("text-muted-foreground aria-selected:text-muted-foreground", defaults.outside),
-        disabled: cn("text-muted-foreground opacity-50", defaults.disabled),
-        hidden: cn("invisible", defaults.hidden),
-        ...classNames,
-      }}
-      components={{
-        Root: ({ className: rootClassName, rootRef, ...rootProps }) => <div data-slot="calendar" ref={rootRef} className={cn(rootClassName)} {...rootProps} />,
-        Chevron: ({ className: chevronClassName, orientation, ...chevronProps }) => {
-          if (orientation === "left") return <ChevronLeft className={cn("size-4", chevronClassName)} {...chevronProps} />;
-          if (orientation === "right") return <ChevronRight className={cn("size-4", chevronClassName)} {...chevronProps} />;
-          return <ChevronDown className={cn("size-4", chevronClassName)} {...chevronProps} />;
-        },
-        DayButton: (dayProps) => <CalendarDayButton locale={locale} {...dayProps} />,
-        ...components,
-      }}
-      {...props}
-    />
+    <Suspense fallback={null}>
+      <DayPicker
+        showOutsideDays={showOutsideDays}
+        className={cn("group/calendar p-3 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(9)]", className)}
+        captionLayout={captionLayout}
+        locale={locale}
+        formatters={{
+          formatMonthDropdown: (date) => date.toLocaleString(locale?.code, { month: "short" }),
+          ...formatters,
+        }}
+        classNames={{
+          root: cn("w-fit", defaults.root),
+          months: cn("relative flex flex-col gap-4 md:flex-row", defaults.months),
+          month: cn("flex w-full flex-col gap-4", defaults.month),
+          nav: cn("absolute inset-x-0 top-0 flex w-full items-center justify-between gap-1", defaults.nav),
+          button_previous: cn(buttonVariants({ variant: "ghost", size: "icon-sm" }), "size-(--cell-size) select-none p-0 aria-disabled:opacity-50", defaults.button_previous),
+          button_next: cn(buttonVariants({ variant: "ghost", size: "icon-sm" }), "size-(--cell-size) select-none p-0 aria-disabled:opacity-50", defaults.button_next),
+          month_caption: cn("flex h-(--cell-size) w-full items-center justify-center px-(--cell-size)", defaults.month_caption),
+          dropdowns: cn("flex h-(--cell-size) w-full items-center justify-center gap-1.5 text-body-sm font-medium", defaults.dropdowns),
+          dropdown_root: cn("relative rounded-(--cell-radius)", defaults.dropdown_root),
+          dropdown: cn("absolute inset-0 bg-popover opacity-0", defaults.dropdown),
+          caption_label: cn(
+            "select-none font-medium capitalize",
+            captionLayout === "label" ? "text-body-sm" : "flex items-center gap-1 rounded-(--cell-radius) text-body-sm [&>svg]:size-3.5 [&>svg]:text-muted-foreground",
+            defaults.caption_label,
+          ),
+          month_grid: cn("w-full border-collapse", defaults.month_grid),
+          weekdays: cn("flex", defaults.weekdays),
+          weekday: cn("flex-1 select-none rounded-(--cell-radius) text-caption font-normal capitalize text-muted-foreground", defaults.weekday),
+          week: cn("mt-1 flex w-full", defaults.week),
+          week_number_header: cn("w-(--cell-size) select-none", defaults.week_number_header),
+          week_number: cn("select-none text-caption text-muted-foreground", defaults.week_number),
+          day: cn("group/day relative aspect-square h-full w-full select-none p-0 text-center", defaults.day),
+          range_start: cn("rounded-l-(--cell-radius) bg-fenix-blue-3", defaults.range_start),
+          range_middle: cn("rounded-none bg-fenix-blue-3", defaults.range_middle),
+          range_end: cn("rounded-r-(--cell-radius) bg-fenix-blue-3", defaults.range_end),
+          today: cn(defaults.today),
+          outside: cn("text-muted-foreground aria-selected:text-muted-foreground", defaults.outside),
+          disabled: cn("text-muted-foreground opacity-50", defaults.disabled),
+          hidden: cn("invisible", defaults.hidden),
+          ...classNames,
+        }}
+        components={{
+          Root: ({ className: rootClassName, rootRef, ...rootProps }) => <div data-slot="calendar" ref={rootRef} className={cn(rootClassName)} {...rootProps} />,
+          Chevron: ({ className: chevronClassName, orientation, ...chevronProps }) => {
+            if (orientation === "left") return <ChevronLeft className={cn("size-4", chevronClassName)} {...chevronProps} />;
+            if (orientation === "right") return <ChevronRight className={cn("size-4", chevronClassName)} {...chevronProps} />;
+            return <ChevronDown className={cn("size-4", chevronClassName)} {...chevronProps} />;
+          },
+          DayButton: (dayProps) => <CalendarDayButton locale={locale} {...dayProps} />,
+          ...components,
+        }}
+        {...props}
+      />
+    </Suspense>
   );
 }
 

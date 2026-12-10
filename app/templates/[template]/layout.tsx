@@ -4,8 +4,6 @@ import { PreviewBar } from "@/components/showcase/preview-bar";
 import { shells } from "@/components/showcase/template-views";
 import { templates, type TemplateSlug } from "@/components/showcase/templates-meta";
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return templates.map((template) => ({ template: template.slug }));
 }

@@ -19,22 +19,23 @@ type PromoSectionProps = {
   className?: string;
 };
 
-function useCountdown(target: number) {
+function useCountdown(endsAt: Date | undefined, fallback: number) {
   const [left, setLeft] = useState<number | null>(null);
+  const end = endsAt?.getTime();
   useEffect(() => {
+    const target = end ?? Date.now() + fallback;
     const tick = () => setLeft(Math.max(0, target - Date.now()));
     tick();
     const timer = window.setInterval(tick, 1000);
     return () => window.clearInterval(timer);
-  }, [target]);
+  }, [end, fallback]);
   if (left === null) return null;
   return { hours: Math.floor(left / 3_600_000), minutes: Math.floor(left / 60_000) % 60, seconds: Math.floor(left / 1000) % 60 };
 }
 
 function PromoSection({ title = "Black Friday: 30% off everything", description = "Until midnight only, free shipping included.", endsAt, bundle = [products[3], products[8], products[6]].filter((item): item is Product => Boolean(item)), bundleDiscount = 0.2, className }: PromoSectionProps) {
   const cart = useCartOptional();
-  const [target] = useState(() => (endsAt ?? new Date(Date.now() + 9 * 3_600_000 + 27 * 60_000)).getTime());
-  const time = useCountdown(target);
+  const time = useCountdown(endsAt, 9 * 3_600_000 + 27 * 60_000);
   const full = bundle.reduce((total, product) => total + product.price, 0);
   const discounted = Math.round(full * (1 - bundleDiscount));
   const pad = (value: number) => String(value).padStart(2, "0");

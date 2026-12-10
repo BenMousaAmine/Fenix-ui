@@ -16,8 +16,6 @@ import { buttonVariants } from "@/registry/fenix-ui/ui/button";
 
 type Params = { params: Promise<{ category: string }> };
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return componentCategories.map((category) => ({ category: category.slug }));
 }

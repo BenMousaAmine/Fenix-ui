@@ -1,4 +1,6 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { Suspense, type ReactNode } from "react";
 import { Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ShaderBackground } from "@/registry/fenix-ui/effects/shader-background";
@@ -10,6 +12,10 @@ type AuthLayoutProps = {
   side?: "left" | "right";
   className?: string;
 };
+
+function CurrentYear() {
+  return new Date().getFullYear();
+}
 
 function AuthLayout({
   children,
@@ -30,7 +36,13 @@ function AuthLayout({
         <div className="flex flex-1 items-center justify-center py-12">
           <div className="w-full max-w-sm">{children}</div>
         </div>
-        <p className="text-caption text-muted-foreground">© {new Date().getFullYear()} {brand}. We protect your data with encryption and servers in the US.</p>
+        <p className="text-caption text-muted-foreground">
+          ©{" "}
+          <Suspense fallback={null}>
+            <CurrentYear />
+          </Suspense>{" "}
+          {brand}. We protect your data with encryption and servers in the US.
+        </p>
       </div>
       <ShaderBackground shader="grain-blob" colors={["#2b6bff", "#7c5cff", "#22b8cf"]} background="#05060d" className="hidden flex-col justify-end p-10 text-fenix-white lg:flex">
         <div aria-hidden="true" className="absolute inset-0 -z-[5] bg-[linear-gradient(to_top,rgb(0_0_0/0.7),transparent_60%)]" />

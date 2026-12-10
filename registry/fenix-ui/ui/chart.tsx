@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useId, useMemo, type ComponentProps, type ComponentType, type CSSProperties, type ReactNode } from "react";
+import { createContext, Suspense, useContext, useId, useMemo, type ComponentProps, type ComponentType, type CSSProperties, type ReactNode } from "react";
 import * as RechartsPrimitive from "recharts";
 import type { TooltipValueType } from "recharts";
 import { cn } from "@/lib/utils";
@@ -47,7 +47,9 @@ function ChartContainer({ id, className, children, config, initialDimension = IN
         {...props}
       >
         <ChartStyle id={chartId} config={config} />
-        <RechartsPrimitive.ResponsiveContainer initialDimension={initialDimension}>{children}</RechartsPrimitive.ResponsiveContainer>
+        <Suspense fallback={null}>
+          <RechartsPrimitive.ResponsiveContainer initialDimension={initialDimension}>{children}</RechartsPrimitive.ResponsiveContainer>
+        </Suspense>
       </div>
     </ChartContext.Provider>
   );

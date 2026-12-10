@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState, type FormEvent } from "react";
+import { useId, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { addDays, format, isWeekend, startOfDay } from "date-fns";
 import { enUS as dateLocale } from "date-fns/locale";
@@ -22,6 +22,11 @@ type BookDemoProps = {
   className?: string;
 };
 
+function isUnavailable(day: Date) {
+  const today = startOfDay(new Date());
+  return isWeekend(day) || day < addDays(today, 1) || day > addDays(today, 45);
+}
+
 function BookDemo({
   title = "Book a 30-minute demo",
   description = "We'll walk you through Fenix with your use cases and answer all your questions. No commitment.",
@@ -31,7 +36,6 @@ function BookDemo({
   className,
 }: BookDemoProps) {
   const id = useId();
-  const today = useMemo(() => startOfDay(new Date()), []);
   const [date, setDate] = useState<Date | undefined>(undefined);
   const [time, setTime] = useState<string | null>(null);
   const [name, setName] = useState("");
@@ -101,7 +105,7 @@ function BookDemo({
                       setTime(null);
                     }}
                     locale={enUS}
-                    disabled={[{ before: addDays(today, 1) }, { after: addDays(today, 45) }, isWeekend]}
+                    disabled={isUnavailable}
                   />
                 </div>
                 <div className="flex flex-col gap-5 p-6">

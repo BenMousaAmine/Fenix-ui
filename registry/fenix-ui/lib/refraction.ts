@@ -32,3 +32,57 @@ export function syncSurface(element: HTMLElement, maxAspect = Number.POSITIVE_IN
   const aspect = Math.max(width, height) / Math.max(Math.min(width, height), 1);
   element.dataset.refraction = width * height <= REFRACTION_MAX_AREA && aspect <= maxAspect ? "auto" : "off";
 }
+
+const HYDRATION_FALLBACK_MS = 1500;
+
+function isHydrated(element: Element): boolean {
+  return Object.keys(element).some((key) => key.startsWith("__reactFiber$"));
+}
+
+export function createHydrationGate(apply: (element: HTMLElement) => void) {
+  const start = performance.now();
+  const pending = new Set<HTMLElement>();
+  let frame = 0;
+  const ready = (element: HTMLElement) => isHydrated(element) || performance.now() - start > HYDRATION_FALLBACK_MS;
+  const flush = () => {
+    frame = 0;
+    pending.forEach((element) => {
+      if (element.isConnected && !ready(element)) return;
+      pending.delete(element);
+      if (element.isConnected) apply(element);
+    });
+    if (pending.size) frame = window.requestAnimationFrame(flush);
+  };
+  return {
+    ready,
+    defer(element: HTMLElement) {
+      pending.add(element);
+      if (!frame) frame = window.requestAnimationFrame(flush);
+    },
+    cancel() {
+      window.cancelAnimationFrame(frame);
+      pending.clear();
+    },
+  };
+}
+
+export function startAfterLoad(start: () => () => void): () => void {
+  let stop: (() => void) | undefined;
+  let idle = 0;
+  let timer = 0;
+  const run = () => {
+    stop = start();
+  };
+  const begin = () => {
+    if (typeof window.requestIdleCallback === "function") idle = window.requestIdleCallback(run);
+    else timer = window.setTimeout(run, 0);
+  };
+  if (document.readyState === "complete") begin();
+  else window.addEventListener("load", begin, { once: true });
+  return () => {
+    window.removeEventListener("load", begin);
+    if (idle) window.cancelIdleCallback(idle);
+    window.clearTimeout(timer);
+    stop?.();
+  };
+}

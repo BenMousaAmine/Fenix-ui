@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { GlassFilter } from "@/registry/fenix-ui/components/glass-surface";
 import { buildGlassMap, defaultOptics, type GlassMap, type GlassOptics } from "@/registry/fenix-ui/lib/glass-optics";
-import { canRefract, REFRACTION_BLOCKING_QUERIES, REFRACTION_MAX_AREA } from "@/registry/fenix-ui/lib/refraction";
+import { canRefract, createHydrationGate, REFRACTION_BLOCKING_QUERIES, REFRACTION_MAX_AREA, startAfterLoad } from "@/registry/fenix-ui/lib/refraction";
 
 const LAYER_SELECTOR = [
   '[data-slot="site-header"]',
@@ -50,106 +50,117 @@ function isLayerElement(element: Element): element is HTMLElement {
 function LiquidGlassLens() {
   const [specs, setSpecs] = useState<ReadonlyArray<LensSpec>>([]);
 
-  useEffect(() => {
-    const root = document.documentElement;
-    const assigned = new Map<HTMLElement, string>();
-    const lenses = new Map<string, LensSpec>();
-    let optics = readOptics(root);
-    let frame = 0;
-    let dirty = false;
+  useEffect(
+    () =>
+      startAfterLoad(() => {
+        const root = document.documentElement;
+        const assigned = new Map<HTMLElement, string>();
+        const lenses = new Map<string, LensSpec>();
+        let optics = readOptics(root);
+        let frame = 0;
+        let dirty = false;
 
-    const publish = () => {
-      if (!dirty) return;
-      dirty = false;
-      const used = new Set(assigned.values());
-      lenses.forEach((_, id) => {
-        if (!used.has(id)) lenses.delete(id);
-      });
-      setSpecs([...lenses.values()]);
-    };
+        const publish = () => {
+          if (!dirty) return;
+          dirty = false;
+          const used = new Set(assigned.values());
+          lenses.forEach((_, id) => {
+            if (!used.has(id)) lenses.delete(id);
+          });
+          setSpecs([...lenses.values()]);
+        };
 
-    const release = (element: HTMLElement) => {
-      if (!assigned.has(element)) return;
-      assigned.delete(element);
-      element.removeAttribute("data-lg-lens");
-      element.style.removeProperty("--lg-lens-filter");
-      dirty = true;
-    };
+        const release = (element: HTMLElement) => {
+          if (!assigned.has(element)) return;
+          assigned.delete(element);
+          element.removeAttribute("data-lg-lens");
+          element.style.removeProperty("--lg-lens-filter");
+          dirty = true;
+        };
 
-    const sync = (element: HTMLElement) => {
-      const width = element.offsetWidth;
-      const height = element.offsetHeight;
-      if (!optics || !element.isConnected || width < 8 || height < 8 || width * height > REFRACTION_MAX_AREA) return release(element);
-      const radius = Math.min(Number.parseFloat(getComputedStyle(element).borderTopLeftRadius) || 0, width / 2, height / 2);
-      const short = Math.min(width, height);
-      const local: GlassOptics = { ...optics, bevel: Math.max(4, Math.min(optics.bevel, short * 0.42)), thickness: Math.min(optics.thickness, short * 0.9) };
-      const id = `fenix-lg-${width}x${height}r${Math.round(radius)}-${[local.refraction, local.thickness, local.bevel, local.dispersion, local.frost, local.specular, local.saturation].map((value) => Math.round(value * 100)).join("-")}`;
-      if (!lenses.has(id)) {
-        const map = buildGlassMap(width, height, radius, local);
-        if (!map.href) return release(element);
-        lenses.set(id, { id, map, width, height, optics: local });
-        dirty = true;
-      }
-      if (assigned.get(element) !== id) {
-        assigned.set(element, id);
-        element.setAttribute("data-lg-lens", "");
-        element.style.setProperty("--lg-lens-filter", `url(#${id})`);
-        dirty = true;
-      }
-    };
-
-    const sizeObserver = new ResizeObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.target instanceof HTMLElement) sync(entry.target);
-      });
-      publish();
-    });
-
-    const scan = () => {
-      frame = 0;
-      assigned.forEach((_, element) => {
-        if (!element.isConnected || !isLayerElement(element)) {
-          sizeObserver.unobserve(element);
-          release(element);
-        }
-      });
-      if (optics) {
-        document.querySelectorAll(LAYER_SELECTOR).forEach((element) => {
-          if (!isLayerElement(element)) return;
-          sizeObserver.observe(element);
+        const gate = createHydrationGate((element) => {
           sync(element);
+          publish();
         });
-      }
-      publish();
-    };
 
-    const schedule = () => {
-      if (!frame) frame = window.requestAnimationFrame(scan);
-    };
+        const sync = (element: HTMLElement) => {
+          if (!gate.ready(element)) return gate.defer(element);
+          const width = element.offsetWidth;
+          const height = element.offsetHeight;
+          if (!optics || !element.isConnected || width < 8 || height < 8 || width * height > REFRACTION_MAX_AREA) return release(element);
+          const radius = Math.min(Number.parseFloat(getComputedStyle(element).borderTopLeftRadius) || 0, width / 2, height / 2);
+          const short = Math.min(width, height);
+          const local: GlassOptics = { ...optics, bevel: Math.max(4, Math.min(optics.bevel, short * 0.42)), thickness: Math.min(optics.thickness, short * 0.9) };
+          const id = `fenix-lg-${width}x${height}r${Math.round(radius)}-${[local.refraction, local.thickness, local.bevel, local.dispersion, local.frost, local.specular, local.saturation].map((value) => Math.round(value * 100)).join("-")}`;
+          if (!lenses.has(id)) {
+            const map = buildGlassMap(width, height, radius, local);
+            if (!map.href) return release(element);
+            lenses.set(id, { id, map, width, height, optics: local });
+            dirty = true;
+          }
+          if (assigned.get(element) !== id) {
+            assigned.set(element, id);
+            element.setAttribute("data-lg-lens", "");
+            element.style.setProperty("--lg-lens-filter", `url(#${id})`);
+            dirty = true;
+          }
+        };
 
-    const refresh = () => {
-      optics = readOptics(root);
-      assigned.forEach((_, element) => release(element));
-      schedule();
-    };
+        const sizeObserver = new ResizeObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.target instanceof HTMLElement) sync(entry.target);
+          });
+          publish();
+        });
 
-    const queries = REFRACTION_BLOCKING_QUERIES.map((query) => window.matchMedia(query));
-    queries.forEach((query) => query.addEventListener("change", refresh));
-    const rootObserver = new MutationObserver(refresh);
-    rootObserver.observe(root, { attributes: true, attributeFilter: ROOT_ATTRIBUTES });
-    const treeObserver = new MutationObserver(schedule);
-    treeObserver.observe(document.body, { childList: true, subtree: true });
-    schedule();
+        const scan = () => {
+          frame = 0;
+          assigned.forEach((_, element) => {
+            if (!element.isConnected || !isLayerElement(element)) {
+              sizeObserver.unobserve(element);
+              release(element);
+            }
+          });
+          if (optics) {
+            document.querySelectorAll(LAYER_SELECTOR).forEach((element) => {
+              if (!isLayerElement(element)) return;
+              sizeObserver.observe(element);
+              sync(element);
+            });
+          }
+          publish();
+        };
 
-    return () => {
-      window.cancelAnimationFrame(frame);
-      queries.forEach((query) => query.removeEventListener("change", refresh));
-      rootObserver.disconnect();
-      treeObserver.disconnect();
-      sizeObserver.disconnect();
-      assigned.forEach((_, element) => release(element));
-    };
-  }, []);
+        const schedule = () => {
+          if (!frame) frame = window.requestAnimationFrame(scan);
+        };
+
+        const refresh = () => {
+          optics = readOptics(root);
+          assigned.forEach((_, element) => release(element));
+          schedule();
+        };
+
+        const queries = REFRACTION_BLOCKING_QUERIES.map((query) => window.matchMedia(query));
+        queries.forEach((query) => query.addEventListener("change", refresh));
+        const rootObserver = new MutationObserver(refresh);
+        rootObserver.observe(root, { attributes: true, attributeFilter: ROOT_ATTRIBUTES });
+        const treeObserver = new MutationObserver(schedule);
+        treeObserver.observe(document.body, { childList: true, subtree: true });
+        schedule();
+
+        return () => {
+          window.cancelAnimationFrame(frame);
+          gate.cancel();
+          queries.forEach((query) => query.removeEventListener("change", refresh));
+          rootObserver.disconnect();
+          treeObserver.disconnect();
+          sizeObserver.disconnect();
+          assigned.forEach((_, element) => release(element));
+        };
+      }),
+    [],
+  );
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed left-0 top-0 size-0 overflow-hidden">

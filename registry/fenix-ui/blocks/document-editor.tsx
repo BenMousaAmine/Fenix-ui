@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { EditorContent, useEditor, useEditorState, type Editor } from "@tiptap/react";
 import Placeholder from "@tiptap/extension-placeholder";
 import StarterKit from "@tiptap/starter-kit";
@@ -114,7 +114,7 @@ function EditorToolbar({ editor }: { editor: Editor }) {
   );
 }
 
-function DocumentEditor({ initialTitle = "Q1 plan", initialContent = defaultContent, placeholder = "Write something, or use headings to add structure…", onSave, className }: DocumentEditorProps) {
+function LiveDocumentEditor({ initialTitle = "Q1 plan", initialContent = defaultContent, placeholder = "Write something, or use headings to add structure…", onSave, className }: DocumentEditorProps) {
   const id = useId();
   const [title, setTitle] = useState(initialTitle);
   const [status, setStatus] = useState<"saved" | "saving" | "dirty">("saved");
@@ -183,6 +183,14 @@ function DocumentEditor({ initialTitle = "Q1 plan", initialContent = defaultCont
         />
       </div>
     </div>
+  );
+}
+
+function DocumentEditor(props: DocumentEditorProps) {
+  return (
+    <Suspense fallback={null}>
+      <LiveDocumentEditor {...props} />
+    </Suspense>
   );
 }
 

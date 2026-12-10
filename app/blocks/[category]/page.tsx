@@ -117,8 +117,6 @@ const content: Record<BlockCategory, { sections: ReadonlyArray<{ id: string; lab
   pages: { sections: [], node: <PagesGrid /> },
 };
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return blockCategories.map((category) => ({ category: category.slug }));
 }

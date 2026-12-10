@@ -5,8 +5,6 @@ import { templates } from "@/components/showcase/templates-meta";
 
 type Params = { params: Promise<{ template: string; slug?: Array<string> }> };
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return templates.flatMap((template) => template.pages.map((page) => ({ template: template.slug, slug: page.path === "/" ? [] : page.path.slice(1).split("/") })));
 }
