@@ -160,7 +160,8 @@ The skill is plain text, in [`skills/fenix-design`](skills/fenix-design). Read i
 
 - **Glass.** Chrome, Edge and other Chromium browsers bend the light for real. Safari and Firefox show the same surfaces with a blur.
 - **Accessibility.** Menus, dialogs and selects are built on [Base UI](https://base-ui.com). Fenix follows the device settings for reduced motion, less transparency and more contrast.
-- **Version 0.1.** It is young. If something breaks or reads badly, [open an issue](https://github.com/BenMousaAmine/Fenix-ui/issues).
+- **Version 1.0.** To stay on it, write `v1.0.0` instead of `main` in the registry address.
+- **Questions.** If something breaks or reads badly, [open an issue](https://github.com/BenMousaAmine/Fenix-ui/issues). To talk about work, find me on [LinkedIn](https://www.linkedin.com/in/benmoussa-amine).
 
 ## Run the site on your computer
 

@@ -2,6 +2,10 @@ const registryUrl = "https://raw.githubusercontent.com/BenMousaAmine/Fenix-ui/ma
 
 const repository = "https://github.com/BenMousaAmine/Fenix-ui";
 
+const site = "https://fenix-ui.aminehub.com";
+
+const linkedin = "https://www.linkedin.com/in/benmoussa-amine";
+
 const commands = {
   init: "npx shadcn@latest init -d",
   registry: `npx shadcn@latest registry add "@fenix-ui=${registryUrl}"`,
@@ -11,4 +15,4 @@ const commands = {
 
 const addCommand = (...names: ReadonlyArray<string>) => `npx shadcn@latest add ${names.map((name) => `@fenix-ui/${name}`).join(" ")}`;
 
-export { addCommand, commands, repository };
+export { addCommand, commands, linkedin, repository, site };

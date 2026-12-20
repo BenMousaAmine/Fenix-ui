@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { repository } from "@/components/showcase/site-links";
+import { linkedin, repository } from "@/components/showcase/site-links";
 import { templates } from "@/components/showcase/templates-meta";
 import { TransparencyToggle } from "@/registry/fenix-ui/components/theme-toggle";
 
@@ -39,9 +39,12 @@ export function SiteFooter() {
       <div className="grid gap-10 px-[var(--fenix-gutter)] py-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
         <div className="flex flex-col items-start">
           <p className="text-body-lg font-bold tracking-tight">Fenix UI</p>
-          <p className="mt-1 max-w-[36ch] text-body-sm text-muted-foreground">This site is built with the same pieces you install. Version 0.1, free under the MIT license.</p>
+          <p className="mt-1 max-w-[36ch] text-body-sm text-muted-foreground">This site is built with the same pieces you install. Version 1.0, free under the MIT license.</p>
           <a href={repository} className="mt-2 inline-flex min-h-11 items-center text-body-sm font-medium underline underline-offset-4">
             Source on GitHub
+          </a>
+          <a href={linkedin} className="inline-flex min-h-11 items-center text-body-sm font-medium underline underline-offset-4">
+            Made by Amine Ben Moussa
           </a>
           <TransparencyToggle className="mt-2 min-h-9" />
         </div>
