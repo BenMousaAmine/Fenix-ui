@@ -92,7 +92,7 @@ function GlassNotifications({ notifications, onOpen, className }: GlassNotificat
                       type="button"
                       aria-label={`Dismiss ${item.title}`}
                       onClick={() => dismiss(item.id)}
-                      className="absolute -left-1.5 -top-1.5 flex size-6 items-center justify-center rounded-full bg-white/70 text-fenix-gray-11 opacity-0 shadow-sm ring-1 ring-black/5 outline-none transition-opacity focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 group-hover:opacity-100 dark:bg-fenix-gray-5 dark:text-fenix-gray-12"
+                      className="absolute -left-1.5 -top-1.5 flex size-6 items-center justify-center rounded-full bg-white/70 text-fenix-gray-11 opacity-0 shadow-sm ring-1 ring-black/5 outline-none transition-opacity focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 group-hover:opacity-100 dark:bg-fenix-gray-5 dark:text-fenix-black"
                     >
                       <X className="size-3.5" aria-hidden="true" />
                     </button>

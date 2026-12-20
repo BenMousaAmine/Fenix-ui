@@ -19,7 +19,7 @@ const neutralDark = [0.16, 0.185, 0.22, 0.25, 0.28, 0.315, 0.37, 0.46, 0.52, 0.5
 const neutralDarkChroma = [0.006, 0.008, 0.01, 0.012, 0.013, 0.014, 0.015, 0.016, 0.016, 0.016, 0.012, 0.006];
 
 const fontStacks: Record<FontId, string> = {
-  geist: 'var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
+  geist: 'var(--font-geist-sans, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
   system: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif',
   rounded: 'ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, sans-serif',
   serif: 'ui-serif, "New York", "Iowan Old Style", Georgia, "Times New Roman", serif',

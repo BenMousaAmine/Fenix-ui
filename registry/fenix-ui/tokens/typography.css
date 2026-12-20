@@ -48,10 +48,10 @@
 
 :root,
 body {
-  --fenix-font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fenix-font-sans: var(--font-geist-sans, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 @theme inline {
   --font-sans: var(--fenix-font-sans);
-  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-mono: var(--font-geist-mono, ui-monospace), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }

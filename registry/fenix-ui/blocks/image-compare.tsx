@@ -71,7 +71,7 @@ function ImageCompare({ before, after, beforeLabel = "Before", afterLabel = "Aft
         aria-valuenow={Math.round(position)}
         aria-valuetext={`${Math.round(position)}% ${beforeLabel.toLowerCase()}`}
         onKeyDown={onKeyDown}
-        className="absolute top-1/2 flex size-10 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full bg-white text-fenix-gray-12 shadow-lg outline-none ring-1 ring-black/10 focus-visible:ring-4 focus-visible:ring-ring/60"
+        className="absolute top-1/2 flex size-10 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full bg-white text-fenix-black shadow-lg outline-none ring-1 ring-black/10 focus-visible:ring-4 focus-visible:ring-ring/60"
         style={{ left: `${position}%` }}
       >
         <ChevronsLeftRight className="size-4" aria-hidden="true" />

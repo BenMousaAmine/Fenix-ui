@@ -123,7 +123,7 @@ export function GlassBeforeAfter() {
         <MiniApp glass />
       </div>
       <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_12px_rgb(0_0_0/0.35)]" style={{ left: `${position}%` }}>
-        <span className="absolute left-1/2 top-1/2 flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-caption font-semibold text-fenix-gray-12 shadow-lg">⇆</span>
+        <span className="absolute left-1/2 top-1/2 flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-caption font-semibold text-fenix-black shadow-lg">⇆</span>
       </span>
       <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-fenix-gray-12/85 px-2.5 py-1 text-caption font-medium text-fenix-gray-1">Solid</span>
       <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-white/85 px-2.5 py-1 text-caption font-medium text-black">Liquid Glass</span>
