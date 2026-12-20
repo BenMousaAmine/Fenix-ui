@@ -5,6 +5,7 @@
 @import "./material.css";
 @import "./motion.css";
 @import "./effects.css";
+@import "./loaders.css";
 
 @theme inline {
   --color-background: var(--background);

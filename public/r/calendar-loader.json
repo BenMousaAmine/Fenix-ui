@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar-loader",
+  "title": "Calendar Loader",
+  "description": "Bookings and calendars: days fill in across the month and the free ones stand out.",
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/loader-frame"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/loaders/calendar-loader.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\nimport { LoaderFrame, type LoaderProps } from \"@/registry/fenix-ui/loaders/loader-frame\";\n\nconst days = Array.from({ length: 28 }, (_, index) => index);\n\nconst marked: ReadonlySet<number> = new Set([3, 11, 12, 13, 22]);\n\nfunction Day({ day }: { day: number }) {\n  return (\n    <span className=\"relative rounded-[1.2cqw] bg-foreground/8\">\n      <span className={cn(\"absolute inset-0 rounded-[1.2cqw] animate-[fenix-loader-day_2.8s_infinite_backwards]\", marked.has(day) ? \"bg-primary\" : \"bg-foreground/25\")} style={{ animationDelay: `${day * 32}ms` }} />\n    </span>\n  );\n}\n\nfunction CalendarLoader({ label = \"Checking the dates\", className }: LoaderProps) {\n  return (\n    <LoaderFrame name=\"calendar\" label={label} className={className}>\n      <div className=\"absolute inset-x-[16%] bottom-[4%] top-[10%] flex flex-col rounded-[3cqw] border border-border bg-card\">\n        <span className=\"h-[20%] shrink-0 rounded-t-[3cqw] border-b border-border bg-muted\" />\n        <span className=\"grid flex-1 grid-cols-7 gap-[3%] p-[5%]\">\n          {days.map((day) => (\n            <Day key={day} day={day} />\n          ))}\n        </span>\n      </div>\n      <span className=\"absolute left-[30%] top-[4%] h-[14%] w-[2.5%] rounded-full bg-muted-foreground\" />\n      <span className=\"absolute right-[30%] top-[4%] h-[14%] w-[2.5%] rounded-full bg-muted-foreground\" />\n    </LoaderFrame>\n  );\n}\n\nexport { CalendarLoader };\n",
+      "type": "registry:component",
+      "target": "@components/loaders/calendar-loader.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

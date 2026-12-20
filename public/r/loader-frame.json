@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "loader-frame",
+  "title": "Loader Frame",
+  "description": "Frame for drawing your own loader: size, label, short delay and reduced motion.",
+  "registryDependencies": [
+    "@fenix-ui/base"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/loaders/loader-frame.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype LoaderProps = {\n  label?: string;\n  className?: string;\n};\n\ntype LoaderFrameProps = LoaderProps & {\n  name: string;\n  children: ReactNode;\n};\n\nfunction LoaderFrame({ name, label, className, children }: LoaderFrameProps) {\n  return (\n    <div role=\"status\" data-slot=\"loader\" data-loader={name} className={cn(\"fenix-loader inline-flex flex-col items-center gap-4 text-center\", className)}>\n      <div aria-hidden=\"true\" className=\"@container relative aspect-[5/3] w-[var(--loader-size,10rem)]\">\n        {children}\n      </div>\n      <p className=\"text-footnote text-muted-foreground\">{label}</p>\n    </div>\n  );\n}\n\nexport { LoaderFrame };\nexport type { LoaderProps };\n",
+      "type": "registry:component",
+      "target": "@components/loaders/loader-frame.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

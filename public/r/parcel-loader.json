@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parcel-loader",
+  "title": "Parcel Loader",
+  "description": "Shops and orders: a parcel is filled, folded, taped, labelled and sent off.",
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/loader-frame"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/loaders/parcel-loader.tsx",
+      "content": "import type { CSSProperties } from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { LoaderFrame, type LoaderProps } from \"@/registry/fenix-ui/loaders/loader-frame\";\n\nfunction Flap({ side }: { side: \"left\" | \"right\" }) {\n  const left = side === \"left\";\n  return (\n    <span\n      className={cn(\"absolute top-[38%] h-[4.5%] w-[24%] rounded-full bg-fenix-amber-8 animate-[fenix-loader-flap_2.8s_infinite]\", left ? \"left-[26%] origin-left\" : \"right-[26%] origin-right\")}\n      style={{ \"--fenix-loader-open\": left ? \"-128deg\" : \"128deg\" } as CSSProperties}\n    />\n  );\n}\n\nfunction Label() {\n  return (\n    <span className=\"absolute bottom-[12%] right-[10%] flex h-[38%] w-[36%] flex-col justify-center gap-[12%] rounded-[1cqw] bg-fenix-white px-[6%] shadow-xs animate-[fenix-loader-stamp_2.8s_infinite]\">\n      <span className=\"h-[12%] w-full rounded-full bg-fenix-black/70\" />\n      <span className=\"h-[12%] w-2/3 rounded-full bg-fenix-black/35\" />\n      <span className=\"h-[12%] w-5/6 rounded-full bg-fenix-black/35\" />\n    </span>\n  );\n}\n\nfunction ParcelLoader({ label = \"Packing your order\", className }: LoaderProps) {\n  return (\n    <LoaderFrame name=\"parcel\" label={label} className={className}>\n      <div className=\"absolute inset-0 animate-[fenix-loader-parcel_2.8s_infinite]\">\n        <span className=\"absolute left-[41%] top-[42%] h-[26%] w-[18%] rounded-[2cqw] bg-primary animate-[fenix-loader-drop_2.8s_infinite]\" />\n        <span className=\"absolute bottom-[8%] left-[26%] right-[26%] top-[40%] overflow-hidden rounded-b-[2.5cqw] rounded-t-[0.5cqw] bg-fenix-amber-7\">\n          <span className=\"absolute left-[44%] top-0 h-[34%] w-[12%] origin-top bg-fenix-amber-11/45 animate-[fenix-loader-tape_2.8s_infinite]\" />\n          <Label />\n        </span>\n        <Flap side=\"left\" />\n        <Flap side=\"right\" />\n      </div>\n      <span className=\"absolute inset-x-[10%] bottom-[7%] h-px bg-border\" />\n    </LoaderFrame>\n  );\n}\n\nexport { ParcelLoader };\n",
+      "type": "registry:component",
+      "target": "@components/loaders/parcel-loader.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

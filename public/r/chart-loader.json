@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-loader",
+  "title": "Chart Loader",
+  "description": "Analytics: bars look for their height and settle into a chart.",
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/loader-frame"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/loaders/chart-loader.tsx",
+      "content": "import type { CSSProperties } from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { LoaderFrame, type LoaderProps } from \"@/registry/fenix-ui/loaders/loader-frame\";\n\ntype Bar = { start: number; search: number; end: number };\n\nconst bars: ReadonlyArray<Bar> = [\n  { start: 10, search: 68, end: 34 },\n  { start: 18, search: 30, end: 54 },\n  { start: 8, search: 76, end: 44 },\n  { start: 22, search: 40, end: 68 },\n  { start: 12, search: 82, end: 58 },\n  { start: 16, search: 52, end: 94 },\n  { start: 10, search: 90, end: 76 },\n];\n\nconst highest = Math.max(...bars.map((bar) => bar.end));\n\nconst shift = (bar: Bar, height: number) => `${(bar.end - height) / 2}%`;\n\nfunction ChartBar({ bar, index }: { bar: Bar; index: number }) {\n  const style = {\n    top: `${100 - bar.end}%`,\n    animationDelay: `${index * 70}ms`,\n    \"--fenix-loader-a\": shift(bar, bar.start),\n    \"--fenix-loader-b\": shift(bar, bar.search),\n  } as CSSProperties;\n  return (\n    <span className=\"relative h-full flex-1 overflow-hidden\">\n      <span className={cn(\"absolute inset-x-0 h-[200%] rounded-t-[1.6cqw] animate-[fenix-loader-bar_2.6s_infinite_backwards]\", bar.end === highest ? \"bg-primary\" : \"bg-foreground/25\")} style={style} />\n    </span>\n  );\n}\n\nfunction ChartLoader({ label = \"Reading the numbers\", className }: LoaderProps) {\n  return (\n    <LoaderFrame name=\"chart\" label={label} className={className}>\n      <div className=\"absolute inset-x-[8%] bottom-[12%] top-[8%] flex gap-[3.5%] border-b border-border\">\n        {bars.map((bar, index) => (\n          <ChartBar key={index} bar={bar} index={index} />\n        ))}\n      </div>\n    </LoaderFrame>\n  );\n}\n\nexport { ChartLoader };\n",
+      "type": "registry:component",
+      "target": "@components/loaders/chart-loader.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

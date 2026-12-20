@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "balance-loader",
+  "title": "Balance Loader",
+  "description": "Banking and finance: digits roll column by column and settle where the balance will be.",
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/loader-frame"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/loaders/balance-loader.tsx",
+      "content": "import { LoaderFrame, type LoaderProps } from \"@/registry/fenix-ui/loaders/loader-frame\";\n\nconst columns: ReadonlyArray<ReadonlyArray<number>> = [\n  [4, 7, 1, 9, 3, 6],\n  [8, 2, 5, 0, 7, 3],\n  [1, 6, 9, 4, 2, 8],\n  [5, 3, 0, 7, 8, 1],\n  [9, 4, 2, 6, 1, 5],\n  [2, 8, 7, 3, 5, 0],\n];\n\nconst separators: Readonly<Record<number, string>> = { 0: \",\", 3: \".\" };\n\nfunction Tile() {\n  return (\n    <span className=\"flex h-[12.5%] w-full items-center justify-center\">\n      <span className=\"h-[68%] w-[72%] rounded-[2cqw] bg-foreground/80\" />\n    </span>\n  );\n}\n\nfunction DigitColumn({ digits, index }: { digits: ReadonlyArray<number>; index: number }) {\n  return (\n    <span className=\"relative h-full w-[12cqw] overflow-hidden [mask-image:linear-gradient(transparent,#000_26%,#000_74%,transparent)]\">\n      <span className=\"absolute inset-x-0 top-0 flex h-[800%] flex-col animate-[fenix-loader-roll_2.4s_infinite]\" style={{ animationDelay: `${index * 110}ms` }}>\n        <Tile />\n        {digits.map((digit) => (\n          <span key={digit} className=\"flex h-[12.5%] w-full items-center justify-center\">\n            {digit}\n          </span>\n        ))}\n        <Tile />\n      </span>\n    </span>\n  );\n}\n\nfunction BalanceLoader({ label = \"Updating your balance\", className }: LoaderProps) {\n  return (\n    <LoaderFrame name=\"balance\" label={label} className={className}>\n      <div className=\"absolute inset-x-0 top-1/2 flex h-[24cqw] -translate-y-1/2 items-stretch justify-center text-[16cqw] font-semibold leading-none tabular-nums\">\n        {columns.map((digits, index) => (\n          <span key={index} className=\"flex\">\n            <DigitColumn digits={digits} index={index} />\n            {separators[index] && <span className=\"self-center text-muted-foreground\">{separators[index]}</span>}\n          </span>\n        ))}\n      </div>\n      <span className=\"absolute inset-x-[6%] bottom-[16%] h-px bg-border\" />\n    </LoaderFrame>\n  );\n}\n\nexport { BalanceLoader };\n",
+      "type": "registry:component",
+      "target": "@components/loaders/balance-loader.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

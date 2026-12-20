@@ -57,6 +57,11 @@
           "target": "styles/fenix/effects.css"
         },
         {
+          "path": "registry/fenix-ui/tokens/loaders.css",
+          "type": "registry:file",
+          "target": "styles/fenix/loaders.css"
+        },
+        {
           "path": "registry/fenix-ui/lib/utils.ts",
           "type": "registry:lib"
         },
@@ -8541,6 +8546,124 @@
           "path": "registry/fenix-ui/effects/special-buttons.tsx",
           "type": "registry:component",
           "target": "@components/effects/special-buttons.tsx"
+        }
+      ]
+    },
+    {
+      "name": "loader-frame",
+      "type": "registry:component",
+      "title": "Loader Frame",
+      "description": "Frame for drawing your own loader: size, label, short delay and reduced motion.",
+      "registryDependencies": [
+        "@fenix-ui/base"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/loaders/loader-frame.tsx",
+          "type": "registry:component",
+          "target": "@components/loaders/loader-frame.tsx"
+        }
+      ]
+    },
+    {
+      "name": "balance-loader",
+      "type": "registry:component",
+      "title": "Balance Loader",
+      "description": "Banking and finance: digits roll column by column and settle where the balance will be.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/loader-frame"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/loaders/balance-loader.tsx",
+          "type": "registry:component",
+          "target": "@components/loaders/balance-loader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parcel-loader",
+      "type": "registry:component",
+      "title": "Parcel Loader",
+      "description": "Shops and orders: a parcel is filled, folded, taped, labelled and sent off.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/loader-frame"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/loaders/parcel-loader.tsx",
+          "type": "registry:component",
+          "target": "@components/loaders/parcel-loader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "writing-loader",
+      "type": "registry:component",
+      "title": "Writing Loader",
+      "description": "AI and writing: scattered fragments find their line and become a paragraph.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/loader-frame"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/loaders/writing-loader.tsx",
+          "type": "registry:component",
+          "target": "@components/loaders/writing-loader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-loader",
+      "type": "registry:component",
+      "title": "Chart Loader",
+      "description": "Analytics: bars look for their height and settle into a chart.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/loader-frame"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/loaders/chart-loader.tsx",
+          "type": "registry:component",
+          "target": "@components/loaders/chart-loader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "route-loader",
+      "type": "registry:component",
+      "title": "Route Loader",
+      "description": "Delivery and travel: a route is drawn stop by stop up to the destination pin.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/loader-frame"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/loaders/route-loader.tsx",
+          "type": "registry:component",
+          "target": "@components/loaders/route-loader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "calendar-loader",
+      "type": "registry:component",
+      "title": "Calendar Loader",
+      "description": "Bookings and calendars: days fill in across the month and the free ones stand out.",
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/loader-frame"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/loaders/calendar-loader.tsx",
+          "type": "registry:component",
+          "target": "@components/loaders/calendar-loader.tsx"
         }
       ]
     }

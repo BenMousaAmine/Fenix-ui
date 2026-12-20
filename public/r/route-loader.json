@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "route-loader",
+  "title": "Route Loader",
+  "description": "Delivery and travel: a route is drawn stop by stop up to the destination pin.",
+  "registryDependencies": [
+    "@fenix-ui/base",
+    "@fenix-ui/loader-frame"
+  ],
+  "files": [
+    {
+      "path": "registry/fenix-ui/loaders/route-loader.tsx",
+      "content": "import { LoaderFrame, type LoaderProps } from \"@/registry/fenix-ui/loaders/loader-frame\";\n\ntype Point = { x: number; y: number };\n\nconst ratio = 0.6;\n\nconst stops: ReadonlyArray<Point> = [\n  { x: 10, y: 46 },\n  { x: 33, y: 20 },\n  { x: 60, y: 42 },\n  { x: 86, y: 22 },\n];\n\nconst stepDelay = 420;\n\nconst position = (point: Point) => ({ left: `${point.x}%`, top: `${point.y / ratio}%` });\n\nfunction toSegment(from: Point, to: Point) {\n  const dx = to.x - from.x;\n  const dy = to.y - from.y;\n  return { from, length: Math.hypot(dx, dy), angle: (Math.atan2(dy, dx) * 180) / Math.PI };\n}\n\nconst segments = stops.slice(1).map((stop, index) => toSegment(stops[index] ?? stop, stop));\n\nfunction Segment({ from, length, angle, index }: ReturnType<typeof toSegment> & { index: number }) {\n  return (\n    <span className=\"absolute h-[1.4cqw] origin-left -translate-y-1/2 rounded-full bg-foreground/10\" style={{ ...position(from), width: `${length.toFixed(2)}%`, rotate: `${angle.toFixed(2)}deg`, transformOrigin: \"0 50%\" }}>\n      <span className=\"absolute inset-0 origin-left rounded-full bg-primary animate-[fenix-loader-line_3s_infinite_backwards]\" style={{ animationDelay: `${index * stepDelay}ms` }} />\n    </span>\n  );\n}\n\nfunction Stop({ point, index }: { point: Point; index: number }) {\n  return (\n    <span className=\"absolute size-[6cqw] -translate-x-1/2 -translate-y-1/2 rounded-full border-[0.9cqw] border-border bg-card\" style={position(point)}>\n      <span className=\"absolute -inset-[0.9cqw] rounded-full border-[1.5cqw] border-primary bg-card animate-[fenix-loader-stop_3s_infinite_backwards]\" style={{ animationDelay: `${index * stepDelay + 60}ms` }} />\n    </span>\n  );\n}\n\nfunction Pin({ point }: { point: Point }) {\n  return (\n    <span className=\"absolute h-[17cqw] w-[13cqw] -translate-x-1/2 -translate-y-full\" style={position(point)}>\n      <span className=\"absolute inset-0 animate-[fenix-loader-pin_3s_infinite_backwards]\" style={{ animationDelay: `${segments.length * stepDelay + 160}ms` }}>\n        <span className=\"absolute left-1/2 top-0 size-[11cqw] -translate-x-1/2 rotate-45 rounded-full rounded-br-none bg-primary\" />\n        <span className=\"absolute left-1/2 top-[3.5cqw] size-[4cqw] -translate-x-1/2 rounded-full bg-primary-foreground\" />\n      </span>\n    </span>\n  );\n}\n\nfunction RouteLoader({ label = \"Planning the route\", className }: LoaderProps) {\n  const last = stops[stops.length - 1];\n  return (\n    <LoaderFrame name=\"route\" label={label} className={className}>\n      {segments.map((segment, index) => (\n        <Segment key={index} {...segment} index={index} />\n      ))}\n      {stops.map((point, index) => (\n        <Stop key={index} point={point} index={index} />\n      ))}\n      {last && <Pin point={last} />}\n    </LoaderFrame>\n  );\n}\n\nexport { RouteLoader };\n",
+      "type": "registry:component",
+      "target": "@components/loaders/route-loader.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

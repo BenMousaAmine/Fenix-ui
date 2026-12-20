@@ -438,7 +438,14 @@ export const effectLinks: Readonly<Record<string, string>> = {
   "flip-words": "/effects#text",
   "velocity-marquee": "/effects#text",
   "progressive-blur": "/effects#buttons",
-  "special-buttons": "/effects#buttons"
+  "special-buttons": "/effects#buttons",
+  "loader-frame": "/effects#loaders",
+  "balance-loader": "/effects#loaders",
+  "parcel-loader": "/effects#loaders",
+  "writing-loader": "/effects#loaders",
+  "chart-loader": "/effects#loaders",
+  "route-loader": "/effects#loaders",
+  "calendar-loader": "/effects#loaders"
 };
 
 export const toolingLinks: Readonly<Record<string, string>> = {

@@ -5,6 +5,7 @@ import { EffectsButtons } from "@/components/showcase/effects-buttons";
 import { EffectsCards } from "@/components/showcase/effects-cards";
 import { EffectsCardsMore } from "@/components/showcase/effects-cards-more";
 import { EffectsFilters } from "@/components/showcase/effects-filters";
+import { EffectsLoaders } from "@/components/showcase/effects-loaders";
 import { EffectsMicro } from "@/components/showcase/effects-micro";
 import { EffectsMotion } from "@/components/showcase/effects-motion";
 import { EffectsScroll } from "@/components/showcase/effects-scroll";
@@ -29,6 +30,7 @@ const sections = [
   { id: "filters", label: "Filters" },
   { id: "micro", label: "Micro-interactions" },
   { id: "buttons", label: "Buttons" },
+  { id: "loaders", label: "Loaders" },
 ] as const;
 
 export default function EffectsPage() {
@@ -37,7 +39,7 @@ export default function EffectsPage() {
       <SiteHeader current="effects" sections={sections} />
       <main>
         <div className="mx-auto max-w-content px-[var(--fenix-gutter)] pb-12 pt-20">
-          <p className="font-mono text-caption uppercase tracking-widest text-primary">Fenix UI · 84 effects</p>
+          <p className="font-mono text-caption uppercase tracking-widest text-primary">Fenix UI · 84 effects, 6 loaders</p>
           <h1 className="mt-4 max-w-[18ch] text-display text-balance">Cards that respond, backgrounds that live.</h1>
           <p className="mt-6 max-w-prose text-body-lg text-muted-foreground">
             Every effect uses Fenix springs, stops when motion is reduced and pauses when it leaves the screen.
@@ -78,6 +80,9 @@ export default function EffectsPage() {
         </Section>
         <Section id="buttons" eyebrow="08 · Buttons and blur" title="Special buttons and progressive blur" description="Five buttons for the most important calls to action and a blur that slowly rises toward the edge.">
           <EffectsButtons />
+        </Section>
+        <Section id="loaders" eyebrow="09 · Loaders" title="Loaders that say what is being prepared" description="One for each kind of product, for the wait that matters. Plain CSS, so they keep moving while the page is still loading its code.">
+          <EffectsLoaders />
         </Section>
       </main>
       <SiteFooter />

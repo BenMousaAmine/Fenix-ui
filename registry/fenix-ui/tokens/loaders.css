@@ -1,0 +1,219 @@
+@keyframes fenix-loader-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fenix-loader-roll {
+  0% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.1, 1);
+  }
+  62%,
+  100% {
+    translate: 0 -87.5%;
+  }
+}
+
+@keyframes fenix-loader-parcel {
+  0% {
+    translate: -60% 0;
+    opacity: 0;
+    animation-timing-function: var(--fenix-ease-out);
+  }
+  12%,
+  82% {
+    translate: 0 0;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.6, 0, 1, 0.6);
+  }
+  94%,
+  100% {
+    translate: 60% 0;
+    opacity: 0;
+  }
+}
+
+@keyframes fenix-loader-drop {
+  0%,
+  10% {
+    translate: 0 -190%;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  16% {
+    opacity: 1;
+  }
+  28%,
+  100% {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+@keyframes fenix-loader-flap {
+  0%,
+  32% {
+    rotate: var(--fenix-loader-open);
+    animation-timing-function: var(--fenix-ease-in-out);
+  }
+  48%,
+  100% {
+    rotate: 0deg;
+  }
+}
+
+@keyframes fenix-loader-tape {
+  0%,
+  48% {
+    scale: 1 0;
+    animation-timing-function: var(--fenix-ease-out);
+  }
+  58%,
+  100% {
+    scale: 1 1;
+  }
+}
+
+@keyframes fenix-loader-stamp {
+  0%,
+  58% {
+    scale: 1.5;
+    opacity: 0;
+    animation-timing-function: var(--fenix-ease-out);
+  }
+  66%,
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+@keyframes fenix-loader-word {
+  0% {
+    translate: var(--fenix-loader-x) var(--fenix-loader-y);
+    rotate: var(--fenix-loader-r);
+    opacity: 0;
+  }
+  14% {
+    translate: var(--fenix-loader-x) var(--fenix-loader-y);
+    rotate: var(--fenix-loader-r);
+    opacity: 0.45;
+    animation-timing-function: var(--fenix-ease-in-out);
+  }
+  46%,
+  84% {
+    translate: 0 0;
+    rotate: 0deg;
+    opacity: 1;
+  }
+  96%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+    opacity: 0;
+  }
+}
+
+@keyframes fenix-loader-bar {
+  0%,
+  100% {
+    translate: 0 var(--fenix-loader-a);
+    animation-timing-function: var(--fenix-ease-in-out);
+  }
+  22% {
+    translate: 0 var(--fenix-loader-b);
+    animation-timing-function: var(--fenix-ease-in-out);
+  }
+  44%,
+  82% {
+    translate: 0 0;
+    animation-timing-function: var(--fenix-ease-in-out);
+  }
+}
+
+@keyframes fenix-loader-line {
+  0%,
+  6% {
+    scale: 0 1;
+    opacity: 1;
+    animation-timing-function: var(--fenix-ease-in-out);
+  }
+  26%,
+  68% {
+    scale: 1 1;
+    opacity: 1;
+  }
+  78%,
+  100% {
+    scale: 1 1;
+    opacity: 0;
+  }
+}
+
+@keyframes fenix-loader-stop {
+  0% {
+    scale: 0;
+    opacity: 1;
+    animation-timing-function: var(--fenix-ease-out);
+  }
+  8%,
+  70% {
+    scale: 1;
+    opacity: 1;
+  }
+  80%,
+  100% {
+    scale: 1;
+    opacity: 0;
+  }
+}
+
+@keyframes fenix-loader-pin {
+  0% {
+    translate: 0 -70%;
+    opacity: 0;
+    animation-timing-function: var(--fenix-ease-out);
+  }
+  12%,
+  34% {
+    translate: 0 0;
+    opacity: 1;
+  }
+  44%,
+  100% {
+    translate: 0 0;
+    opacity: 0;
+  }
+}
+
+@keyframes fenix-loader-day {
+  0% {
+    scale: 0.4;
+    opacity: 0;
+    animation-timing-function: var(--fenix-ease-out);
+  }
+  12%,
+  58% {
+    scale: 1;
+    opacity: 1;
+  }
+  70%,
+  100% {
+    scale: 1;
+    opacity: 0;
+  }
+}
+
+@layer components {
+  .fenix-loader {
+    animation: fenix-loader-in 200ms ease-out 200ms backwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fenix-loader,
+    .fenix-loader * {
+      animation: none !important;
+    }
+  }
+}
