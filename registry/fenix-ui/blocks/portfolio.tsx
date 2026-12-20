@@ -1,14 +1,12 @@
 "use client";
 
-import { useId, useMemo, useState, type CSSProperties } from "react";
+import { lazy, Suspense, useMemo, useState, type CSSProperties } from "react";
 import { motion } from "motion/react";
 import { ArrowDown, ArrowUp, TrendingDown, TrendingUp } from "lucide-react";
-import { Area, AreaChart, XAxis, YAxis } from "recharts";
 import { cn } from "@/lib/utils";
 import { AnimatedAmount } from "@/registry/fenix-ui/blocks/animated-amount";
 import { holdings as demo, money, type Holding } from "@/registry/fenix-ui/blocks/fintech-demo-data";
 import { spring } from "@/registry/fenix-ui/lib/motion";
-import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/registry/fenix-ui/ui/chart";
 import { SegmentedControl, SegmentedControlItem } from "@/registry/fenix-ui/ui/segmented-control";
 
 type Range = "1W" | "1M" | "6M" | "1Y" | "MAX";
@@ -28,12 +26,11 @@ const kinds: Record<Holding["kind"], { label: string; color: string }> = {
   crypto: { label: "Crypto", color: "var(--chart-4)" },
 };
 
-const config = { value: { label: "Value", color: "var(--chart-1)" } } satisfies ChartConfig;
+const PortfolioChart = lazy(() => import("@/registry/fenix-ui/blocks/portfolio-chart").then((module) => ({ default: module.PortfolioChart })));
 
 type SortKey = "value" | "gain" | "change";
 
 function Portfolio({ holdings = demo, className }: { holdings?: ReadonlyArray<Holding>; className?: string }) {
-  const id = useId().replace(/:/g, "");
   const [range, setRange] = useState<Range>("1Y");
   const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({ key: "value", desc: true });
 
@@ -100,20 +97,9 @@ function Portfolio({ holdings = demo, className }: { holdings?: ReadonlyArray<Ho
           ))}
         </SegmentedControl>
       </div>
-      <ChartContainer config={config} className="aspect-auto h-56 w-full">
-        <AreaChart data={series} margin={{ left: 0, right: 8, top: 8, bottom: 0 }}>
-          <defs>
-            <linearGradient id={`${id}-value`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="var(--color-value)" stopOpacity={0.3} />
-              <stop offset="95%" stopColor="var(--color-value)" stopOpacity={0} />
-            </linearGradient>
-          </defs>
-          <XAxis dataKey="point" tickLine={false} axisLine={false} tickMargin={8} minTickGap={16} />
-          <YAxis hide domain={["dataMin - 500", "dataMax + 500"]} />
-          <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" valueFormatter={(value: number) => money(value)} />} />
-          <Area key={range} dataKey="value" type="monotone" fill={`url(#${id}-value)`} stroke="var(--color-value)" strokeWidth={2} />
-        </AreaChart>
-      </ChartContainer>
+      <Suspense fallback={<div className="h-56" />}>
+        <PortfolioChart series={series} range={range} />
+      </Suspense>
       <div className="grid gap-4 sm:grid-cols-3">
         {[
           { label: "Invested", value: money(invested) },

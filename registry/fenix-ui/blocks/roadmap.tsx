@@ -72,7 +72,7 @@ function VoteButton({ votes }: { votes: number }) {
 }
 
 function Roadmap({
-  eyebrow = "Public roadmap",
+  eyebrow,
   title = "What we're building",
   description = "Vote for the features you need: your votes help us set priorities.",
   columns = defaultColumns,

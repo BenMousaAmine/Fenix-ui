@@ -21,11 +21,12 @@ type WorkspaceSwitcherProps = {
   value?: string;
   onValueChange?: (id: string) => void;
   onCreate?: () => void;
+  onSettings?: () => void;
   collapsed?: boolean;
   className?: string;
 };
 
-function WorkspaceSwitcher({ workspaces = demo, value, onValueChange, onCreate, collapsed = false, className }: WorkspaceSwitcherProps) {
+function WorkspaceSwitcher({ workspaces = demo, value, onValueChange, onCreate, onSettings, collapsed = false, className }: WorkspaceSwitcherProps) {
   const [internal, setInternal] = useState(workspaces[0]?.id ?? "");
   const selected = value ?? internal;
   const current = workspaces.find((workspace) => workspace.id === selected) ?? workspaces[0];
@@ -65,15 +66,19 @@ function WorkspaceSwitcher({ workspaces = demo, value, onValueChange, onCreate, 
             </DropdownMenuItem>
           ))}
         </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem className="gap-2.5">
-          <Settings className="size-4" aria-hidden="true" />
-          Workspace settings
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={onCreate} className="gap-2.5">
-          <Plus className="size-4" aria-hidden="true" />
-          Create workspace
-        </DropdownMenuItem>
+        {(onSettings || onCreate) && <DropdownMenuSeparator />}
+        {onSettings && (
+          <DropdownMenuItem onClick={onSettings} className="gap-2.5">
+            <Settings className="size-4" aria-hidden="true" />
+            Workspace settings
+          </DropdownMenuItem>
+        )}
+        {onCreate && (
+          <DropdownMenuItem onClick={onCreate} className="gap-2.5">
+            <Plus className="size-4" aria-hidden="true" />
+            Create workspace
+          </DropdownMenuItem>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );

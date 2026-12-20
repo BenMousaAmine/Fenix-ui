@@ -58,7 +58,7 @@ const defaultTabs: ReadonlyArray<FeatureTab> = [
 ];
 
 function FeatureTabs({
-  eyebrow = "How it works",
+  eyebrow,
   title = "Three tools, one source of truth",
   description = "Switch between views without losing your place: the data is always the same.",
   tabs = defaultTabs,

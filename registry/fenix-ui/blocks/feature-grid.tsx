@@ -24,7 +24,7 @@ const defaultFeatures: ReadonlyArray<Feature> = [
 ];
 
 function FeatureGrid({
-  eyebrow = "Features",
+  eyebrow,
   title = "Everything you need, nothing you don't",
   description = "Six tools designed to work together, so you don't have to stitch ten different apps together.",
   features = defaultFeatures,

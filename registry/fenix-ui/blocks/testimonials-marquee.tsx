@@ -1,21 +1,21 @@
 import { cn } from "@/lib/utils";
 import { BlockContainer, SectionHeading } from "@/registry/fenix-ui/blocks/section-heading";
-import { TestimonialCard, demoTestimonials, type Testimonial } from "@/registry/fenix-ui/blocks/testimonial-card";
+import { TestimonialCard, type Testimonial } from "@/registry/fenix-ui/blocks/testimonial-card";
 import { Marquee } from "@/registry/fenix-ui/effects/marquee";
 
 type TestimonialsMarqueeProps = {
   eyebrow?: string;
   title?: string;
   description?: string;
-  testimonials?: ReadonlyArray<Testimonial>;
+  testimonials: ReadonlyArray<Testimonial>;
   className?: string;
 };
 
 function TestimonialsMarquee({
-  eyebrow = "What people say",
-  title = "Thousands of teams, one opinion",
-  description = "Real reviews, collected after at least three months of use.",
-  testimonials = demoTestimonials,
+  eyebrow,
+  title = "In our customers' words",
+  description,
+  testimonials,
   className,
 }: TestimonialsMarqueeProps) {
   const half = Math.ceil(testimonials.length / 2);

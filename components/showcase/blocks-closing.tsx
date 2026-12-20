@@ -16,6 +16,7 @@ import { Pricing } from "@/registry/fenix-ui/blocks/pricing";
 import { PricingTable } from "@/registry/fenix-ui/blocks/pricing-table";
 import { PromoPopup } from "@/registry/fenix-ui/blocks/promo-popup";
 import { Team } from "@/registry/fenix-ui/blocks/team";
+import { demoTestimonials } from "@/registry/fenix-ui/blocks/testimonial-card";
 import { TestimonialsCarousel } from "@/registry/fenix-ui/blocks/testimonials-carousel";
 import { TestimonialsMarquee } from "@/registry/fenix-ui/blocks/testimonials-marquee";
 import { TestimonialsWall } from "@/registry/fenix-ui/blocks/testimonials-wall";
@@ -37,12 +38,12 @@ export function BlocksClosing() {
 
   return (
     <div>
-      <Resettable name="testimonials-wall" title="Testimonials · wall" render={(key) => <TestimonialsWall key={key} />} />
+      <Resettable name="testimonials-wall" title="Testimonials · wall" render={(key) => <TestimonialsWall key={key} testimonials={demoTestimonials} />} />
       <BlockFrame name="testimonials-carousel" title="Testimonials · carousel">
-        <TestimonialsCarousel />
+        <TestimonialsCarousel testimonials={demoTestimonials.slice(0, 5)} />
       </BlockFrame>
       <BlockFrame name="testimonials-marquee" title="Testimonials · marquee">
-        <TestimonialsMarquee />
+        <TestimonialsMarquee testimonials={demoTestimonials} />
       </BlockFrame>
       <BlockFrame name="pricing" title="Pricing">
         <Pricing />

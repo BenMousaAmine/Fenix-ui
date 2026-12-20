@@ -30,7 +30,7 @@ export function BlocksOpening() {
         </div>
       </BlockFrame>
       <BlockFrame name="hero-centered" title="Centered hero">
-        <HeroCentered />
+        <HeroCentered proof={{ rating: "4.8 out of 5", text: "sample rating, shown only when you pass one", initials: ["EC", "LM", "AS", "FB", "CT"] }} />
       </BlockFrame>
       <BlockFrame name="hero-split" title="Split hero">
         <HeroSplit />
@@ -48,14 +48,14 @@ export function BlocksOpening() {
         <HeroProduct />
       </BlockFrame>
       <BlockFrame name="logo-cloud" title="Logo cloud · marquee and grid">
-        <LogoCloud />
+        <LogoCloud title="Your customers here" />
         <LogoCloud variant="grid" title="Or as a grid" className="pt-0" />
       </BlockFrame>
       <BlockFrame name="page-header" title="Inner page header">
         <PageHeader />
       </BlockFrame>
       <BlockFrame name="trust-strip" title="Trust strip">
-        <TrustStrip />
+        <TrustStrip ratings={[{ source: "Your review site", score: "4.8", reviews: "sample rating" }]} badges={["Your certification", "Your guarantee"]} />
       </BlockFrame>
     </div>
   );

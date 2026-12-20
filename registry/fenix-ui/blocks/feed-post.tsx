@@ -95,13 +95,16 @@ function MediaGrid({ post, onDoubleTap }: { post: Post; onDoubleTap: () => void 
   );
 }
 
+type PostAction = "mute" | "hide" | "report";
+
 type FeedPostProps = {
   post: Post;
   onComment?: (post: Post) => void;
+  onAction?: (action: PostAction, post: Post) => void;
   className?: string;
 };
 
-function FeedPost({ post, onComment, className }: FeedPostProps) {
+function FeedPost({ post, onComment, onAction, className }: FeedPostProps) {
   const author = findUser(post.authorId);
   const [liked, setLiked] = useState(Boolean(post.liked));
   const [reposted, setReposted] = useState(Boolean(post.reposted));
@@ -129,19 +132,21 @@ function FeedPost({ post, onComment, className }: FeedPostProps) {
             ·
           </span>
           <time className="shrink-0 text-muted-foreground">{post.time}</time>
-          <DropdownMenu>
-            <DropdownMenuTrigger aria-label="More actions" className="ml-auto flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
-              <MoreHorizontal className="size-4" />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={() => toast(`You won't see posts from @${author.handle} anymore`)}>Mute @{author.handle}</DropdownMenuItem>
-              <DropdownMenuItem onClick={() => toast("We'll show you fewer posts like this")}>Not interested</DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem variant="destructive" onClick={() => toast("Report sent")}>
-                Report post
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          {onAction && (
+            <DropdownMenu>
+              <DropdownMenuTrigger aria-label="More actions" className="ml-auto flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
+                <MoreHorizontal className="size-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={() => onAction("mute", post)}>Mute @{author.handle}</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => onAction("hide", post)}>Not interested</DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem variant="destructive" onClick={() => onAction("report", post)}>
+                  Report post
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
         </header>
         <p className="whitespace-pre-wrap text-body">
           <RichText text={post.text} />
@@ -182,3 +187,4 @@ function FeedPost({ post, onComment, className }: FeedPostProps) {
 }
 
 export { FeedPost, LikeButton };
+export type { FeedPostProps };

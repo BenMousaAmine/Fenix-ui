@@ -25,6 +25,7 @@ function VerifyCode({ email = "emma@fenix.example", length = 6, onVerify, onRese
   const [state, setState] = useState<"idle" | "checking" | "error" | "done">("idle");
   const [wait, setWait] = useState(cooldown);
   const [attempt, setAttempt] = useState(0);
+  const [failure, setFailure] = useState<"verify" | "resend" | null>(null);
 
   useEffect(() => {
     if (wait <= 0) return;
@@ -33,20 +34,31 @@ function VerifyCode({ email = "emma@fenix.example", length = 6, onVerify, onRese
   }, [wait]);
 
   const verify = async (code: string) => {
+    setFailure(null);
     setState("checking");
-    const ok = onVerify ? await onVerify(code) : await new Promise<boolean>((resolve) => setTimeout(() => resolve(code === demoCode), 600));
-    if (ok) setState("done");
-    else {
-      setState("error");
-      setAttempt((current) => current + 1);
-      setValue("");
+    try {
+      const ok = onVerify ? await onVerify(code) : await new Promise<boolean>((resolve) => setTimeout(() => resolve(code === demoCode), 600));
+      if (ok) setState("done");
+      else {
+        setState("error");
+        setAttempt((current) => current + 1);
+        setValue("");
+      }
+    } catch {
+      setState("idle");
+      setFailure("verify");
     }
   };
 
   const resend = async () => {
-    if (onResend) await onResend();
-    setWait(cooldown);
+    setFailure(null);
     setState("idle");
+    try {
+      if (onResend) await onResend();
+      setWait(cooldown);
+    } catch {
+      setFailure("resend");
+    }
   };
 
   return (
@@ -66,8 +78,18 @@ function VerifyCode({ email = "emma@fenix.example", length = 6, onVerify, onRese
             </span>
             <AuthHeading title="Enter the code" description={<>We sent a {length}-digit code to <strong className="font-medium text-foreground">{email}</strong>.</>} />
             <motion.div key={attempt} animate={state === "error" ? { x: [0, -10, 10, -6, 6, 0] } : { x: 0 }} transition={{ duration: 0.4 }} className="flex flex-col gap-3">
-              <OtpInput length={length} value={value} onValueChange={(next) => { setValue(next); if (state === "error") setState("idle"); }} onValueComplete={(code) => void verify(code)} disabled={state === "checking"} aria-label={`${length}-digit code`} aria-invalid={state === "error" || undefined} />
-              <p role={state === "error" ? "alert" : undefined} className={cn("flex min-h-5 items-center gap-2 text-footnote", state === "error" ? "text-danger-text" : "text-muted-foreground")}>
+              <OtpInput length={length} value={value} onValueChange={(next) => { setValue(next); setFailure(null); if (state === "error") setState("idle"); }} onValueComplete={(code) => void verify(code)} disabled={state === "checking"} aria-label={`${length}-digit code`} aria-invalid={state === "error" || undefined} />
+              {failure && (
+                <p role="alert" className="flex flex-wrap items-center gap-x-2 text-footnote text-danger-text">
+                  {failure === "verify" ? "We couldn't check the code." : "We couldn't send a new code. Try again in a moment."}
+                  {failure === "verify" && (
+                    <Button variant="link" size="sm" onClick={() => void verify(value)} className="h-auto p-0">
+                      Try again
+                    </Button>
+                  )}
+                </p>
+              )}
+              <p hidden={failure !== null} role={state === "error" ? "alert" : undefined} className={cn("flex min-h-5 items-center gap-2 text-footnote", state === "error" ? "text-danger-text" : "text-muted-foreground")}>
                 {state === "checking" && <Spinner className="size-3.5" />}
                 {state === "checking" ? "Verifying…" : state === "error" ? "Invalid code, try again." : demoCode ? `In this demo the code is ${demoCode}.` : "The code expires in 10 minutes."}
               </p>

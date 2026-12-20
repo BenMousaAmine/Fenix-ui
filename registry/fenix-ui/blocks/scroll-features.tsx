@@ -31,7 +31,7 @@ const defaultSteps: ReadonlyArray<ScrollFeature> = [
 ];
 
 function ScrollFeatures({
-  eyebrow = "From data to action",
+  eyebrow,
   title = "Three steps, zero spreadsheets",
   description = "Scroll to see how a team that uses Fenix every day works.",
   steps = defaultSteps,

@@ -59,10 +59,11 @@ const defaultMatrix: Record<string, ReadonlyArray<string>> = {
 
 type RolesPermissionsProps = {
   roles?: ReadonlyArray<Role>;
+  onSave?: (permissions: Record<string, ReadonlyArray<string>>) => Promise<void> | void;
   className?: string;
 };
 
-function RolesPermissions({ roles: initialRoles = defaultRoles, className }: RolesPermissionsProps) {
+function RolesPermissions({ roles: initialRoles = defaultRoles, onSave, className }: RolesPermissionsProps) {
   const id = useId();
   const [roles, setRoles] = useState(() => [...initialRoles]);
   const [saved, setSaved] = useState(defaultMatrix);
@@ -93,10 +94,16 @@ function RolesPermissions({ roles: initialRoles = defaultRoles, className }: Rol
 
   const save = async () => {
     setSaving(true);
-    await new Promise((resolve) => setTimeout(resolve, 500));
-    setSaved(matrix);
-    setSaving(false);
-    toast.success("Permissions updated");
+    try {
+      if (onSave) await onSave(matrix);
+      else await new Promise((resolve) => setTimeout(resolve, 500));
+      setSaved(matrix);
+      toast.success("Permissions updated");
+    } catch {
+      toast.error("Permissions not saved", { description: "Your changes are still here. Try saving again." });
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (

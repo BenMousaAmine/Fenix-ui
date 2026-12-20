@@ -29,6 +29,7 @@ type CardControlsProps = {
   hue?: number;
   spent?: number;
   defaultLimit?: number;
+  onShowPin?: () => void;
   className?: string;
 };
 
@@ -104,7 +105,7 @@ function PaymentCard({ holder, number, expiry, cvc, hue, frozen, revealed }: { h
   );
 }
 
-function CardControls({ holder = "Emma Carter", number = "4242 4242 4242 4242", expiry = "08/28", cvc = "123", hue = 262, spent = 612.4, defaultLimit = 1500, className }: CardControlsProps) {
+function CardControls({ holder = "Emma Carter", number = "4242 4242 4242 4242", expiry = "08/28", cvc = "123", hue = 262, spent = 612.4, defaultLimit = 1500, onShowPin, className }: CardControlsProps) {
   const [frozen, setFrozen] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [limit, setLimit] = useState(defaultLimit);
@@ -181,10 +182,12 @@ function CardControls({ holder = "Emma Carter", number = "4242 4242 4242 4242", 
             </li>
           ))}
         </ul>
-        <Button variant="ghost" className="w-fit" disabled={frozen}>
-          <Lock />
-          Show PIN
-        </Button>
+        {onShowPin && (
+          <Button variant="ghost" className="w-fit" disabled={frozen} onClick={onShowPin}>
+            <Lock />
+            Show PIN
+          </Button>
+        )}
       </div>
     </section>
   );

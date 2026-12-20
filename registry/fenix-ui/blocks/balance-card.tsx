@@ -1,15 +1,13 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import type { LucideIcon } from "lucide-react";
-import { ArrowDownLeft, ArrowUpRight, Eye, EyeOff, MoreHorizontal, Plus, TrendingDown, TrendingUp } from "lucide-react";
-import { Area, AreaChart } from "recharts";
+import { Eye, EyeOff, TrendingDown, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AnimatedAmount } from "@/registry/fenix-ui/blocks/animated-amount";
 import { accounts, money, type Account } from "@/registry/fenix-ui/blocks/fintech-demo-data";
-import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/registry/fenix-ui/ui/chart";
 
-type Action = { label: string; icon: LucideIcon; onClick?: () => void };
+type Action = { label: string; icon: LucideIcon; onClick: () => void };
 
 type BalanceCardProps = {
   account?: Account;
@@ -19,7 +17,7 @@ type BalanceCardProps = {
   className?: string;
 };
 
-const config = { balance: { label: "Balance", color: "var(--chart-1)" } } satisfies ChartConfig;
+const BalanceChart = lazy(() => import("@/registry/fenix-ui/blocks/balance-chart").then((module) => ({ default: module.BalanceChart })));
 
 function demoHistory(end: number): Array<number> {
   let value = end - 1240;
@@ -31,15 +29,7 @@ function demoHistory(end: number): Array<number> {
   });
 }
 
-const defaultActions: ReadonlyArray<Action> = [
-  { label: "Send", icon: ArrowUpRight },
-  { label: "Request", icon: ArrowDownLeft },
-  { label: "Top up", icon: Plus },
-  { label: "More", icon: MoreHorizontal },
-];
-
-function BalanceCard({ account = accounts[0] as Account, history, actions = defaultActions, defaultHidden = false, className }: BalanceCardProps) {
-  const id = useId().replace(/:/g, "");
+function BalanceCard({ account = accounts[0] as Account, history, actions = [], defaultHidden = false, className }: BalanceCardProps) {
   const [hidden, setHidden] = useState(defaultHidden);
   const points = useMemo(() => (history ?? demoHistory(account.balance)).map((balance, index) => ({ day: index + 1, balance })), [history, account.balance]);
   const first = points[0]?.balance ?? account.balance;
@@ -67,32 +57,25 @@ function BalanceCard({ account = accounts[0] as Account, history, actions = defa
         </button>
       </div>
       <div className={cn("-mx-6 transition-[filter,opacity] duration-300", hidden && "opacity-40 blur-sm")} aria-hidden={hidden || undefined}>
-        <ChartContainer config={config} className="aspect-auto h-24 w-full">
-          <AreaChart data={points} margin={{ left: 0, right: 0, top: 4, bottom: 0 }}>
-            <defs>
-              <linearGradient id={`${id}-balance`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="var(--color-balance)" stopOpacity={0.35} />
-                <stop offset="95%" stopColor="var(--color-balance)" stopOpacity={0} />
-              </linearGradient>
-            </defs>
-            {!hidden && <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel valueFormatter={(value: number) => money(value, account.currency)} />} />}
-            <Area dataKey="balance" type="monotone" fill={`url(#${id}-balance)`} stroke="var(--color-balance)" strokeWidth={2} />
-          </AreaChart>
-        </ChartContainer>
+        <Suspense fallback={<div className="h-24" />}>
+          <BalanceChart points={points} currency={account.currency} hidden={hidden} />
+        </Suspense>
       </div>
       {account.iban && <p className="font-mono text-caption text-muted-foreground">{hidden ? "GB•• •••• •••• ••••" : account.iban}</p>}
-      <ul className="grid grid-cols-4 gap-2">
-        {actions.map((action) => (
-          <li key={action.label}>
-            <button type="button" onClick={action.onClick} className="group/action flex w-full flex-col items-center gap-1.5 rounded-2xl py-2 text-caption outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-              <span className="flex size-12 items-center justify-center rounded-full bg-fenix-blue-3 text-fenix-blue-11 transition-transform duration-150 group-hover/action:scale-105 group-active/action:scale-95">
-                <action.icon className="size-5" aria-hidden="true" />
-              </span>
-              {action.label}
-            </button>
-          </li>
-        ))}
-      </ul>
+      {actions.length > 0 && (
+        <ul className="grid grid-cols-4 gap-2">
+          {actions.map((action) => (
+            <li key={action.label}>
+              <button type="button" onClick={action.onClick} className="group/action flex w-full flex-col items-center gap-1.5 rounded-2xl py-2 text-caption outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+                <span className="flex size-12 items-center justify-center rounded-full bg-fenix-blue-3 text-fenix-blue-11 transition-transform duration-150 group-hover/action:scale-105 group-active/action:scale-95">
+                  <action.icon className="size-5" aria-hidden="true" />
+                </span>
+                {action.label}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

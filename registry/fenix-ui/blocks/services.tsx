@@ -22,7 +22,7 @@ const defaultServices: ReadonlyArray<Service> = [
 ];
 
 function Services({
-  eyebrow = "Services",
+  eyebrow,
   title = "What we can do for you",
   description = "Three clear packages with set timelines and prices. We can also combine them.",
   services = defaultServices,

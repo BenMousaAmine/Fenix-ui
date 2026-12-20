@@ -1,7 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
-import { Area, AreaChart, Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
+import { lazy, Suspense, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Download, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { activity as demoActivity, money, generateCustomers, hueOf, initials, type ActivityItem } from "@/registry/fenix-ui/blocks/app-demo-data";
@@ -9,7 +8,6 @@ import { AppPageHeader } from "@/registry/fenix-ui/blocks/app-page-header";
 import { Badge } from "@/registry/fenix-ui/ui/badge";
 import { Button } from "@/registry/fenix-ui/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/registry/fenix-ui/ui/card";
-import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/registry/fenix-ui/ui/chart";
 import { SegmentedControl, SegmentedControlItem } from "@/registry/fenix-ui/ui/segmented-control";
 
 type Kpi = { title: string; value: string; delta: string; positive: boolean; series: ReadonlyArray<number> };
@@ -19,6 +17,8 @@ type DashboardOverviewProps = {
   description?: string;
   kpis?: ReadonlyArray<Kpi>;
   activity?: ReadonlyArray<ActivityItem>;
+  onExport?: () => void;
+  onCreateCustomer?: () => void;
   className?: string;
 };
 
@@ -32,8 +32,8 @@ const channels = [
   { channel: "Direct", customers: 58 },
 ];
 
-const revenueConfig = { revenue: { label: "Revenue", color: "var(--chart-1)" }, costs: { label: "Costs", color: "var(--chart-2)" } } satisfies ChartConfig;
-const channelConfig = { customers: { label: "New customers", color: "var(--chart-1)" } } satisfies ChartConfig;
+const RevenueChart = lazy(() => import("@/registry/fenix-ui/blocks/dashboard-charts").then((module) => ({ default: module.RevenueChart })));
+const ChannelChart = lazy(() => import("@/registry/fenix-ui/blocks/dashboard-charts").then((module) => ({ default: module.ChannelChart })));
 
 const defaultKpis: ReadonlyArray<Kpi> = [
   { title: "Monthly revenue", value: money(41820), delta: "+9.3%", positive: true, series: [8, 10, 9, 12, 11, 14, 16] },
@@ -53,8 +53,7 @@ function Sparkline({ series, positive }: { series: ReadonlyArray<number>; positi
   );
 }
 
-function DashboardOverview({ title = "Overview", description = "November 2026 · updated 2 minutes ago", kpis = defaultKpis, activity = demoActivity, className }: DashboardOverviewProps) {
-  const id = useId().replace(/:/g, "");
+function DashboardOverview({ title = "Overview", description = "November 2026 · updated 2 minutes ago", kpis = defaultKpis, activity = demoActivity, onExport, onCreateCustomer, className }: DashboardOverviewProps) {
   const [range, setRange] = useState<"12m" | "6m">("12m");
   const top = generateCustomers(40)
     .sort((a, b) => b.mrr - a.mrr)
@@ -68,14 +67,18 @@ function DashboardOverview({ title = "Overview", description = "November 2026 ·
         description={description}
         actions={
           <>
-            <Button variant="outline">
-              <Download />
-              Export
-            </Button>
-            <Button>
-              <Plus />
-              New customer
-            </Button>
+            {onExport && (
+              <Button variant="outline" onClick={onExport}>
+                <Download />
+                Export
+              </Button>
+            )}
+            {onCreateCustomer && (
+              <Button onClick={onCreateCustomer}>
+                <Plus />
+                New customer
+              </Button>
+            )}
           </>
         }
       />
@@ -112,26 +115,9 @@ function DashboardOverview({ title = "Overview", description = "November 2026 ·
               </CardAction>
             </CardHeader>
             <CardContent>
-              <ChartContainer config={revenueConfig} className="aspect-auto h-72 w-full">
-                <AreaChart data={data} margin={{ left: 4, right: 12, top: 8 }}>
-                  <defs>
-                    <linearGradient id={`${id}-revenue`} x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="var(--color-revenue)" stopOpacity={0.35} />
-                      <stop offset="95%" stopColor="var(--color-revenue)" stopOpacity={0} />
-                    </linearGradient>
-                    <linearGradient id={`${id}-costs`} x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="var(--color-costs)" stopOpacity={0.25} />
-                      <stop offset="95%" stopColor="var(--color-costs)" stopOpacity={0} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid vertical={false} />
-                  <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />
-                  <YAxis tickLine={false} axisLine={false} width={44} tickFormatter={(value: number) => `${Math.round(value / 1000)}k`} />
-                  <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" valueFormatter={(value: number) => money(value)} />} />
-                  <Area dataKey="costs" type="natural" fill={`url(#${id}-costs)`} stroke="var(--color-costs)" strokeWidth={2} />
-                  <Area dataKey="revenue" type="natural" fill={`url(#${id}-revenue)`} stroke="var(--color-revenue)" strokeWidth={2} />
-                </AreaChart>
-              </ChartContainer>
+              <Suspense fallback={<div className="h-72" />}>
+                <RevenueChart data={data} />
+              </Suspense>
             </CardContent>
           </Card>
           <Card>
@@ -140,15 +126,9 @@ function DashboardOverview({ title = "Overview", description = "November 2026 ·
               <CardDescription>November</CardDescription>
             </CardHeader>
             <CardContent>
-              <ChartContainer config={channelConfig} className="aspect-auto h-72 w-full">
-                <BarChart data={channels} layout="vertical" margin={{ left: 4, right: 16 }}>
-                  <CartesianGrid horizontal={false} />
-                  <XAxis type="number" hide />
-                  <YAxis type="category" dataKey="channel" tickLine={false} axisLine={false} width={64} />
-                  <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
-                  <Bar dataKey="customers" fill="var(--color-customers)" radius={6} maxBarSize={28} />
-                </BarChart>
-              </ChartContainer>
+              <Suspense fallback={<div className="h-72" />}>
+                <ChannelChart data={channels} />
+              </Suspense>
             </CardContent>
           </Card>
         </div>

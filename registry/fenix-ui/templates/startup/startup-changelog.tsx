@@ -1,5 +1,3 @@
-"use client";
-
 import { Changelog } from "@/registry/fenix-ui/blocks/changelog";
 import { Newsletter } from "@/registry/fenix-ui/blocks/newsletter";
 

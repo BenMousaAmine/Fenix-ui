@@ -34,10 +34,13 @@ const invoices = [
 type SettingsBillingProps = {
   seats?: number;
   renewal?: string;
+  onAddMethod?: () => void;
+  onEditDetails?: () => void;
+  onDownloadInvoice?: (invoiceId: string) => void;
   className?: string;
 };
 
-function SettingsBilling({ seats = 24, renewal = "2026-12-01", className }: SettingsBillingProps) {
+function SettingsBilling({ seats = 24, renewal = "2026-12-01", onAddMethod, onEditDetails, onDownloadInvoice, className }: SettingsBillingProps) {
   const [current, setCurrent] = useState("business");
   const [choice, setChoice] = useState("business");
   const [methods, setMethods] = useState<Array<PaymentMethod>>([
@@ -45,6 +48,13 @@ function SettingsBilling({ seats = 24, renewal = "2026-12-01", className }: Sett
     { id: "m2", brand: "Mastercard", last4: "5454", expiry: "02/27" },
   ]);
   const [defaultMethod, setDefaultMethod] = useState("m1");
+
+  const removeMethod = (target: PaymentMethod) => {
+    const position = methods.findIndex((item) => item.id === target.id);
+    setMethods((list) => list.filter((item) => item.id !== target.id));
+    toast(`${target.brand} ending in ${target.last4} removed`, { action: { label: "Undo", onClick: () => setMethods((list) => list.toSpliced(position, 0, target)) } });
+  };
+
   const plan = plans.find((item) => item.id === current) ?? plans[2];
 
   return (
@@ -135,7 +145,7 @@ function SettingsBilling({ seats = 24, renewal = "2026-12-01", className }: Sett
                     <Check />
                     Set as default
                   </DropdownMenuItem>
-                  <DropdownMenuItem variant="destructive" disabled={defaultMethod === method.id} onClick={() => setMethods((list) => list.filter((item) => item.id !== method.id))}>
+                  <DropdownMenuItem variant="destructive" disabled={defaultMethod === method.id} onClick={() => removeMethod(method)}>
                     Remove
                   </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -143,13 +153,15 @@ function SettingsBilling({ seats = 24, renewal = "2026-12-01", className }: Sett
             </li>
           ))}
         </ul>
-        <Button variant="outline" className="w-fit" onClick={() => toast("Taking you to the payment provider's secure page")}>
-          <Plus />
-          Add method
-        </Button>
+        {onAddMethod && (
+          <Button variant="outline" className="w-fit" onClick={onAddMethod}>
+            <Plus />
+            Add method
+          </Button>
+        )}
       </SettingsSection>
       <SettingsSection title="Billing details">
-        <ActionPanel title="Fenix Studio Inc." description="123 Market Street, New York, NY 10001 · Tax ID 00-0000000 · billing@fenix.example" action={<Button variant="outline" size="sm">Edit</Button>} />
+        <ActionPanel title="Fenix Studio Inc." description="123 Market Street, New York, NY 10001 · Tax ID 00-0000000 · billing@fenix.example" action={onEditDetails && <Button variant="outline" size="sm" onClick={onEditDetails}>Edit</Button>} />
       </SettingsSection>
       <SettingsSection title="Invoices">
         <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
@@ -163,9 +175,11 @@ function SettingsBilling({ seats = 24, renewal = "2026-12-01", className }: Sett
                 Paid
               </Badge>
               <span className="w-20 text-right text-body-sm tabular-nums">{money(invoice.amount)}</span>
-              <Button variant="ghost" size="icon-sm" aria-label={`Download invoice ${invoice.id}`} onClick={() => toast(`Downloading ${invoice.id}.pdf`)}>
-                <Download />
-              </Button>
+              {onDownloadInvoice && (
+                <Button variant="ghost" size="icon-sm" aria-label={`Download invoice ${invoice.id}`} onClick={() => onDownloadInvoice(invoice.id)}>
+                  <Download />
+                </Button>
+              )}
             </li>
           ))}
         </ul>

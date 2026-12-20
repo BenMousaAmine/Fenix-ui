@@ -58,6 +58,12 @@ type NavSection = { label: string; items: ReadonlyArray<NavLink> };
 
 type Command = { label: string; icon: LucideIcon; shortcut?: string; onSelect: () => void };
 
+type UserMenuActions = {
+  onProfile?: () => void;
+  onSettings?: () => void;
+  onSignOut?: () => void;
+};
+
 type AppShellProps = {
   children: ReactNode;
   workspace?: { name: string; plan: string };
@@ -70,7 +76,7 @@ type AppShellProps = {
   headerActions?: ReactNode;
   renderLink?: (href: string) => ReactElement;
   onNavigate?: (href: string) => void;
-};
+} & UserMenuActions;
 
 const defaultNav: ReadonlyArray<NavSection> = [
   {
@@ -102,6 +108,63 @@ function CloseOnNavigate({ href }: { href?: string }) {
   return null;
 }
 
+function UserSummary({ user }: { user: { name: string; email: string } }) {
+  return (
+    <>
+      <Avatar size="sm">
+        <AvatarFallback className="text-white" style={{ background: `oklch(0.6 0.15 ${hueOf(user.name)})` }}>
+          {initials(user.name)}
+        </AvatarFallback>
+      </Avatar>
+      <span className="flex min-w-0 flex-col">
+        <span className="truncate font-medium">{user.name}</span>
+        <span className="truncate text-caption text-sidebar-foreground/60">{user.email}</span>
+      </span>
+    </>
+  );
+}
+
+function UserMenu({ user, onProfile, onSettings, onSignOut }: UserMenuActions & { user: { name: string; email: string } }) {
+  if (!onProfile && !onSettings && !onSignOut) {
+    return (
+      <div className="flex items-center gap-2 overflow-hidden p-2 text-body-sm">
+        <UserSummary user={user} />
+      </div>
+    );
+  }
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger render={<SidebarMenuButton size="lg" />}>
+        <UserSummary user={user} />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent side="top" align="start" className="min-w-56">
+        <DropdownMenuLabel>Account</DropdownMenuLabel>
+        {onProfile && (
+          <DropdownMenuItem onClick={onProfile}>
+            <User />
+            Profile
+          </DropdownMenuItem>
+        )}
+        {onSettings && (
+          <DropdownMenuItem onClick={onSettings}>
+            <Settings />
+            Settings
+          </DropdownMenuItem>
+        )}
+        {onSignOut && (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem variant="destructive" onClick={onSignOut}>
+              <LogOut />
+              Sign out
+            </DropdownMenuItem>
+          </>
+        )}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 function AppShell({
   children,
   workspace = { name: "Fenix Studio", plan: "Business plan" },
@@ -114,6 +177,9 @@ function AppShell({
   headerActions,
   renderLink = anchor,
   onNavigate = (href) => window.location.assign(href),
+  onProfile,
+  onSettings,
+  onSignOut,
 }: AppShellProps) {
   const [commandOpen, setCommandOpen] = useState(false);
 
@@ -199,35 +265,7 @@ function AppShell({
           </div>
           <SidebarMenu>
             <SidebarMenuItem>
-              <DropdownMenu>
-                <DropdownMenuTrigger render={<SidebarMenuButton size="lg" />}>
-                  <Avatar size="sm">
-                    <AvatarFallback className="text-white" style={{ background: `oklch(0.6 0.15 ${hueOf(user.name)})` }}>
-                      {initials(user.name)}
-                    </AvatarFallback>
-                  </Avatar>
-                  <span className="flex min-w-0 flex-col">
-                    <span className="truncate font-medium">{user.name}</span>
-                    <span className="truncate text-caption text-sidebar-foreground/60">{user.email}</span>
-                  </span>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent side="top" align="start" className="min-w-56">
-                  <DropdownMenuLabel>Account</DropdownMenuLabel>
-                  <DropdownMenuItem>
-                    <User />
-                    Profile
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <Settings />
-                    Settings
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem variant="destructive">
-                    <LogOut />
-                    Sign out
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <UserMenu user={user} onProfile={onProfile} onSettings={onSettings} onSignOut={onSignOut} />
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarFooter>

@@ -1,5 +1,3 @@
-"use client";
-
 import { Faq } from "@/registry/fenix-ui/blocks/faq";
 import { Returns } from "@/registry/fenix-ui/blocks/returns";
 import { BlockContainer } from "@/registry/fenix-ui/blocks/section-heading";
@@ -21,7 +19,6 @@ export default function StoreReturns() {
         </BlockContainer>
       </section>
       <Faq
-        eyebrow="Returns"
         title="Returns FAQ"
         items={[
           { question: "How long do I have to return an item?", answer: "You have 30 days from delivery. Items must be undamaged and still have their tags." },

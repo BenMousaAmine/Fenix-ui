@@ -21,7 +21,7 @@ type CareersProps = {
 };
 
 function Careers({
-  eyebrow = "Careers",
+  eyebrow,
   title = "We're looking for curious people",
   description = "We work remotely across the US and Europe, with offices in New York, Lisbon and Berlin for anyone who wants them.",
   perks = [

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUp } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { FeedPost } from "@/registry/fenix-ui/blocks/feed-post";
+import { FeedPost, type FeedPostProps } from "@/registry/fenix-ui/blocks/feed-post";
 import { PostComposer } from "@/registry/fenix-ui/blocks/post-composer";
 import { SocialAvatar } from "@/registry/fenix-ui/blocks/social-avatar";
 import { findUser, posts as demo, type Post } from "@/registry/fenix-ui/blocks/social-demo-data";
@@ -30,7 +30,7 @@ function PostSkeleton() {
   );
 }
 
-function SocialFeed({ posts = demo, className }: { posts?: ReadonlyArray<Post>; className?: string }) {
+function SocialFeed({ posts = demo, onPostAction, className }: { posts?: ReadonlyArray<Post>; onPostAction?: FeedPostProps["onAction"]; className?: string }) {
   const [tab, setTab] = useState("for-you");
   const [list, setList] = useState<Array<Post>>(() => [...posts]);
   const [waiting, setWaiting] = useState<Array<Post>>([]);
@@ -101,7 +101,7 @@ function SocialFeed({ posts = demo, className }: { posts?: ReadonlyArray<Post>; 
         <AnimatePresence initial={false}>
           {visible.map((post) => (
             <motion.li key={post.id} layout="position" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} transition={spring.smooth} className="overflow-hidden">
-              <FeedPost post={post} />
+              <FeedPost post={post} onAction={onPostAction} />
             </motion.li>
           ))}
         </AnimatePresence>

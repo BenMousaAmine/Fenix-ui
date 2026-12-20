@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Bell, Camera, Flashlight, MessageCircle } from "lucide-react";
 import { WallpaperCanvas } from "@/components/showcase/glass-desktop";
-import { shells, views } from "@/components/showcase/template-views";
+import { TemplateShell, TemplateView } from "@/components/showcase/template-views";
 import { GlassNowPlaying } from "@/registry/fenix-ui/blocks/glass-now-playing";
 import { LaptopMockup } from "@/registry/fenix-ui/blocks/laptop-mockup";
 import { PhoneMockup } from "@/registry/fenix-ui/blocks/phone-mockup";
@@ -19,13 +19,10 @@ const choices = [
 type Choice = (typeof choices)[number]["value"];
 
 function TemplateScreen({ slug }: { slug: Choice }) {
-  const Shell = shells[slug];
-  const View = views[slug]["/"];
-  if (!View) return null;
   return (
-    <Shell base={`/templates/${slug}`}>
-      <View />
-    </Shell>
+    <TemplateShell template={slug} base={`/templates/${slug}`}>
+      <TemplateView template={slug} path="/" />
+    </TemplateShell>
   );
 }
 

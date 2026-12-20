@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { ArrowDownLeft, ArrowUpRight, Plus } from "lucide-react";
+import { demoAction } from "@/components/showcase/demo-action";
 import { AccountSwitcher } from "@/registry/fenix-ui/blocks/account-switcher";
 import { BalanceCard } from "@/registry/fenix-ui/blocks/balance-card";
 import { Budget } from "@/registry/fenix-ui/blocks/budget";
@@ -46,12 +48,20 @@ export function SectorFintech() {
       </BlockFrame>
       <BlockFrame name="balance-card" title="Balance">
         <Pad width="max-w-md">
-          <BalanceCard key={account.id} account={account} />
+          <BalanceCard
+            key={account.id}
+            account={account}
+            actions={[
+              { label: "Send", icon: ArrowUpRight, onClick: demoAction("Send") },
+              { label: "Request", icon: ArrowDownLeft, onClick: demoAction("Request") },
+              { label: "Top up", icon: Plus, onClick: demoAction("Top up") },
+            ]}
+          />
         </Pad>
       </BlockFrame>
       <BlockFrame name="transaction-list" title="Transactions">
         <Pad width="max-w-2xl">
-          <TransactionList />
+          <TransactionList onSplit={demoAction("Split expense")} onReport={demoAction("Report a problem")} />
         </Pad>
       </BlockFrame>
       <BlockFrame name="spending-categories" title="Spending by category">
@@ -60,11 +70,11 @@ export function SectorFintech() {
         </Pad>
       </BlockFrame>
       <Resettable name="budget" title="Budget" render={(key) => <Pad width="max-w-2xl"><Budget key={key} /></Pad>} />
-      <Resettable name="card-controls" title="Card controls" render={(key) => <Pad><CardControls key={key} /></Pad>} />
-      <Resettable name="send-money" title="Send money" render={(key) => <Pad><SendMoney key={key} /></Pad>} />
+      <Resettable name="card-controls" title="Card controls" render={(key) => <Pad><CardControls key={key} onShowPin={demoAction("Show PIN")} /></Pad>} />
+      <Resettable name="send-money" title="Send money" render={(key) => <Pad><SendMoney key={key} onAddContact={demoAction("Add a contact")} /></Pad>} />
       <BlockFrame name="currency-converter" title="Currency exchange">
         <Pad width="max-w-md">
-          <CurrencyConverter />
+          <CurrencyConverter onExchange={demoAction("Exchange currency")} />
         </Pad>
       </BlockFrame>
       <BlockFrame name="portfolio" title="Portfolio">
@@ -72,7 +82,7 @@ export function SectorFintech() {
           <Portfolio />
         </Pad>
       </BlockFrame>
-      <Resettable name="invoice-editor" title="Invoice editor" render={(key) => <Pad><InvoiceEditor key={key} /></Pad>} />
+      <Resettable name="invoice-editor" title="Invoice editor" render={(key) => <Pad><InvoiceEditor key={key} onDownload={demoAction("Download PDF")} onSend={() => new Promise((resolve) => setTimeout(resolve, 700))} /></Pad>} />
     </div>
   );
 }

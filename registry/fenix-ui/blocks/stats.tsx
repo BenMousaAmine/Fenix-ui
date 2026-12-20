@@ -11,7 +11,7 @@ type StatsProps = {
   eyebrow?: string;
   title?: string;
   description?: string;
-  stats?: ReadonlyArray<Stat>;
+  stats: ReadonlyArray<Stat>;
   className?: string;
 };
 
@@ -49,15 +49,10 @@ function CountUp({ stat }: { stat: Stat }) {
 }
 
 function Stats({
-  eyebrow = "By the numbers",
+  eyebrow,
   title = "We grow with our customers",
-  description = "Data as of last quarter.",
-  stats = [
-    { value: 4200, label: "active companies", suffix: "+" },
-    { value: 1.8, label: "managed on our platform", prefix: "$", suffix: "B", decimals: 1 },
-    { value: 99.99, label: "uptime over the last 12 months", suffix: "%", decimals: 2 },
-    { value: 38, label: "countries served" },
-  ],
+  description,
+  stats,
   className,
 }: StatsProps) {
   return (

@@ -18,6 +18,7 @@ type AgentRunProps = {
   goal?: string;
   plan?: ReadonlyArray<Step>;
   speed?: number;
+  onOpenResult?: () => void;
   className?: string;
 };
 
@@ -31,7 +32,7 @@ function clock(seconds: number): string {
   return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
 }
 
-function AgentRun({ goal = "Compare 5 CRMs for a 12-person sales team and recommend the best one", plan = agentPlan, speed = 1, className }: AgentRunProps) {
+function AgentRun({ goal = "Compare 5 CRMs for a 12-person sales team and recommend the best one", plan = agentPlan, speed = 1, onOpenResult, className }: AgentRunProps) {
   const [status, setStatus] = useState<Status>("idle");
   const [index, setIndex] = useState(0);
   const [progress, setProgress] = useState(0);
@@ -174,10 +175,12 @@ function AgentRun({ goal = "Compare 5 CRMs for a 12-person sales team and recomm
           <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={spring.smooth} className="flex flex-col gap-3 rounded-2xl border border-border bg-muted/40 p-4">
             <div className="flex items-center justify-between gap-3">
               <h3 className="text-body-sm font-medium">My recommendation: Pipeline</h3>
-              <Button variant="outline" size="sm">
-                <FileSpreadsheet />
-                Open the comparison
-              </Button>
+              {onOpenResult && (
+                <Button variant="outline" size="sm" onClick={onOpenResult}>
+                  <FileSpreadsheet />
+                  Open the comparison
+                </Button>
+              )}
             </div>
             <ul className="grid gap-2 sm:grid-cols-3">
               {results.map((item, itemIndex) => (

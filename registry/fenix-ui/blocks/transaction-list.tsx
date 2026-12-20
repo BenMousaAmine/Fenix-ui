@@ -38,10 +38,12 @@ type TransactionListProps = {
   transactions?: ReadonlyArray<Transaction>;
   title?: string;
   limit?: number;
+  onSplit?: (transaction: Transaction) => void;
+  onReport?: (transaction: Transaction) => void;
   className?: string;
 };
 
-function TransactionList({ transactions = demo, title = "Transactions", limit, className }: TransactionListProps) {
+function TransactionList({ transactions = demo, title = "Transactions", limit, onSplit, onReport, className }: TransactionListProps) {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState<"all" | "income" | "spending">("all");
   const [open, setOpen] = useState<Transaction | null>(null);
@@ -135,14 +137,20 @@ function TransactionList({ transactions = demo, title = "Transactions", limit, c
                   </div>
                 ))}
               </dl>
-              <div className="flex gap-2 px-4 pb-6">
-                <Button variant="outline" className="flex-1">
-                  Split expense
-                </Button>
-                <Button variant="outline" className="flex-1">
-                  Report a problem
-                </Button>
-              </div>
+              {(onSplit || onReport) && (
+                <div className="flex gap-2 px-4 pb-6">
+                  {onSplit && (
+                    <Button variant="outline" className="flex-1" onClick={() => onSplit(open)}>
+                      Split expense
+                    </Button>
+                  )}
+                  {onReport && (
+                    <Button variant="outline" className="flex-1" onClick={() => onReport(open)}>
+                      Report a problem
+                    </Button>
+                  )}
+                </div>
+              )}
             </>
           )}
         </DrawerContent>

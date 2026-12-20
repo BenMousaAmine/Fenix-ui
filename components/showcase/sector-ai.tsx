@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { demoAction } from "@/components/showcase/demo-action";
 import { AgentRun } from "@/registry/fenix-ui/blocks/agent-run";
 import { AiChat } from "@/registry/fenix-ui/blocks/ai-chat";
 import { conversations, marketSources, type ToolCall } from "@/registry/fenix-ui/blocks/ai-demo-data";
@@ -106,7 +107,7 @@ export function SectorAi() {
       <div id="voice-mode" className="scroll-mt-16" />
       <Resettable name="voice-mode" title="Voice mode" render={(key) => <Pad width="max-w-xl"><VoiceMode key={key} /></Pad>} />
       <Resettable name="image-generator" title="Image generator" render={(key) => <Pad><ImageGenerator key={key} /></Pad>} />
-      <Resettable name="agent-run" title="Agent at work" render={(key) => <Pad><AgentRun key={key} /></Pad>} />
+      <Resettable name="agent-run" title="Agent at work" render={(key) => <Pad><AgentRun key={key} onOpenResult={demoAction("Open the comparison")} /></Pad>} />
       <Resettable name="artifact-workspace" title="Chat with preview" render={(key) => <Pad><ArtifactWorkspace key={key} /></Pad>} />
     </div>
   );

@@ -36,7 +36,7 @@ function Ring({ brands, radius, duration, reverse = false }: { brands: ReadonlyA
 }
 
 function IntegrationsOrbit({
-  eyebrow = "Integrations",
+  eyebrow,
   title = "Connects to the tools you already use",
   description = "Over 80 native integrations, plus open APIs and webhooks for everything else. Your data stays in sync both ways.",
   cta = { label: "View all integrations", href: "#" },

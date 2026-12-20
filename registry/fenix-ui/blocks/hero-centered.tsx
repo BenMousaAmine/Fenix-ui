@@ -32,7 +32,7 @@ function HeroCentered({
   description = "Orders, customers and payments on a single screen. Fenix prepares your reports, alerts you when something changes and frees your team from repetitive work.",
   primary = { label: "Try free for 14 days", href: "#" },
   secondary = { label: "Watch the demo", href: "#" },
-  proof = { rating: "4.9 out of 5", text: "from over 2,000 teams", initials: ["EC", "LM", "AS", "FB", "CT"] },
+  proof,
   className,
 }: HeroCenteredProps) {
   return (
@@ -63,27 +63,29 @@ function HeroCentered({
             {secondary.label}
           </a>
         </Reveal>
-        <Reveal delay={0.32} className="mt-10 flex flex-col items-center gap-3 sm:flex-row">
-          <AvatarGroup>
-            {proof.initials.map((initials, index) => (
-              <Avatar key={initials} size="sm" className="ring-2 ring-background">
-                <AvatarFallback className="text-white" style={{ background: `oklch(0.6 0.16 ${hues[index % hues.length]})` }}>
-                  {initials}
-                </AvatarFallback>
-              </Avatar>
-            ))}
-          </AvatarGroup>
-          <div className="flex flex-col items-center gap-0.5 sm:items-start">
-            <span className="flex gap-0.5 text-fenix-amber-9" aria-label={proof.rating}>
-              {Array.from({ length: 5 }, (_, index) => (
-                <Star key={index} aria-hidden="true" className="size-3.5 fill-current" />
+        {proof && (
+          <Reveal delay={0.32} className="mt-10 flex flex-col items-center gap-3 sm:flex-row">
+            <AvatarGroup>
+              {proof.initials.map((initials, index) => (
+                <Avatar key={initials} size="sm" className="ring-2 ring-background">
+                  <AvatarFallback className="text-white" style={{ background: `oklch(0.6 0.16 ${hues[index % hues.length]})` }}>
+                    {initials}
+                  </AvatarFallback>
+                </Avatar>
               ))}
-            </span>
-            <span className="text-footnote text-muted-foreground">
-              <strong className="font-medium text-foreground">{proof.rating}</strong> {proof.text}
-            </span>
-          </div>
-        </Reveal>
+            </AvatarGroup>
+            <div className="flex flex-col items-center gap-0.5 sm:items-start">
+              <span className="flex gap-0.5 text-fenix-amber-9" aria-label={proof.rating}>
+                {Array.from({ length: 5 }, (_, index) => (
+                  <Star key={index} aria-hidden="true" className="size-3.5 fill-current" />
+                ))}
+              </span>
+              <span className="text-footnote text-muted-foreground">
+                <strong className="font-medium text-foreground">{proof.rating}</strong> {proof.text}
+              </span>
+            </div>
+          </Reveal>
+        )}
       </BlockContainer>
     </section>
   );

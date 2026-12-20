@@ -51,6 +51,7 @@ function DataImport({ onImport, className }: { onImport?: (rows: ReadonlyArray<R
   const [mapping, setMapping] = useState<Record<string, string>>({});
   const [skipInvalid, setSkipInvalid] = useState(true);
   const [progress, setProgress] = useState(0);
+  const [result, setResult] = useState<"running" | "imported" | "failed">("running");
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -96,16 +97,25 @@ function DataImport({ onImport, className }: { onImport?: (rows: ReadonlyArray<R
   const requiredMapped = fields.filter((field) => field.required).every((field) => mapping[field.id]);
   const toImport = skipInvalid ? records.filter((record) => record.errors.length === 0) : records;
 
+  const imported = onImport ? result === "imported" : progress >= 100;
+
   useEffect(() => {
-    if (step !== "done" || progress >= 100) return;
+    if (onImport || step !== "done" || progress >= 100) return;
     const timer = window.setTimeout(() => setProgress((value) => Math.min(100, value + 12)), 120);
     return () => window.clearTimeout(timer);
-  }, [step, progress]);
+  }, [onImport, step, progress]);
 
   const start = async () => {
     setProgress(0);
+    setResult("running");
     setStep("done");
-    await onImport?.(toImport.map((record) => record.record));
+    if (!onImport) return;
+    try {
+      await onImport(toImport.map((record) => record.record));
+      setResult("imported");
+    } catch {
+      setResult("failed");
+    }
   };
 
   const downloadErrors = () => {
@@ -284,15 +294,28 @@ function DataImport({ onImport, className }: { onImport?: (rows: ReadonlyArray<R
           )}
           {step === "done" && (
             <div className="flex flex-col items-center gap-4 rounded-3xl border border-border bg-card px-6 py-12 text-center" role="status" aria-live="polite">
-              {progress < 100 ? (
+              {result === "failed" && (
+                <>
+                  <p className="text-title-sm">The import didn&apos;t finish</p>
+                  <p className="max-w-sm text-body-sm text-muted-foreground">Some customers may already be in your list. Check it before you try again, your file is still here.</p>
+                  <div className="flex flex-wrap justify-center gap-2">
+                    <Button variant="outline" onClick={() => setStep("review")}>
+                      Back to review
+                    </Button>
+                    <Button onClick={() => void start()}>Try again</Button>
+                  </div>
+                </>
+              )}
+              {result !== "failed" && !imported && (
                 <>
                   <p className="text-title-sm">Importing…</p>
                   <div className="w-full max-w-sm">
-                    <Progress value={progress} aria-label="Import progress" />
+                    <Progress value={onImport ? null : progress} aria-label="Import progress" />
                   </div>
-                  <p className="text-footnote tabular-nums text-muted-foreground">{Math.round((progress / 100) * toImport.length)} of {toImport.length}</p>
+                  <p className="text-footnote tabular-nums text-muted-foreground">{onImport ? `${toImport.length} ${toImport.length === 1 ? "customer" : "customers"}` : `${Math.round((progress / 100) * toImport.length)} of ${toImport.length}`}</p>
                 </>
-              ) : (
+              )}
+              {imported && (
                 <>
                   <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={spring.delight} className="flex size-14 items-center justify-center rounded-2xl bg-success-soft text-success-text">
                     <CheckCircle2 className="size-7" aria-hidden="true" />

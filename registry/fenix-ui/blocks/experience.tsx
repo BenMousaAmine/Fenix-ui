@@ -17,7 +17,7 @@ type ExperienceProps = {
 };
 
 function Experience({
-  eyebrow = "Experience",
+  eyebrow,
   title = "Ten years designing digital products",
   description = "I've worked with startups and public companies, always between design and code.",
   roles = [

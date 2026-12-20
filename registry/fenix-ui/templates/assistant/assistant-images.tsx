@@ -1,5 +1,3 @@
-"use client";
-
 import { ImageGenerator } from "@/registry/fenix-ui/blocks/image-generator";
 
 export default function AssistantImages() {

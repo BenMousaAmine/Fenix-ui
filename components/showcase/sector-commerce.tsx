@@ -2,12 +2,13 @@
 
 import { useState, type ReactNode } from "react";
 import { Eye } from "lucide-react";
+import { demoAction } from "@/components/showcase/demo-action";
 import { CartProvider, useCart } from "@/registry/fenix-ui/blocks/cart";
 import { CategoryPage } from "@/registry/fenix-ui/blocks/category-page";
 import { CategoryPreview } from "@/registry/fenix-ui/blocks/category-preview";
 import { Checkout } from "@/registry/fenix-ui/blocks/checkout";
 import { ColorSwatches } from "@/registry/fenix-ui/blocks/color-swatches";
-import { products, type Product } from "@/registry/fenix-ui/blocks/commerce-demo-data";
+import { products, reviewDistribution, reviews, type Product } from "@/registry/fenix-ui/blocks/commerce-demo-data";
 import { CustomerAccount } from "@/registry/fenix-ui/blocks/customer-account";
 import { DiscountCode, type Discount } from "@/registry/fenix-ui/blocks/discount-code";
 import { FreeShippingBar } from "@/registry/fenix-ui/blocks/free-shipping-bar";
@@ -193,7 +194,7 @@ function SectorCommerceInner() {
       <OptionsDemo />
       <BlockFrame name="reviews-summary" title="Reviews">
         <Pad>
-          <ReviewsSummary />
+          <ReviewsSummary distribution={reviewDistribution} reviews={reviews} topics={[{ label: "Quality", score: 4.8 }, { label: "Fit", score: 4.4 }, { label: "Price", score: 4.1 }]} onWriteReview={demoAction("Write a review")} />
         </Pad>
       </BlockFrame>
       <Resettable name="product-compare" title="Product comparison" render={(key) => <Pad><ProductCompare key={key} /></Pad>} />
@@ -234,16 +235,16 @@ function SectorCommerceInner() {
       </div>
       <BlockFrame name="order-history" title="Order history">
         <Pad>
-          <OrderHistory />
+          <OrderHistory onDownloadInvoice={demoAction("Download invoice")} />
         </Pad>
       </BlockFrame>
       <BlockFrame name="customer-account" title="Customer account">
-        <CustomerAccount />
+        <CustomerAccount onAddAddress={demoAction("Add address")} onEditAddress={demoAction("Edit address")} onStartReturn={demoAction("Start a return")} onDownloadInvoice={demoAction("Download invoice")} onSignOut={demoAction("Sign out")} />
       </BlockFrame>
-      <Resettable name="returns" title="Guided return" render={(key) => <Pad><Returns key={key} /></Pad>} />
+      <Resettable name="returns" title="Guided return" render={(key) => <Pad><Returns key={key} onPrintLabel={demoAction("Print label")} onDownloadLabel={demoAction("Download label")} /></Pad>} />
       <BlockFrame name="store-locator" title="Store locator">
         <Pad>
-          <StoreLocator />
+          <StoreLocator onLocate={demoAction("Find stores near me")} onDirections={demoAction("Open directions")} />
         </Pad>
       </BlockFrame>
     </div>

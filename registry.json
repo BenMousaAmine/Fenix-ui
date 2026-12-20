@@ -4067,13 +4067,19 @@
         "@fenix-ui/app-demo-data",
         "@fenix-ui/button",
         "@fenix-ui/popover",
-        "@fenix-ui/tabs"
+        "@fenix-ui/tabs",
+        "@fenix-ui/skeleton"
       ],
       "files": [
         {
           "path": "registry/fenix-ui/blocks/notifications-panel.tsx",
           "type": "registry:component",
           "target": "@components/blocks/notifications-panel.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/blocks/notifications-panel-skeleton.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/notifications-panel-skeleton.tsx"
         }
       ]
     },
@@ -4165,13 +4171,24 @@
         "@fenix-ui/button",
         "@fenix-ui/card",
         "@fenix-ui/chart",
-        "@fenix-ui/segmented-control"
+        "@fenix-ui/segmented-control",
+        "@fenix-ui/skeleton"
       ],
       "files": [
         {
           "path": "registry/fenix-ui/blocks/dashboard-overview.tsx",
           "type": "registry:component",
           "target": "@components/blocks/dashboard-overview.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/blocks/dashboard-charts.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/dashboard-charts.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/blocks/dashboard-overview-skeleton.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/dashboard-overview-skeleton.tsx"
         }
       ]
     },
@@ -4191,13 +4208,19 @@
         "@fenix-ui/button",
         "@fenix-ui/data-table",
         "@fenix-ui/dropdown-menu",
-        "@fenix-ui/toast"
+        "@fenix-ui/toast",
+        "@fenix-ui/skeleton"
       ],
       "files": [
         {
           "path": "registry/fenix-ui/blocks/resource-list.tsx",
           "type": "registry:component",
           "target": "@components/blocks/resource-list.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/blocks/resource-list-skeleton.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/resource-list-skeleton.tsx"
         }
       ]
     },
@@ -4613,13 +4636,19 @@
         "@fenix-ui/resizable",
         "@fenix-ui/segmented-control",
         "@fenix-ui/textarea",
-        "@fenix-ui/toast"
+        "@fenix-ui/toast",
+        "@fenix-ui/skeleton"
       ],
       "files": [
         {
           "path": "registry/fenix-ui/blocks/inbox.tsx",
           "type": "registry:component",
           "target": "@components/blocks/inbox.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/blocks/inbox-skeleton.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/inbox-skeleton.tsx"
         }
       ]
     },
@@ -4768,7 +4797,8 @@
         "@fenix-ui/button",
         "@fenix-ui/checkbox",
         "@fenix-ui/select",
-        "@fenix-ui/segmented-control"
+        "@fenix-ui/segmented-control",
+        "@fenix-ui/toast"
       ],
       "files": [
         {
@@ -5068,7 +5098,8 @@
       ],
       "registryDependencies": [
         "@fenix-ui/base",
-        "@fenix-ui/button"
+        "@fenix-ui/button",
+        "@fenix-ui/commerce-demo-data"
       ],
       "files": [
         {
@@ -5340,13 +5371,19 @@
         "@fenix-ui/badge",
         "@fenix-ui/button",
         "@fenix-ui/segmented-control",
-        "@fenix-ui/toast"
+        "@fenix-ui/toast",
+        "@fenix-ui/skeleton"
       ],
       "files": [
         {
           "path": "registry/fenix-ui/blocks/order-history.tsx",
           "type": "registry:component",
           "target": "@components/blocks/order-history.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/blocks/order-history-skeleton.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/order-history-skeleton.tsx"
         }
       ]
     },
@@ -5553,6 +5590,11 @@
           "path": "registry/fenix-ui/blocks/balance-card.tsx",
           "type": "registry:component",
           "target": "@components/blocks/balance-card.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/blocks/balance-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/balance-chart.tsx"
         }
       ]
     },
@@ -5578,6 +5620,11 @@
           "path": "registry/fenix-ui/blocks/spending-categories.tsx",
           "type": "registry:component",
           "target": "@components/blocks/spending-categories.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/blocks/spending-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/spending-chart.tsx"
         }
       ]
     },
@@ -5676,6 +5723,11 @@
           "path": "registry/fenix-ui/blocks/currency-converter.tsx",
           "type": "registry:component",
           "target": "@components/blocks/currency-converter.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/blocks/rate-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/rate-chart.tsx"
         }
       ]
     },
@@ -5715,13 +5767,24 @@
         "@fenix-ui/animated-amount",
         "@fenix-ui/fintech-demo-data",
         "@fenix-ui/chart",
-        "@fenix-ui/segmented-control"
+        "@fenix-ui/segmented-control",
+        "@fenix-ui/skeleton"
       ],
       "files": [
         {
           "path": "registry/fenix-ui/blocks/portfolio.tsx",
           "type": "registry:component",
           "target": "@components/blocks/portfolio.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/blocks/portfolio-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/portfolio-chart.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/blocks/portfolio-skeleton.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/portfolio-skeleton.tsx"
         }
       ]
     },
@@ -6519,8 +6582,7 @@
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/saas-demo-data",
-        "@fenix-ui/button",
-        "@fenix-ui/toast"
+        "@fenix-ui/button"
       ],
       "files": [
         {
@@ -6650,7 +6712,6 @@
         "@fenix-ui/testimonials-wall",
         "@fenix-ui/pricing-calculator",
         "@fenix-ui/pricing-table",
-        "@fenix-ui/trust-strip",
         "@fenix-ui/changelog",
         "@fenix-ui/newsletter",
         "@fenix-ui/blog",
@@ -6658,7 +6719,8 @@
         "@fenix-ui/book-demo",
         "@fenix-ui/contact",
         "@fenix-ui/auth-layout",
-        "@fenix-ui/login-form"
+        "@fenix-ui/login-form",
+        "@fenix-ui/testimonial-card"
       ],
       "files": [
         {
@@ -7875,13 +7937,19 @@
         "@fenix-ui/avatar",
         "@fenix-ui/badge",
         "@fenix-ui/button",
-        "@fenix-ui/input"
+        "@fenix-ui/input",
+        "@fenix-ui/skeleton"
       ],
       "files": [
         {
           "path": "registry/fenix-ui/blocks/kanban.tsx",
           "type": "registry:block",
           "target": "@components/blocks/kanban.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/blocks/kanban-skeleton.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/kanban-skeleton.tsx"
         }
       ]
     },
@@ -7896,13 +7964,19 @@
       "registryDependencies": [
         "@fenix-ui/base",
         "@fenix-ui/button",
-        "@fenix-ui/segmented-control"
+        "@fenix-ui/segmented-control",
+        "@fenix-ui/skeleton"
       ],
       "files": [
         {
           "path": "registry/fenix-ui/blocks/calendar-view.tsx",
           "type": "registry:block",
           "target": "@components/blocks/calendar-view.tsx"
+        },
+        {
+          "path": "registry/fenix-ui/blocks/calendar-view-skeleton.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/calendar-view-skeleton.tsx"
         }
       ]
     },

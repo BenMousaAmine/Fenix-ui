@@ -1,11 +1,16 @@
 "use client";
 
+import { useCallback } from "react";
+import { useRouter } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { ResourceList } from "@/registry/fenix-ui/blocks/resource-list";
 import { buttonVariants } from "@/registry/fenix-ui/ui/button";
-import { TemplateLink } from "@/registry/fenix-ui/templates/template-link";
+import { TemplateLink, useTemplateHref } from "@/registry/fenix-ui/templates/template-link";
 
 export default function WorkspaceCustomers() {
+  const router = useRouter();
+  const to = useTemplateHref();
+  const openDetail = useCallback(() => router.push(to("/customers/detail")), [router, to]);
   return (
     <div className="flex flex-col">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/30 px-4 py-3 md:px-6">
@@ -15,7 +20,7 @@ export default function WorkspaceCustomers() {
           <ArrowUpRight />
         </TemplateLink>
       </div>
-      <ResourceList />
+      <ResourceList onOpen={openDetail} />
     </div>
   );
 }

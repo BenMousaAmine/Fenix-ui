@@ -1,5 +1,3 @@
-"use client";
-
 import { CurrencyConverter } from "@/registry/fenix-ui/blocks/currency-converter";
 import { SendMoney } from "@/registry/fenix-ui/blocks/send-money";
 

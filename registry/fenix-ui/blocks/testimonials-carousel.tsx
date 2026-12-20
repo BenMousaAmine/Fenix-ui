@@ -5,17 +5,17 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BlockContainer } from "@/registry/fenix-ui/blocks/section-heading";
-import { demoTestimonials, type Testimonial } from "@/registry/fenix-ui/blocks/testimonial-card";
+import { type Testimonial } from "@/registry/fenix-ui/blocks/testimonial-card";
 import { spring } from "@/registry/fenix-ui/lib/motion";
 import { Button } from "@/registry/fenix-ui/ui/button";
 
 type TestimonialsCarouselProps = {
-  testimonials?: ReadonlyArray<Testimonial>;
+  testimonials: ReadonlyArray<Testimonial>;
   interval?: number;
   className?: string;
 };
 
-function TestimonialsCarousel({ testimonials = demoTestimonials.slice(0, 5), interval = 6000, className }: TestimonialsCarouselProps) {
+function TestimonialsCarousel({ testimonials, interval = 6000, className }: TestimonialsCarouselProps) {
   const reduce = useReducedMotion();
   const [[index, direction], setState] = useState<[number, number]>([0, 1]);
   const [paused, setPaused] = useState(false);

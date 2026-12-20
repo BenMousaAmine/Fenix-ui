@@ -4,23 +4,23 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BlockContainer, SectionHeading } from "@/registry/fenix-ui/blocks/section-heading";
-import { TestimonialCard, demoTestimonials, type Testimonial } from "@/registry/fenix-ui/blocks/testimonial-card";
+import { TestimonialCard, type Testimonial } from "@/registry/fenix-ui/blocks/testimonial-card";
 import { Button } from "@/registry/fenix-ui/ui/button";
 
 type TestimonialsWallProps = {
   eyebrow?: string;
   title?: string;
   description?: string;
-  testimonials?: ReadonlyArray<Testimonial>;
+  testimonials: ReadonlyArray<Testimonial>;
   collapsedHeight?: string;
   className?: string;
 };
 
 function TestimonialsWall({
-  eyebrow = "Testimonials",
+  eyebrow,
   title = "Loved by the people who use it every day",
-  description = "More than 2,000 reviews with an average of 4.9 out of 5.",
-  testimonials = demoTestimonials,
+  description,
+  testimonials,
   collapsedHeight = "40rem",
   className,
 }: TestimonialsWallProps) {

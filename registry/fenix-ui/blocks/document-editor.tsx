@@ -117,7 +117,7 @@ function EditorToolbar({ editor }: { editor: Editor }) {
 function LiveDocumentEditor({ initialTitle = "Q1 plan", initialContent = defaultContent, placeholder = "Write something, or use headings to add structure…", onSave, className }: DocumentEditorProps) {
   const id = useId();
   const [title, setTitle] = useState(initialTitle);
-  const [status, setStatus] = useState<"saved" | "saving" | "dirty">("saved");
+  const [status, setStatus] = useState<"saved" | "saving" | "dirty" | "failed">("saved");
   const [revision, setRevision] = useState(0);
 
   const editor = useEditor({
@@ -137,9 +137,13 @@ function LiveDocumentEditor({ initialTitle = "Q1 plan", initialContent = default
     if (revision === 0 || !editor) return;
     const timer = window.setTimeout(async () => {
       setStatus("saving");
-      if (onSave) await onSave({ title, html: editor.getHTML() });
-      else await new Promise((resolve) => setTimeout(resolve, 500));
-      setStatus("saved");
+      try {
+        if (onSave) await onSave({ title, html: editor.getHTML() });
+        else await new Promise((resolve) => setTimeout(resolve, 500));
+        setStatus("saved");
+      } catch {
+        setStatus("failed");
+      }
     }, 800);
     return () => window.clearTimeout(timer);
   }, [revision, title, editor, onSave]);
@@ -150,7 +154,15 @@ function LiveDocumentEditor({ initialTitle = "Q1 plan", initialContent = default
         {editor ? <EditorToolbar editor={editor} /> : <div className="h-10" />}
         <span className="ml-auto flex items-center gap-1.5 text-caption text-muted-foreground" role="status" aria-live="polite">
           {status === "saving" ? <Loader2 className="size-3.5 animate-spin" aria-hidden="true" /> : status === "saved" ? <Check className="size-3.5 text-success-text" aria-hidden="true" /> : null}
-          {status === "saving" ? "Saving…" : status === "saved" ? "Saved" : "Unsaved changes"} · {words} {words === 1 ? "word" : "words"}
+          {status === "failed" && (
+            <>
+              <span className="text-danger-text">Not saved</span>
+              <button type="button" onClick={() => setRevision((value) => value + 1)} className="rounded-sm font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+                Try again
+              </button>
+            </>
+          )}
+          {status === "saving" ? "Saving…" : status === "saved" ? "Saved" : status === "dirty" ? "Unsaved changes" : ""} · {words} {words === 1 ? "word" : "words"}
         </span>
       </div>
       <div className="mx-auto w-full max-w-3xl px-4 py-10 md:px-6">

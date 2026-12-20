@@ -1,5 +1,3 @@
-"use client";
-
 import { AppPageHeader } from "@/registry/fenix-ui/blocks/app-page-header";
 import { PlanUsage } from "@/registry/fenix-ui/blocks/plan-usage";
 import { SettingsBilling } from "@/registry/fenix-ui/blocks/settings-billing";

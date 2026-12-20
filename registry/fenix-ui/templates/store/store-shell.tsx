@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { Menu, Search, User } from "lucide-react";
+import { Menu, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CartProvider } from "@/registry/fenix-ui/blocks/cart";
 import { Footer } from "@/registry/fenix-ui/blocks/footer";
@@ -43,9 +43,6 @@ function Header() {
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-1">
-            <Button variant="ghost" size="icon" aria-label="Search">
-              <Search />
-            </Button>
             <TemplateLink href="/account" aria-label="Your account" className={cn("flex size-9 items-center justify-center rounded-lg transition-colors hover:bg-accent", path === "/account" && "bg-accent")}>
               <User className="size-4" />
             </TemplateLink>

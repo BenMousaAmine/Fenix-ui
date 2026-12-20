@@ -12,14 +12,8 @@ type TrustStripProps = {
 
 const badgeIcons = [ShieldCheck, Lock, Award];
 
-function TrustStrip({
-  ratings = [
-    { source: "Verified reviews", score: "4.9", reviews: "1,240 reviews" },
-    { source: "App stores", score: "4.8", reviews: "3,500 ratings" },
-  ],
-  badges = ["SOC 2 Type II", "GDPR", "ISO 27001"],
-  className,
-}: TrustStripProps) {
+function TrustStrip({ ratings = [], badges = [], className }: TrustStripProps) {
+  if (ratings.length === 0 && badges.length === 0) return null;
   return (
     <section data-slot="trust-strip" className={cn("py-10", className)}>
       <BlockContainer>
@@ -39,7 +33,7 @@ function TrustStrip({
               </span>
             </div>
           ))}
-          <span aria-hidden="true" className="hidden h-8 w-px bg-border sm:block" />
+          {ratings.length > 0 && badges.length > 0 && <span aria-hidden="true" className="hidden h-8 w-px bg-border sm:block" />}
           <ul className="flex flex-wrap items-center justify-center gap-2">
             {badges.map((badge, index) => {
               const Icon = badgeIcons[index % badgeIcons.length] ?? ShieldCheck;

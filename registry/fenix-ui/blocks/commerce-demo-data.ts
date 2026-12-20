@@ -66,5 +66,17 @@ const price = (value: number) => value.toLocaleString("en-US", { style: "currenc
 
 const longDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" });
 
-export { colors as productColors, findProduct, longDate, orders, price, products };
-export type { Order, Product, ProductColor, ProductIcon };
+type Review = { id: string; author: string; rating: number; title: string; text: string; date: string; verified: boolean; helpful: number; fit?: string };
+
+const reviews: ReadonlyArray<Review> = [
+  { id: "r1", author: "Emma C.", rating: 5, title: "Perfect for New York rain", text: "I wore it all October: not a drop gets through and it doesn't make you sweat. Fits perfectly.", date: "Nov 12, 2026", verified: true, helpful: 24, fit: "True to size" },
+  { id: "r2", author: "Mark B.", rating: 4, title: "Great, but needs some breaking in", text: "The fabric is stiff for the first few days, then it softens. The pockets are super handy.", date: "Nov 3, 2026", verified: true, helpful: 11, fit: "True to size" },
+  { id: "r3", author: "Sarah C.", rating: 5, title: "Top quality", text: "Perfect stitching and a gorgeous olive color, even nicer in person.", date: "Oct 28, 2026", verified: true, helpful: 8, fit: "Runs a bit large" },
+  { id: "r4", author: "Luke F.", rating: 3, title: "Sleeves a bit short", text: "Well made, but with my long arms the sleeves are borderline.", date: "Oct 20, 2026", verified: false, helpful: 5, fit: "Runs small" },
+  { id: "r5", author: "Elena M.", rating: 2, title: "The hood comes off too easily", text: "The hood buttons are weak. Everything else is fine.", date: "Oct 11, 2026", verified: true, helpful: 3 },
+];
+
+const reviewDistribution: [number, number, number, number, number] = [141, 48, 15, 6, 4];
+
+export { colors as productColors, findProduct, longDate, orders, price, products, reviewDistribution, reviews };
+export type { Order, Product, ProductColor, ProductIcon, Review };

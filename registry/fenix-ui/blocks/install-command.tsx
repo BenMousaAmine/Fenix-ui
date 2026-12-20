@@ -18,7 +18,7 @@ type InstallCommandProps = {
 };
 
 function InstallCommand({
-  eyebrow = "For developers",
+  eyebrow,
   title = "Install in thirty seconds",
   description = "One command gets you the typed client, the components and the CLI.",
   managers = [

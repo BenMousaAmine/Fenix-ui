@@ -21,7 +21,7 @@ const defaultSteps: ReadonlyArray<Step> = [
 ];
 
 function HowItWorks({
-  eyebrow = "Getting started",
+  eyebrow,
   title = "Up and running in three steps",
   description = "No consultants, no installation. Most teams are ready before lunch.",
   steps = defaultSteps,

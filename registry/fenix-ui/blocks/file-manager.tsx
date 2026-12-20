@@ -74,7 +74,15 @@ function KindIcon({ kind, className }: { kind: Kind; className?: string }) {
   );
 }
 
-function FileManager({ initialItems = seed, quota = 100 * 1024 ** 3, className }: { initialItems?: ReadonlyArray<Item>; quota?: number; className?: string }) {
+type FileManagerProps = {
+  initialItems?: ReadonlyArray<Item>;
+  quota?: number;
+  onDownload?: (item: Item) => void;
+  onShare?: (item: Item) => void;
+  className?: string;
+};
+
+function FileManager({ initialItems = seed, quota = 100 * 1024 ** 3, onDownload, onShare, className }: FileManagerProps) {
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const dragDepth = useRef(0);
@@ -156,9 +164,10 @@ function FileManager({ initialItems = seed, quota = 100 * 1024 ** 3, className }
   };
 
   const remove = (item: Item) => {
+    const removed = items.map((entry, position) => ({ entry, position })).filter(({ entry }) => entry.id === item.id || entry.parent === item.id);
     setItems((current) => current.filter((entry) => entry.id !== item.id && entry.parent !== item.id));
     setPreview(null);
-    toast(`${item.name} moved to trash`, { action: { label: "Undo", onClick: () => setItems((current) => [...current, item]) } });
+    toast(`${item.name} moved to trash`, { action: { label: "Undo", onClick: () => setItems((current) => removed.reduce((list, { entry, position }) => list.toSpliced(position, 0, entry), current)) } });
   };
 
   const name = (item: Item) =>
@@ -341,14 +350,18 @@ function FileManager({ initialItems = seed, quota = 100 * 1024 ** 3, className }
               </dl>
             </div>
             <DrawerFooter className="flex-row border-t border-border">
-              <Button variant="outline" className="flex-1" onClick={() => toast(`Downloading ${preview.name}`)}>
-                <Download />
-                Download
-              </Button>
-              <Button variant="outline" className="flex-1" onClick={() => toast("Share link copied")}>
-                <Share2 />
-                Share
-              </Button>
+              {onDownload && (
+                <Button variant="outline" className="flex-1" onClick={() => onDownload(preview)}>
+                  <Download />
+                  Download
+                </Button>
+              )}
+              {onShare && (
+                <Button variant="outline" className="flex-1" onClick={() => onShare(preview)}>
+                  <Share2 />
+                  Share
+                </Button>
+              )}
               <Button variant="destructive-soft" size="icon" aria-label={`Delete ${preview.name}`} onClick={() => remove(preview)}>
                 <Trash2 />
               </Button>

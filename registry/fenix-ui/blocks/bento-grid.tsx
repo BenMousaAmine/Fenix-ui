@@ -48,7 +48,7 @@ type BentoGridProps = {
 };
 
 function BentoGrid({
-  eyebrow = "Platform",
+  eyebrow,
   title = "One place to sell, track and grow",
   description = "Every piece works on its own, but together they save you hours every week.",
   className,

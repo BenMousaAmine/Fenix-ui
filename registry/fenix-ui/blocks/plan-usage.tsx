@@ -13,6 +13,7 @@ type PlanUsageProps = {
   plan?: Plan["id"];
   usage?: Record<UsageKey, number>;
   renewal?: string;
+  onManage?: () => void;
   className?: string;
 };
 
@@ -22,7 +23,7 @@ function format(key: UsageKey, value: number): string {
   return unit ? `${number} ${unit}` : number;
 }
 
-function PlanUsage({ plan: planId = "pro", usage = demoUsage, renewal = "December 12, 2026", className }: PlanUsageProps) {
+function PlanUsage({ plan: planId = "pro", usage = demoUsage, renewal = "December 12, 2026", onManage, className }: PlanUsageProps) {
   const [open, setOpen] = useState(false);
   const plan = plans.find((item) => item.id === planId) ?? (plans[1] as Plan);
   const rows = (Object.keys(usageLabels) as Array<UsageKey>).map((key) => ({ key, used: usage[key], limit: plan.limits[key], ratio: usage[key] / plan.limits[key] }));
@@ -43,7 +44,11 @@ function PlanUsage({ plan: planId = "pro", usage = demoUsage, renewal = "Decembe
           </p>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline">Manage</Button>
+          {onManage && (
+            <Button variant="outline" onClick={onManage}>
+              Manage
+            </Button>
+          )}
           <Button onClick={() => setOpen(true)}>
             <Sparkles />
             Upgrade to Business

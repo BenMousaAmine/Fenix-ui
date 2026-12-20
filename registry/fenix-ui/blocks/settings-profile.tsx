@@ -30,10 +30,11 @@ const timezones = [
 type SettingsProfileProps = {
   initial?: Profile;
   email?: string;
+  onSave?: (profile: Profile) => Promise<void> | void;
   className?: string;
 };
 
-function SettingsProfile({ initial = { name: "Emma Carter", username: "emma", bio: "Operations manager. I take care of processes, numbers and coffee.", language: "en", timezone: "America/New_York" }, email = "emma@fenix.example", className }: SettingsProfileProps) {
+function SettingsProfile({ initial = { name: "Emma Carter", username: "emma", bio: "Operations manager. I take care of processes, numbers and coffee.", language: "en", timezone: "America/New_York" }, email = "emma@fenix.example", onSave, className }: SettingsProfileProps) {
   const id = useId();
   const fileInput = useRef<HTMLInputElement>(null);
   const [saved, setSaved] = useState(initial);
@@ -50,10 +51,16 @@ function SettingsProfile({ initial = { name: "Emma Carter", username: "emma", bi
   const save = async () => {
     if (!usernameValid) return;
     setSaving(true);
-    await new Promise((resolve) => setTimeout(resolve, 600));
-    setSaved(profile);
-    setSaving(false);
-    toast.success("Profile updated");
+    try {
+      if (onSave) await onSave(profile);
+      else await new Promise((resolve) => setTimeout(resolve, 600));
+      setSaved(profile);
+      toast.success("Profile updated");
+    } catch {
+      toast.error("Profile not saved", { description: "Your changes are still here. Try saving again." });
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (

@@ -5,7 +5,7 @@ import type { LucideIcon } from "lucide-react";
 import { CreditCard, Gift, Heart, LogOut, MapPin, Package, Pencil, Plus, RotateCcw, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { products } from "@/registry/fenix-ui/blocks/commerce-demo-data";
-import { OrderHistory } from "@/registry/fenix-ui/blocks/order-history";
+import { OrderHistory, type OrderHistoryProps } from "@/registry/fenix-ui/blocks/order-history";
 import { ProductCard } from "@/registry/fenix-ui/blocks/product-card";
 import { Badge } from "@/registry/fenix-ui/ui/badge";
 import { Button } from "@/registry/fenix-ui/ui/button";
@@ -32,17 +32,31 @@ function Panel({ title, action, children, className }: { title: string; action?:
   );
 }
 
-function CustomerAccount({ name = "Emma", points = 1240, nextTier = 2000, className }: { name?: string; points?: number; nextTier?: number; className?: string }) {
+type CustomerAccountProps = {
+  name?: string;
+  points?: number;
+  nextTier?: number;
+  onAddAddress?: () => void;
+  onEditAddress?: (label: string) => void;
+  onStartReturn?: () => void;
+  onDownloadInvoice?: OrderHistoryProps["onDownloadInvoice"];
+  onSignOut?: () => void;
+  className?: string;
+};
+
+function CustomerAccount({ name = "Emma", points = 1240, nextTier = 2000, onAddAddress, onEditAddress, onStartReturn, onDownloadInvoice, onSignOut, className }: CustomerAccountProps) {
   const [section, setSection] = useState<Section>("overview");
 
   const addresses = (
     <Panel
       title="Addresses"
       action={
-        <Button variant="ghost" size="sm">
-          <Plus />
-          Add
-        </Button>
+        onAddAddress && (
+          <Button variant="ghost" size="sm" onClick={onAddAddress}>
+            <Plus />
+            Add
+          </Button>
+        )
       }
     >
       <ul className="grid gap-3 sm:grid-cols-2">
@@ -58,9 +72,11 @@ function CustomerAccount({ name = "Emma", points = 1240, nextTier = 2000, classN
                   Default
                 </Badge>
               ) : (
-                <Button variant="ghost" size="icon-xs" aria-label={`Edit ${address.label}`}>
-                  <Pencil />
-                </Button>
+                onEditAddress && (
+                  <Button variant="ghost" size="icon-xs" aria-label={`Edit ${address.label}`} onClick={() => onEditAddress(address.label)}>
+                    <Pencil />
+                  </Button>
+                )
               )}
             </span>
             {address.lines.map((line) => (
@@ -108,10 +124,12 @@ function CustomerAccount({ name = "Emma", points = 1240, nextTier = 2000, classN
             {item.label}
           </button>
         ))}
-        <button type="button" className="flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-left text-body-sm text-muted-foreground transition-colors hover:text-danger-text lg:mt-4">
-          <LogOut className="size-4" aria-hidden="true" />
-          Sign out
-        </button>
+        {onSignOut && (
+          <button type="button" onClick={onSignOut} className="flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-left text-body-sm text-muted-foreground outline-none transition-colors hover:text-danger-text focus-visible:ring-3 focus-visible:ring-ring/50 lg:mt-4">
+            <LogOut className="size-4" aria-hidden="true" />
+            Sign out
+          </button>
+        )}
       </nav>
       <div className="flex min-w-0 flex-col gap-6">
         {section === "overview" && (
@@ -138,7 +156,7 @@ function CustomerAccount({ name = "Emma", points = 1240, nextTier = 2000, classN
                 <code className="w-fit rounded-lg bg-muted px-2 py-1 font-mono text-footnote">EMMA10</code>
               </Panel>
             </div>
-            <OrderHistory />
+            <OrderHistory onDownloadInvoice={onDownloadInvoice} />
             <div className="grid gap-4 md:grid-cols-2">
               {addresses}
               <Panel title="Returns">
@@ -146,14 +164,16 @@ function CustomerAccount({ name = "Emma", points = 1240, nextTier = 2000, classN
                   <RotateCcw className="size-4" aria-hidden="true" />
                   You have 30 days to return your recent purchases.
                 </p>
-                <Button variant="outline" size="sm" className="w-fit">
-                  Start a return
-                </Button>
+                {onStartReturn && (
+                  <Button variant="outline" size="sm" className="w-fit" onClick={onStartReturn}>
+                    Start a return
+                  </Button>
+                )}
               </Panel>
             </div>
           </>
         )}
-        {section === "orders" && <OrderHistory />}
+        {section === "orders" && <OrderHistory onDownloadInvoice={onDownloadInvoice} />}
         {section === "favorites" && (
           <>
             <h2 className="text-title-sm">Favorites</h2>

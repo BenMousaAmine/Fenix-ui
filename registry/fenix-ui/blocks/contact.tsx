@@ -27,7 +27,7 @@ type ContactProps = {
 };
 
 function Contact({
-  eyebrow = "Contact",
+  eyebrow,
   title = "Let's talk",
   description = "Message us with a question, a demo request or a partnership idea. We reply within one business day.",
   channels = [
@@ -46,7 +46,7 @@ function Contact({
 }: ContactProps) {
   const id = useId();
   const [topic, setTopic] = useState<string | null>(topics[0]?.value ?? null);
-  const [state, setState] = useState<"idle" | "loading" | "done">("idle");
+  const [state, setState] = useState<"idle" | "loading" | "done" | "failed">("idle");
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -58,7 +58,7 @@ function Contact({
       else await new Promise((resolve) => setTimeout(resolve, 700));
       setState("done");
     } catch {
-      setState("idle");
+      setState("failed");
     }
   };
 
@@ -144,6 +144,11 @@ function Contact({
                   </label>
                   <Textarea id={`${id}-message`} name="message" required minLength={10} placeholder="Tell us what you need" className="min-h-32" />
                 </div>
+                {state === "failed" && (
+                  <p role="alert" className="text-footnote text-danger-text">
+                    We couldn&apos;t send your message. It&apos;s still here, try again.
+                  </p>
+                )}
                 <Button type="submit" size="lg" loading={state === "loading"}>
                   Send message
                 </Button>

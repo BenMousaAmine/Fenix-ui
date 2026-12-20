@@ -19,7 +19,7 @@ type HeroSplitProps = {
 };
 
 function HeroSplit({
-  eyebrow = "For operations teams",
+  eyebrow,
   title = "All of your team's work, in one place",
   description = "Plan, assign and track every task. Fenix connects email, calendar and docs, so nobody has to ask where things stand anymore.",
   bullets = ["Set up in 10 minutes", "Import from Excel and Notion", "Data hosted in the US"],
@@ -32,11 +32,13 @@ function HeroSplit({
     <section data-slot="hero-split" className={cn("relative isolate overflow-hidden py-20 sm:py-28", className)}>
       <BlockContainer className="grid items-center gap-14 lg:grid-cols-[1fr_1.15fr]">
         <div className="flex flex-col items-start">
-          <Reveal>
-            <p className="font-mono text-caption uppercase tracking-widest text-primary">{eyebrow}</p>
-          </Reveal>
+          {eyebrow && (
+            <Reveal className="mb-4">
+              <p className="font-mono text-caption uppercase tracking-widest text-primary">{eyebrow}</p>
+            </Reveal>
+          )}
           <Reveal delay={0.06}>
-            <h1 className="mt-4 text-balance text-display tracking-tight">{title}</h1>
+            <h1 className="text-balance text-display tracking-tight">{title}</h1>
           </Reveal>
           <Reveal delay={0.12}>
             <p className="mt-6 max-w-xl text-pretty text-body-lg text-muted-foreground">{description}</p>

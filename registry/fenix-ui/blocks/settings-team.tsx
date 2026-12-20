@@ -25,6 +25,8 @@ type Invite = { id: string; email: string; role: string; sent: string };
 type SettingsTeamProps = {
   members?: ReadonlyArray<Person>;
   seats?: number;
+  onInvite?: (invite: { email: string; role: string }) => Promise<void> | void;
+  onResendInvite?: (email: string) => void;
   className?: string;
 };
 
@@ -45,30 +47,46 @@ function RoleSelect({ value, onChange, label, disabled }: { value: string; onCha
   );
 }
 
-function SettingsTeam({ members: initialMembers = demoTeam, seats = 10, className }: SettingsTeamProps) {
+function SettingsTeam({ members: initialMembers = demoTeam, seats = 10, onInvite, onResendInvite, className }: SettingsTeamProps) {
   const id = useId();
   const [members, setMembers] = useState(() => [...initialMembers]);
   const [invites, setInvites] = useState<Array<Invite>>([{ id: "i1", email: "paul@lumen.example", role: "Member", sent: "2 days ago" }]);
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("Member");
   const [error, setError] = useState<string | null>(null);
+  const [inviting, setInviting] = useState(false);
   const used = members.length + invites.length;
 
-  const invite = (event: FormEvent<HTMLFormElement>) => {
+  const invite = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const value = email.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return setError("Check the email address.");
     if (members.some((member) => member.email === value) || invites.some((item) => item.email === value)) return setError("This person is already on the team or invited.");
     if (used >= seats) return setError("You're out of seats. Add more from Billing.");
     setError(null);
-    setInvites((current) => [{ id: `i${Date.now()}`, email: value, role, sent: "just now" }, ...current]);
-    setEmail("");
-    toast.success(`Invite sent to ${value}`);
+    setInviting(true);
+    try {
+      await onInvite?.({ email: value, role });
+      setInvites((current) => [{ id: `i${Date.now()}`, email: value, role, sent: "just now" }, ...current]);
+      setEmail("");
+      toast.success(`Invite sent to ${value}`);
+    } catch {
+      setError("We couldn't send the invite. Try again.");
+    } finally {
+      setInviting(false);
+    }
+  };
+
+  const cancelInvite = (target: Invite) => {
+    const position = invites.findIndex((item) => item.id === target.id);
+    setInvites((current) => current.filter((item) => item.id !== target.id));
+    toast(`Invite to ${target.email} canceled`, { action: { label: "Undo", onClick: () => setInvites((current) => current.toSpliced(position, 0, target)) } });
   };
 
   const remove = (person: Person) => {
+    const position = members.findIndex((member) => member.id === person.id);
     setMembers((current) => current.filter((member) => member.id !== person.id));
-    toast(`${person.name} removed from the team`, { action: { label: "Undo", onClick: () => setMembers((current) => [...current, person]) } });
+    toast(`${person.name} removed from the team`, { action: { label: "Undo", onClick: () => setMembers((current) => current.toSpliced(position, 0, person)) } });
   };
 
   return (
@@ -92,13 +110,13 @@ function SettingsTeam({ members: initialMembers = demoTeam, seats = 10, classNam
                 ))}
               </SelectContent>
             </Select>
-            <Button type="submit">
+            <Button type="submit" loading={inviting}>
               <UserPlus />
               Invite
             </Button>
           </div>
           {error && (
-            <p id={`${id}-error`} className="text-footnote text-danger-text">
+            <p id={`${id}-error`} role="alert" className="text-footnote text-danger-text">
               {error}
             </p>
           )}
@@ -120,10 +138,12 @@ function SettingsTeam({ members: initialMembers = demoTeam, seats = 10, classNam
                       {item.role} · sent {item.sent}
                     </span>
                   </span>
-                  <Button variant="ghost" size="icon-sm" aria-label={`Resend to ${item.email}`} onClick={() => toast(`Invite resent to ${item.email}`)}>
-                    <RotateCw />
-                  </Button>
-                  <Button variant="ghost" size="icon-sm" aria-label={`Cancel invite to ${item.email}`} onClick={() => setInvites((current) => current.filter((invite) => invite.id !== item.id))}>
+                  {onResendInvite && (
+                    <Button variant="ghost" size="icon-sm" aria-label={`Resend to ${item.email}`} onClick={() => onResendInvite(item.email)}>
+                      <RotateCw />
+                    </Button>
+                  )}
+                  <Button variant="ghost" size="icon-sm" aria-label={`Cancel invite to ${item.email}`} onClick={() => cancelInvite(item)}>
                     <X />
                   </Button>
                 </motion.li>

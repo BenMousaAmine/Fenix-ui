@@ -47,6 +47,7 @@ function Frame({ children }: { children: ReactNode }) {
       breadcrumbs={crumbs}
       renderLink={(target) => <Link href={target} />}
       onNavigate={(target) => router.push(target)}
+      onSettings={() => router.push(to("/settings"))}
       commands={[
         { label: "New customer", icon: Plus, shortcut: "⌘N", onSelect: () => toast.success("New customer created") },
         { label: "Import from CSV", icon: Upload, onSelect: () => router.push(to("/customers")) },

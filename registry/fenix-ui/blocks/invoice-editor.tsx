@@ -92,12 +92,41 @@ function LineRow({ line, total, index, onChange, onRemove, removable }: { line: 
   );
 }
 
-function InvoiceEditor({ defaultInvoice = initialInvoice, className }: { defaultInvoice?: Invoice; className?: string }) {
+type InvoiceEditorProps = {
+  defaultInvoice?: Invoice;
+  onDownload?: (invoice: Invoice) => void;
+  onSend?: (invoice: Invoice) => Promise<void> | void;
+  className?: string;
+};
+
+function InvoiceEditor({ defaultInvoice = initialInvoice, onDownload, onSend, className }: InvoiceEditorProps) {
   const id = useId();
+  const [sending, setSending] = useState(false);
   const [invoice, setInvoice] = useState<Invoice>(defaultInvoice);
   const totals = computeInvoice(invoice);
   const set = (patch: Partial<Invoice>) => setInvoice((current) => ({ ...current, ...patch }));
   const setLine = (lineId: string, patch: Partial<Line>) => setInvoice((current) => ({ ...current, lines: current.lines.map((line) => (line.id === lineId ? { ...line, ...patch } : line)) }));
+
+  const removeLine = (lineId: string) => {
+    const position = invoice.lines.findIndex((line) => line.id === lineId);
+    const removed = invoice.lines[position];
+    if (!removed) return;
+    set({ lines: invoice.lines.filter((line) => line.id !== lineId) });
+    toast("Line deleted", { description: removed.description, action: { label: "Undo", onClick: () => setInvoice((current) => ({ ...current, lines: current.lines.toSpliced(position, 0, removed) })) } });
+  };
+
+  const send = async () => {
+    if (!onSend) return;
+    setSending(true);
+    try {
+      await onSend(invoice);
+      toast.success(`Invoice sent to ${invoice.client}`);
+    } catch {
+      toast.error("Invoice not sent", { description: "Your draft is still here.", action: { label: "Try again", onClick: () => void send() } });
+    } finally {
+      setSending(false);
+    }
+  };
 
   const field = (key: "client" | "vatNumber" | "address" | "number" | "date" | "due", label: string, type = "text") => (
     <div className="flex flex-col gap-1.5">
@@ -116,14 +145,18 @@ function InvoiceEditor({ defaultInvoice = initialInvoice, className }: { default
           <h2 className="text-title">Invoice no. {invoice.number}</h2>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" onClick={() => toast(`Invoice ${invoice.number}.pdf downloaded`)}>
-            <Download />
-            PDF
-          </Button>
-          <Button disabled={totals.taxable === 0 || !invoice.client.trim()} onClick={() => toast.success(`Invoice sent to ${invoice.client}`)}>
-            <Send />
-            Send
-          </Button>
+          {onDownload && (
+            <Button variant="outline" onClick={() => onDownload(invoice)}>
+              <Download />
+              PDF
+            </Button>
+          )}
+          {onSend && (
+            <Button loading={sending} disabled={totals.taxable === 0 || !invoice.client.trim()} onClick={() => void send()}>
+              <Send />
+              Send
+            </Button>
+          )}
         </div>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
@@ -155,7 +188,7 @@ function InvoiceEditor({ defaultInvoice = initialInvoice, className }: { default
         <Reorder.Group axis="y" values={invoice.lines} onReorder={(lines) => set({ lines })} className="flex flex-col gap-2">
           <AnimatePresence initial={false}>
             {invoice.lines.map((line, index) => (
-              <LineRow key={line.id} line={line} index={index} total={totals.lines[index]?.total ?? 0} removable={invoice.lines.length > 1} onChange={(patch) => setLine(line.id, patch)} onRemove={() => set({ lines: invoice.lines.filter((item) => item.id !== line.id) })} />
+              <LineRow key={line.id} line={line} index={index} total={totals.lines[index]?.total ?? 0} removable={invoice.lines.length > 1} onChange={(patch) => setLine(line.id, patch)} onRemove={() => removeLine(line.id)} />
             ))}
           </AnimatePresence>
         </Reorder.Group>

@@ -20,7 +20,7 @@ const environments: ReadonlyArray<{ id: Environment; label: string }> = [
   { id: "production", label: "Production" },
 ];
 
-function FeatureFlags({ flags: initial = demo, className }: { flags?: ReadonlyArray<Flag>; className?: string }) {
+function FeatureFlags({ flags: initial = demo, onCreate, className }: { flags?: ReadonlyArray<Flag>; onCreate?: () => void; className?: string }) {
   const [flags, setFlags] = useState<Array<Flag>>(() => initial.map((flag) => ({ ...flag, environments: { ...flag.environments } })));
   const [query, setQuery] = useState("");
   const [confirm, setConfirm] = useState<{ key: string; next: boolean } | null>(null);
@@ -53,10 +53,12 @@ function FeatureFlags({ flags: initial = demo, className }: { flags?: ReadonlyAr
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
             <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search flags" aria-label="Search flags" className="h-9 w-48 rounded-lg border border-input bg-background pl-9 pr-3 text-body-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40" />
           </div>
-          <Button size="sm" onClick={() => toast("Opening the new flag form")}>
-            <Plus />
-            New
-          </Button>
+          {onCreate && (
+            <Button size="sm" onClick={onCreate}>
+              <Plus />
+              New
+            </Button>
+          )}
         </div>
       </div>
       <ul className="flex flex-col divide-y divide-border rounded-2xl border border-border">

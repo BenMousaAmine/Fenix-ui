@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowDownLeft, ArrowUpRight, MoreHorizontal, Repeat } from "lucide-react";
+import { ArrowUpRight, Repeat } from "lucide-react";
 import { AccountSwitcher } from "@/registry/fenix-ui/blocks/account-switcher";
 import { BalanceCard } from "@/registry/fenix-ui/blocks/balance-card";
 import { Budget } from "@/registry/fenix-ui/blocks/budget";
@@ -25,9 +25,7 @@ export default function BankAccount() {
           account={account}
           actions={[
             { label: "Send", icon: ArrowUpRight, onClick: () => router.push(to("/payments")) },
-            { label: "Receive", icon: ArrowDownLeft },
             { label: "Exchange", icon: Repeat, onClick: () => router.push(to("/payments")) },
-            { label: "More", icon: MoreHorizontal },
           ]}
         />
         <Budget />

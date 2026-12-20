@@ -24,10 +24,12 @@ const reasons = [
 type ReturnsProps = {
   order?: Order;
   onSubmit?: (request: { orderId: string; items: ReadonlyArray<string>; reason: string; refund: string; note: string }) => Promise<void> | void;
+  onPrintLabel?: () => void;
+  onDownloadLabel?: () => void;
   className?: string;
 };
 
-function Returns({ order = orders[1] as Order, onSubmit, className }: ReturnsProps) {
+function Returns({ order = orders[1] as Order, onSubmit, onPrintLabel, onDownloadLabel, className }: ReturnsProps) {
   const id = useId();
   const [step, setStep] = useState<"items" | "details" | "done">("items");
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
@@ -35,6 +37,7 @@ function Returns({ order = orders[1] as Order, onSubmit, className }: ReturnsPro
   const [refund, setRefund] = useState("original");
   const [note, setNote] = useState("");
   const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const items = order.items.map((item) => ({ item, product: findProduct(item.productId) }));
   const amount = items.filter(({ item }) => selected.has(item.productId)).reduce((total, { item, product }) => total + (product?.price ?? 0) * item.quantity, 0);
@@ -49,11 +52,17 @@ function Returns({ order = orders[1] as Order, onSubmit, className }: ReturnsPro
     });
 
   const submit = async () => {
+    setFailed(false);
     setLoading(true);
-    if (onSubmit) await onSubmit({ orderId: order.id, items: [...selected], reason, refund, note });
-    else await new Promise((resolve) => setTimeout(resolve, 700));
-    setLoading(false);
-    setStep("done");
+    try {
+      if (onSubmit) await onSubmit({ orderId: order.id, items: [...selected], reason, refund, note });
+      else await new Promise((resolve) => setTimeout(resolve, 700));
+      setStep("done");
+    } catch {
+      setFailed(true);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -131,8 +140,13 @@ function Returns({ order = orders[1] as Order, onSubmit, className }: ReturnsPro
                   ))}
                 </RadioGroup>
               </fieldset>
+              {failed && (
+                <p role="alert" className="text-footnote text-danger-text">
+                  We couldn&apos;t register your return. Your choices are still here, try again.
+                </p>
+              )}
               <div className="flex items-center justify-between gap-3 border-t border-border pt-4">
-                <Button variant="ghost" onClick={() => setStep("items")}>
+                <Button variant="ghost" disabled={loading} onClick={() => setStep("items")}>
                   <ArrowLeft />
                   Back
                 </Button>
@@ -148,17 +162,23 @@ function Returns({ order = orders[1] as Order, onSubmit, className }: ReturnsPro
                 <Check className="size-7" aria-hidden="true" />
               </motion.span>
               <h3 className="text-title">Return confirmed</h3>
-              <p className="max-w-sm text-body-sm text-muted-foreground">Print the label, attach it to the package and drop it off at a pickup point within 14 days. We&apos;ll refund {price(credit)} as soon as we receive it.</p>
-              <div className="flex flex-wrap justify-center gap-2">
-                <Button>
-                  <Printer />
-                  Print label
-                </Button>
-                <Button variant="outline">
-                  <Download />
-                  Download PDF
-                </Button>
-              </div>
+              <p className="max-w-sm text-body-sm text-muted-foreground">Attach the return label to the package and drop it off at a pickup point within 14 days. We&apos;ll refund {price(credit)} as soon as we receive it.</p>
+              {(onPrintLabel || onDownloadLabel) && (
+                <div className="flex flex-wrap justify-center gap-2">
+                  {onPrintLabel && (
+                    <Button onClick={onPrintLabel}>
+                      <Printer />
+                      Print label
+                    </Button>
+                  )}
+                  {onDownloadLabel && (
+                    <Button variant="outline" onClick={onDownloadLabel}>
+                      <Download />
+                      Download PDF
+                    </Button>
+                  )}
+                </div>
+              )}
               <p className="flex items-center gap-2 text-caption text-muted-foreground">
                 <PackageOpen className="size-3.5" aria-hidden="true" />
                 Use the original box if you still have it

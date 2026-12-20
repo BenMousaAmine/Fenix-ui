@@ -42,7 +42,7 @@ function Mark({ value }: { value: Support }) {
 }
 
 function Comparison({
-  eyebrow = "Comparison",
+  eyebrow,
   title = "Why teams switch to Fenix",
   description = "The same work, with fewer tools and fewer manual steps.",
   columns = ["Fenix", "Spreadsheets", "Legacy ERPs"],

@@ -1,5 +1,3 @@
-"use client";
-
 import { VoiceMode } from "@/registry/fenix-ui/blocks/voice-mode";
 
 export default function AssistantVoice() {

@@ -1,9 +1,11 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useCallback, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BarChart3, Bell, CalendarDays, CheckSquare, Columns3, CreditCard, FileText, FolderOpen, Inbox, KeyRound, LayoutDashboard, LayoutGrid, MessagesSquare, Package, Plus, Rocket, Search, Settings, ShieldCheck, Upload, User, Users } from "lucide-react";
+import { demoAction } from "@/components/showcase/demo-action";
+import { generateCustomers, type Customer } from "@/registry/fenix-ui/blocks/app-demo-data";
 import { AppPageHeader } from "@/registry/fenix-ui/blocks/app-page-header";
 import { AppShell, type NavSection } from "@/registry/fenix-ui/blocks/app-shell";
 import { AuthLayout } from "@/registry/fenix-ui/blocks/auth-layout";
@@ -89,13 +91,26 @@ function SettingsScreen() {
   return (
     <SettingsLayout sections={settingsSections} value={section} onValueChange={setSection}>
       {section === "profile" && <SettingsProfile />}
-      {section === "account" && <SettingsAccount />}
-      {section === "team" && <SettingsTeam />}
-      {section === "billing" && <SettingsBilling />}
+      {section === "account" && <SettingsAccount onChangeEmail={demoAction("Change email")} onDeleteAccount={demoAction("Delete account")} />}
+      {section === "team" && <SettingsTeam onResendInvite={demoAction("Resend invite")} />}
+      {section === "billing" && <SettingsBilling onAddMethod={demoAction("Add payment method")} onEditDetails={demoAction("Edit billing details")} onDownloadInvoice={demoAction("Download invoice")} />}
       {section === "notifications" && <SettingsNotifications />}
       {section === "api" && <SettingsApiKeys />}
     </SettingsLayout>
   );
+}
+
+function CustomersScreen() {
+  const router = useRouter();
+  const [customers, setCustomers] = useState(() => generateCustomers());
+
+  const archive = useCallback((customer: Customer) => {
+    setCustomers((current) => current.filter((item) => item.id !== customer.id));
+    toast(`${customer.company} archived`, { action: { label: "Undo", onClick: () => setCustomers((current) => generateCustomers().filter((item) => item.id === customer.id || current.some((entry) => entry.id === item.id))) } });
+  }, []);
+  const openDetail = useCallback(() => router.push(href("customer")), [router]);
+
+  return <ResourceList data={customers} onImport={() => router.push(href("import"))} onCreate={demoAction("New customer")} onOpen={openDetail} onArchive={archive} onExport={demoAction("Export customers")} onAssign={demoAction("Assign to me")} />;
 }
 
 function ChecklistScreen() {
@@ -135,11 +150,11 @@ function ErrorsScreen() {
 function content(slug: ScreenSlug): ReactNode {
   switch (slug) {
     case "overview":
-      return <DashboardOverview />;
+      return <DashboardOverview onExport={demoAction("Export")} onCreateCustomer={demoAction("New customer")} />;
     case "customers":
-      return <ResourceList />;
+      return <CustomersScreen />;
     case "customer":
-      return <ResourceDetail />;
+      return <ResourceDetail onEdit={demoAction("Edit customer")} onExport={demoAction("Export data")} onArchive={demoAction("Archive customer")} />;
     case "search":
       return <SearchResults />;
     case "products":
@@ -149,7 +164,7 @@ function content(slug: ScreenSlug): ReactNode {
     case "roles":
       return <RolesPermissions />;
     case "login":
-      return <LoginForm forgotHref={href("forgot-password")} signupHref={href("signup")} />;
+      return <LoginForm forgotHref={href("forgot-password")} signupHref={href("signup")} onPasskey={demoAction("Sign in with a passkey")} onSso={demoAction("Sign in with company SSO")} />;
     case "signup":
       return <SignupForm loginHref={href("login")} />;
     case "forgot-password":
@@ -157,7 +172,7 @@ function content(slug: ScreenSlug): ReactNode {
     case "verify":
       return <VerifyCode />;
     case "onboarding":
-      return <OnboardingWizard />;
+      return <OnboardingWizard onOpenWorkspace={demoAction("Go to workspace")} />;
     case "getting-started":
       return <ChecklistScreen />;
     case "inbox":
@@ -165,7 +180,7 @@ function content(slug: ScreenSlug): ReactNode {
     case "chat":
       return <Chat />;
     case "files":
-      return <FileManager />;
+      return <FileManager onDownload={demoAction("Download file")} onShare={demoAction("Share file")} />;
     case "document":
       return <DocumentEditor />;
     case "import":
@@ -201,7 +216,12 @@ export function ScreenView({ slug }: { slug: ScreenSlug }) {
   if (!meta) return null;
 
   if (meta.layout === "auth") {
-    return <AuthLayout>{content(slug)}</AuthLayout>;
+    return (
+      <>
+        <AuthLayout>{content(slug)}</AuthLayout>
+        <Toaster position="bottom-right" />
+      </>
+    );
   }
 
   if (meta.layout === "plain") {
@@ -221,6 +241,9 @@ export function ScreenView({ slug }: { slug: ScreenSlug }) {
         breadcrumbs={[{ label: "Fenix Studio", href: href("overview") }, { label: meta.title }]}
         renderLink={(target) => <Link href={target} />}
         onNavigate={(target) => router.push(target)}
+        onProfile={() => router.push(href("settings"))}
+        onSettings={() => router.push(href("settings"))}
+        onSignOut={() => router.push(href("login"))}
         commands={[
           { label: "New customer", icon: Plus, shortcut: "⌘N", onSelect: () => toast.success("New customer created") },
           { label: "Import from CSV", icon: Upload, onSelect: () => router.push(href("import")) },

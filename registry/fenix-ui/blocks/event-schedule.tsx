@@ -55,7 +55,7 @@ const defaultDays: ReadonlyArray<EventDay> = [
 ];
 
 function EventSchedule({
-  eyebrow = "Schedule",
+  eyebrow,
   title = "Two days, three rooms, twenty-four talks",
   description = "New York, Pier 17. The schedule may change: we update it here in real time.",
   days = defaultDays,

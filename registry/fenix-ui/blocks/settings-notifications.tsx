@@ -61,7 +61,7 @@ type Settings = { matrix: Matrix; digest: string; quiet: boolean; from: string; 
 
 const hours = Array.from({ length: 24 }, (_, hour) => ({ value: `${String(hour).padStart(2, "0")}:00`, label: `${hour % 12 || 12}:00 ${hour < 12 ? "AM" : "PM"}` }));
 
-function SettingsNotifications({ className }: { className?: string }) {
+function SettingsNotifications({ onSave, className }: { onSave?: (settings: Settings) => Promise<void> | void; className?: string }) {
   const initial: Settings = { matrix: initialMatrix, digest: "instant", quiet: true, from: "20:00", to: "08:00" };
   const [saved, setSaved] = useState(initial);
   const [settings, setSettings] = useState(initial);
@@ -73,10 +73,16 @@ function SettingsNotifications({ className }: { className?: string }) {
 
   const save = async () => {
     setSaving(true);
-    await new Promise((resolve) => setTimeout(resolve, 500));
-    setSaved(settings);
-    setSaving(false);
-    toast.success("Preferences saved");
+    try {
+      if (onSave) await onSave(settings);
+      else await new Promise((resolve) => setTimeout(resolve, 500));
+      setSaved(settings);
+      toast.success("Preferences saved");
+    } catch {
+      toast.error("Preferences not saved", { description: "Your changes are still here. Try saving again." });
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (

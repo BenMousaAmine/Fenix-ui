@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { Bell, Calendar, Camera, Flame, Image, Mail, MessageCircle, Music2, NotebookPen, Settings, Trash2 } from "lucide-react";
+import { demoAction } from "@/components/showcase/demo-action";
 import { useDarkTheme } from "@/registry/fenix-ui/hooks/use-glass-filter";
 import { GlassControlCenter } from "@/registry/fenix-ui/blocks/glass-control-center";
 import { GlassDock, type GlassDockItem } from "@/registry/fenix-ui/blocks/glass-dock";
@@ -52,7 +53,7 @@ export function GlassDesktop() {
     <div className="relative isolate overflow-hidden rounded-3xl">
       <WallpaperCanvas kind="dusk" className="absolute inset-0 -z-10 size-full" />
       <div className="flex min-h-[44rem] flex-col gap-5 p-3 sm:p-5">
-        <GlassMenuBar logo={<Flame />} app="Notes" />
+        <GlassMenuBar logo={<Flame />} app="Notes" onMenu={(menu) => demoAction(`${menu} menu`)()} onSearch={demoAction("Search")} />
         <div className="grid flex-1 items-start gap-5 lg:grid-cols-[19rem_minmax(0,1fr)_21rem]">
           <div className="flex flex-col gap-4">
             <GlassNowPlaying />

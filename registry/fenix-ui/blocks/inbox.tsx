@@ -59,14 +59,19 @@ function Inbox({ messages: initialMessages = demoMessages, className }: InboxPro
     if (isMobile) setMobileReading(true);
   };
 
-  const archive = (messageId: string) => {
+  const takeOut = (messageId: string, notice: string) => {
+    const position = messages.findIndex((message) => message.id === messageId);
+    const removed = messages[position];
+    if (!removed) return;
     const index = visible.findIndex((message) => message.id === messageId);
     const next = visible[index + 1] ?? visible[index - 1];
-    const removed = messages.find((message) => message.id === messageId);
     setMessages((list) => list.filter((message) => message.id !== messageId));
     setSelected(next?.id ?? null);
-    if (removed) toast("Conversation archived", { action: { label: "Undo", onClick: () => setMessages((list) => [removed, ...list]) } });
+    toast(notice, { action: { label: "Undo", onClick: () => setMessages((list) => [...list.slice(0, position), removed, ...list.slice(position)]) } });
   };
+
+  const archive = (messageId: string) => takeOut(messageId, "Conversation archived");
+  const moveToTrash = (messageId: string) => takeOut(messageId, "Conversation moved to trash");
 
   const onListKey = (event: KeyboardEvent<HTMLUListElement>) => {
     const index = visible.findIndex((message) => message.id === selected);
@@ -150,7 +155,7 @@ function Inbox({ messages: initialMessages = demoMessages, className }: InboxPro
         <Button variant="ghost" size="icon-sm" aria-label="Archive" onClick={() => archive(current.id)}>
           <Archive />
         </Button>
-        <Button variant="ghost" size="icon-sm" aria-label="Delete" onClick={() => archive(current.id)}>
+        <Button variant="ghost" size="icon-sm" aria-label="Delete" onClick={() => moveToTrash(current.id)}>
           <Trash2 />
         </Button>
         <Button variant="ghost" size="icon-sm" aria-pressed={current.starred} aria-label={current.starred ? "Remove star" : "Add star"} onClick={() => setMessages((list) => list.map((message) => (message.id === current.id ? { ...message, starred: !message.starred } : message)))} className="ml-auto">

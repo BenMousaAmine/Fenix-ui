@@ -1,5 +1,3 @@
-"use client";
-
 import { PodcastPlayer } from "@/registry/fenix-ui/blocks/podcast-player";
 import { VideoPlayer } from "@/registry/fenix-ui/blocks/video-player";
 

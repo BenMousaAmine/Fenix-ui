@@ -33,8 +33,43 @@ const planOptions = [
 
 const helper = createDataTableColumns<Customer>();
 
-const columns = helper.columns([
-  selectColumn<Customer>(),
+type CustomerActions = {
+  onOpen?: (customer: Customer) => void;
+  onArchive?: (customer: Customer) => void;
+};
+
+async function copyEmail(email: string) {
+  try {
+    await navigator.clipboard.writeText(email);
+    toast.success("Email copied");
+  } catch {
+    toast.error("Email not copied");
+  }
+}
+
+function CustomerMenu({ customer, onOpen, onArchive }: CustomerActions & { customer: Customer }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label={`Actions for ${customer.company}`} />}>
+        <MoreHorizontal />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        {onOpen && <DropdownMenuItem onClick={() => onOpen(customer)}>Open details</DropdownMenuItem>}
+        <DropdownMenuItem onClick={() => void copyEmail(customer.email)}>Copy email</DropdownMenuItem>
+        {onArchive && (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem variant="destructive" onClick={() => onArchive(customer)}>
+              Archive
+            </DropdownMenuItem>
+          </>
+        )}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+const dataColumns = helper.columns([
   helper.accessor("company", {
     header: ({ column }) => <DataTableColumnHeader column={column} title="Customer" />,
     cell: ({ row }) => (
@@ -74,27 +109,17 @@ const columns = helper.columns([
     header: ({ column }) => <DataTableColumnHeader column={column} title="Customer since" />,
     cell: ({ getValue }) => <span className="text-muted-foreground">{shortDate(getValue())}</span>,
   }),
-  helper.display({
+]);
+
+function createColumns(selectable: boolean, actions: CustomerActions) {
+  const menu = helper.display({
     id: "actions",
     header: () => <span className="sr-only">Actions</span>,
     enableHiding: false,
-    cell: ({ row }) => (
-      <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label={`Actions for ${row.original.company}`} />}>
-          <MoreHorizontal />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem onClick={() => toast(`Opening ${row.original.company}`)}>Open details</DropdownMenuItem>
-          <DropdownMenuItem onClick={() => toast(`Email copied: ${row.original.email}`)}>Copy email</DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive" onClick={() => toast.success(`${row.original.company} archived`)}>
-            Archive
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-    ),
-  }),
-]);
+    cell: ({ row }) => <CustomerMenu customer={row.original} {...actions} />,
+  });
+  return selectable ? [selectColumn<Customer>(), ...dataColumns, menu] : [...dataColumns, menu];
+}
 
 type View = { id: string; label: string; filter: (customer: Customer) => boolean };
 
@@ -109,12 +134,18 @@ type ResourceListProps = {
   title?: string;
   description?: string;
   data?: ReadonlyArray<Customer>;
+  onImport?: () => void;
+  onCreate?: () => void;
+  onExport?: (customers: ReadonlyArray<Customer>) => void;
+  onAssign?: (customers: ReadonlyArray<Customer>) => void;
   className?: string;
-};
+} & CustomerActions;
 
-function ResourceList({ title = "Customers", description = "Every customer in the workspace, with plan and revenue.", data, className }: ResourceListProps) {
+function ResourceList({ title = "Customers", description = "Every customer in the workspace, with plan and revenue.", data, onImport, onCreate, onOpen, onArchive, onExport, onAssign, className }: ResourceListProps) {
   const rows = useMemo(() => [...(data ?? generateCustomers(64))], [data]);
   const [view, setView] = useState("all");
+  const selectable = Boolean(onExport || onAssign);
+  const columns = useMemo(() => createColumns(selectable, { onOpen, onArchive }), [selectable, onOpen, onArchive]);
   const active = views.find((item) => item.id === view) ?? views[0];
   const visible = useMemo(() => rows.filter(active?.filter ?? (() => true)), [rows, active]);
 
@@ -125,14 +156,18 @@ function ResourceList({ title = "Customers", description = "Every customer in th
         description={description}
         actions={
           <>
-            <Button variant="outline">
-              <Upload />
-              Import
-            </Button>
-            <Button>
-              <Plus />
-              New customer
-            </Button>
+            {onImport && (
+              <Button variant="outline" onClick={onImport}>
+                <Upload />
+                Import
+              </Button>
+            )}
+            {onCreate && (
+              <Button onClick={onCreate}>
+                <Plus />
+                New customer
+              </Button>
+            )}
           </>
         }
         tabs={views.map((item) => ({ label: item.label, href: item.id, count: rows.filter(item.filter).length }))}
@@ -159,27 +194,31 @@ function ResourceList({ title = "Customers", description = "Every customer in th
           )}
           bulkActions={(selected, clear) => (
             <>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => {
-                  toast.success(`${selected.length} ${selected.length === 1 ? "customer" : "customers"} exported`);
-                  clear();
-                }}
-              >
-                <Download />
-                Export
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => {
-                  toast(`${selected.length} ${selected.length === 1 ? "customer" : "customers"} assigned to you`);
-                  clear();
-                }}
-              >
-                Assign to me
-              </Button>
+              {onExport && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    onExport(selected);
+                    clear();
+                  }}
+                >
+                  <Download />
+                  Export
+                </Button>
+              )}
+              {onAssign && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    onAssign(selected);
+                    clear();
+                  }}
+                >
+                  Assign to me
+                </Button>
+              )}
             </>
           )}
         />

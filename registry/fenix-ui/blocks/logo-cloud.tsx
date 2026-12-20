@@ -10,19 +10,19 @@ type LogoCloudProps = {
   className?: string;
 };
 
-function LogoCloud({ title = "Trusted by over 4,000 companies worldwide", variant = "marquee", brands = demoBrands, className }: LogoCloudProps) {
+function LogoCloud({ title, variant = "marquee", brands = demoBrands, className }: LogoCloudProps) {
   return (
     <section data-slot="logo-cloud" className={cn("py-16", className)}>
       <BlockContainer>
-        <p className="text-center text-footnote text-muted-foreground">{title}</p>
+        {title && <p className="text-center text-footnote text-muted-foreground">{title}</p>}
         {variant === "marquee" ? (
-          <Marquee className="mt-8" duration={40} gap="4rem" pauseOnHover label="Customer logos">
+          <Marquee className={cn(title && "mt-8")} duration={40} gap="4rem" pauseOnHover label="Customer logos">
             {brands.map((brand) => (
               <DemoLogo key={brand.name} brand={brand} className="text-muted-foreground transition-colors duration-150 hover:text-foreground" />
             ))}
           </Marquee>
         ) : (
-          <ul className="mt-8 grid grid-cols-2 overflow-hidden rounded-2xl border border-border sm:grid-cols-3 lg:grid-cols-5">
+          <ul className={cn("grid grid-cols-2 overflow-hidden rounded-2xl border border-border sm:grid-cols-3 lg:grid-cols-5", title && "mt-8")}>
             {brands.map((brand) => (
               <li key={brand.name} className="-mb-px -mr-px flex h-24 items-center justify-center border-b border-r border-border text-muted-foreground transition-colors duration-150 hover:bg-accent/50 hover:text-foreground">
                 <DemoLogo brand={brand} />

@@ -1,5 +1,3 @@
-"use client";
-
 import { Portfolio } from "@/registry/fenix-ui/blocks/portfolio";
 import { Ticker } from "@/registry/fenix-ui/blocks/ticker";
 

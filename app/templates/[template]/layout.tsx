@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { PreviewBar } from "@/components/showcase/preview-bar";
-import { shells } from "@/components/showcase/template-views";
-import { templates, type TemplateSlug } from "@/components/showcase/templates-meta";
+import { TemplateShell } from "@/components/showcase/template-views";
+import { templates } from "@/components/showcase/templates-meta";
 
 export function generateStaticParams() {
   return templates.map((template) => ({ template: template.slug }));
@@ -10,11 +10,13 @@ export function generateStaticParams() {
 
 export default async function TemplateLayout({ children, params }: { children: ReactNode; params: Promise<{ template: string }> }) {
   const { template } = await params;
-  const Shell = shells[template as TemplateSlug];
-  if (!Shell) notFound();
+  const meta = templates.find((item) => item.slug === template);
+  if (!meta) notFound();
   return (
     <>
-      <Shell base={`/templates/${template}`}>{children}</Shell>
+      <TemplateShell template={meta.slug} base={`/templates/${meta.slug}`}>
+        {children}
+      </TemplateShell>
       <PreviewBar />
     </>
   );

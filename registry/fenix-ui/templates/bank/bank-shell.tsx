@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
-import { ArrowLeftRight, CreditCard, FileText, Home, LineChart, LogOut } from "lucide-react";
+import { ArrowLeftRight, CreditCard, FileText, Home, LineChart } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/registry/fenix-ui/ui/toast";
 import { TemplateBase, TemplateLink, useTemplatePath } from "@/registry/fenix-ui/templates/template-link";
@@ -43,9 +43,6 @@ function Frame({ children }: { children: ReactNode }) {
             <span className="truncate text-body-sm font-medium">Emma Carter</span>
             <span className="truncate text-caption text-muted-foreground">Personal account</span>
           </span>
-          <button type="button" aria-label="Sign out" className="flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground">
-            <LogOut className="size-4" />
-          </button>
         </div>
       </aside>
       <div className="flex min-w-0 flex-col pb-20 md:pb-0">

@@ -28,7 +28,7 @@ function Cover({ hue, className }: { hue: number; className?: string }) {
 }
 
 function Blog({
-  eyebrow = "Blog",
+  eyebrow,
   title = "Stories from our team and customers",
   description = "Guides, behind the scenes and real-world case studies.",
   posts = defaultPosts,

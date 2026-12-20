@@ -84,7 +84,7 @@ function Price({ value, label }: { value: number | null; label?: string }) {
 }
 
 function Pricing({
-  eyebrow = "Pricing",
+  eyebrow,
   title = "Simple to choose, easy to change",
   description = "Start for free, move to Pro when you need it. You can change plans at any time.",
   plans = defaultPlans,

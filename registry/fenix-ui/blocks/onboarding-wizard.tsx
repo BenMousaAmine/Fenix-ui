@@ -15,6 +15,7 @@ type Answers = { workspace: string; slug: string; size: string; goals: ReadonlyA
 
 type OnboardingWizardProps = {
   onComplete?: (answers: Answers) => void;
+  onOpenWorkspace?: (slug: string) => void;
   className?: string;
 };
 
@@ -44,7 +45,7 @@ function slugify(value: string): string {
     .slice(0, 32);
 }
 
-function OnboardingWizard({ onComplete, className }: OnboardingWizardProps) {
+function OnboardingWizard({ onComplete, onOpenWorkspace, className }: OnboardingWizardProps) {
   const id = useId();
   const [[step, direction], setStep] = useState<[number, number]>([0, 1]);
   const [answers, setAnswers] = useState<Answers>({ workspace: "", slug: "", size: "", goals: [], invites: [] });
@@ -206,10 +207,12 @@ function OnboardingWizard({ onComplete, className }: OnboardingWizardProps) {
                 <p className="max-w-sm text-body-sm text-muted-foreground">
                   {answers.invites.length > 0 ? `We invited ${answers.invites.length} ${answers.invites.length === 1 ? "person" : "people"}. ` : ""}We put together a checklist to help you get started.
                 </p>
-                <Button size="lg">
-                  Go to workspace
-                  <ArrowRight />
-                </Button>
+                {onOpenWorkspace && (
+                  <Button size="lg" onClick={() => onOpenWorkspace(answers.slug)}>
+                    Go to workspace
+                    <ArrowRight />
+                  </Button>
+                )}
               </div>
             )}
           </motion.div>

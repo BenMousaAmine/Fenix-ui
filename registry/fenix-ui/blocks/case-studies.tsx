@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { DemoLogo, demoBrands, type DemoBrand } from "@/registry/fenix-ui/blocks/demo-logos";
+import { DemoLogo, type DemoBrand } from "@/registry/fenix-ui/blocks/demo-logos";
 import { BlockContainer, SectionHeading } from "@/registry/fenix-ui/blocks/section-heading";
 import { RevealGroup, RevealItem } from "@/registry/fenix-ui/effects/reveal";
 
@@ -10,23 +10,15 @@ type CaseStudiesProps = {
   eyebrow?: string;
   title?: string;
   description?: string;
-  cases?: ReadonlyArray<CaseStudy>;
+  cases: ReadonlyArray<CaseStudy>;
   className?: string;
 };
 
-const fallbackBrand: DemoBrand = { name: "Customer", mark: <circle cx="12" cy="12" r="8" /> };
-
-const defaultCases: ReadonlyArray<CaseStudy> = [
-  { brand: demoBrands[0] ?? fallbackBrand, sector: "E-commerce", metric: "+38%", metricLabel: "conversions in 3 months", quote: "We stopped chasing our data and started using it.", href: "#", hue: 262 },
-  { brand: demoBrands[3] ?? fallbackBrand, sector: "Logistics", metric: "−12 h", metricLabel: "of manual work per week", quote: "Shipments go out on their own as soon as an order is ready.", href: "#", hue: 200 },
-  { brand: demoBrands[5] ?? fallbackBrand, sector: "Agency", metric: "3×", metricLabel: "projects managed per person", quote: "We can finally see the margins on every client.", href: "#", hue: 320 },
-];
-
 function CaseStudies({
-  eyebrow = "Case studies",
-  title = "Measured results, not promises",
-  description = "How some of the companies that chose Fenix work today.",
-  cases = defaultCases,
+  eyebrow,
+  title = "Customer stories",
+  description,
+  cases,
   className,
 }: CaseStudiesProps) {
   return (

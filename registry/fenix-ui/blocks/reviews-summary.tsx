@@ -4,25 +4,17 @@ import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { BadgeCheck, PenLine, Star, ThumbsUp } from "lucide-react";
 import { cn } from "@/lib/utils";
+import type { Review } from "@/registry/fenix-ui/blocks/commerce-demo-data";
 import { spring } from "@/registry/fenix-ui/lib/motion";
 import { Button } from "@/registry/fenix-ui/ui/button";
 
-type Review = { id: string; author: string; rating: number; title: string; text: string; date: string; verified: boolean; helpful: number; fit?: string };
-
 type ReviewsSummaryProps = {
-  distribution?: [number, number, number, number, number];
-  reviews?: ReadonlyArray<Review>;
+  distribution: [number, number, number, number, number];
+  reviews: ReadonlyArray<Review>;
   topics?: ReadonlyArray<{ label: string; score: number }>;
+  onWriteReview?: () => void;
   className?: string;
 };
-
-const defaultReviews: ReadonlyArray<Review> = [
-  { id: "r1", author: "Emma C.", rating: 5, title: "Perfect for New York rain", text: "I wore it all October: not a drop gets through and it doesn't make you sweat. Fits perfectly.", date: "Nov 12, 2026", verified: true, helpful: 24, fit: "True to size" },
-  { id: "r2", author: "Mark B.", rating: 4, title: "Great, but needs some breaking in", text: "The fabric is stiff for the first few days, then it softens. The pockets are super handy.", date: "Nov 3, 2026", verified: true, helpful: 11, fit: "True to size" },
-  { id: "r3", author: "Sarah C.", rating: 5, title: "Top quality", text: "Perfect stitching and a gorgeous olive color, even nicer in person.", date: "Oct 28, 2026", verified: true, helpful: 8, fit: "Runs a bit large" },
-  { id: "r4", author: "Luke F.", rating: 3, title: "Sleeves a bit short", text: "Well made, but with my long arms the sleeves are borderline.", date: "Oct 20, 2026", verified: false, helpful: 5, fit: "Runs small" },
-  { id: "r5", author: "Elena M.", rating: 2, title: "The hood comes off too easily", text: "The hood buttons are weak. Everything else is fine.", date: "Oct 11, 2026", verified: true, helpful: 3 },
-];
 
 function Stars({ value, className }: { value: number; className?: string }) {
   return (
@@ -42,7 +34,7 @@ function Stars({ value, className }: { value: number; className?: string }) {
   );
 }
 
-function ReviewsSummary({ distribution = [141, 48, 15, 6, 4], reviews = defaultReviews, topics = [{ label: "Quality", score: 4.8 }, { label: "Fit", score: 4.4 }, { label: "Waterproofing", score: 4.9 }, { label: "Price", score: 4.1 }], className }: ReviewsSummaryProps) {
+function ReviewsSummary({ distribution, reviews, topics = [], onWriteReview, className }: ReviewsSummaryProps) {
   const [filter, setFilter] = useState<number | null>(null);
   const [helpful, setHelpful] = useState<ReadonlySet<string>>(new Set());
   const total = distribution.reduce((sum, count) => sum + count, 0);
@@ -91,10 +83,12 @@ function ReviewsSummary({ distribution = [141, 48, 15, 6, 4], reviews = defaultR
             </div>
           ))}
         </dl>
-        <Button variant="outline">
-          <PenLine />
-          Write a review
-        </Button>
+        {onWriteReview && (
+          <Button variant="outline" onClick={onWriteReview}>
+            <PenLine />
+            Write a review
+          </Button>
+        )}
       </div>
       <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between">

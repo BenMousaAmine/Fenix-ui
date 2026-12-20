@@ -18,10 +18,12 @@ type ProfileHeaderProps = {
   defaultFollowing?: boolean;
   tab?: string;
   onTabChange?: (tab: string) => void;
+  onMessage?: () => void;
+  onMore?: () => void;
   className?: string;
 };
 
-function ProfileHeader({ user = users[0] as SocialUser, stats = { posts: 412, followers: 28400, following: 318 }, defaultFollowing = false, tab: controlledTab, onTabChange, className }: ProfileHeaderProps) {
+function ProfileHeader({ user = users[0] as SocialUser, stats = { posts: 412, followers: 28400, following: 318 }, defaultFollowing = false, tab: controlledTab, onTabChange, onMessage, onMore, className }: ProfileHeaderProps) {
   const [following, setFollowing] = useState(defaultFollowing);
   const [hover, setHover] = useState(false);
   const [notify, setNotify] = useState(false);
@@ -44,12 +46,16 @@ function ProfileHeader({ user = users[0] as SocialUser, stats = { posts: 412, fo
         <div className="flex items-end justify-between gap-3">
           <SocialAvatar user={user} size="xl" className="-mt-12 ring-4 ring-card" />
           <div className="flex items-center gap-2 pt-3">
-            <Button variant="outline" size="icon-sm" aria-label="More actions" className="rounded-full">
-              <MoreHorizontal />
-            </Button>
-            <Button variant="outline" size="icon-sm" aria-label={`Message ${user.name}`} className="rounded-full">
-              <Mail />
-            </Button>
+            {onMore && (
+              <Button variant="outline" size="icon-sm" aria-label="More actions" onClick={onMore} className="rounded-full">
+                <MoreHorizontal />
+              </Button>
+            )}
+            {onMessage && (
+              <Button variant="outline" size="icon-sm" aria-label={`Message ${user.name}`} onClick={onMessage} className="rounded-full">
+                <Mail />
+              </Button>
+            )}
             <AnimatePresence initial={false}>
               {following && (
                 <motion.span initial={{ opacity: 0, scale: 0.6, width: 0 }} animate={{ opacity: 1, scale: 1, width: "auto" }} exit={{ opacity: 0, scale: 0.6, width: 0 }} transition={spring.snappy}>

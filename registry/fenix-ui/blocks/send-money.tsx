@@ -10,10 +10,13 @@ import { spring } from "@/registry/fenix-ui/lib/motion";
 import { Button } from "@/registry/fenix-ui/ui/button";
 import { Input } from "@/registry/fenix-ui/ui/input";
 
+type SendResult = { error: string } | void;
+
 type SendMoneyProps = {
   contacts?: ReadonlyArray<Contact>;
   balance?: number;
-  onSend?: (transfer: { contact: Contact; amount: number; note: string }) => Promise<void> | void;
+  onSend?: (transfer: { contact: Contact; amount: number; note: string }) => Promise<SendResult> | SendResult;
+  onAddContact?: () => void;
   className?: string;
 };
 
@@ -79,7 +82,7 @@ function HoldButton({ label, onConfirm, disabled }: { label: string; onConfirm: 
   );
 }
 
-function SendMoney({ contacts = demo, balance = 8432.17, onSend, className }: SendMoneyProps) {
+function SendMoney({ contacts = demo, balance = 8432.17, onSend, onAddContact, className }: SendMoneyProps) {
   const id = useId();
   const [step, setStep] = useState<"contact" | "amount" | "review" | "done">("contact");
   const [query, setQuery] = useState("");
@@ -87,6 +90,7 @@ function SendMoney({ contacts = demo, balance = 8432.17, onSend, className }: Se
   const [digits, setDigits] = useState("");
   const [note, setNote] = useState("");
   const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const amount = Number(digits || "0") / 100;
   const over = amount > balance;
   const visible = contacts.filter((item) => `${item.name} ${item.iban}`.toLowerCase().includes(query.trim().toLowerCase()));
@@ -98,12 +102,26 @@ function SendMoney({ contacts = demo, balance = 8432.17, onSend, className }: Se
 
   const confirm = async () => {
     if (!contact) return;
+    setError(null);
     setSending(true);
-    if (onSend) await onSend({ contact, amount, note });
-    else await new Promise((resolve) => setTimeout(resolve, 700));
-    setSending(false);
-    setStep("done");
-    fireConfetti({ particleCount: 90, spread: 70, origin: { y: 0.7 } });
+    try {
+      const result = onSend ? await onSend({ contact, amount, note }) : await new Promise<void>((resolve) => setTimeout(resolve, 700));
+      if (result) {
+        setError(result.error);
+        return;
+      }
+      setStep("done");
+      fireConfetti({ particleCount: 90, spread: 70, origin: { y: 0.7 } });
+    } catch {
+      setError("We couldn't confirm the transfer. Check your transactions before you try again.");
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const back = () => {
+    setError(null);
+    setStep(step === "review" ? "amount" : "contact");
   };
 
   const reset = () => {
@@ -117,7 +135,7 @@ function SendMoney({ contacts = demo, balance = 8432.17, onSend, className }: Se
     <section data-slot="send-money" aria-label="Send money" className={cn("mx-auto flex w-full max-w-md flex-col overflow-hidden rounded-[2rem] border border-border bg-card", className)}>
       <div className="flex items-center gap-2 border-b border-border px-4 py-3">
         {step !== "contact" && step !== "done" && (
-          <Button variant="ghost" size="icon-sm" aria-label="Back" onClick={() => setStep(step === "review" ? "amount" : "contact")}>
+          <Button variant="ghost" size="icon-sm" aria-label="Back" disabled={sending} onClick={back}>
             <ArrowLeft />
           </Button>
         )}
@@ -143,14 +161,16 @@ function SendMoney({ contacts = demo, balance = 8432.17, onSend, className }: Se
                         </button>
                       </li>
                     ))}
-                  <li>
-                    <button type="button" className="flex w-16 flex-col items-center gap-1.5 text-caption text-muted-foreground">
-                      <span className="flex size-14 items-center justify-center rounded-full border-2 border-dashed border-border">
-                        <UserPlus className="size-5" aria-hidden="true" />
-                      </span>
-                      New
-                    </button>
-                  </li>
+                  {onAddContact && (
+                    <li>
+                      <button type="button" onClick={onAddContact} className="flex w-16 flex-col items-center gap-1.5 text-caption text-muted-foreground outline-none focus-visible:underline">
+                        <span className="flex size-14 items-center justify-center rounded-full border-2 border-dashed border-border">
+                          <UserPlus className="size-5" aria-hidden="true" />
+                        </span>
+                        New
+                      </button>
+                    </li>
+                  )}
                 </ul>
               )}
               <ul className="flex flex-col">
@@ -226,6 +246,11 @@ function SendMoney({ contacts = demo, balance = 8432.17, onSend, className }: Se
                   </div>
                 ))}
               </dl>
+              {error && (
+                <p role="alert" className="text-center text-footnote text-danger-text">
+                  {error}
+                </p>
+              )}
               <HoldButton label={sending ? "Sending…" : `Hold to send ${money(amount)}`} onConfirm={() => void confirm()} disabled={sending} />
             </>
           )}

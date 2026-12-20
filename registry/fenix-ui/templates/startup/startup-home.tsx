@@ -10,6 +10,7 @@ import { IntegrationsOrbit } from "@/registry/fenix-ui/blocks/integrations-orbit
 import { LogoCloud } from "@/registry/fenix-ui/blocks/logo-cloud";
 import { Pricing } from "@/registry/fenix-ui/blocks/pricing";
 import { Stats } from "@/registry/fenix-ui/blocks/stats";
+import { demoTestimonials } from "@/registry/fenix-ui/blocks/testimonial-card";
 import { TestimonialsWall } from "@/registry/fenix-ui/blocks/testimonials-wall";
 import { plansFor } from "@/registry/fenix-ui/templates/startup/startup-plans";
 import { useTemplateHref } from "@/registry/fenix-ui/templates/template-link";
@@ -28,9 +29,16 @@ export default function StartupHome() {
       <FeatureGrid />
       <FeatureTabs />
       <HowItWorks />
-      <Stats />
+      <Stats
+        stats={[
+          { value: 4200, label: "orders handled each day" },
+          { value: 12, label: "carriers connected" },
+          { value: 3, label: "minutes to set up a store" },
+          { value: 38, label: "countries shipped to" },
+        ]}
+      />
       <IntegrationsOrbit />
-      <TestimonialsWall />
+      <TestimonialsWall testimonials={demoTestimonials} />
       <Pricing plans={plansFor(to("/login"), to("/contact"))} />
       <Faq contact={{ label: "Message us", href: to("/contact") }} />
       <Cta primary={{ label: "Get started for free", href: to("/login") }} secondary={{ label: "Talk to us", href: to("/contact") }} />

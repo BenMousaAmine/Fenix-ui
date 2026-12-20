@@ -21,10 +21,11 @@ const statusStyle: Record<Order["status"], { label: string; variant: "soft" | "w
 type OrderHistoryProps = {
   orders?: ReadonlyArray<Order>;
   onTrack?: (order: Order) => void;
+  onDownloadInvoice?: (order: Order) => void;
   className?: string;
 };
 
-function OrderHistory({ orders = demoOrders, onTrack, className }: OrderHistoryProps) {
+function OrderHistory({ orders = demoOrders, onTrack, onDownloadInvoice, className }: OrderHistoryProps) {
   const cart = useCartOptional();
   const [filter, setFilter] = useState<"all" | "active" | "delivered">("all");
   const visible = orders.filter((order) => filter === "all" || (filter === "active" ? order.status === "processing" || order.status === "shipped" : order.status === "delivered"));
@@ -34,7 +35,6 @@ function OrderHistory({ orders = demoOrders, onTrack, className }: OrderHistoryP
       const product = findProduct(item.productId);
       if (product) cart?.add(product, { color: item.color, size: item.size, quantity: item.quantity, openCart: index === order.items.length - 1 });
     });
-    if (!cart) toast.success(`Items from order ${order.id} added to cart`);
   };
 
   return (
@@ -79,21 +79,25 @@ function OrderHistory({ orders = demoOrders, onTrack, className }: OrderHistoryP
                   );
                 })}
               </ul>
-              <div className="flex flex-wrap gap-2 sm:flex-col">
+              <div className="flex flex-wrap gap-2 empty:hidden sm:flex-col">
                 {order.status === "shipped" && (
                   <Button size="sm" onClick={() => (onTrack ? onTrack(order) : toast(`Tracking: ${order.tracking}`))}>
                     <Truck />
                     Track shipment
                   </Button>
                 )}
-                <Button size="sm" variant="outline" onClick={() => reorder(order)}>
-                  <RefreshCw />
-                  Buy again
-                </Button>
-                <Button size="sm" variant="ghost" onClick={() => toast(`Invoice ${order.id}.pdf downloaded`)}>
-                  <FileDown />
-                  Invoice
-                </Button>
+                {cart && (
+                  <Button size="sm" variant="outline" onClick={() => reorder(order)}>
+                    <RefreshCw />
+                    Buy again
+                  </Button>
+                )}
+                {onDownloadInvoice && (
+                  <Button size="sm" variant="ghost" onClick={() => onDownloadInvoice(order)}>
+                    <FileDown />
+                    Invoice
+                  </Button>
+                )}
               </div>
             </div>
           </li>
@@ -105,3 +109,4 @@ function OrderHistory({ orders = demoOrders, onTrack, className }: OrderHistoryP
 }
 
 export { OrderHistory };
+export type { OrderHistoryProps };

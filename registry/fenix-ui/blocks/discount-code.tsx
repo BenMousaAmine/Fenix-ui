@@ -26,9 +26,10 @@ function DiscountCode({ validate, value, onChange, className }: DiscountCodeProp
   const id = useId();
   const [code, setCode] = useState("");
   const [internal, setInternal] = useState<Discount | null>(null);
-  const [state, setState] = useState<"idle" | "loading" | "error">("idle");
+  const [state, setState] = useState<"idle" | "loading" | "error" | "failed">("idle");
   const [attempt, setAttempt] = useState(0);
   const applied = value === undefined ? internal : value;
+  const problem = state === "error" ? "This code is invalid or expired." : state === "failed" ? "We couldn't check the code. Try again." : null;
 
   const set = (discount: Discount | null) => {
     if (value === undefined) setInternal(discount);
@@ -40,14 +41,18 @@ function DiscountCode({ validate, value, onChange, className }: DiscountCodeProp
     const normalized = code.trim().toUpperCase();
     if (!normalized) return;
     setState("loading");
-    const result = validate ? await validate(normalized) : await new Promise<Discount | null>((resolve) => setTimeout(() => resolve(demoCodes[normalized] ?? null), 500));
-    if (result) {
-      set(result);
-      setCode("");
-      setState("idle");
-    } else {
-      setState("error");
-      setAttempt((current) => current + 1);
+    try {
+      const result = validate ? await validate(normalized) : await new Promise<Discount | null>((resolve) => setTimeout(() => resolve(demoCodes[normalized] ?? null), 500));
+      if (result) {
+        set(result);
+        setCode("");
+        setState("idle");
+      } else {
+        setState("error");
+        setAttempt((current) => current + 1);
+      }
+    } catch {
+      setState("failed");
     }
   };
 
@@ -76,21 +81,21 @@ function DiscountCode({ validate, value, onChange, className }: DiscountCodeProp
                 value={code}
                 onChange={(event) => {
                   setCode(event.target.value);
-                  if (state === "error") setState("idle");
+                  if (problem) setState("idle");
                 }}
                 placeholder="e.g. WELCOME15"
                 autoComplete="off"
                 aria-invalid={state === "error" || undefined}
-                aria-describedby={state === "error" ? `${id}-error` : undefined}
+                aria-describedby={problem ? `${id}-error` : undefined}
                 className="font-mono uppercase placeholder:normal-case"
               />
               <Button type="submit" variant="outline" loading={state === "loading"} disabled={!code.trim()}>
                 Apply
               </Button>
             </motion.div>
-            {state === "error" && (
+            {problem && (
               <p id={`${id}-error`} role="alert" className="text-footnote text-danger-text">
-                This code is invalid or expired.
+                {problem}
               </p>
             )}
           </motion.form>

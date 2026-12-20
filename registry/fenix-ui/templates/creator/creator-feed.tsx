@@ -1,5 +1,3 @@
-"use client";
-
 import { SocialFeed } from "@/registry/fenix-ui/blocks/social-feed";
 import { Stories } from "@/registry/fenix-ui/blocks/stories";
 

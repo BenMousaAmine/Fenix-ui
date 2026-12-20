@@ -9,6 +9,7 @@ import { Button } from "@/registry/fenix-ui/ui/button";
 import { Checkbox } from "@/registry/fenix-ui/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/fenix-ui/ui/select";
 import { SegmentedControl, SegmentedControlItem } from "@/registry/fenix-ui/ui/segmented-control";
+import { toast } from "@/registry/fenix-ui/ui/toast";
 
 type Due = "today" | "tomorrow" | "week" | "overdue" | "none";
 
@@ -87,7 +88,11 @@ function TaskList({ initialTasks = seed, className }: { initialTasks?: ReadonlyA
   const counts = { today: tasks.filter((task) => !task.done && (task.due === "today" || task.due === "overdue")).length, upcoming: tasks.filter((task) => !task.done && ["tomorrow", "week", "none"].includes(task.due)).length, important: tasks.filter((task) => !task.done && task.important).length };
 
   const update = (next: Task) => setTasks((list) => list.map((task) => (task.id === next.id ? next : task)));
-  const remove = (target: Task) => setTasks((list) => list.filter((task) => task.id !== target.id));
+  const remove = (target: Task) => {
+    const position = tasks.findIndex((task) => task.id === target.id);
+    setTasks((list) => list.filter((task) => task.id !== target.id));
+    toast("Task deleted", { description: target.title, action: { label: "Undo", onClick: () => setTasks((list) => list.toSpliced(position, 0, target)) } });
+  };
 
   const reorder = (ordered: Array<Task>) => {
     const ids = new Set(ordered.map((task) => task.id));

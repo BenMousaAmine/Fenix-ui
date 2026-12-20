@@ -68,7 +68,7 @@ const defaultSectors: ReadonlyArray<Sector> = [
 ];
 
 function UseCases({
-  eyebrow = "For your industry",
+  eyebrow,
   title = "The same tool, shaped around how you work",
   description = "Pick your industry and see what businesses like yours do with it every day.",
   sectors = defaultSectors,

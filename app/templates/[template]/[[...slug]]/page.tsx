@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { views } from "@/components/showcase/template-views";
+import { TemplateView } from "@/components/showcase/template-views";
 import { templates } from "@/components/showcase/templates-meta";
 
 type Params = { params: Promise<{ template: string; slug?: Array<string> }> };
@@ -13,8 +13,7 @@ function resolve(template: string, slug?: Array<string>) {
   const meta = templates.find((item) => item.slug === template);
   const path = slug && slug.length ? `/${slug.join("/")}` : "/";
   const page = meta?.pages.find((item) => item.path === path);
-  const View = meta ? views[meta.slug][path] : undefined;
-  return { meta, page, View };
+  return { meta, page };
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -25,7 +24,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function TemplatePage({ params }: Params) {
   const { template, slug } = await params;
-  const { View } = resolve(template, slug);
-  if (!View) notFound();
-  return <View />;
+  const { meta, page } = resolve(template, slug);
+  if (!meta || !page) notFound();
+  return <TemplateView template={meta.slug} path={page.path} />;
 }

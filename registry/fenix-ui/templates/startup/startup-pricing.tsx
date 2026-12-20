@@ -5,7 +5,6 @@ import { Faq } from "@/registry/fenix-ui/blocks/faq";
 import { Pricing } from "@/registry/fenix-ui/blocks/pricing";
 import { PricingCalculator } from "@/registry/fenix-ui/blocks/pricing-calculator";
 import { PricingTable } from "@/registry/fenix-ui/blocks/pricing-table";
-import { TrustStrip } from "@/registry/fenix-ui/blocks/trust-strip";
 import { plansFor } from "@/registry/fenix-ui/templates/startup/startup-plans";
 import { useTemplateHref } from "@/registry/fenix-ui/templates/template-link";
 
@@ -13,12 +12,10 @@ export default function StartupPricing() {
   const to = useTemplateHref();
   return (
     <>
-      <Pricing eyebrow="Pricing" title="A plan for every stage" description="Try Pro free for 14 days. No card required." plans={plansFor(to("/login"), to("/contact"))} />
-      <TrustStrip />
+      <Pricing title="A plan for every stage" description="Try Pro free for 14 days. No card required." plans={plansFor(to("/login"), to("/contact"))} />
       <PricingTable />
       <PricingCalculator />
       <Faq
-        eyebrow="Billing"
         title="Pricing questions"
         items={[
           { question: "Can I change plans anytime?", answer: "Yes. You upgrade right away and only pay the difference for the remaining days." },

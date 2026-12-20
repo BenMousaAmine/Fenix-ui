@@ -6,7 +6,7 @@ import { Clock, MapPin, Navigation, Phone, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { spring } from "@/registry/fenix-ui/lib/motion";
 import { Badge } from "@/registry/fenix-ui/ui/badge";
-import { Button } from "@/registry/fenix-ui/ui/button";
+import { Button, buttonVariants } from "@/registry/fenix-ui/ui/button";
 
 type Store = { id: string; name: string; city: string; address: string; phone: string; hours: string; open: boolean; distance: number; x: number; y: number; services: ReadonlyArray<string> };
 
@@ -18,7 +18,14 @@ const defaultStores: ReadonlyArray<Store> = [
   { id: "s5", name: "Fenix Denver", city: "Denver", address: "5 Demo Avenue", phone: "+1 (303) 555-0105", hours: "10 AM–7 PM", open: true, distance: 145, x: 72, y: 34, services: ["In-store pickup", "Alterations", "Returns"] },
 ];
 
-function StoreLocator({ stores = defaultStores, className }: { stores?: ReadonlyArray<Store>; className?: string }) {
+type StoreLocatorProps = {
+  stores?: ReadonlyArray<Store>;
+  onLocate?: () => void;
+  onDirections?: (store: Store) => void;
+  className?: string;
+};
+
+function StoreLocator({ stores = defaultStores, onLocate, onDirections, className }: StoreLocatorProps) {
   const id = useId();
   const [query, setQuery] = useState("");
   const [openOnly, setOpenOnly] = useState(false);
@@ -41,10 +48,12 @@ function StoreLocator({ stores = defaultStores, className }: { stores?: Readonly
             <button type="button" aria-pressed={openOnly} onClick={() => setOpenOnly((value) => !value)} className="rounded-full border border-border px-3 py-1 text-footnote transition-colors aria-pressed:border-primary aria-pressed:bg-fenix-blue-3 aria-pressed:text-fenix-blue-11">
               Open now
             </button>
-            <Button variant="ghost" size="sm">
-              <Navigation />
-              Near me
-            </Button>
+            {onLocate && (
+              <Button variant="ghost" size="sm" onClick={onLocate}>
+                <Navigation />
+                Near me
+              </Button>
+            )}
           </div>
         </div>
         <ul className="flex-1 overflow-y-auto p-2" aria-live="polite">
@@ -115,13 +124,15 @@ function StoreLocator({ stores = defaultStores, className }: { stores?: Readonly
                 ))}
               </span>
               <span className="mt-1 flex gap-2">
-                <Button size="sm" className="flex-1">
-                  <Navigation />
-                  Directions
-                </Button>
-                <Button size="sm" variant="outline" aria-label={`Call ${store.name}`}>
+                {onDirections && (
+                  <Button size="sm" className="flex-1" onClick={() => onDirections(store)}>
+                    <Navigation />
+                    Directions
+                  </Button>
+                )}
+                <a href={`tel:${store.phone.replace(/[^+\d]/g, "")}`} aria-label={`Call ${store.name}`} className={buttonVariants({ size: "sm", variant: "outline" })}>
                   <Phone />
-                </Button>
+                </a>
               </span>
             </motion.div>
           );

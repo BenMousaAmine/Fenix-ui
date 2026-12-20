@@ -38,8 +38,8 @@ function DefaultBody() {
 }
 
 function ContentSection({
-  eyebrow = "Our story",
-  title = "From a Monday morning problem to 4,000 companies",
+  eyebrow,
+  title = "From a Monday morning problem to a tool we use every day",
   lead = "How three people tired of copying numbers built the tool they wanted to use.",
   children,
   media,
@@ -49,8 +49,8 @@ function ContentSection({
     <section data-slot="content-section" className={cn("py-20 sm:py-28", className)}>
       <BlockContainer className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
         <div className="lg:sticky lg:top-24 lg:self-start">
-          <p className="font-mono text-caption uppercase tracking-widest text-primary">{eyebrow}</p>
-          <h2 className="mt-4 text-balance text-display-sm tracking-tight">{title}</h2>
+          {eyebrow && <p className="mb-4 font-mono text-caption uppercase tracking-widest text-primary">{eyebrow}</p>}
+          <h2 className="text-balance text-display-sm tracking-tight">{title}</h2>
           <p className="mt-6 text-pretty text-body-lg text-muted-foreground">{lead}</p>
           <div className="mt-8 overflow-hidden rounded-3xl border border-border">
             {media ?? <div role="img" aria-label="The team at work" className="aspect-[4/3] [background:radial-gradient(80%_80%_at_20%_20%,oklch(0.78_0.12_262/0.6),transparent),radial-gradient(70%_70%_at_90%_80%,oklch(0.78_0.14_30/0.5),transparent),var(--muted)]" />}

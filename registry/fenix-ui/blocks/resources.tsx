@@ -35,7 +35,7 @@ const defaultResources: ReadonlyArray<Resource> = [
 ];
 
 function Resources({
-  eyebrow = "Resources",
+  eyebrow,
   title = "Learn from teams who do it every day",
   description = "Practical guides, free ebooks and recorded webinars.",
   resources = defaultResources,

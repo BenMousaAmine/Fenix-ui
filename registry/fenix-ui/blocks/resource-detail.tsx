@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { money, hueOf, initials, shortDate, team } from "@/registry/fenix-ui/blocks/app-demo-data";
 import { spring } from "@/registry/fenix-ui/lib/motion";
 import { Badge } from "@/registry/fenix-ui/ui/badge";
-import { Button } from "@/registry/fenix-ui/ui/button";
+import { Button, buttonVariants } from "@/registry/fenix-ui/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/registry/fenix-ui/ui/card";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/registry/fenix-ui/ui/dropdown-menu";
 import { Meter } from "@/registry/fenix-ui/ui/meter";
@@ -26,6 +26,9 @@ type ResourceDetailProps = {
   plan?: string;
   since?: string;
   mrr?: number;
+  onEdit?: () => void;
+  onExport?: () => void;
+  onArchive?: () => void;
   className?: string;
 };
 
@@ -51,11 +54,20 @@ function Avatar({ name, size = "size-8" }: { name: string; size?: string }) {
   );
 }
 
-function ResourceDetail({ name = "Lumen Inc.", email = "laura@lumen.example", website = "lumen.example", plan = "Business", since = "2025-03-14", mrr = 936, className }: ResourceDetailProps) {
+function ResourceDetail({ name = "Lumen Inc.", email = "laura@lumen.example", website = "lumen.example", plan = "Business", since = "2025-03-14", mrr = 936, onEdit, onExport, onArchive, className }: ResourceDetailProps) {
   const id = useId();
   const [timeline, setTimeline] = useState(() => [...initialTimeline]);
   const [comment, setComment] = useState("");
   const [starred, setStarred] = useState(false);
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      toast.success("Link copied");
+    } catch {
+      toast.error("Link not copied");
+    }
+  };
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -95,23 +107,31 @@ function ResourceDetail({ name = "Lumen Inc.", email = "laura@lumen.example", we
           <Button variant="ghost" size="icon" aria-pressed={starred} aria-label={starred ? "Remove from favorites" : "Add to favorites"} onClick={() => setStarred((value) => !value)}>
             <Star className={cn(starred && "fill-fenix-amber-9 text-fenix-amber-9")} />
           </Button>
-          <Button variant="outline">
-            <Pencil />
-            Edit
-          </Button>
-          <Button>
+          {onEdit && (
+            <Button variant="outline" onClick={onEdit}>
+              <Pencil />
+              Edit
+            </Button>
+          )}
+          <a href={`mailto:${email}`} className={buttonVariants()}>
             <Mail />
             Email
-          </Button>
+          </a>
           <DropdownMenu>
             <DropdownMenuTrigger render={<Button variant="outline" size="icon" aria-label="More actions" />}>
               <MoreHorizontal />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={() => toast("Link copied")}>Copy link</DropdownMenuItem>
-              <DropdownMenuItem onClick={() => toast("Export started")}>Export data</DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem variant="destructive">Archive customer</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => void copyLink()}>Copy link</DropdownMenuItem>
+              {onExport && <DropdownMenuItem onClick={onExport}>Export data</DropdownMenuItem>}
+              {onArchive && (
+                <>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem variant="destructive" onClick={onArchive}>
+                    Archive customer
+                  </DropdownMenuItem>
+                </>
+              )}
             </DropdownMenuContent>
           </DropdownMenu>
         </div>

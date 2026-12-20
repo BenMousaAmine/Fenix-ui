@@ -75,7 +75,7 @@ order = fenix.orders.create(
 ];
 
 function CodeSection({
-  eyebrow = "API",
+  eyebrow,
   title = "An API that reads like a sentence",
   description = "Typed SDKs for TypeScript and Python, clear errors and separate test environments.",
   points = [

@@ -5,6 +5,7 @@ import ProgressDemo from "@/components/docs/examples/progress-demo";
 import ProgressRingDemo from "@/components/docs/examples/progress-ring";
 import ProgressTones from "@/components/docs/examples/progress-tones";
 import SkeletonDemo from "@/components/docs/examples/skeleton-demo";
+import SkeletonTextDemo from "@/components/docs/examples/skeleton-text";
 import SpinnerDemo from "@/components/docs/examples/spinner-demo";
 import SpinnerSizes from "@/components/docs/examples/spinner-sizes";
 import ToastDemo from "@/components/docs/examples/toast-demo";
@@ -77,8 +78,21 @@ export const feedbackDocs: Record<string, ComponentDoc> = {
     usage: `import { Skeleton } from "@/components/ui/skeleton";
 
 <Skeleton className="h-4 w-48" />`,
-    examples: [{ id: "default", title: "Loading a card", description: "Match the shapes of the content that will replace it.", file: "skeleton-demo", component: SkeletonDemo }],
-    parts: [{ name: "Skeleton", description: "Hidden from screen readers. Announce the loading state elsewhere.", props: [], rest: { label: "the <div> element" } }],
+    examples: [
+      { id: "default", title: "Loading a card", description: "Match the shapes of the content that will replace it.", file: "skeleton-demo", component: SkeletonDemo },
+      { id: "text", title: "Same height as the text", description: "SkeletonText takes the line height of the text class you give it, so nothing moves when the content arrives.", file: "skeleton-text", component: SkeletonTextDemo },
+    ],
+    parts: [
+      { name: "Skeleton", description: "Hidden from screen readers. Announce the loading state elsewhere.", props: [], rest: { label: "the <div> element" } },
+      {
+        name: "SkeletonText",
+        description: "One line of text. Use the same text class as the real line.",
+        props: [
+          { name: "width", type: "string", default: `"w-full"`, description: "Width class of the bar." },
+          { name: "className", type: "string", description: "The text class of the line it stands for." },
+        ],
+      },
+    ],
   },
   alert: {
     usage: `import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";

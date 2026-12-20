@@ -2,7 +2,7 @@
 
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { findProduct, products, type Product } from "@/registry/fenix-ui/blocks/commerce-demo-data";
+import { findProduct, products, reviewDistribution, reviews, type Product } from "@/registry/fenix-ui/blocks/commerce-demo-data";
 import { ProductPage } from "@/registry/fenix-ui/blocks/product-page";
 import { RecentlyViewed } from "@/registry/fenix-ui/blocks/recently-viewed";
 import { ReviewsSummary } from "@/registry/fenix-ui/blocks/reviews-summary";
@@ -21,7 +21,7 @@ function ProductView() {
       <section id="reviews" className="scroll-mt-24 border-t border-border py-16">
         <BlockContainer>
           <h2 className="mb-8 text-title">Reviews</h2>
-          <ReviewsSummary />
+          <ReviewsSummary distribution={reviewDistribution} reviews={reviews} />
         </BlockContainer>
       </section>
       <section className="border-t border-border py-16">

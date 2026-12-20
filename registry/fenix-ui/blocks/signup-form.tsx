@@ -33,7 +33,7 @@ function SignupForm({ onSignup, loginHref = "#", termsHref = "#", privacyHref = 
   const [visible, setVisible] = useState(false);
   const [terms, setTerms] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [state, setState] = useState<"idle" | "loading" | "done">("idle");
+  const [state, setState] = useState<"idle" | "loading" | "done" | "failed">("idle");
   const passed = rules.filter((rule) => rule.test(password)).length;
   const valid = name.trim().length > 1 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && passed === rules.length && terms;
 
@@ -47,7 +47,7 @@ function SignupForm({ onSignup, loginHref = "#", termsHref = "#", privacyHref = 
       else await new Promise((resolve) => setTimeout(resolve, 800));
       setState("done");
     } catch {
-      setState("idle");
+      setState("failed");
     }
   };
 
@@ -123,6 +123,11 @@ function SignupForm({ onSignup, loginHref = "#", termsHref = "#", privacyHref = 
         {submitted && !valid && (
           <p role="alert" className="text-footnote text-danger-text">
             Check the highlighted fields.
+          </p>
+        )}
+        {state === "failed" && (
+          <p role="alert" className="text-footnote text-danger-text">
+            We couldn&apos;t create your account. Try again in a moment.
           </p>
         )}
         <Button type="submit" size="lg" loading={state === "loading"}>

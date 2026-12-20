@@ -29,7 +29,7 @@ function AppPageHeader({ title, description, meta, actions, tabs, activeTab, ren
           {description && <p className="text-body-sm text-muted-foreground">{description}</p>}
           {meta && <div className="mt-1 flex flex-wrap items-center gap-3 text-footnote text-muted-foreground">{meta}</div>}
         </div>
-        {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+        {actions && <div className="flex flex-wrap items-center gap-2 empty:hidden">{actions}</div>}
       </div>
       {tabs && (
         <nav aria-label="Page sections" className="-mb-px flex gap-1 overflow-x-auto [scrollbar-width:none]">

@@ -14,10 +14,11 @@ type StoriesProps = {
   stories?: ReadonlyArray<Story>;
   me?: SocialUser;
   duration?: number;
+  onCreate?: () => void;
   className?: string;
 };
 
-function Stories({ stories = demo, me = users[0] as SocialUser, duration = 5, className }: StoriesProps) {
+function Stories({ stories = demo, me = users[0] as SocialUser, duration = 5, onCreate, className }: StoriesProps) {
   const reduce = useReducedMotion();
   const [seen, setSeen] = useState<ReadonlySet<string>>(() => new Set(stories.filter((story) => story.seen).map((story) => story.userId)));
   const [open, setOpen] = useState<number | null>(null);
@@ -82,17 +83,19 @@ function Stories({ stories = demo, me = users[0] as SocialUser, duration = 5, cl
   return (
     <section data-slot="stories" aria-label="Stories" className={cn("flex flex-col gap-3", className)}>
       <ul className="flex gap-4 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
-        <li>
-          <button type="button" className="flex w-16 flex-col items-center gap-1.5 text-caption">
-            <span className="relative">
-              <SocialAvatar user={me} size="lg" ring="seen" className="bg-transparent" />
-              <span aria-hidden="true" className="absolute -bottom-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full bg-primary text-[13px] font-bold leading-none text-primary-foreground ring-2 ring-background">
-                +
+        {onCreate && (
+          <li>
+            <button type="button" onClick={onCreate} className="flex w-16 flex-col items-center gap-1.5 text-caption outline-none focus-visible:underline">
+              <span className="relative">
+                <SocialAvatar user={me} size="lg" ring="seen" className="bg-transparent" />
+                <span aria-hidden="true" className="absolute -bottom-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full bg-primary text-[13px] font-bold leading-none text-primary-foreground ring-2 ring-background">
+                  +
+                </span>
               </span>
-            </span>
-            <span className="w-full truncate text-center">Your story</span>
-          </button>
-        </li>
+              <span className="w-full truncate text-center">Your story</span>
+            </button>
+          </li>
+        )}
         {ordered.map(({ entry, index }) => {
           const user = findUser(entry.userId);
           const unseen = !seen.has(entry.userId);

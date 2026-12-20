@@ -40,7 +40,7 @@ function BookDemo({
   const [time, setTime] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [state, setState] = useState<"idle" | "loading" | "done">("idle");
+  const [state, setState] = useState<"idle" | "loading" | "done" | "failed">("idle");
 
   const valid = date && time && name.trim().length > 1 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
@@ -53,7 +53,7 @@ function BookDemo({
       else await new Promise((resolve) => setTimeout(resolve, 700));
       setState("done");
     } catch {
-      setState("idle");
+      setState("failed");
     }
   };
 
@@ -138,6 +138,11 @@ function BookDemo({
                     </label>
                     <Input id={`${id}-email`} type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="name@company.com" />
                   </div>
+                  {state === "failed" && (
+                    <p role="alert" className="text-footnote text-danger-text">
+                      We couldn&apos;t book this time. Pick another one or try again.
+                    </p>
+                  )}
                   <Button type="submit" size="lg" disabled={!valid} loading={state === "loading"} className="mt-auto">
                     Confirm demo
                   </Button>

@@ -1,15 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Cell, Pie, PieChart } from "recharts";
 import { cn } from "@/lib/utils";
 import { CategoryIcon } from "@/registry/fenix-ui/blocks/transaction-list";
 import { categories, money, type Category } from "@/registry/fenix-ui/blocks/fintech-demo-data";
 import { spring } from "@/registry/fenix-ui/lib/motion";
 import { Button } from "@/registry/fenix-ui/ui/button";
-import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/registry/fenix-ui/ui/chart";
+
+const SpendingChart = lazy(() => import("@/registry/fenix-ui/blocks/spending-chart").then((module) => ({ default: module.SpendingChart })));
 
 type Month = { label: string; spending: Partial<Record<Category, number>>; previous?: number };
 
@@ -34,7 +34,6 @@ function SpendingCategories({ months = defaultMonths, className }: { months?: Re
   );
   const total = rows.reduce((sum, row) => sum + row.value, 0);
   const previousTotal = previous ? Object.values(previous.spending).reduce((sum, value) => sum + (value ?? 0), 0) : null;
-  const config = Object.fromEntries(rows.map((row) => [row.category, { label: row.label, color: row.fill }])) satisfies ChartConfig;
   const focus = rows.find((row) => row.category === active);
 
   return (
@@ -55,16 +54,9 @@ function SpendingCategories({ months = defaultMonths, className }: { months?: Re
       </div>
       <div className="grid items-center gap-6 sm:grid-cols-[12rem_1fr]">
         <div className="relative mx-auto size-48">
-          <ChartContainer config={config} className="aspect-square size-48">
-            <PieChart>
-              <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel nameKey="category" valueFormatter={(value: number) => money(value)} />} />
-              <Pie data={rows} dataKey="value" nameKey="category" innerRadius={62} outerRadius={88} paddingAngle={2} cornerRadius={6} strokeWidth={0} onMouseLeave={() => setActive(null)} onMouseEnter={(_, slice) => setActive(rows[slice]?.category ?? null)}>
-                {rows.map((row) => (
-                  <Cell key={row.category} fill={row.fill} opacity={active && active !== row.category ? 0.35 : 1} />
-                ))}
-              </Pie>
-            </PieChart>
-          </ChartContainer>
+          <Suspense fallback={<div className="size-48" />}>
+            <SpendingChart rows={rows} active={active} onActiveChange={setActive} />
+          </Suspense>
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
             <span className="text-caption text-muted-foreground">{focus ? focus.label : "Total"}</span>
             <span className="text-title-sm tabular-nums">{money(focus ? focus.value : total)}</span>

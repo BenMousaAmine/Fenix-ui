@@ -56,7 +56,7 @@ function ComingSoon({
   const id = useId();
   const [parts, setParts] = useState<Parts | null>(null);
   const [email, setEmail] = useState("");
-  const [state, setState] = useState<"idle" | "loading" | "done">("idle");
+  const [state, setState] = useState<"idle" | "loading" | "done" | "failed">("idle");
 
   const end = launch?.getTime();
   useEffect(() => {
@@ -75,7 +75,7 @@ function ComingSoon({
       else await new Promise((resolve) => setTimeout(resolve, 600));
       setState("done");
     } catch {
-      setState("idle");
+      setState("failed");
     }
   };
 
@@ -123,6 +123,11 @@ function ComingSoon({
             </motion.form>
           )}
         </AnimatePresence>
+        {state === "failed" && (
+          <p role="alert" className="text-footnote mt-3 text-center text-white">
+            We couldn&apos;t add you to the list. Try again in a moment.
+          </p>
+        )}
       </div>
     </ShaderBackground>
   );

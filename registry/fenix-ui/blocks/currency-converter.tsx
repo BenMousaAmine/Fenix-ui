@@ -1,30 +1,29 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { lazy, Suspense, useId, useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { ArrowUpDown, Info } from "lucide-react";
-import { Line, LineChart, YAxis } from "recharts";
 import { cn } from "@/lib/utils";
 import { convert, money, rates } from "@/registry/fenix-ui/blocks/fintech-demo-data";
 import { spring } from "@/registry/fenix-ui/lib/motion";
 import { Button } from "@/registry/fenix-ui/ui/button";
-import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/registry/fenix-ui/ui/chart";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/fenix-ui/ui/select";
 
 const names: Record<string, string> = { EUR: "Euro", USD: "US dollar", GBP: "British pound", CHF: "Swiss franc", JPY: "Japanese yen", SEK: "Swedish krona" };
 const flags: Record<string, string> = { EUR: "🇪🇺", USD: "🇺🇸", GBP: "🇬🇧", CHF: "🇨🇭", JPY: "🇯🇵", SEK: "🇸🇪" };
 
-const config = { rate: { label: "Rate", color: "var(--chart-1)" } } satisfies ChartConfig;
+const RateChart = lazy(() => import("@/registry/fenix-ui/blocks/rate-chart").then((module) => ({ default: module.RateChart })));
 
 type CurrencyConverterProps = {
   defaultFrom?: string;
   defaultTo?: string;
   defaultAmount?: number;
   fee?: number;
+  onExchange?: (exchange: { from: string; to: string; amount: number }) => void;
   className?: string;
 };
 
-function CurrencyConverter({ defaultFrom = "USD", defaultTo = "EUR", defaultAmount = 1000, fee = 0.0035, className }: CurrencyConverterProps) {
+function CurrencyConverter({ defaultFrom = "USD", defaultTo = "EUR", defaultAmount = 1000, fee = 0.0035, onExchange, className }: CurrencyConverterProps) {
   const id = useId();
   const [from, setFrom] = useState(defaultFrom);
   const [to, setTo] = useState(defaultTo);
@@ -123,17 +122,15 @@ function CurrencyConverter({ defaultFrom = "USD", defaultTo = "EUR", defaultAmou
           <span className="text-muted-foreground">Last 30 days</span>
           <span className={cn("tabular-nums", change >= 0 ? "text-success-text" : "text-danger-text")}>{change.toLocaleString("en-US", { maximumFractionDigits: 2, signDisplay: "always" })}%</span>
         </div>
-        <ChartContainer config={config} className="aspect-auto h-20 w-full">
-          <LineChart data={history} margin={{ left: 0, right: 0, top: 4, bottom: 4 }}>
-            <YAxis hide domain={["dataMin", "dataMax"]} />
-            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel valueFormatter={(value: number) => value.toLocaleString("en-US", { maximumFractionDigits: digits })} />} />
-            <Line dataKey="rate" type="monotone" stroke="var(--color-rate)" strokeWidth={2} dot={false} />
-          </LineChart>
-        </ChartContainer>
+        <Suspense fallback={<div className="h-20" />}>
+          <RateChart history={history} digits={digits} />
+        </Suspense>
       </div>
-      <Button size="lg" disabled={amount <= 0}>
-        Exchange {money(amount, from)}
-      </Button>
+      {onExchange && (
+        <Button size="lg" disabled={amount <= 0} onClick={() => onExchange({ from, to, amount })}>
+          Exchange {money(amount, from)}
+        </Button>
+      )}
     </section>
   );
 }

@@ -19,7 +19,7 @@ type PageHeaderProps = {
 
 function PageHeader({
   breadcrumbs = [{ label: "Home", href: "#" }, { label: "Company", href: "#" }, { label: "About" }],
-  eyebrow = "About",
+  eyebrow,
   title = "We build tools for people who do real work",
   description = "We're 48 people across New York, Lisbon and Berlin. Since 2019 we've helped small teams work like big ones.",
   meta,

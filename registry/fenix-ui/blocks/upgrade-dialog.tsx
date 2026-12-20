@@ -11,6 +11,8 @@ import { Button } from "@/registry/fenix-ui/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/registry/fenix-ui/ui/dialog";
 import { SegmentedControl, SegmentedControlItem } from "@/registry/fenix-ui/ui/segmented-control";
 
+type UpgradeResult = { error: string } | void;
+
 type UpgradeDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -18,7 +20,7 @@ type UpgradeDialogProps = {
   reason?: string;
   seats?: number;
   plans?: ReadonlyArray<Plan>;
-  onUpgrade?: (plan: Plan["id"], billing: "monthly" | "yearly") => Promise<void> | void;
+  onUpgrade?: (plan: Plan["id"], billing: "monthly" | "yearly") => Promise<UpgradeResult> | UpgradeResult;
 };
 
 const money = (value: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: value % 1 ? 2 : 0, minimumFractionDigits: value % 1 ? 2 : 0, useGrouping: "always" }).format(value);
@@ -28,6 +30,7 @@ function UpgradeDialog({ open, onOpenChange, current = "pro", reason, seats = 12
   const [choice, setChoice] = useState<Plan["id"] | null>(null);
   const [step, setStep] = useState<"plans" | "confirm" | "done">("plans");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const picked = plans.find((plan) => plan.id === choice);
   const order = plans.map((plan) => plan.id);
 
@@ -35,6 +38,7 @@ function UpgradeDialog({ open, onOpenChange, current = "pro", reason, seats = 12
     if (!open) return;
     setStep("plans");
     setChoice(null);
+    setError(null);
   }, [open]);
 
   const price = (plan: Plan) => (billing === "yearly" ? plan.yearly : plan.monthly);
@@ -43,12 +47,26 @@ function UpgradeDialog({ open, onOpenChange, current = "pro", reason, seats = 12
 
   const confirm = async () => {
     if (!picked) return;
+    setError(null);
     setLoading(true);
-    if (onUpgrade) await onUpgrade(picked.id, billing);
-    else await new Promise((resolve) => setTimeout(resolve, 800));
-    setLoading(false);
-    setStep("done");
-    fireConfetti({ particleCount: 80, origin: { y: 0.6 } });
+    try {
+      const result = onUpgrade ? await onUpgrade(picked.id, billing) : await new Promise<void>((resolve) => setTimeout(resolve, 800));
+      if (result) {
+        setError(result.error);
+        return;
+      }
+      setStep("done");
+      fireConfetti({ particleCount: 80, origin: { y: 0.6 } });
+    } catch {
+      setError("We couldn't confirm the upgrade. Check your plan in settings before you try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const backToPlans = () => {
+    setError(null);
+    setStep("plans");
   };
 
   return (
@@ -151,8 +169,13 @@ function UpgradeDialog({ open, onOpenChange, current = "pro", reason, seats = 12
                   </div>
                 </dl>
                 <p className="text-caption text-muted-foreground">Charged to the Visa ending in 4242. You can switch back anytime in settings.</p>
+                {error && (
+                  <p role="alert" className="text-footnote text-danger-text">
+                    {error}
+                  </p>
+                )}
                 <div className="flex justify-between gap-2">
-                  <Button variant="ghost" onClick={() => setStep("plans")}>
+                  <Button variant="ghost" disabled={loading} onClick={backToPlans}>
                     <ArrowLeft />
                     Back
                   </Button>

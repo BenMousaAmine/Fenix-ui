@@ -39,7 +39,7 @@ function useAnimatedNumber(target: number) {
 const usd = (value: number) => value.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0, useGrouping: "always" });
 
 function PricingCalculator({
-  eyebrow = "Transparent pricing",
+  eyebrow,
   title = "Pay only for what you use",
   description = "Move the sliders and watch the price update. No hidden fees, cancel anytime.",
   seatPrice = 12,

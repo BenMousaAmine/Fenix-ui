@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { Sparkles } from "lucide-react";
+import { demoAction } from "@/components/showcase/demo-action";
 import { AuditLog } from "@/registry/fenix-ui/blocks/audit-log";
 import { ConnectedIntegrations } from "@/registry/fenix-ui/blocks/connected-integrations";
 import { EventLog } from "@/registry/fenix-ui/blocks/event-log";
@@ -34,7 +35,7 @@ export function SectorSaas() {
     <div>
       <BlockFrame name="workspace-switcher" title="Workspace switcher">
         <Pad width="max-w-xs">
-          <WorkspaceSwitcher />
+          <WorkspaceSwitcher onSettings={demoAction("Workspace settings")} onCreate={demoAction("Create workspace")} />
         </Pad>
       </BlockFrame>
       <Resettable
@@ -52,7 +53,7 @@ export function SectorSaas() {
       />
       <BlockFrame name="plan-usage" title="Plan and limits">
         <Pad width="max-w-3xl">
-          <PlanUsage />
+          <PlanUsage onManage={demoAction("Manage plan")} />
         </Pad>
       </BlockFrame>
       <BlockFrame name="upgrade-dialog" title="Upgrade dialog">
@@ -68,10 +69,10 @@ export function SectorSaas() {
       <Resettable name="event-log" title="Event log" render={(key) => <Pad><EventLog key={key} /></Pad>} />
       <BlockFrame name="audit-log" title="Audit log">
         <Pad width="max-w-3xl">
-          <AuditLog />
+          <AuditLog onExport={demoAction("Export CSV")} />
         </Pad>
       </BlockFrame>
-      <Resettable name="feature-flags" title="Feature flags" render={(key) => <Pad width="max-w-3xl"><FeatureFlags key={key} /></Pad>} />
+      <Resettable name="feature-flags" title="Feature flags" render={(key) => <Pad width="max-w-3xl"><FeatureFlags key={key} onCreate={demoAction("New flag")} /></Pad>} />
       <Resettable name="connected-integrations" title="Connected integrations" render={(key) => <Pad width="max-w-3xl"><ConnectedIntegrations key={key} /></Pad>} />
       <BlockFrame name="status-page" title="Status page">
         <Pad>

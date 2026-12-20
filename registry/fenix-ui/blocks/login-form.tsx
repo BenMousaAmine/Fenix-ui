@@ -13,12 +13,14 @@ import { Input } from "@/registry/fenix-ui/ui/input";
 type LoginFormProps = {
   onLogin?: (credentials: { email: string; password: string; remember: boolean }) => Promise<void> | void;
   onMagicLink?: (email: string) => Promise<void> | void;
+  onPasskey?: () => void;
+  onSso?: () => void;
   forgotHref?: string;
   signupHref?: string;
   className?: string;
 };
 
-function LoginForm({ onLogin, onMagicLink, forgotHref = "#", signupHref = "#", className }: LoginFormProps) {
+function LoginForm({ onLogin, onMagicLink, onPasskey, onSso, forgotHref = "#", signupHref = "#", className }: LoginFormProps) {
   const id = useId();
   const [mode, setMode] = useState<"password" | "magic">("password");
   const [email, setEmail] = useState("");
@@ -82,17 +84,25 @@ function LoginForm({ onLogin, onMagicLink, forgotHref = "#", signupHref = "#", c
   return (
     <div data-slot="login-form" className={cn("flex flex-col gap-6", className)}>
       <AuthHeading title="Welcome back" description="Sign in to your workspace." />
-      <div className="grid gap-2">
-        <Button variant="outline" type="button">
-          <Fingerprint />
-          Sign in with a passkey
-        </Button>
-        <Button variant="outline" type="button">
-          <Building2 />
-          Sign in with company SSO
-        </Button>
-      </div>
-      <AuthDivider />
+      {(onPasskey || onSso) && (
+        <>
+          <div className="grid gap-2">
+            {onPasskey && (
+              <Button variant="outline" type="button" onClick={onPasskey}>
+                <Fingerprint />
+                Sign in with a passkey
+              </Button>
+            )}
+            {onSso && (
+              <Button variant="outline" type="button" onClick={onSso}>
+                <Building2 />
+                Sign in with company SSO
+              </Button>
+            )}
+          </div>
+          <AuthDivider />
+        </>
+      )}
       <form onSubmit={submit} noValidate className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
           <label htmlFor={`${id}-email`} className="text-body-sm font-medium">

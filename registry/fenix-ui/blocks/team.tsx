@@ -18,7 +18,7 @@ function hueOf(name: string): number {
 }
 
 function Team({
-  eyebrow = "The team",
+  eyebrow,
   title = "The people behind Fenix",
   description = "Designers, engineers and support people who have worked in retail, agencies and banks.",
   people = [

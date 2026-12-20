@@ -114,10 +114,11 @@ function CrudAdmin({ title = "Products", description = "Create, edit and archive
   const confirmDelete = () => {
     if (!toDelete) return;
     const removed = toDelete;
+    const position = products.findIndex((product) => product.id === removed.id);
     setProducts((current) => current.filter((product) => product.id !== removed.id));
     setToDelete(null);
     toast(`${removed.name} deleted`, {
-      action: { label: "Undo", onClick: () => setProducts((current) => [removed, ...current]) },
+      action: { label: "Undo", onClick: () => setProducts((current) => current.toSpliced(position, 0, removed)) },
     });
   };
 

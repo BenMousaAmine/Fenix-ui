@@ -68,9 +68,11 @@ function Field({ id, label, error, children, className }: { id: string; label: s
   );
 }
 
+type OrderResult = string | { error: string } | void;
+
 type CheckoutProps = {
   lines?: ReadonlyArray<CartLine>;
-  onComplete?: (order: { address: Address; shipping: string; payment: string; total: number }) => Promise<string> | string | void;
+  onComplete?: (order: { address: Address; shipping: string; payment: string; total: number }) => Promise<OrderResult> | OrderResult;
   className?: string;
 };
 
@@ -88,6 +90,7 @@ function Checkout({ lines: provided, onComplete, className }: CheckoutProps) {
   const [newsletter, setNewsletter] = useState(true);
   const [touched, setTouched] = useState(false);
   const [placing, setPlacing] = useState(false);
+  const [paymentError, setPaymentError] = useState<string | null>(null);
   const [orderId, setOrderId] = useState<string | null>(null);
   const [paid, setPaid] = useState(0);
 
@@ -122,6 +125,7 @@ function Checkout({ lines: provided, onComplete, className }: CheckoutProps) {
   const go = (next: number) => {
     setDirection(next > step ? 1 : -1);
     setTouched(false);
+    setPaymentError(null);
     setStep(next);
   };
 
@@ -133,18 +137,28 @@ function Checkout({ lines: provided, onComplete, className }: CheckoutProps) {
       return;
     }
     if (step < 2) return go(step + 1);
+    setPaymentError(null);
     setPlacing(true);
-    const result = onComplete ? await onComplete({ address, shipping, payment, total: totals.total }) : await new Promise<string>((resolve) => setTimeout(() => resolve(`FX-${10500 + Math.floor(Math.random() * 400)}`), 900));
-    setPlacing(false);
-    setPaid(totals.total);
-    setOrderId(typeof result === "string" ? result : "FX-10511");
-    cart?.clear();
+    try {
+      const result: OrderResult = onComplete ? await onComplete({ address, shipping, payment, total: totals.total }) : await new Promise<string>((resolve) => setTimeout(() => resolve(`FX-${10500 + Math.floor(Math.random() * 400)}`), 900));
+      if (typeof result === "object") {
+        setPaymentError(result.error);
+        return;
+      }
+      setPaid(totals.total);
+      setOrderId(result ?? "");
+      cart?.clear();
+    } catch {
+      setPaymentError("We couldn't confirm the payment. Check your email for a confirmation before you try again.");
+    } finally {
+      setPlacing(false);
+    }
   };
 
   const input = (key: string, error?: string) => ({ id: `${id}-${key}`, "aria-invalid": touched && error ? true : undefined, "aria-describedby": touched && error ? `${id}-${key}-error` : undefined });
   const shown = (error?: string) => (touched ? error : undefined);
 
-  if (orderId) {
+  if (orderId !== null) {
     return (
       <section data-slot="checkout" className={cn("mx-auto flex w-full max-w-lg flex-col items-center gap-4 px-[var(--fenix-gutter)] py-16 text-center", className)} role="status">
         <motion.span initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={spring.delight} className="flex size-16 items-center justify-center rounded-3xl bg-success-soft text-success-text">
@@ -152,7 +166,12 @@ function Checkout({ lines: provided, onComplete, className }: CheckoutProps) {
         </motion.span>
         <h1 className="text-title-lg">Thanks, we got your order!</h1>
         <p className="text-body text-muted-foreground">
-          Your order number is <strong className="font-mono font-medium text-foreground">{orderId}</strong>. We sent a confirmation to {address.email || "your email"}.
+          {orderId && (
+            <>
+              Your order number is <strong className="font-mono font-medium text-foreground">{orderId}</strong>.{" "}
+            </>
+          )}
+          We sent a confirmation to {address.email || "your email"}.
         </p>
         <p className="text-body-sm text-muted-foreground">Total paid {price(paid)}</p>
         <Button onClick={() => { setOrderId(null); setStep(0); }}>Back to the store</Button>
@@ -166,7 +185,7 @@ function Checkout({ lines: provided, onComplete, className }: CheckoutProps) {
         <ol className="flex items-center gap-2 text-footnote" aria-label="Checkout steps">
           {steps.map((label, index) => (
             <li key={label} className="flex items-center gap-2">
-              <button type="button" disabled={index >= step} onClick={() => go(index)} aria-current={index === step ? "step" : undefined} className={cn("flex items-center gap-2 rounded-full py-1 pl-1 pr-3 transition-colors disabled:cursor-default", index === step ? "bg-fenix-blue-3 font-medium text-fenix-blue-11" : index < step ? "text-foreground hover:bg-accent" : "text-muted-foreground")}>
+              <button type="button" disabled={index >= step || placing} onClick={() => go(index)} aria-current={index === step ? "step" : undefined} className={cn("flex items-center gap-2 rounded-full py-1 pl-1 pr-3 transition-colors disabled:cursor-default", index === step ? "bg-fenix-blue-3 font-medium text-fenix-blue-11" : index < step ? "text-foreground hover:bg-accent" : "text-muted-foreground")}>
                 <span className={cn("flex size-6 items-center justify-center rounded-full text-caption font-semibold", index < step ? "bg-primary text-primary-foreground" : index === step ? "bg-primary text-primary-foreground" : "bg-muted")}>{index < step ? <Check className="size-3.5" aria-hidden="true" /> : index + 1}</span>
                 <span className={cn(index !== step && "sr-only sm:not-sr-only")}>{label}</span>
               </button>
@@ -295,9 +314,14 @@ function Checkout({ lines: provided, onComplete, className }: CheckoutProps) {
                   Check the highlighted fields.
                 </p>
               )}
+              {paymentError && (
+                <p role="alert" className="text-footnote text-danger-text">
+                  {paymentError}
+                </p>
+              )}
               <div className="flex items-center justify-between gap-3 border-t border-border pt-5">
                 {step > 0 ? (
-                  <Button type="button" variant="ghost" onClick={() => go(step - 1)}>
+                  <Button type="button" variant="ghost" disabled={placing} onClick={() => go(step - 1)}>
                     <ArrowLeft />
                     Back
                   </Button>

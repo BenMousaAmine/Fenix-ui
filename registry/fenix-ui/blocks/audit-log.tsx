@@ -6,7 +6,6 @@ import { CreditCard, Database, Download, KeyRound, Search, Settings, Users } fro
 import { cn } from "@/lib/utils";
 import { auditLog as demo, type AuditEntry } from "@/registry/fenix-ui/blocks/saas-demo-data";
 import { Button } from "@/registry/fenix-ui/ui/button";
-import { toast } from "@/registry/fenix-ui/ui/toast";
 
 const categories: ReadonlyArray<{ id: AuditEntry["category"]; label: string; icon: LucideIcon }> = [
   { id: "access", label: "Access", icon: KeyRound },
@@ -16,7 +15,7 @@ const categories: ReadonlyArray<{ id: AuditEntry["category"]; label: string; ico
   { id: "data", label: "Data", icon: Database },
 ];
 
-function AuditLog({ entries = demo, className }: { entries?: ReadonlyArray<AuditEntry>; className?: string }) {
+function AuditLog({ entries = demo, onExport, className }: { entries?: ReadonlyArray<AuditEntry>; onExport?: (entries: ReadonlyArray<AuditEntry>) => void; className?: string }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<AuditEntry["category"] | null>(null);
   const visible = entries.filter((entry) => (!category || entry.category === category) && `${entry.actor} ${entry.action} ${entry.target} ${entry.ip}`.toLowerCase().includes(query.trim().toLowerCase()));
@@ -29,10 +28,12 @@ function AuditLog({ entries = demo, className }: { entries?: ReadonlyArray<Audit
           <h2 className="text-body font-medium">Audit log</h2>
           <p className="text-footnote text-muted-foreground">Who did what in the workspace, kept for 365 days.</p>
         </div>
-        <Button variant="outline" size="sm" onClick={() => toast.success(`Exporting ${visible.length} ${visible.length === 1 ? "event" : "events"}. We'll email you the file.`)}>
-          <Download />
-          Export CSV
-        </Button>
+        {onExport && (
+          <Button variant="outline" size="sm" onClick={() => onExport(visible)}>
+            <Download />
+            Export CSV
+          </Button>
+        )}
       </div>
       <div className="flex flex-col gap-3">
         <div className="relative">

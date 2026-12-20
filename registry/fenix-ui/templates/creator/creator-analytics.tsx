@@ -1,5 +1,3 @@
-"use client";
-
 import { CreatorStats } from "@/registry/fenix-ui/blocks/creator-stats";
 
 export default function CreatorAnalytics() {

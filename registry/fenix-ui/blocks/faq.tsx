@@ -16,7 +16,7 @@ type FaqProps = {
 };
 
 function Faq({
-  eyebrow = "FAQ",
+  eyebrow,
   title = "Everything you want to know",
   description = "If the answer isn't here, message us: we reply in 6 minutes on average.",
   items = [

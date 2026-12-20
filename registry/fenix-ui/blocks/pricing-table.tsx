@@ -36,7 +36,7 @@ function Value({ value }: { value: Cell }) {
 }
 
 function PricingTable({
-  eyebrow = "Compare plans",
+  eyebrow,
   title = "Every feature, plan by plan",
   description = "Every plan includes updates, daily backups and the mobile app.",
   plans = [

@@ -21,7 +21,7 @@ const kindBadge: Record<ChangeKind, { label: string; variant: "success" | "soft"
 };
 
 function Changelog({
-  eyebrow = "Changelog",
+  eyebrow,
   title = "What's changed",
   description = "We ship every week. Here's everything, in order.",
   releases = [

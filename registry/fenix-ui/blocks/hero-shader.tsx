@@ -22,11 +22,7 @@ function HeroShader({
   description = "Deploy to 40 regions with one command. Fenix balances traffic, heals nodes and shows you every request in real time.",
   primary = { label: "Deploy now", href: "#" },
   secondary = { label: "Read the docs", href: "#" },
-  stats = [
-    { value: "99.99%", label: "guaranteed uptime" },
-    { value: "40", label: "regions worldwide" },
-    { value: "12 ms", label: "average latency" },
-  ],
+  stats = [],
   colors = ["#2b6bff", "#7c5cff", "#0b1020", "#22b8cf"],
   shader = "mesh",
   className,
@@ -50,16 +46,18 @@ function HeroShader({
             {secondary.label}
           </a>
         </Reveal>
-        <Reveal delay={0.24} className="mt-16 w-full max-w-3xl">
-          <dl data-material="liquid-clear" className="grid grid-cols-3 divide-x divide-white/15 rounded-3xl border-solid px-2 py-5">
-            {stats.map((stat) => (
-              <div key={stat.label} className="flex flex-col items-center gap-1 px-2">
-                <dt className="order-2 text-footnote text-white/65">{stat.label}</dt>
-                <dd className="order-1 text-title tabular-nums sm:text-title-lg">{stat.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
+        {stats.length > 0 && (
+          <Reveal delay={0.24} className="mt-16 w-full max-w-3xl">
+            <dl data-material="liquid-clear" className="grid grid-cols-3 divide-x divide-white/15 rounded-3xl border-solid px-2 py-5">
+              {stats.map((stat) => (
+                <div key={stat.label} className="flex flex-col items-center gap-1 px-2">
+                  <dt className="order-2 text-footnote text-white/65">{stat.label}</dt>
+                  <dd className="order-1 text-title tabular-nums sm:text-title-lg">{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+        )}
       </BlockContainer>
     </ShaderBackground>
   );

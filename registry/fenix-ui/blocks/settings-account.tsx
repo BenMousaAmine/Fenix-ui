@@ -52,7 +52,14 @@ function PasswordStrength({ password }: { password: string }) {
   );
 }
 
-function SettingsAccount({ email = "emma@fenix.example", className }: { email?: string; className?: string }) {
+type SettingsAccountProps = {
+  email?: string;
+  onChangeEmail?: () => void;
+  onDeleteAccount?: () => void;
+  className?: string;
+};
+
+function SettingsAccount({ email = "emma@fenix.example", onChangeEmail, onDeleteAccount, className }: SettingsAccountProps) {
   const id = useId();
   const [passwords, setPasswords] = useState({ current: "", next: "", confirm: "" });
   const [twoFactor, setTwoFactor] = useState(false);
@@ -90,9 +97,11 @@ function SettingsAccount({ email = "emma@fenix.example", className }: { email?: 
           }
           description="We'll send a confirmation link to the new address."
           action={
-            <Button variant="outline" size="sm" onClick={() => toast("Confirmation link sent")}>
-              Change email
-            </Button>
+            onChangeEmail && (
+              <Button variant="outline" size="sm" onClick={onChangeEmail}>
+                Change email
+              </Button>
+            )
           }
         />
       </SettingsSection>
@@ -175,34 +184,36 @@ function SettingsAccount({ email = "emma@fenix.example", className }: { email?: 
           </Button>
         )}
       </SettingsSection>
-      <SettingsSection title="Danger zone">
-        <ActionPanelGroup>
-          <ActionPanel
-            tone="danger"
-            title="Delete account"
-            description="We delete your profile and personal data. Workspace documents stay with the team."
-            action={
-              <AlertDialog onOpenChange={() => setConfirmText("")}>
-                <AlertDialogTrigger render={<Button variant="destructive" size="sm" />}>Delete account</AlertDialogTrigger>
-                <AlertDialogContent>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle>Permanently delete your account?</AlertDialogTitle>
-                    <AlertDialogDescription>This can&apos;t be undone. Type DELETE to confirm.</AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <label htmlFor={`${id}-confirm-delete`} className="sr-only">
-                    Type DELETE to confirm
-                  </label>
-                  <Input id={`${id}-confirm-delete`} value={confirmText} onChange={(event) => setConfirmText(event.target.value)} placeholder="DELETE" autoComplete="off" />
-                  <AlertDialogFooter>
-                    <AlertDialogClose render={<Button variant="outline" />}>Cancel</AlertDialogClose>
-                    <AlertDialogClose render={<Button variant="destructive" disabled={confirmText !== "DELETE"} onClick={() => toast("Deletion request received")} />}>Delete forever</AlertDialogClose>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
-            }
-          />
-        </ActionPanelGroup>
-      </SettingsSection>
+      {onDeleteAccount && (
+        <SettingsSection title="Danger zone">
+          <ActionPanelGroup>
+            <ActionPanel
+              tone="danger"
+              title="Delete account"
+              description="We delete your profile and personal data. Workspace documents stay with the team."
+              action={
+                <AlertDialog onOpenChange={() => setConfirmText("")}>
+                  <AlertDialogTrigger render={<Button variant="destructive" size="sm" />}>Delete account</AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Permanently delete your account?</AlertDialogTitle>
+                      <AlertDialogDescription>This can&apos;t be undone. Type DELETE to confirm.</AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <label htmlFor={`${id}-confirm-delete`} className="sr-only">
+                      Type DELETE to confirm
+                    </label>
+                    <Input id={`${id}-confirm-delete`} value={confirmText} onChange={(event) => setConfirmText(event.target.value)} placeholder="DELETE" autoComplete="off" />
+                    <AlertDialogFooter>
+                      <AlertDialogClose render={<Button variant="outline" />}>Cancel</AlertDialogClose>
+                      <AlertDialogClose render={<Button variant="destructive" disabled={confirmText !== "DELETE"} onClick={onDeleteAccount} />}>Delete forever</AlertDialogClose>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              }
+            />
+          </ActionPanelGroup>
+        </SettingsSection>
+      )}
       <Dialog open={setupOpen} onOpenChange={setSetupOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
