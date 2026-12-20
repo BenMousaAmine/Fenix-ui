@@ -7,7 +7,7 @@
   <img src=".github/images/looks.webp" width="1200" alt="The Fenix UI site changing look: a photo, a music player, a payment card and a calendar switch color, font, corners and light together.">
 </picture>
 
-One page, six looks. Only the theme changes.
+One page, six looks. Only the theme changes. **[Try it live on fenix-ui.aminehub.com](https://fenix-ui.aminehub.com)**
 
 Fenix UI gives you 62 components, 161 blocks, 124 effects and 6 complete apps for React and Tailwind CSS 4. You add them with the shadcn command, the code lands in your project, and it is yours to change. Free under the MIT license.
 
@@ -126,7 +126,7 @@ Every page arrives as a route in your project. `npx shadcn@latest add @fenix-ui/
 
 ## Make it yours
 
-The site in this repository has a panel where you choose color, corners, font, grays and glass, and the whole site changes while you do. When you like it, copy the theme and paste it after the Fenix import. That is all a theme is: one block of CSS variables.
+[The site](https://fenix-ui.aminehub.com) has a panel where you choose color, corners, font, grays and glass, and the whole site changes while you do. When you like it, copy the theme and paste it after the Fenix import. That is all a theme is: one block of CSS variables.
 
 To offer the same choice inside your app, add the ready-made panel:
 
