@@ -10,6 +10,7 @@ import { addCommand } from "@/components/showcase/site-links";
 
 export const metadata: Metadata = {
   title: "Theming · Docs · Fenix UI",
+  description: "Change color, corners, grays and font of every Fenix UI component with one block of CSS variables, in light and dark mode.",
 };
 
 const sections = [

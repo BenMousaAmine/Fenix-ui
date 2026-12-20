@@ -8,6 +8,7 @@ import { templates } from "@/components/showcase/templates-meta";
 
 export const metadata: Metadata = {
   title: "Introduction · Docs · Fenix UI",
+  description: "What Fenix UI is: React components, blocks and effects you copy into your project with shadcn, by hand or with Claude Code.",
 };
 
 const sections = [

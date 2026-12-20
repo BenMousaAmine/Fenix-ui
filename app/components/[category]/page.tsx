@@ -26,7 +26,8 @@ function find(slug: string) {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { category } = await params;
-  return { title: `${find(category)?.title ?? "Components"} · Components · Fenix UI` };
+  const meta = find(category);
+  return { title: `${meta?.title ?? "Components"} · Components · Fenix UI`, description: meta && `${meta.description} React components for Tailwind CSS 4 and shadcn.` };
 }
 
 export default async function ComponentCategoryPage({ params }: Params) {

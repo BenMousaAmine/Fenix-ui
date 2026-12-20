@@ -9,6 +9,7 @@ import { templates } from "@/components/showcase/templates-meta";
 
 export const metadata: Metadata = {
   title: "Templates · Fenix UI",
+  description: "Six complete React apps to start from: bank, store, AI assistant, SaaS site, SaaS app and social feed. Open them full screen and copy the command.",
 };
 
 const screenGroups = ["Main screens", "Settings", "Authentication", "Work", "System states"] as const;

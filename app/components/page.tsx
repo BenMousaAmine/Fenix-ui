@@ -9,6 +9,7 @@ import { buttonVariants } from "@/registry/fenix-ui/ui/button";
 
 export const metadata: Metadata = {
   title: "Components · Fenix UI",
+  description: "62 React components for Tailwind CSS 4, built on Base UI and installed with shadcn. Live examples, variants and props for each one.",
 };
 
 export default function ComponentsPage() {

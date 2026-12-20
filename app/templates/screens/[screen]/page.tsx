@@ -16,7 +16,8 @@ function find(slug: string) {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { screen } = await params;
-  return { title: `${find(screen)?.title ?? "Screen"} · Fenix UI` };
+  const meta = find(screen);
+  return { title: `${meta?.title ?? "Screen"} · Fenix UI`, description: meta?.description };
 }
 
 export default async function ScreenPage({ params }: Params) {

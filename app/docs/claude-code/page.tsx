@@ -8,6 +8,7 @@ import { commands } from "@/components/showcase/site-links";
 
 export const metadata: Metadata = {
   title: "With Claude Code · Docs · Fenix UI",
+  description: "Install the Fenix design skill and ask Claude Code for a page in your own words. It thinks about who the page is for before it picks components.",
 };
 
 const sections = [

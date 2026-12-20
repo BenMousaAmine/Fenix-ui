@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/showcase/site-header";
 
 export const metadata: Metadata = {
   title: "Blocks · Fenix UI",
+  description: "161 React blocks for Tailwind CSS 4 and shadcn: landing pages, dashboards, checkout, banking, AI chat, social feeds and more.",
 };
 
 export default function BlocksPage() {

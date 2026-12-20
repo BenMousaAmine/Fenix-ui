@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/showcase/site-header";
 
 export const metadata: Metadata = {
   title: "Accessibility · Docs · Fenix UI",
+  description: "How Fenix UI components handle reduced motion, less transparency, more contrast and the keyboard.",
 };
 
 const sections = [

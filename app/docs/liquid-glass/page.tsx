@@ -10,6 +10,7 @@ import { addCommand } from "@/components/showcase/site-links";
 
 export const metadata: Metadata = {
   title: "Liquid Glass · Docs · Fenix UI",
+  description: "Turn on Liquid Glass in a React app: the two layers, the setup, the settings and what each browser shows.",
 };
 
 const sections = [

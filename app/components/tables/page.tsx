@@ -14,6 +14,7 @@ import { Toaster } from "@/registry/fenix-ui/ui/toast";
 
 export const metadata: Metadata = {
   title: "Tables · Fenix UI",
+  description: "React data tables with sorting, filters, pagination, server-side data and cards on mobile, for Tailwind CSS 4 and shadcn.",
 };
 
 const sections = [

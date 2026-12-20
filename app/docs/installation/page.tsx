@@ -10,6 +10,7 @@ import { addCommand } from "@/components/showcase/site-links";
 
 export const metadata: Metadata = {
   title: "Installation · Docs · Fenix UI",
+  description: "Add Fenix UI to a Next.js app with Tailwind CSS 4 and shadcn: connect the registry, set the theme and add the first component.",
 };
 
 const sections = [

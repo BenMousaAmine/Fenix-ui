@@ -13,6 +13,7 @@ import { Typography } from "@/components/showcase/typography";
 
 export const metadata: Metadata = {
   title: "Foundations · Docs · Fenix UI",
+  description: "The colors, type, spacing, corners, shadows and motion that every Fenix UI component is built on.",
 };
 
 const sections = [

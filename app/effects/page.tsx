@@ -19,6 +19,7 @@ import { Toaster } from "@/registry/fenix-ui/ui/toast";
 
 export const metadata: Metadata = {
   title: "Effects · Fenix UI",
+  description: "124 React effects: shaders, backgrounds, text and pointer effects that stop when motion is reduced and pause off screen.",
 };
 
 const sections = [

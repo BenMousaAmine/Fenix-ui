@@ -15,6 +15,7 @@ import { Toaster } from "@/registry/fenix-ui/ui/toast";
 
 export const metadata: Metadata = {
   title: "Liquid Glass · Fenix UI",
+  description: "Liquid Glass for React: surfaces that bend what is behind them, a lab to tune the glass, and a solid version for less transparency.",
 };
 
 const sections = [

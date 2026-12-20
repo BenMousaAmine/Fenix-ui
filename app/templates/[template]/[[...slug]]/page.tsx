@@ -19,7 +19,7 @@ function resolve(template: string, slug?: Array<string>) {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { template, slug } = await params;
   const { meta, page } = resolve(template, slug);
-  return { title: `${page?.title ?? "Page"} · ${meta?.title ?? "Template"} · Fenix UI` };
+  return { title: `${page?.title ?? "Page"} · ${meta?.title ?? "Template"} · Fenix UI`, description: meta?.description };
 }
 
 export default async function TemplatePage({ params }: Params) {

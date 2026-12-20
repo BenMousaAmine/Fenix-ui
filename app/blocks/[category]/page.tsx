@@ -127,7 +127,8 @@ function find(slug: string) {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { category } = await params;
-  return { title: `${find(category)?.title ?? "Blocks"} · Blocks · Fenix UI` };
+  const meta = find(category);
+  return { title: `${meta?.title ?? "Blocks"} · Blocks · Fenix UI`, description: meta && `${meta.description} React blocks for Tailwind CSS 4 and shadcn.` };
 }
 
 export default async function BlockCategoryPage({ params }: Params) {

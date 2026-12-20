@@ -8,6 +8,7 @@ import { Toaster } from "@/registry/fenix-ui/ui/toast";
 
 export const metadata: Metadata = {
   title: "Configurator · Fenix UI",
+  description: "Pick a React component, change its options, see the result live in your theme and copy the code.",
 };
 
 export default function ConfiguratorPage() {
