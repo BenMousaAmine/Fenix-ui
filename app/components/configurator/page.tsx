@@ -20,7 +20,7 @@ export default function ConfiguratorPage() {
             <ArrowLeft className="size-4" aria-hidden="true" />
             Components
           </Link>
-          <p className="mt-6 font-mono text-caption uppercase tracking-widest text-primary">Fenix UI · configurator</p>
+          <p className="mt-6 text-body-sm text-muted-foreground">Fenix UI · configurator</p>
           <h1 className="mt-4 max-w-[18ch] text-display text-balance">Try every variant, copy the code.</h1>
           <p className="mt-6 max-w-prose text-body-lg text-muted-foreground">
             Pick a component, change its options and see the result live, with your theme. The code updates as you choose.

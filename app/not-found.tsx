@@ -23,7 +23,7 @@ export default function NotFound() {
       <SiteHeader current="home" sections={[]} />
       <main className="mx-auto flex max-w-content flex-col gap-12 px-[var(--fenix-gutter)] pb-24 pt-16">
         <div className="flex flex-col gap-5">
-          <p className="font-mono text-caption uppercase tracking-widest text-primary">404 · Not found</p>
+          <p className="text-body-sm text-muted-foreground">404 · Not found</p>
           <h1 className="max-w-[20ch] text-display text-balance">This page is not here.</h1>
           <p className="max-w-prose text-body-lg text-muted-foreground">
             It may have moved when the site was reorganized. Search with <Kbd>⌘K</Kbd> or pick a place to start.

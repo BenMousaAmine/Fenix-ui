@@ -1,7 +1,7 @@
 import { componentHref } from "@/components/docs/coverage";
 import { blockCategories, componentCategories } from "@/components/showcase/catalog";
 import { blockAnchors, blockItems, componentItems, effectLinks, pieceCategories, toolingLinks } from "@/components/showcase/catalog-meta";
-import { docsPages } from "@/components/showcase/docs";
+import { docsPages } from "@/components/showcase/docs-pages";
 import { screens } from "@/components/showcase/screens-meta";
 import { templates } from "@/components/showcase/templates-meta";
 import registry from "@/registry.json";

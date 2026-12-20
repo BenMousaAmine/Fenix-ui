@@ -5,7 +5,7 @@ const steps = [
   {
     title: "Install the mode",
     body: "It brings the CSS, the useLiquidGlass hook, the settings panel and the lens engine. Fenix base and ThemeScript come with it.",
-    command: "npx shadcn add @fenix-ui/liquid-glass",
+    command: "npx shadcn@latest add @fenix-ui/liquid-glass",
   },
   {
     title: "Import the CSS",

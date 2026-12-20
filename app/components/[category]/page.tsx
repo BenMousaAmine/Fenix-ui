@@ -61,10 +61,10 @@ export default async function ComponentCategoryPage({ params }: Params) {
               ))}
             </ul>
           </CatalogHero>
-          {entries.map((entry, index) => {
+          {entries.map((entry) => {
             const Demo = entry.example?.component;
             return (
-              <Section key={entry.name} id={entry.name} eyebrow={`${String(index + 1).padStart(2, "0")} · @fenix-ui/${entry.name}`} title={entry.info.title} description={entry.info.description}>
+              <Section key={entry.name} id={entry.name} eyebrow={`@fenix-ui/${entry.name}`} title={entry.info.title} description={entry.info.description}>
                 <div className="flex flex-col gap-4">
                   {entry.example && Demo && (
                     <ExampleFrame code={entry.example.code} lines={entry.example.lines} backdrop={entry.example.backdrop}>

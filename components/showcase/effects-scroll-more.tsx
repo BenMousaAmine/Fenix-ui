@@ -72,7 +72,7 @@ export function EffectsScrollMore() {
         <span className="font-mono text-caption text-muted-foreground">hero-parallax · scroll</span>
         <div className="overflow-hidden rounded-3xl border border-border">
           <HeroParallax cards={cards}>
-            <p className="font-mono text-caption uppercase tracking-widest text-primary">Customers</p>
+            <p className="text-body-sm text-muted-foreground">Customers</p>
             <h3 className="mt-3 max-w-xl text-display-sm">Fifteen products built with Fenix</h3>
           </HeroParallax>
         </div>

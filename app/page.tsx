@@ -1,22 +1,21 @@
 import type { Metadata } from "next";
 import { libraryCounts } from "@/components/showcase/docs";
-import { Landing } from "@/components/showcase/landing";
-import { screens } from "@/components/showcase/screens-meta";
+import { Landing } from "@/components/showcase/landing/landing";
 import { SiteFooter } from "@/components/showcase/site-footer";
 import { SiteHeader } from "@/components/showcase/site-header";
 
 export const metadata: Metadata = {
-  title: "Fenix UI · Everything your interface needs, in one library",
-  description: "Tokens, components, blocks, templates, effects and liquid glass for React, compatible with Tailwind CSS and shadcn. Build by hand or with AI.",
+  title: "Fenix UI · Components that look like yours",
+  description: "A React library of components, blocks, templates, effects and glass that follow your theme. Works with Tailwind CSS and shadcn, by hand or with Claude Code.",
 };
 
 export default function HomePage() {
-  const counts = libraryCounts();
+  const { components, blocks } = libraryCounts();
   return (
     <>
       <SiteHeader current="home" sections={[]} />
       <main>
-        <Landing counts={{ ...counts, screens: screens.length }} />
+        <Landing components={components} blocks={blocks} />
       </main>
       <SiteFooter />
     </>

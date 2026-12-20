@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { Check, Copy, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { LookDrawer } from "@/components/showcase/look/look-panel";
 import { CopyCommand } from "@/components/showcase/copy-command";
 import { Scene } from "@/components/showcase/scene";
 import { initialValues, specs, type Control, type Spec, type Value, type Values } from "@/components/showcase/configurator-specs";
-import { ThemeCustomizer } from "@/registry/fenix-ui/components/theme-customizer";
 import { Button } from "@/registry/fenix-ui/ui/button";
 import { Input } from "@/registry/fenix-ui/ui/input";
 import { SegmentedControl, SegmentedControlItem } from "@/registry/fenix-ui/ui/segmented-control";
@@ -182,7 +182,7 @@ export function Configurator() {
                 </SegmentedControlItem>
               ))}
             </SegmentedControl>
-            <ThemeCustomizer />
+            <LookDrawer />
           </div>
         </div>
         {activeStage === "scene" ? (
@@ -217,7 +217,7 @@ export function Configurator() {
 
       <div className="flex min-w-0 flex-col gap-4 lg:col-start-2 lg:row-start-2">
         <CodeBlock code={spec.code(values)} />
-        <CopyCommand command={`npx shadcn add @fenix-ui/${spec.item}`} />
+        <CopyCommand command={`npx shadcn@latest add @fenix-ui/${spec.item}`} />
       </div>
     </div>
   );

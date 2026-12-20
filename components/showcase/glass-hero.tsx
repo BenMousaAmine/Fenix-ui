@@ -28,7 +28,7 @@ export function GlassHero() {
   return (
     <div className="mx-auto grid max-w-content items-center gap-10 px-[var(--fenix-gutter)] pb-16 pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:pt-20">
       <div>
-        <p className="font-mono text-caption uppercase tracking-widest text-primary">Fenix UI · liquid glass</p>
+        <p className="text-body-sm text-muted-foreground">Fenix UI · liquid glass</p>
         <h1 className="mt-4 max-w-[14ch] text-display text-balance">Glass that bends light.</h1>
         <p className="mt-6 max-w-prose text-body-lg text-muted-foreground">
           Real refraction at the edge, specular highlights, floating bars and controls made of glass, in the style of iOS and macOS. With solid fallbacks for every browser and for people who prefer less transparency.

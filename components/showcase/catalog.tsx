@@ -65,7 +65,7 @@ export function CatalogShell({ area, current, item, children }: { area: Area; cu
       <aside className="hidden border-r border-border xl:block">
         <div data-glass-layer="" className="sticky top-28 [:root[data-liquid-glass]_&]:m-3 [:root[data-liquid-glass]_&]:overflow-hidden [:root[data-liquid-glass]_&]:rounded-[1.75rem]">
           <nav aria-label={area === "components" ? "Component categories" : "Block categories"} className="flex max-h-[calc(100dvh-8rem)] flex-col gap-0.5 overflow-y-auto px-4 py-8">
-            <p className="px-3 pb-2 text-caption font-semibold uppercase tracking-wider text-muted-foreground">{area === "components" ? "Components" : "Blocks"}</p>
+            <p className="px-3 pb-2 text-body-sm font-semibold">{area === "components" ? "Components" : "Blocks"}</p>
             {links.map((link) => (
               <Fragment key={link.href}>
                 <Link href={link.href} aria-current={state(link.slug)} className="flex items-center justify-between gap-2 rounded-lg px-3 py-1.5 text-body-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current]:font-medium aria-[current]:text-foreground aria-[current=page]:bg-accent">
@@ -87,7 +87,7 @@ export function CatalogShell({ area, current, item, children }: { area: Area; cu
             ))}
             {extras[area].length > 0 && (
               <>
-                <p className="mt-6 px-3 pb-2 text-caption font-semibold uppercase tracking-wider text-muted-foreground">More</p>
+                <p className="mt-6 px-3 pb-2 text-body-sm font-semibold">More</p>
                 {extras[area].map((link) => (
                   <Link key={link.href} href={link.href} className="rounded-lg px-3 py-1.5 text-body-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
                     {link.label}
@@ -115,7 +115,7 @@ export function CatalogShell({ area, current, item, children }: { area: Area; cu
 export function CatalogHero({ eyebrow, title, description, children }: { eyebrow: string; title: string; description: string; children?: ReactNode }) {
   return (
     <div className="mx-auto max-w-content px-[var(--fenix-gutter)] pb-12 pt-14">
-      <p className="font-mono text-caption uppercase tracking-widest text-primary">{eyebrow}</p>
+      <p className="text-body-sm text-muted-foreground">{eyebrow}</p>
       <h1 className="mt-4 max-w-[20ch] text-display text-balance">{title}</h1>
       <p className="mt-6 max-w-prose text-body-lg text-muted-foreground">{description}</p>
       {children}
@@ -127,7 +127,7 @@ export function CatalogGroup({ id, eyebrow, title, description }: { id: string; 
   return (
     <div id={id} className="scroll-mt-28 border-t border-border bg-muted/30">
       <div className="mx-auto max-w-content px-[var(--fenix-gutter)] py-14">
-        <p className="font-mono text-caption uppercase tracking-widest text-primary">{eyebrow}</p>
+        <p className="text-body-sm text-muted-foreground">{eyebrow}</p>
         <h2 className="mt-2 text-title-lg">{title}</h2>
         <p className="mt-2 max-w-prose text-body text-muted-foreground">{description}</p>
       </div>
@@ -174,7 +174,7 @@ export function BlockList({ names, links }: { names: ReadonlyArray<string>; link
       {names.map((name) => {
         const info = itemInfo(name);
         return (
-          <li key={name} id={name} className="flex scroll-mt-28 flex-col gap-3 rounded-3xl border border-border bg-card p-5">
+          <li key={name} id={name} className="flex min-w-0 scroll-mt-28 flex-col gap-3 rounded-3xl border border-border bg-card p-5">
             <div className="flex flex-col gap-1">
               <h3 className="text-body font-semibold">{info.title}</h3>
               <p className="text-body-sm text-muted-foreground">{info.description}</p>
@@ -188,7 +188,7 @@ export function BlockList({ names, links }: { names: ReadonlyArray<string>; link
               ))}
             </div>
             <div className="mt-auto flex min-w-0">
-              <CopyCommand command={`npx shadcn add @fenix-ui/${name}`} />
+              <CopyCommand command={`npx shadcn@latest add @fenix-ui/${name}`} />
             </div>
           </li>
         );

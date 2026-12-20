@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../design";
 @import "../registry/fenix-ui/tokens/index.css";
 @import "../registry/fenix-ui/tokens/liquid-glass.css";
 
@@ -16,4 +17,20 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+@media (width >= 80rem) {
+  body:has([data-look-panel]) {
+    padding-right: 18rem;
+  }
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { DocHeader, DocsShell, DocSection, InlineCode, NextLinks } from "@/components/showcase/docs";
+import { DocsShell } from "@/components/showcase/docs";
+import { DocSection, DocTitle, InlineCode } from "@/components/showcase/docs-prose";
 import { SiteFooter } from "@/components/showcase/site-footer";
 import { SiteHeader } from "@/components/showcase/site-header";
 
@@ -7,45 +8,37 @@ export const metadata: Metadata = {
   title: "Accessibility · Docs · Fenix UI",
 };
 
+const sections = [
+  { id: "motion", title: "Motion" },
+  { id: "transparency", title: "Transparency" },
+  { id: "contrast", title: "Contrast" },
+  { id: "keyboard", title: "Keyboard" },
+];
+
 export default function DocsAccessibilityPage() {
   return (
     <>
       <SiteHeader current="docs" sections={[]} />
       <main>
-        <DocsShell current="accessibility">
-          <DocHeader eyebrow="Docs · Guides" title="Accessibility" lead="Fenix UI follows the settings people already chose on their device: less motion, less transparency, more contrast. Nothing to turn on." />
+        <DocsShell current="accessibility" sections={sections}>
+          <DocTitle title="Accessibility">Fenix follows what people already chose on their device. There is nothing to turn on.</DocTitle>
           <DocSection id="motion" title="Motion">
+            <p>For people who ask for less motion, springs become short fades of 150 to 200 ms. Things still change, they just stop travelling across the screen. Backgrounds and effects that loop stop too, and for everyone they pause when they leave the screen.</p>
             <p>
-              Interface motion uses springs. With <InlineCode>prefers-reduced-motion</InlineCode> the spring curve becomes a short ease out and durations drop to 150 to 200 ms, so things still change state without travelling across the screen. Motion components follow the same setting through <InlineCode>MotionConfig reducedMotion=&quot;user&quot;</InlineCode>.
+              Pieces built with Motion follow the same setting when you wrap the app in <InlineCode>MotionConfig reducedMotion=&quot;user&quot;</InlineCode>.
             </p>
-            <p>Effects that loop, such as backgrounds and marquees, stop when motion is reduced and pause when they leave the screen.</p>
           </DocSection>
           <DocSection id="transparency" title="Transparency">
             <p>
-              Every material has a solid fallback. It applies with <InlineCode>prefers-reduced-transparency</InlineCode>, or when you set <InlineCode>data-transparency=&quot;reduced&quot;</InlineCode> on the html element. The <strong>Reduce transparency</strong> toggle in the base does exactly that, and remembers the choice.
+              Every glass surface has a solid version. It appears when the device asks for less transparency, or when you set <InlineCode>data-transparency=&quot;reduced&quot;</InlineCode> on the html element. The base includes a toggle that does it and remembers. This site has it at the bottom of every page.
             </p>
           </DocSection>
-          <DocSection id="contrast" title="Contrast and color">
-            <p>
-              Text colors are picked from the scales so that body text stays at 4.5:1 or more on its background. The theme panel shows the contrast of your primary button and of colored text as you change the theme.
-            </p>
-            <p>
-              With <InlineCode>prefers-contrast: more</InlineCode> materials turn solid and get a visible border, and with forced colors they use the system colors.
-            </p>
+          <DocSection id="contrast" title="Contrast">
+            <p>Body text stays at 4.5:1 or more on its background. Whatever color you pick, Fenix puts black or white text on your buttons, whichever reads better. When the device asks for more contrast, surfaces turn solid and get a border, and with forced colors they use the system ones.</p>
           </DocSection>
-          <DocSection id="keyboard" title="Keyboard and focus">
-            <p>
-              Menus, dialogs, selects, popovers and the other primitives come from Base UI, with focus management, typeahead and arrow keys. Custom pieces such as the dock, the tab bar, the toolbar, Spotlight search, the bottom sheet and the kanban board support the arrow keys too.
-            </p>
-            <p>Every interactive element has a visible focus ring, and nothing is reachable only with a mouse.</p>
-          </DocSection>
-          <DocSection id="next" title="Next steps">
-            <NextLinks
-              links={[
-                { href: "/docs/foundations", title: "Foundations", text: "Materials and springs, with their fallbacks." },
-                { href: "/components", title: "Components", text: "Every component and its variants." },
-              ]}
-            />
+          <DocSection id="keyboard" title="Keyboard">
+            <p>Menus, dialogs, selects and popovers are built on Base UI, which takes care of focus, arrow keys and typing to find an item. The pieces made for Fenix, such as the dock, the tab bar, the toolbar, the bottom sheet and the board, follow the arrow keys too.</p>
+            <p>Focus is always visible, and nothing needs a mouse.</p>
           </DocSection>
         </DocsShell>
       </main>

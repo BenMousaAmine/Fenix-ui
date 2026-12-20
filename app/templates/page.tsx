@@ -24,7 +24,7 @@ const cardClass = "group/card flex h-full flex-col gap-2 rounded-3xl border bord
 function GroupHeader({ id, eyebrow, title, description }: { id: string; eyebrow: string; title: string; description: string }) {
   return (
     <div id={id} className="scroll-mt-28">
-      <p className="font-mono text-caption uppercase tracking-widest text-primary">{eyebrow}</p>
+      <p className="text-body-sm text-muted-foreground">{eyebrow}</p>
       <h2 className="mt-2 text-title-lg">{title}</h2>
       <p className="mt-2 max-w-prose text-body text-muted-foreground">{description}</p>
     </div>
@@ -38,7 +38,7 @@ export default function TemplatesPage() {
       <SiteHeader current="templates" sections={sections} />
       <main>
         <div className="mx-auto max-w-content px-[var(--fenix-gutter)] pb-12 pt-20">
-          <p className="font-mono text-caption uppercase tracking-widest text-primary">
+          <p className="text-body-sm text-muted-foreground">
             Fenix UI · {templates.length} sites, {screens.length} app screens, 1 dashboard
           </p>
           <h1 className="mt-4 max-w-[20ch] text-display text-balance">Complete sites and apps, ready to open.</h1>
@@ -49,14 +49,14 @@ export default function TemplatesPage() {
 
         <section className="border-t border-border py-16">
           <div className="mx-auto max-w-content px-[var(--fenix-gutter)]">
-            <GroupHeader id="sites" eyebrow={`01 · Sites · ${pages} pages`} title="Multi-page sites" description="Each site is built from Fenix UI blocks, with its own layout and linked pages. One command copies it into your app folder." />
+            <GroupHeader id="sites" eyebrow={`Sites · ${pages} pages`} title="Multi-page sites" description="Each site is built from Fenix UI blocks, with its own layout and linked pages. One command copies it into your app folder." />
             <ul className="mt-10 grid gap-4 md:grid-cols-2">
               {templates.map((template) => (
                 <li key={template.slug} className="relative isolate flex flex-col gap-4 overflow-hidden rounded-3xl border border-border bg-card p-6">
                   <span aria-hidden="true" className="absolute -right-16 -top-16 -z-10 size-48 rounded-full opacity-40 blur-3xl" style={{ background: `oklch(0.7 0.16 ${template.hue})` }} />
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex flex-col gap-1">
-                      <span className="text-caption font-medium uppercase tracking-wider text-muted-foreground">{template.kind}</span>
+                      <span className="text-footnote text-muted-foreground">{template.kind}</span>
                       <h3 className="text-title">{template.title}</h3>
                     </div>
                     <Link href={`/templates/${template.slug}`} className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-footnote font-medium text-primary-foreground transition-opacity hover:opacity-90">
@@ -74,7 +74,7 @@ export default function TemplatesPage() {
                       </li>
                     ))}
                   </ul>
-                  <CopyCommand command={`npx shadcn add @fenix-ui/template-${template.slug}`} />
+                  <CopyCommand command={`npx shadcn@latest add @fenix-ui/template-${template.slug}`} />
                 </li>
               ))}
             </ul>
@@ -83,7 +83,7 @@ export default function TemplatesPage() {
 
         <section className="border-t border-border py-16">
           <div className="mx-auto max-w-content px-[var(--fenix-gutter)]">
-            <GroupHeader id="screens" eyebrow={`02 · App screens · ${screens.length} screens`} title="Screens for apps and dashboards" description="Every screen is a real page inside the app shell, with a sidebar, ⌘K search and notifications. Open it, use it, then install the blocks you need." />
+            <GroupHeader id="screens" eyebrow={`App screens · ${screens.length} screens`} title="Screens for apps and dashboards" description="Every screen is a real page inside the app shell, with a sidebar, ⌘K search and notifications. Open it, use it, then install the blocks you need." />
             <div className="mt-6 flex flex-wrap items-center gap-2">
               <span className="text-footnote text-muted-foreground">Shared pieces:</span>
               {sharedBlocks.map((block) => (
@@ -124,7 +124,7 @@ export default function TemplatesPage() {
 
         <section className="border-t border-border py-16 pb-24">
           <div className="mx-auto max-w-content px-[var(--fenix-gutter)]">
-            <GroupHeader id="dashboard" eyebrow="03 · Dashboard" title="A complete dashboard" description="Charts, KPIs, a transactions table with filters, ⌘K search and a collapsible sidebar, all wired together." />
+            <GroupHeader id="dashboard" eyebrow="Dashboard" title="A complete dashboard" description="Charts, KPIs, a transactions table with filters, ⌘K search and a collapsible sidebar, all wired together." />
             <Link href="/templates/dashboard" className={`${cardClass} mt-10 max-w-xl`}>
               <span className="flex items-center justify-between gap-3">
                 <span className="text-title-sm">Dashboard</span>

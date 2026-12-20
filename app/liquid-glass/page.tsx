@@ -34,37 +34,37 @@ export default function GlassPage() {
       <SiteHeader current="liquid-glass" sections={sections} />
       <main>
         <GlassHero />
-        <Section id="materials" eyebrow="01 · Materials" title="Five materials, one background" description="The same wallpaper behind every material, so you can see what each one does to what is under it.">
+        <Section id="materials" eyebrow="Materials" title="Five materials, one background" description="The same wallpaper behind every material, so you can see what each one does to what is under it.">
           <GlassMaterialsCompare />
         </Section>
-        <Section id="compare" eyebrow="02 · Compare" title="From solid to liquid glass" description="The same screen twice. Drag across it to compare the solid version with the glass one.">
+        <Section id="compare" eyebrow="Compare" title="From solid to liquid glass" description="The same screen twice. Drag across it to compare the solid version with the glass one.">
           <GlassBeforeAfter />
         </Section>
-        <Section id="lab" eyebrow="03 · Lab" title="Tune your glass" description="Drag the drops, bring them close to merge them and change every parameter. The code to reuse your settings is below the sliders.">
+        <Section id="lab" eyebrow="Lab" title="Tune your glass" description="Drag the drops, bring them close to merge them and change every parameter. The code to reuse your settings is below the sliders.">
           <GlassLab />
         </Section>
-        <Section id="blocks" eyebrow="04 · Blocks" title="Glass blocks, ready to install" description="Tab bar, sidebar, Spotlight search, widgets, notifications, a formatting toolbar, a bottom sheet and a photo card. Each one installs on its own.">
+        <Section id="blocks" eyebrow="Blocks" title="Glass blocks, ready to install" description="Tab bar, sidebar, Spotlight search, widgets, notifications, a formatting toolbar, a bottom sheet and a photo card. Each one installs on its own.">
           <GlassBlocks />
         </Section>
-        <Section id="desktop" eyebrow="05 · Desktop" title="A desktop made of glass" description="Menu bar, player, control center, a window and the dock: every piece is an installable block. Hover the dock to magnify the icons, or use the arrow keys.">
+        <Section id="desktop" eyebrow="Desktop" title="A desktop made of glass" description="Menu bar, player, control center, a window and the dock: every piece is an installable block. Hover the dock to magnify the icons, or use the arrow keys.">
           <GlassDesktop />
         </Section>
-        <Section id="lens" eyebrow="06 · Lens" title="A lens you can drag" description="Move it with the mouse, with a finger or with the arrow keys when it has focus.">
+        <Section id="lens" eyebrow="Lens" title="A lens you can drag" description="Move it with the mouse, with a finger or with the arrow keys when it has focus.">
           <GlassLenses />
         </Section>
-        <Section id="reveal" eyebrow="07 · Reveal" title="A drop that becomes a logo" description="The drop swells, turns into a tile and reveals the mark. With reduced motion it appears already in place.">
+        <Section id="reveal" eyebrow="Reveal" title="A drop that becomes a logo" description="The drop swells, turns into a tile and reveals the mark. With reduced motion it appears already in place.">
           <GlassRevealDemo />
         </Section>
-        <Section id="components" eyebrow="08 · Components" title="Glass components" description="Glass versions turn on with a prop. With reduced transparency they become solid on their own.">
+        <Section id="components" eyebrow="Components" title="Glass components" description="Glass versions turn on with a prop. With reduced transparency they become solid on their own.">
           <GlassComponents />
         </Section>
-        <Section id="mockups" eyebrow="09 · Mockups" title="Laptop and phone" description="Real React inside, not a screenshot: here one of our templates and a glass lock screen. They follow the pointer with a slight tilt.">
+        <Section id="mockups" eyebrow="Mockups" title="Laptop and phone" description="Real React inside, not a screenshot: here one of our templates and a glass lock screen. They follow the pointer with a slight tilt.">
           <GlassMockups />
         </Section>
-        <Section id="setup" eyebrow="10 · Setup" title="Turn it on in your project" description="Four steps to bring the Liquid Glass mode to your app, or one to ship it always on.">
+        <Section id="setup" eyebrow="Setup" title="Turn it on in your project" description="Four steps to bring the Liquid Glass mode to your app, or one to ship it always on.">
           <GlassSetup />
         </Section>
-        <Section id="rules" eyebrow="11 · Rules" title="When and how to use glass" description="Glass is only beautiful if it stays readable. These rules apply across the whole system.">
+        <Section id="rules" eyebrow="Rules" title="When and how to use glass" description="Glass is only beautiful if it stays readable. These rules apply across the whole system.">
           <GlassRules />
         </Section>
       </main>

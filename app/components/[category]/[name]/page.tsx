@@ -83,13 +83,13 @@ export default async function ComponentPage({ params }: Params) {
         <CatalogShell area="components" current={meta.slug} item={name}>
           <article className="mx-auto flex max-w-[52rem] flex-col gap-14 px-[var(--fenix-gutter)] pb-24 pt-12">
             <header className="flex flex-col gap-4">
-              <Link href={`/components/${meta.slug}`} className="self-start font-mono text-caption uppercase tracking-widest text-primary hover:underline">
+              <Link href={`/components/${meta.slug}`} className="self-start text-body-sm text-muted-foreground hover:underline">
                 Components · {meta.title}
               </Link>
               <h1 className="text-display text-balance">{info.title}</h1>
               <p className="max-w-prose text-body-lg text-muted-foreground">{info.description}</p>
               <div className="flex min-w-0">
-                <CopyCommand command={`npx shadcn add @fenix-ui/${name}`} />
+                <CopyCommand command={`npx shadcn@latest add @fenix-ui/${name}`} />
               </div>
             </header>
             {first && <Example example={first} large />}

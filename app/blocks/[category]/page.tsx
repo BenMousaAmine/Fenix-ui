@@ -69,11 +69,11 @@ const content: Record<BlockCategory, { sections: ReadonlyArray<{ id: string; lab
     ],
     node: (
       <>
-        <CatalogGroup id="opening" eyebrow="01 · Opening" title="Announcements, navbars, heroes and social proof" description="The first screen: six different heroes, from a centered one to one with a shader and a 3D product." />
+        <CatalogGroup id="opening" eyebrow="Opening" title="Announcements, navbars, heroes and social proof" description="The first screen: six different heroes, from a centered one to one with a shader and a 3D product." />
         <BlocksOpening />
-        <CatalogGroup id="story" eyebrow="02 · Story" title="Features, numbers, story and content" description="The sections that explain the product, the company and why it is worth it." />
+        <CatalogGroup id="story" eyebrow="Story" title="Features, numbers, story and content" description="The sections that explain the product, the company and why it is worth it." />
         <BlocksStory />
-        <CatalogGroup id="closing" eyebrow="03 · Proof and closing" title="Testimonials, pricing, forms and footers" description="The sections that persuade and convert, down to the footer." />
+        <CatalogGroup id="closing" eyebrow="Proof and closing" title="Testimonials, pricing, forms and footers" description="The sections that persuade and convert, down to the footer." />
         <BlocksClosing />
       </>
     ),
@@ -91,10 +91,10 @@ const content: Record<BlockCategory, { sections: ReadonlyArray<{ id: string; lab
     ],
     node: (
       <>
-        <Section id="glass-blocks" eyebrow="01 · Blocks" title="Glass blocks" description="Tab bar, sidebar, Spotlight search, widgets, notifications, a formatting toolbar, a bottom sheet and a photo card.">
+        <Section id="glass-blocks" eyebrow="Blocks" title="Glass blocks" description="Tab bar, sidebar, Spotlight search, widgets, notifications, a formatting toolbar, a bottom sheet and a photo card.">
           <GlassBlocks />
         </Section>
-        <Section id="desktop" eyebrow="02 · Desktop" title="A desktop made of glass" description="Menu bar, player, control center and the dock: every piece is an installable block.">
+        <Section id="desktop" eyebrow="Desktop" title="A desktop made of glass" description="Menu bar, player, control center and the dock: every piece is an installable block.">
           <GlassDesktop />
         </Section>
       </>
@@ -107,9 +107,9 @@ const content: Record<BlockCategory, { sections: ReadonlyArray<{ id: string; lab
     ],
     node: (
       <>
-        <CatalogGroup id="interactive" eyebrow="01 · Interactive" title="Kanban, calendar, maps, terminal and comparisons" description="Blocks you use: drag the cards, browse the calendar, slide the comparison and watch notifications arrive." />
+        <CatalogGroup id="interactive" eyebrow="Interactive" title="Kanban, calendar, maps, terminal and comparisons" description="Blocks you use: drag the cards, browse the calendar, slide the comparison and watch notifications arrive." />
         <BlocksInteractive />
-        <CatalogGroup id="devices" eyebrow="02 · Devices" title="Laptop, phone and screen mockups" description="Frames with real React inside, used on the Liquid Glass page and on the landing page." />
+        <CatalogGroup id="devices" eyebrow="Devices" title="Laptop, phone and screen mockups" description="Frames with real React inside, used on the Liquid Glass page and on the landing page." />
         <BlockList names={["device-screen", "laptop-mockup", "phone-mockup"]} links={() => [{ label: "See them on Liquid Glass", href: "/liquid-glass#mockups" }]} />
       </>
     ),

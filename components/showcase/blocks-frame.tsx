@@ -22,7 +22,7 @@ export function BlockFrame({ name, title, children, onReset, actions }: BlockFra
   const [copied, setCopied] = useState(false);
   const [view, setView] = useState<"preview" | "code">("preview");
   const [source, setSource] = useState<Source>({ status: "idle" });
-  const command = `npx shadcn add @fenix-ui/${name}`;
+  const command = `npx shadcn@latest add @fenix-ui/${name}`;
 
   const copy = async () => {
     try {
@@ -48,7 +48,7 @@ export function BlockFrame({ name, title, children, onReset, actions }: BlockFra
   };
 
   return (
-    <div id={name} className="scroll-mt-16 border-t border-border">
+    <div id={name} className="min-w-0 scroll-mt-16 border-t border-border">
       <div className="mx-auto flex max-w-content flex-wrap items-center gap-3 px-[var(--fenix-gutter)] py-3">
         <span className="text-body-sm font-medium">{title}</span>
         <button type="button" onClick={copy} className="inline-flex min-w-0 items-center gap-2 rounded-md bg-muted px-2 py-1 font-mono text-caption text-muted-foreground transition-colors hover:text-foreground">

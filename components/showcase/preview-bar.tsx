@@ -5,10 +5,9 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowLeft, Check, ChevronsUpDown, ChevronUp, Copy, EyeOff, Monitor, Smartphone, Tablet } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { LookDrawer } from "@/components/showcase/look/look-panel";
 import { screens } from "@/components/showcase/screens-meta";
 import { templates } from "@/components/showcase/templates-meta";
-import { LiquidGlassCustomizer } from "@/registry/fenix-ui/components/liquid-glass-panel";
-import { ThemeCustomizer } from "@/registry/fenix-ui/components/theme-customizer";
 import { THEME_CSS_KEY } from "@/registry/fenix-ui/components/theme-script";
 import { LIQUID_GLASS_EVENT } from "@/registry/fenix-ui/lib/liquid-glass";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/registry/fenix-ui/ui/dropdown-menu";
@@ -23,7 +22,7 @@ const collections: ReadonlyArray<PreviewCollection> = [
     label: template.title,
     kind: "Sites" as const,
     exit: { label: "Templates", href: "/templates" },
-    install: `npx shadcn add @fenix-ui/template-${template.slug}`,
+    install: `npx shadcn@latest add @fenix-ui/template-${template.slug}`,
     pages: template.pages.map((page) => ({ label: page.title, href: `/templates/${template.slug}${page.path === "/" ? "" : page.path}` })),
   })),
   {
@@ -31,15 +30,15 @@ const collections: ReadonlyArray<PreviewCollection> = [
     label: "App screens",
     kind: "Apps",
     exit: { label: "Templates", href: "/templates#screens" },
-    install: "npx shadcn add @fenix-ui/app-shell",
-    pages: screens.map((screen) => ({ label: screen.title, href: `/templates/screens/${screen.slug}`, group: screen.group, install: `npx shadcn add ${screen.blocks.map((block) => `@fenix-ui/${block}`).join(" ")}` })),
+    install: "npx shadcn@latest add @fenix-ui/app-shell",
+    pages: screens.map((screen) => ({ label: screen.title, href: `/templates/screens/${screen.slug}`, group: screen.group, install: `npx shadcn@latest add ${screen.blocks.map((block) => `@fenix-ui/${block}`).join(" ")}` })),
   },
   {
     id: "dashboard",
     label: "Dashboard",
     kind: "Apps",
     exit: { label: "Templates", href: "/templates#dashboard" },
-    install: "npx shadcn add @fenix-ui/app-shell @fenix-ui/dashboard-overview",
+    install: "npx shadcn@latest add @fenix-ui/app-shell @fenix-ui/dashboard-overview",
     pages: [{ label: "Overview", href: "/templates/dashboard" }],
   },
   {
@@ -47,13 +46,13 @@ const collections: ReadonlyArray<PreviewCollection> = [
     label: "Content pages",
     kind: "Pages",
     exit: { label: "Blocks", href: "/blocks/pages" },
-    install: "npx shadcn add @fenix-ui/article-page",
+    install: "npx shadcn@latest add @fenix-ui/article-page",
     pages: [
-      { label: "Article", href: "/pages/article", install: "npx shadcn add @fenix-ui/article-page" },
-      { label: "Help center", href: "/pages/help", install: "npx shadcn add @fenix-ui/help-center" },
-      { label: "Integrations", href: "/pages/integrations", install: "npx shadcn add @fenix-ui/integrations-directory" },
-      { label: "Privacy policy", href: "/pages/privacy", install: "npx shadcn add @fenix-ui/legal-page" },
-      { label: "Coming soon", href: "/pages/coming-soon", install: "npx shadcn add @fenix-ui/coming-soon" },
+      { label: "Article", href: "/pages/article", install: "npx shadcn@latest add @fenix-ui/article-page" },
+      { label: "Help center", href: "/pages/help", install: "npx shadcn@latest add @fenix-ui/help-center" },
+      { label: "Integrations", href: "/pages/integrations", install: "npx shadcn@latest add @fenix-ui/integrations-directory" },
+      { label: "Privacy policy", href: "/pages/privacy", install: "npx shadcn@latest add @fenix-ui/legal-page" },
+      { label: "Coming soon", href: "/pages/coming-soon", install: "npx shadcn@latest add @fenix-ui/coming-soon" },
     ],
   },
 ];
@@ -243,8 +242,7 @@ export function PreviewBar() {
           ))}
         </div>
         <span aria-hidden="true" className="mx-0.5 h-5 w-px shrink-0 bg-border" />
-        <LiquidGlassCustomizer className="[&>span]:hidden" />
-        <ThemeCustomizer className="ml-1 max-sm:[&>span]:hidden [&>span:last-child]:hidden" />
+        <LookDrawer className="rounded-full" />
         <button type="button" onClick={() => void copy()} aria-label="Copy install command" title={install} className={cn(controlClass, "hidden px-2.5 sm:inline-flex")}>
           {copied ? <Check className="size-4 text-success-text" aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
           <span className="hidden xl:inline">{copied ? "Copied" : "Install"}</span>

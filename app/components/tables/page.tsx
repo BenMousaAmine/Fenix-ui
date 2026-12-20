@@ -36,32 +36,32 @@ export default function TablesPage() {
             <ArrowLeft className="size-4" aria-hidden="true" />
             Components
           </Link>
-          <p className="mt-6 font-mono text-caption uppercase tracking-widest text-primary">Fenix UI · tables</p>
+          <p className="mt-6 text-body-sm text-muted-foreground">Fenix UI · tables</p>
           <h1 className="mt-4 max-w-[18ch] text-display text-balance">Tables for any amount of data.</h1>
           <p className="mt-6 max-w-prose text-body-lg text-muted-foreground">
             From a simple table to one with 28 columns, all the way to cards on mobile. All with{" "}
-            <code className="font-mono text-body">npx shadcn add @fenix-ui/data-table</code>.
+            <code className="font-mono text-body">npx shadcn@latest add @fenix-ui/data-table</code>.
           </p>
         </div>
-        <Section id="styles" eyebrow="01 · Styles" title="Lines, striped, grid or borderless" description="Four styles and three densities on the same Table component. The default stays the same as always.">
+        <Section id="styles" eyebrow="Styles" title="Lines, striped, grid or borderless" description="Four styles and three densities on the same Table component. The default stays the same as always.">
           <TablesStyles />
         </Section>
-        <Section id="pagination" eyebrow="02 · Pagination" title="Four ways to page through" description="Numbers with ellipses, simple, compact with jump to page, and load more. Picked with a single prop.">
+        <Section id="pagination" eyebrow="Pagination" title="Four ways to page through" description="Numbers with ellipses, simple, compact with jump to page, and load more. Picked with a single prop.">
           <TablesPagination />
         </Section>
-        <Section id="server" eyebrow="03 · Server side" title="Paging, search and sorting on the server" description="The table only asks for the page it needs and shows skeleton rows while it waits. The server here is simulated, with 1,284 orders.">
+        <Section id="server" eyebrow="Server side" title="Paging, search and sorting on the server" description="The table only asks for the page it needs and shows skeleton rows while it waits. The server here is simulated, with 1,284 orders.">
           <TablesServer />
         </Section>
-        <Section id="wide" eyebrow="04 · Extra wide" title="28 columns without getting lost" description="Name and actions stay pinned while you scroll, the header stays on top, and columns resize by dragging their edge. A shadow tells you there is more.">
+        <Section id="wide" eyebrow="Extra wide" title="28 columns without getting lost" description="Name and actions stay pinned while you scroll, the header stays on top, and columns resize by dragging their edge. A shadow tells you there is more.">
           <TablesWide />
         </Section>
-        <Section id="responsive" eyebrow="05 · Responsive" title="From desktop to cards" description="Every column has a priority: as space shrinks the least important ones go first, then each row becomes a card. The table's width is what counts, not the screen's.">
+        <Section id="responsive" eyebrow="Responsive" title="From desktop to cards" description="Every column has a priority: as space shrinks the least important ones go first, then each row becomes a card. The table's width is what counts, not the screen's.">
           <TablesResponsive />
         </Section>
-        <Section id="details" eyebrow="06 · Details and totals" title="Expandable rows and totals at the bottom" description="Details open below the row without leaving the page. Totals follow the filters.">
+        <Section id="details" eyebrow="Details and totals" title="Expandable rows and totals at the bottom" description="Details open below the row without leaving the page. Totals follow the filters.">
           <TablesDetails />
         </Section>
-        <Section id="virtual" eyebrow="07 · 10,000 rows" title="Virtualized" description="The browser only draws the visible rows. Search, filters and sorting work on all of them.">
+        <Section id="virtual" eyebrow="10,000 rows" title="Virtualized" description="The browser only draws the visible rows. Search, filters and sorting work on all of them.">
           <UiBigTable />
         </Section>
       </main>

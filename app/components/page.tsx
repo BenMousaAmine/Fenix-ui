@@ -18,7 +18,7 @@ export default function ComponentsPage() {
       <SiteHeader current="components" sections={[]} />
       <main>
         <CatalogShell area="components" current="overview">
-          <CatalogHero eyebrow={`Fenix UI · ${total} components · every variant`} title="The base components." description="Built on Base UI, with Fenix materials and springs. Pick a category to see every component and its variants. Each one installs with npx shadcn add @fenix-ui/name.">
+          <CatalogHero eyebrow={`Fenix UI · ${total} components · every variant`} title="The base components." description="Built on Base UI, with Fenix materials and springs. Pick a category to see every component and its variants. Each one installs with npx shadcn@latest add @fenix-ui/name.">
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/components/configurator" className={buttonVariants({ size: "lg" })}>
                 <SlidersHorizontal />

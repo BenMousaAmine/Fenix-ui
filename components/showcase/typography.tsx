@@ -26,7 +26,7 @@ export function Typography() {
       ))}
       <div className="grid gap-2 border-t border-border py-5 md:grid-cols-[10rem_minmax(0,1fr)] md:items-baseline">
         <span className="font-mono text-caption text-muted-foreground">mono</span>
-        <p className="font-mono text-body tabular-nums">$12,480.00 · npx fenix-ui add table</p>
+        <p className="font-mono text-body tabular-nums">$12,480.00 · npx shadcn@latest add @fenix-ui/table</p>
       </div>
     </div>
   );

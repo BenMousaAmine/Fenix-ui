@@ -1,7 +1,7 @@
 "use client";
 
 import { Bell, Check, CreditCard, Search } from "lucide-react";
-import { ThemePanel } from "@/registry/fenix-ui/components/theme-customizer";
+import { LookControls } from "@/components/showcase/look/look-controls";
 import { Badge } from "@/registry/fenix-ui/ui/badge";
 import { Button } from "@/registry/fenix-ui/ui/button";
 import { Checkbox } from "@/registry/fenix-ui/ui/checkbox";
@@ -126,7 +126,7 @@ export function Colors() {
     <div className="flex flex-col gap-12">
       <div className="grid items-start gap-6 lg:grid-cols-[22rem_1fr]">
         <div className="rounded-3xl border border-border bg-card p-5 lg:sticky lg:top-20">
-          <ThemePanel />
+          <LookControls />
         </div>
         <Preview />
       </div>

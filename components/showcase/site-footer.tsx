@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { repository } from "@/components/showcase/site-links";
 import { templates } from "@/components/showcase/templates-meta";
+import { TransparencyToggle } from "@/registry/fenix-ui/components/theme-toggle";
 
 const footerColumns = [
   {
@@ -7,6 +9,7 @@ const footerColumns = [
     links: [
       { label: "Introduction", href: "/docs" },
       { label: "Installation", href: "/docs/installation" },
+      { label: "With Claude Code", href: "/docs/claude-code" },
       { label: "Theming", href: "/docs/theming" },
       { label: "Liquid Glass", href: "/docs/liquid-glass" },
       { label: "Accessibility", href: "/docs/accessibility" },
@@ -32,22 +35,28 @@ const footerColumns = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto grid max-w-content gap-10 px-[var(--fenix-gutter)] py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div className="flex flex-col gap-3">
-          <span className="text-body font-semibold">
-            Fenix <span className="text-primary">UI</span>
-          </span>
-          <p className="max-w-[32ch] text-footnote text-muted-foreground">One library for your whole interface, with AI or without. Version 0.1.</p>
+    <footer className="border-t border-border bg-background">
+      <div className="grid gap-10 px-[var(--fenix-gutter)] py-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+        <div className="flex flex-col items-start">
+          <p className="text-body-lg font-bold tracking-tight">Fenix UI</p>
+          <p className="mt-1 max-w-[36ch] text-body-sm text-muted-foreground">This site is built with the same pieces you install. Version 0.1, free under the MIT license.</p>
+          <a href={repository} className="mt-2 inline-flex min-h-11 items-center text-body-sm font-medium underline underline-offset-4">
+            Source on GitHub
+          </a>
+          <TransparencyToggle className="mt-2 min-h-9" />
         </div>
         {footerColumns.map((column) => (
-          <nav key={column.title} aria-label={column.title} className="flex flex-col gap-2">
-            <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">{column.title}</p>
-            {column.links.map((link) => (
-              <Link key={link.href} href={link.href} className="text-footnote text-muted-foreground transition-colors hover:text-foreground">
-                {link.label}
-              </Link>
-            ))}
+          <nav key={column.title} aria-label={column.title}>
+            <p className="text-body-sm font-semibold">{column.title}</p>
+            <ul className="mt-1">
+              {column.links.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="inline-flex min-h-9 items-center text-body-sm text-muted-foreground transition-colors hover:text-foreground">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </nav>
         ))}
       </div>

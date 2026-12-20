@@ -62,11 +62,11 @@ export function SiteSearch({ className }: { className?: string }) {
         onClick={() => setOpen(true)}
         onPointerEnter={() => void loadIndex()}
         aria-label="Search the library"
-        className={cn("inline-flex h-8 items-center gap-2 rounded-full border border-border bg-card px-3 text-footnote text-muted-foreground shadow-xs outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50", className)}
+        className={cn("inline-flex h-9 items-center gap-2 rounded-lg px-2.5 text-body-sm text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50", className)}
       >
-        <Search className="size-3.5" aria-hidden="true" />
-        <span className="hidden xl:inline">Search</span>
-        <Kbd className="hidden xl:inline-flex">⌘K</Kbd>
+        <Search className="size-4" aria-hidden="true" />
+        <span className="max-sm:hidden">Search</span>
+        <Kbd className="max-md:hidden">⌘K</Kbd>
       </button>
       <CommandDialog open={open} onOpenChange={setOpen} title="Search Fenix UI" description="Search components, blocks, templates, effects and docs">
         <SearchResults entries={entries} onSelect={go} />

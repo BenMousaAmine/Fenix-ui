@@ -32,7 +32,7 @@ export default function FoundationsPage() {
 
       <main>
         <div className="mx-auto max-w-content px-[var(--fenix-gutter)] pb-16 pt-20">
-          <p className="font-mono text-caption uppercase tracking-widest text-primary">
+          <p className="text-body-sm text-muted-foreground">
             <Link href="/docs" className="hover:underline">
               Docs
             </Link>{" "}
@@ -47,7 +47,7 @@ export default function FoundationsPage() {
 
         <Section
           id="colors"
-          eyebrow="01 · Colors"
+          eyebrow="Colors"
           title="Your color, across the whole system"
           description="Pick a color, grays, corners and typeface: the whole library updates live. Below are 14 scales of 12 steps in OKLCH, separate for light and dark, and the semantic roles with shadcn names."
         >
@@ -55,15 +55,15 @@ export default function FoundationsPage() {
         </Section>
         <Section
           id="typography"
-          eyebrow="02 · Typography"
-          title="Geist and Geist Mono"
-          description="A scale with semantic names. Display sizes grow with the screen, interface text stays fixed."
+          eyebrow="Typography"
+          title="One scale, any font"
+          description="Sizes have names, not numbers. Display sizes grow with the screen, interface text stays fixed. Fenix starts with Geist, and this page shows the font of the look you picked."
         >
           <Typography />
         </Section>
         <Section
           id="spacing"
-          eyebrow="03 · Spacing"
+          eyebrow="Spacing"
           title="A 4 px base"
           description="The Tailwind scale on a 4 px base, plus fluid gutters and section spacing."
         >
@@ -71,7 +71,7 @@ export default function FoundationsPage() {
         </Section>
         <Section
           id="radius"
-          eyebrow="04 · Radius"
+          eyebrow="Radius"
           title="A scale from a single value"
           description="From xs to 4xl, all derived from --radius."
         >
@@ -79,7 +79,7 @@ export default function FoundationsPage() {
         </Section>
         <Section
           id="shadows"
-          eyebrow="05 · Shadows"
+          eyebrow="Shadows"
           title="Layered shadows"
           description="Five levels, a glow for accents and an inner shadow for fields."
         >
@@ -87,7 +87,7 @@ export default function FoundationsPage() {
         </Section>
         <Section
           id="materials"
-          eyebrow="06 · Materials"
+          eyebrow="Materials"
           title="From solid to liquid glass"
           description="Seven materials in four families. Every level has a fallback for browsers that do not support it and for people who reduce transparency."
         >
@@ -95,7 +95,7 @@ export default function FoundationsPage() {
         </Section>
         <Section
           id="springs"
-          eyebrow="07 · Springs"
+          eyebrow="Springs"
           title="One way to move"
           description="Eight motion tokens. Springs without bounce share the same curve: only the duration changes."
         >
