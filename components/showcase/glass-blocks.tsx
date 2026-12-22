@@ -54,7 +54,7 @@ function TabBarDemo() {
             <span aria-hidden="true" className="size-12 shrink-0 rounded-xl" style={{ background: `linear-gradient(135deg, oklch(0.7 0.16 ${200 + index * 40}), oklch(0.55 0.2 ${260 + index * 30}))` }} />
             <span className="flex min-w-0 flex-col">
               <span className="truncate text-body-sm font-medium">{item}</span>
-              <span className="text-caption text-foreground/60">{index + 2} min read</span>
+              <span className="text-caption text-foreground">{index + 2} min read</span>
             </span>
           </div>
         ))}
@@ -101,7 +101,7 @@ function SidebarDemo() {
         <p className="text-title-sm capitalize">{value}</p>
         <div className="grid grid-cols-3 gap-3">
           {Array.from({ length: 6 }, (_, index) => (
-            <span key={index} className="flex flex-col items-center gap-1.5 text-caption text-foreground/70">
+            <span key={index} className="flex flex-col items-center gap-1.5 text-caption text-foreground">
               <FileText className="size-9 text-primary" aria-hidden="true" />
               File {index + 1}
             </span>
@@ -178,13 +178,13 @@ function SheetDemo() {
               ["Hours", "9–6"],
             ].map(([label, value]) => (
               <div key={label} className="rounded-2xl bg-white/25 p-2 dark:bg-white/8">
-                <dt className="text-caption text-foreground/60">{label}</dt>
+                <dt className="text-caption text-foreground">{label}</dt>
                 <dd className="text-body font-semibold tabular-nums">{value}</dd>
               </div>
             ))}
           </dl>
-          <p className="text-body-sm text-foreground/80">A pavilion of curved glass on the water. Drag the handle, or focus it and use the arrow keys, to switch between peek, half and full height.</p>
-          <p className="text-body-sm text-foreground/80">Inside: a permanent collection of blown glass, a rooftop terrace and a café that looks out over the bay.</p>
+          <p className="text-body-sm text-foreground">A pavilion of curved glass on the water. Drag the handle, or focus it and use the arrow keys, to switch between peek, half and full height.</p>
+          <p className="text-body-sm text-foreground">Inside: a permanent collection of blown glass, a rooftop terrace and a café that looks out over the bay.</p>
         </div>
       </GlassBottomSheet>
     </div>

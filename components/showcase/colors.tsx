@@ -125,7 +125,7 @@ export function Colors() {
   return (
     <div className="flex flex-col gap-12">
       <div className="grid items-start gap-6 lg:grid-cols-[22rem_1fr]">
-        <div className="rounded-3xl border border-border bg-card p-5 lg:sticky lg:top-20">
+        <div className="rounded-3xl border border-border bg-card p-5 lg:sticky lg:top-[calc(5rem+env(safe-area-inset-top))]">
           <LookControls />
         </div>
         <Preview />

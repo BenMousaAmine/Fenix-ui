@@ -63,8 +63,8 @@ export function CatalogShell({ area, current, item, children }: { area: Area; cu
   return (
     <div className="xl:grid xl:grid-cols-[15rem_minmax(0,1fr)]">
       <aside className="hidden border-r border-border xl:block">
-        <div data-glass-layer="" className="sticky top-28 [:root[data-liquid-glass]_&]:m-3 [:root[data-liquid-glass]_&]:overflow-hidden [:root[data-liquid-glass]_&]:rounded-[1.75rem]">
-          <nav aria-label={area === "components" ? "Component categories" : "Block categories"} className="flex max-h-[calc(100dvh-8rem)] flex-col gap-0.5 overflow-y-auto px-4 py-8">
+        <div data-glass-layer="" className="sticky top-[calc(7rem+env(safe-area-inset-top))] [:root[data-liquid-glass]_&]:m-3 [:root[data-liquid-glass]_&]:overflow-hidden [:root[data-liquid-glass]_&]:rounded-[1.75rem]">
+          <nav aria-label={area === "components" ? "Component categories" : "Block categories"} className="flex max-h-[calc(100dvh-8rem-env(safe-area-inset-top))] flex-col gap-0.5 overflow-y-auto px-4 py-8">
             <p className="px-3 pb-2 text-body-sm font-semibold">{area === "components" ? "Components" : "Blocks"}</p>
             {links.map((link) => (
               <Fragment key={link.href}>

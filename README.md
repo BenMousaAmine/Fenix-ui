@@ -61,13 +61,14 @@ npx shadcn@latest add @fenix-ui/base @fenix-ui/button --overwrite
 ```
 
 <details>
-<summary><b>4. Set up the layout</b> for fonts, dark mode and glass</summary>
+<summary><b>4. Set up the layout</b> for fonts, dark mode, reduced motion and glass</summary>
 
 ```tsx
 import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { LensFilter } from "@/components/lens-filter";
+import { MotionProvider } from "@/components/motion-provider";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -78,7 +79,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <body className="font-sans antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          {children}
+          <MotionProvider>{children}</MotionProvider>
           <LensFilter />
         </ThemeProvider>
       </body>
@@ -160,7 +161,7 @@ The skill is plain text, in [`skills/fenix-design`](skills/fenix-design). Read i
 
 - **Glass.** Chrome, Edge and other Chromium browsers bend the light for real. Safari and Firefox show the same surfaces with a blur.
 - **Accessibility.** Menus, dialogs and selects are built on [Base UI](https://base-ui.com). Fenix follows the device settings for reduced motion, less transparency and more contrast.
-- **Version 1.0.** To stay on it, write `v1.0.0` instead of `main` in the registry address.
+- **Version 1.0.** To stay on it, write `v1.0.0` instead of `main` in the registry address, and leave `MotionProvider` out of the layout: it came after that version.
 - **Questions.** If something breaks or reads badly, [open an issue](https://github.com/BenMousaAmine/Fenix-ui/issues). To talk about work, find me on [LinkedIn](https://www.linkedin.com/in/benmoussa-amine).
 
 ## Run the site on your computer

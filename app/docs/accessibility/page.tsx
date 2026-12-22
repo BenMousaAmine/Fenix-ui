@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { DocsShell } from "@/components/showcase/docs";
-import { DocSection, DocTitle, InlineCode } from "@/components/showcase/docs-prose";
+import { DocSection, DocTitle, InlineCode, TextLink } from "@/components/showcase/docs-prose";
 import { SiteFooter } from "@/components/showcase/site-footer";
 import { SiteHeader } from "@/components/showcase/site-header";
 
@@ -24,9 +24,9 @@ export default function DocsAccessibilityPage() {
         <DocsShell current="accessibility" sections={sections}>
           <DocTitle title="Accessibility">Fenix follows what people already chose on their device. There is nothing to turn on.</DocTitle>
           <DocSection id="motion" title="Motion">
-            <p>For people who ask for less motion, springs become short fades of 150 to 200 ms. Things still change, they just stop travelling across the screen. Backgrounds and effects that loop stop too, and for everyone they pause when they leave the screen.</p>
+            <p>For people who ask for less motion, springs become short fades of 150 to 200 ms. Things still change, they just stop travelling across the screen. Backgrounds and effects that loop stop too. For everyone, loops drawn on a canvas or with a shader, such as the starfield and the globe, also pause when they leave the screen. The others, such as the marquee and the aurora, keep running.</p>
             <p>
-              Pieces built with Motion follow the same setting when you wrap the app in <InlineCode>MotionConfig reducedMotion=&quot;user&quot;</InlineCode>.
+              Pieces built with Motion follow the same setting when <InlineCode>MotionProvider</InlineCode> wraps the app. It comes with the base, and the <TextLink href="/docs/installation">installation steps</TextLink> show where it goes.
             </p>
           </DocSection>
           <DocSection id="transparency" title="Transparency">

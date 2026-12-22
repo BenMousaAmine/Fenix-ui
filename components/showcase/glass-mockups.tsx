@@ -27,8 +27,8 @@ function TemplateScreen({ slug }: { slug: Choice }) {
 }
 
 const notices = [
-  { icon: <MessageCircle className="size-4" aria-hidden="true" />, app: "Messages", title: "Emma", text: "Just saw the new dock, it looks amazing", when: "now", color: "bg-fenix-green-9" },
-  { icon: <Bell className="size-4" aria-hidden="true" />, app: "Calendar", title: "Design review", text: "In 10 minutes · Glass room", when: "5 min", color: "bg-fenix-red-9" },
+  { icon: <MessageCircle className="size-4" aria-hidden="true" />, app: "Messages", title: "Emma", text: "Just saw the new dock, it looks amazing", when: "now", color: "bg-success text-success-foreground" },
+  { icon: <Bell className="size-4" aria-hidden="true" />, app: "Calendar", title: "Design review", text: "In 10 minutes · Glass room", when: "5 min", color: "bg-destructive text-destructive-foreground" },
 ];
 
 function LockScreen() {
@@ -42,14 +42,14 @@ function LockScreen() {
       <div className="mt-6 flex w-full flex-col gap-2.5">
         {notices.map((notice) => (
           <GlassSurface key={notice.title} radius={22} optics={{ thickness: 16, bevel: 14, frost: 3, tint: 0.2 }} className="flex items-start gap-3 p-3 text-foreground">
-            <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg text-white ${notice.color}`}>{notice.icon}</span>
+            <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${notice.color}`}>{notice.icon}</span>
             <span className="flex min-w-0 flex-1 flex-col">
-              <span className="flex items-center justify-between text-caption text-foreground/70">
+              <span className="flex items-center justify-between text-caption text-foreground">
                 {notice.app}
                 <span>{notice.when}</span>
               </span>
               <span className="text-body-sm font-semibold">{notice.title}</span>
-              <span className="text-footnote text-foreground/80">{notice.text}</span>
+              <span className="text-footnote text-foreground">{notice.text}</span>
             </span>
           </GlassSurface>
         ))}

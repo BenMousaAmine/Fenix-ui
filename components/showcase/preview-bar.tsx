@@ -125,7 +125,7 @@ function DeviceFrame({ device, src, onNavigate }: { device: (typeof devices)[num
   }, []);
 
   return (
-    <div className="fixed inset-0 z-[calc(var(--fenix-z-toast)-1)] flex items-start justify-center overflow-hidden bg-fenix-gray-3/95 pt-6 backdrop-blur-sm">
+    <div className="fixed inset-0 z-[calc(var(--fenix-z-toast)-1)] flex items-start justify-center overflow-hidden bg-fenix-gray-3/95 pt-[max(1.5rem,env(safe-area-inset-top))] backdrop-blur-sm">
       <div style={{ width: device.width * scale, height: device.height * scale }}>
         <iframe
           ref={ref}
@@ -169,7 +169,7 @@ export function PreviewBar() {
 
   if (hidden) {
     return (
-      <button type="button" onClick={() => setHidden(false)} aria-label="Show preview toolbar" data-material="frosted-thick" className="fixed bottom-20 left-1/2 z-[var(--fenix-z-toast)] inline-flex size-10 -translate-x-1/2 items-center justify-center rounded-full shadow-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:bottom-4">
+      <button type="button" onClick={() => setHidden(false)} aria-label="Show preview toolbar" data-material="frosted-thick" className="fixed bottom-[calc(4.5rem+max(0.5rem,env(safe-area-inset-bottom)))] left-1/2 z-[var(--fenix-z-toast)] inline-flex size-10 -translate-x-1/2 items-center justify-center rounded-full shadow-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:bottom-[max(1rem,env(safe-area-inset-bottom))]">
         <ChevronUp className="size-4" aria-hidden="true" />
       </button>
     );
@@ -178,7 +178,7 @@ export function PreviewBar() {
   return (
     <>
       {frame && frame.id !== "desktop" && <DeviceFrame device={frame} src={pathname} onNavigate={(path) => router.replace(path)} />}
-      <div role="toolbar" aria-label="Preview" data-material="frosted-thick" className="fixed bottom-20 left-1/2 z-[var(--fenix-z-toast)] flex max-w-[calc(100vw-1rem)] -translate-x-1/2 items-center gap-0.5 rounded-full p-1 shadow-lg md:bottom-4">
+      <div role="toolbar" aria-label="Preview" data-material="frosted-thick" className="fixed bottom-[calc(4.5rem+max(0.5rem,env(safe-area-inset-bottom)))] left-1/2 z-[var(--fenix-z-toast)] flex max-w-[calc(100vw-1rem-2*max(env(safe-area-inset-left),env(safe-area-inset-right)))] -translate-x-1/2 items-center gap-0.5 rounded-full p-1 shadow-lg md:bottom-[max(1rem,env(safe-area-inset-bottom))]">
         <Link href={collection.exit.href} aria-label={`Back to ${collection.exit.label}`} title={`Back to ${collection.exit.label}`} className={cn(controlClass, "px-2.5")}>
           <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
           <span className="hidden lg:inline">{collection.exit.label}</span>

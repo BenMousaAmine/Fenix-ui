@@ -52,7 +52,7 @@ function Resettable({ name, title, render }: { name: string; title: string; rend
 function StoreBar() {
   const cart = useCart();
   return (
-    <div data-material="frosted-regular" className="sticky top-14 z-[var(--fenix-z-sticky)] rounded-none border-x-0 shadow-none">
+    <div data-material="frosted-regular" className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-[var(--fenix-z-sticky)] rounded-none border-x-0 shadow-none">
       <div className="mx-auto flex max-w-content items-center gap-3 px-[var(--fenix-gutter)] py-2">
         <span className="text-body-sm font-medium">Demo store</span>
         <span className="hidden text-footnote text-muted-foreground sm:inline">The cart is shared by every block in this section.</span>

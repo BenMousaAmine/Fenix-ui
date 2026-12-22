@@ -40,7 +40,7 @@ export function GlassComponents() {
         <Item name="GlassSurface">
           <GlassSurface radius={28} className="flex w-full max-w-sm flex-col gap-1 p-5">
             <span className="text-body font-medium">Glass surface</span>
-            <span className="text-footnote text-foreground/75">The base for building your own components: it refracts in Chromium and blurs elsewhere.</span>
+            <span className="text-footnote text-foreground">The base for building your own components: it refracts in Chromium and blurs elsewhere.</span>
           </GlassSurface>
         </Item>
         <Item name='button variant="glass" · segmented material="liquid"'>

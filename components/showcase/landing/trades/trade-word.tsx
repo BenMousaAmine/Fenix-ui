@@ -11,7 +11,7 @@ export function TradeWord({ world, onWorld }: { world: World; onWorld: (id: Worl
     <Select items={items} value={world.id} onValueChange={(value) => value && onWorld(value as WorldId)}>
       <SelectTrigger
         aria-label="The trade you run"
-        className={cn(`world-${world.id}`, "inline-flex min-w-0 gap-1 rounded-none border-0 border-b-[3px] border-primary bg-transparent px-0 align-baseline text-[length:inherit] font-semibold leading-[inherit] tracking-[inherit] !text-info-text shadow-none data-[size=md]:h-[1.25em] hover:border-foreground [&_svg]:size-[0.6em]")}
+        className={cn(`world-${world.id}`, "inline-flex min-w-0 gap-1 rounded-none border-0 border-b-[3px] border-primary bg-transparent px-0 align-baseline text-[length:inherit] pointer-coarse:text-[length:inherit] font-semibold leading-[inherit] tracking-[inherit] !text-info-text shadow-none data-[size=md]:h-[1.25em] hover:border-foreground [&_svg]:size-[0.6em]")}
       >
         <SelectValue />
       </SelectTrigger>

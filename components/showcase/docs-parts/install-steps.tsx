@@ -27,6 +27,7 @@ const layoutCode = `import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { LensFilter } from "@/components/lens-filter";
+import { MotionProvider } from "@/components/motion-provider";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -37,7 +38,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={\`\${geistSans.variable} \${geistMono.variable}\`} suppressHydrationWarning>
       <body className="font-sans antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          {children}
+          <MotionProvider>{children}</MotionProvider>
           <LensFilter />
         </ThemeProvider>
       </body>
@@ -90,7 +91,7 @@ export function InstallSteps() {
           {fresh ? "Replace the whole file with this." : "Keep your own rules, but delete the :root, .dark and @theme blocks that shadcn wrote, or they win over Fenix."}
         </Step>
         <Step title="Set up the layout" code={layoutCode} label="app/layout.tsx">
-          Fonts, light and dark, and the filter that glass needs.
+          Fonts, light and dark, less motion for people who ask for it, and the filter that glass needs.
         </Step>
       </Steps>
     </>

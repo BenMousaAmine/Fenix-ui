@@ -58,12 +58,12 @@ export function GlassDesktop() {
           <div className="flex flex-col gap-4">
             <GlassNowPlaying />
             <GlassSurface radius={22} optics={{ thickness: 18, bevel: 16, frost: 3, tint: 0.18 }} className="flex items-start gap-3 p-3.5" role="status">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-fenix-blue-9 text-white">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                 <Bell className="size-4.5" aria-hidden="true" />
               </span>
               <span className="flex min-w-0 flex-col">
                 <span className="text-body-sm font-semibold">Meeting in 10 minutes</span>
-                <span className="text-footnote text-foreground/75">Design review · Glass room</span>
+                <span className="text-footnote text-foreground">Design review · Glass room</span>
               </span>
             </GlassSurface>
           </div>
@@ -72,12 +72,12 @@ export function GlassDesktop() {
               <span className="size-3 rounded-full bg-[#ff5f57]" aria-hidden="true" />
               <span className="size-3 rounded-full bg-[#febc2e]" aria-hidden="true" />
               <span className="size-3 rounded-full bg-[#28c840]" aria-hidden="true" />
-              <span className="ml-3 text-footnote font-medium text-foreground/80">Launch ideas</span>
+              <span className="ml-3 text-footnote font-medium text-foreground">Launch ideas</span>
             </div>
             <div className="flex flex-col gap-3 p-5 text-body-sm">
               <p className="text-title-sm">Launch ideas</p>
-              <p className="text-foreground/80">Glass works when there is something behind it: a rich background, a photo, some color. On a flat background a solid material is enough.</p>
-              <ul className="flex list-disc flex-col gap-1.5 pl-5 text-foreground/80">
+              <p className="text-foreground">Glass works when there is something behind it: a rich background, a photo, some color. On a flat background a solid material is enough.</p>
+              <ul className="flex list-disc flex-col gap-1.5 pl-5 text-foreground">
                 <li>Text always on a minimum tint</li>
                 <li>One glass layer at a time</li>
                 <li>Solid fallback with reduced transparency</li>

@@ -107,7 +107,7 @@ export default function FoundationsPage() {
 
       <footer className="border-t border-border">
         <div className="mx-auto max-w-content px-[var(--fenix-gutter)] py-10 text-footnote text-muted-foreground">
-          Fenix UI v0.1 · Foundations ·{" "}
+          Fenix UI · Foundations ·{" "}
           <Link href="/docs" className="underline-offset-4 hover:text-foreground hover:underline">
             Back to the docs
           </Link>

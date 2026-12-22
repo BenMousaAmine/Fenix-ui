@@ -29,7 +29,7 @@ function useLookPanel(onHome: boolean) {
 
 function LookPanel({ className, onClose }: { className?: string; onClose: () => void }) {
   return (
-    <aside id="look-panel" data-look-panel aria-label="Make it yours" className={cn("fixed bottom-0 right-0 top-14 z-[calc(var(--fenix-z-sticky)-1)] hidden w-72 flex-col gap-3.5 overflow-y-auto border-l border-border bg-card p-4 text-card-foreground xl:flex", className)}>
+    <aside id="look-panel" data-look-panel aria-label="Make it yours" className={cn("fixed bottom-0 right-0 top-[calc(3.5rem+env(safe-area-inset-top))] z-[calc(var(--fenix-z-sticky)-1)] hidden w-[calc(18rem+env(safe-area-inset-right))] flex-col gap-3.5 overflow-y-auto border-l border-border bg-card p-4 pb-[max(1rem,env(safe-area-inset-bottom))] pr-[calc(1rem+env(safe-area-inset-right))] text-card-foreground xl:flex", className)}>
       <div className="flex items-start justify-between gap-2">
         <div>
           <h2 className="text-body font-semibold">Make it yours</h2>
@@ -57,7 +57,7 @@ function LookDrawer({ className }: { className?: string }) {
         Look
       </DrawerTrigger>
       <DrawerContent>
-        <div className="mx-auto max-h-[80dvh] w-full max-w-md overflow-y-auto px-5 pb-6 pt-2">
+        <div className="mx-auto max-h-[80dvh] w-full max-w-md overflow-y-auto px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-2">
           <DrawerTitle>Make it yours</DrawerTitle>
           <DrawerDescription className="mb-4">The whole site changes with you.</DrawerDescription>
           <LookControls />

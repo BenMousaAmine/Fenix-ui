@@ -149,7 +149,7 @@ export function Configurator() {
   return (
     <div className="grid gap-6 lg:grid-cols-[12rem_minmax(0,1fr)_17rem] lg:grid-rows-[auto_1fr]">
       <nav aria-label="Components" className="-mx-[var(--fenix-gutter)] overflow-x-auto px-[var(--fenix-gutter)] lg:row-span-2 lg:mx-0 lg:overflow-visible lg:px-0">
-        <ul className="flex gap-1 lg:sticky lg:top-20 lg:flex-col">
+        <ul className="flex gap-1 lg:sticky lg:top-[calc(5rem+env(safe-area-inset-top))] lg:flex-col">
           {specs.map((item) => (
             <li key={item.id} className="shrink-0">
               <button
@@ -199,7 +199,7 @@ export function Configurator() {
         )}
       </div>
 
-      <aside aria-label="Options" className="flex flex-col gap-4 lg:sticky lg:top-20 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:self-start">
+      <aside aria-label="Options" className="flex flex-col gap-4 lg:sticky lg:top-[calc(5rem+env(safe-area-inset-top))] lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:self-start">
         <div className="flex flex-col gap-4 rounded-3xl border border-border bg-card p-4">
           <div className="flex items-center justify-between">
             <p className="text-body-sm font-medium">Options</p>

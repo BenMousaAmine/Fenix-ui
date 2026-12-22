@@ -47,8 +47,8 @@ function MobileMenu({ current }: { current: SitePage | "home" }) {
         <Menu aria-hidden="true" />
       </DrawerTrigger>
       <DrawerContent>
-        <DrawerTitle className="px-5 pt-2">Fenix UI</DrawerTitle>
-        <nav aria-label="Pages" className="flex flex-col px-2 pb-6 pt-2">
+        <DrawerTitle className="pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pt-2">Fenix UI</DrawerTitle>
+        <nav aria-label="Pages" className="flex flex-col pb-[max(1.5rem,env(safe-area-inset-bottom))] pl-[max(0.5rem,env(safe-area-inset-left))] pr-[max(0.5rem,env(safe-area-inset-right))] pt-2">
           {sitePages.map((page) => (
             <Link key={page.key} href={page.href} onClick={close} aria-current={current === page.key ? "page" : undefined} className={linkClass}>
               {page.label}
@@ -71,7 +71,7 @@ export function SiteHeader({ current, sections }: SiteHeaderProps) {
         data-slot="site-header"
         data-material="frosted-regular"
         className={cn(
-          "sticky top-0 z-[var(--fenix-z-sticky)] rounded-none border-x-0 border-t-0 shadow-none [:root[data-glass-floating]_&]:top-3 [:root[data-glass-floating]_&]:mx-3 [:root[data-glass-floating]_&]:mt-3 [:root[data-glass-floating]_&]:rounded-[1.5rem] [:root[data-glass-floating]_&]:border [:root[data-glass-floating]_&]:shadow-[var(--m-shadow)]",
+          "sticky top-0 z-[var(--fenix-z-sticky)] rounded-none border-x-0 border-t-0 pt-[env(safe-area-inset-top)] shadow-none [:root[data-glass-floating]_&]:top-[calc(0.75rem+env(safe-area-inset-top))] [:root[data-glass-floating]_&]:mx-3 [:root[data-glass-floating]_&]:mt-[calc(0.75rem+env(safe-area-inset-top))] [:root[data-glass-floating]_&]:pt-0 [:root[data-glass-floating]_&]:rounded-[1.5rem] [:root[data-glass-floating]_&]:border [:root[data-glass-floating]_&]:shadow-[var(--m-shadow)]",
           panel.open && "xl:-mr-72",
         )}
       >
@@ -103,7 +103,7 @@ export function SiteHeader({ current, sections }: SiteHeaderProps) {
         </div>
         {sections.length > 0 && <SectionNav sections={sections} />}
       </header>
-      {panel.open && <LookPanel className={sections.length > 0 ? "top-24" : undefined} onClose={() => panel.setOpen(false)} />}
+      {panel.open && <LookPanel className={sections.length > 0 ? "top-[calc(6rem+env(safe-area-inset-top))]" : undefined} onClose={() => panel.setOpen(false)} />}
     </>
   );
 }

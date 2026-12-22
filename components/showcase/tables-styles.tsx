@@ -201,7 +201,7 @@ export function TablesOverview() {
         <li>
           <Link
             href="/components/tables"
-            className="flex h-full items-center justify-center gap-2 rounded-2xl bg-primary p-4 text-body-sm font-medium text-primary-foreground outline-none transition-colors duration-150 hover:bg-fenix-blue-10 focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="flex h-full items-center justify-center gap-2 rounded-2xl bg-primary p-4 text-body-sm font-medium text-primary-foreground outline-none transition-colors duration-150 hover:bg-[var(--primary-hover,var(--fenix-blue-10))] dark:hover:bg-[var(--primary-hover,color-mix(in_oklab,var(--primary)_92%,var(--fenix-black)))] focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             All tables
             <ArrowRight className="size-4" aria-hidden="true" />

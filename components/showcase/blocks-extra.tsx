@@ -21,10 +21,10 @@ type Notice = { icon: ComponentType<{ className?: string }>; title: string; text
 type StreamItem = Notice & { id: string; when: string };
 
 const notices: Array<Notice> = [
-  { icon: ShoppingBag, title: "New order", text: "Emma bought a jacket · $149", tone: "bg-fenix-green-9" },
-  { icon: UserPlus, title: "New signup", text: "Mark signed up for the Pro plan", tone: "bg-fenix-blue-9" },
-  { icon: Mail, title: "Message", text: "Sarah: talk after the demo?", tone: "bg-fenix-purple-9" },
-  { icon: CreditCard, title: "Payment received", text: "Invoice 2026-118 paid · $1,250", tone: "bg-fenix-amber-9" },
+  { icon: ShoppingBag, title: "New order", text: "Emma bought a jacket · $149", tone: "bg-success text-success-foreground" },
+  { icon: UserPlus, title: "New signup", text: "Mark signed up for the Pro plan", tone: "bg-info text-info-foreground" },
+  { icon: Mail, title: "Message", text: "Sarah: talk after the demo?", tone: "bg-fenix-purple-9 text-white" },
+  { icon: CreditCard, title: "Payment received", text: "Invoice 2026-118 paid · $1,250", tone: "bg-warning text-warning-foreground" },
 ];
 
 function NotificationStream() {
@@ -50,7 +50,7 @@ function NotificationStream() {
         const Icon = item.icon;
         return (
           <div className="flex items-center gap-3 rounded-2xl border border-border bg-card p-3 shadow-sm">
-            <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl text-white ${item.tone}`}>
+            <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${item.tone}`}>
               <Icon className="size-4.5" aria-hidden="true" />
             </span>
             <span className="flex min-w-0 flex-1 flex-col">

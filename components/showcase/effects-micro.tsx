@@ -43,7 +43,7 @@ function IslandContent({ view }: { view: IslandView }) {
   if (view === "call")
     return (
       <div className="flex w-64 items-center gap-3 px-4 py-3">
-        <span className="flex size-9 items-center justify-center rounded-full bg-fenix-green-9">
+        <span className="flex size-9 items-center justify-center rounded-full bg-success text-success-foreground">
           <Phone className="size-4" aria-hidden="true" />
         </span>
         <span className="flex min-w-0 flex-1 flex-col">

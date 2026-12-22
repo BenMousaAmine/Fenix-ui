@@ -25,7 +25,7 @@ function libraryCounts() {
 
 function DocsNav({ current }: { current: DocsPage }) {
   return (
-    <nav aria-label="Docs" className="sticky top-14 hidden max-h-[calc(100dvh-3.5rem)] flex-col gap-6 self-start overflow-y-auto py-10 @4xl:flex">
+    <nav aria-label="Docs" className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] hidden max-h-[calc(100dvh-3.5rem-env(safe-area-inset-top))] flex-col gap-6 self-start overflow-y-auto py-10 @4xl:flex">
       {docsGroups.map((group) => (
         <div key={group.title}>
           <p className="px-3 pb-1 text-body-sm font-semibold">{group.title}</p>
@@ -62,7 +62,7 @@ function DocsTabs({ current }: { current: DocsPage }) {
 
 function OnThisPage({ sections }: { sections: ReadonlyArray<DocSectionInfo> }) {
   return (
-    <nav aria-label="On this page" className="sticky top-14 hidden self-start py-11 @6xl:block">
+    <nav aria-label="On this page" className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] hidden self-start py-11 @6xl:block">
       <p className="pb-1 text-body-sm font-semibold">On this page</p>
       {sections.map((section) => (
         <a key={section.id} href={`#${section.id}`} className="flex min-h-8 items-center rounded-md py-1 text-body-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">

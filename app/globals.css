@@ -11,17 +11,22 @@
   }
 
   html {
-    scroll-padding-top: 5rem;
+    scroll-padding-top: calc(5rem + env(safe-area-inset-top));
   }
 
   body {
     @apply bg-background text-foreground;
   }
+
+  body:has([data-slot="site-header"]) {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
 }
 
 @media (width >= 80rem) {
   body:has([data-look-panel]) {
-    padding-right: 18rem;
+    padding-right: calc(18rem + env(safe-area-inset-right));
   }
 }
 

@@ -34,7 +34,7 @@ export default function DocsInstallationPage() {
         <DocsShell current="installation" sections={sections}>
           <DocTitle title="Installation">Connect the library once, set the theme, then add pieces by name. It takes a few minutes.</DocTitle>
           <DocSection id="before" title="Before you start">
-            <p>You need Next.js 16 with the App Router, React 19, Tailwind CSS 4 and TypeScript. These steps were checked from an empty folder on 20 December 2026 with Next.js 16.5 and shadcn 4.24.</p>
+            <p>You need Next.js 16 with the App Router, React 19, Tailwind CSS 4 and TypeScript. The install commands were checked from an empty folder on 20 December 2026 with Next.js 16.5 and shadcn 4.24; the layout file has been updated since then.</p>
           </DocSection>
           <DocSection id="steps" title="Steps">
             <InstallSteps />

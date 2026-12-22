@@ -19,7 +19,7 @@ import { Toaster } from "@/registry/fenix-ui/ui/toast";
 
 export const metadata: Metadata = {
   title: "Effects · Fenix UI",
-  description: "124 React effects: shaders, backgrounds, text and pointer effects that stop when motion is reduced and pause off screen.",
+  description: "124 React effects: shaders, backgrounds, text and pointer effects that stop when motion is reduced.",
 };
 
 const sections = [
@@ -40,10 +40,10 @@ export default function EffectsPage() {
       <SiteHeader current="effects" sections={sections} />
       <main>
         <div className="mx-auto max-w-content px-[var(--fenix-gutter)] pb-12 pt-20">
-          <p className="text-body-sm text-muted-foreground">Fenix UI · 84 effects, 6 loaders</p>
+          <p className="text-body-sm text-muted-foreground">Fenix UI · 124 effects, 6 loaders</p>
           <h1 className="mt-4 max-w-[18ch] text-display text-balance">Cards that respond, backgrounds that live.</h1>
           <p className="mt-6 max-w-prose text-body-lg text-muted-foreground">
-            Every effect uses Fenix springs, stops when motion is reduced and pauses when it leaves the screen.
+            Every effect uses Fenix springs and stops when motion is reduced. Loops drawn on a canvas or with a shader also pause when they leave the screen.
           </p>
         </div>
         <Section id="pointer" eyebrow="Pointer" title="Cards that follow the cursor" description="Light, borders, tilt and reflections. On phones they react to touch.">
@@ -73,7 +73,7 @@ export default function EffectsPage() {
             <EffectsScrollMore />
           </div>
         </Section>
-        <Section id="filters" eyebrow="Filters" title="Dithering, ASCII, pixels, fluted glass, gooey and motion blur" description="SVG filters and shaders that stop when off screen.">
+        <Section id="filters" eyebrow="Filters" title="Dithering, ASCII, pixels, fluted glass, gooey and motion blur" description="SVG filters, canvas and shaders. Dithering and ASCII pause when off screen.">
           <EffectsFilters />
         </Section>
         <Section id="micro" eyebrow="Micro-interactions" title="Small gestures that make the difference" description="Rolling numbers, buttons with states, slide to confirm, islands that change shape and popovers that grow from their button. All usable from the keyboard.">
@@ -88,7 +88,7 @@ export default function EffectsPage() {
       </main>
       <SiteFooter />
       <footer className="border-t border-border">
-        <div className="mx-auto max-w-content px-[var(--fenix-gutter)] py-10 text-footnote text-muted-foreground">Fenix UI v0.1 · effects</div>
+        <div className="mx-auto max-w-content px-[var(--fenix-gutter)] py-10 text-footnote text-muted-foreground">Fenix UI · effects</div>
       </footer>
       <Toaster position="bottom-right" />
     </>
