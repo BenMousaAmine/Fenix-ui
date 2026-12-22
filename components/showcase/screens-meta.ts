@@ -23,6 +23,7 @@ export const screens = [
   { slug: "kanban", title: "Kanban board", group: "Work", layout: "app", blocks: ["kanban"], description: "Columns with cards you can drag, even from the keyboard, and quick add." },
   { slug: "calendar", title: "Calendar", group: "Work", layout: "app", blocks: ["calendar-view"], description: "Month and week views, colored events and details on the side." },
   { slug: "errors", title: "Error pages", group: "System states", layout: "plain", blocks: ["error-page"], description: "404, 500, offline and maintenance, with the right actions for each case." },
+  { slug: "form", title: "Form states", group: "System states", layout: "app", blocks: ["form-states"], description: "Errors on each field, saving, a locked field, view only and a server error with retry." },
 ] as const satisfies ReadonlyArray<{ slug: string; title: string; group: string; layout: ScreenLayout; blocks: ReadonlyArray<string>; description: string }>;
 
 export type ScreenSlug = (typeof screens)[number]["slug"];

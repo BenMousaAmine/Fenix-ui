@@ -9,7 +9,7 @@
 
 One page, six looks. Only the theme changes. **[Try it live on fenix-ui.aminehub.com](https://fenix-ui.aminehub.com)**
 
-Fenix UI gives you 62 components, 161 blocks, 124 effects and 6 complete apps for React and Tailwind CSS 4. You add them with the shadcn command, the code lands in your project, and it is yours to change. Free under the MIT license.
+Fenix UI gives you 62 components, 162 blocks, 124 effects and 6 complete apps for React and Tailwind CSS 4. You add them with the shadcn command, the code lands in your project, and it is yours to change. Free under the MIT license.
 
 [Get started](#get-started) · [What is inside](#what-is-inside) · [Make it yours](#make-it-yours) · [Use it with Claude Code](#use-it-with-claude-code)
 
@@ -102,7 +102,7 @@ import { Button } from "@/components/ui/button";
 | | How many | For example |
 |---|---|---|
 | **Components** | 62 | Date picker, command palette, data table, drawer, file tree, stepper |
-| **Blocks** | 161 | Checkout, inbox, kanban, pricing, settings, invoice editor, AI chat |
+| **Blocks** | 162 | Checkout, inbox, kanban, pricing, settings, invoice editor, AI chat |
 | **Effects** | 124 | Shaders, tilting cards, text that morphs, scroll and pointer effects |
 | **Templates** | 6 | Bank, store, AI assistant, SaaS site, SaaS app, social feed |
 | **Loaders** | 6 | A parcel being packed, a route being drawn, a calendar filling up |

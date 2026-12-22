@@ -81,6 +81,7 @@ Generated from registry.json by scripts/build-catalog.mjs. Do not edit by hand.
 - `signup-form`: Sign up with real-time password requirements.
 - `forgot-password`: Password reset with resend after a wait.
 - `verify-code`: Verification with a 6-digit code and resend.
+- `form-states`: Profile form with errors on each field, saving, a locked field, view only, a server error with retry and undo.
 - `onboarding-wizard`: Step-by-step onboarding with progress and invites.
 - `onboarding-checklist`: Getting started checklist with a progress ring.
 - `inbox`: Resizable list and reading pane, keyboard navigable. Loading version: `inbox-skeleton`.

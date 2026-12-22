@@ -17,6 +17,7 @@ import { DataImport } from "@/registry/fenix-ui/blocks/data-import";
 import { DocumentEditor } from "@/registry/fenix-ui/blocks/document-editor";
 import { ErrorPage, type ErrorKind } from "@/registry/fenix-ui/blocks/error-page";
 import { FileManager } from "@/registry/fenix-ui/blocks/file-manager";
+import { FormStates, type ProfileValues } from "@/registry/fenix-ui/blocks/form-states";
 import { ForgotPassword } from "@/registry/fenix-ui/blocks/forgot-password";
 import { Inbox as InboxScreen } from "@/registry/fenix-ui/blocks/inbox";
 import { Kanban } from "@/registry/fenix-ui/blocks/kanban";
@@ -147,6 +148,47 @@ function ErrorsScreen() {
   );
 }
 
+const takenUsernames = ["admin", "fenix"];
+
+function wait(ms: number) {
+  return new Promise<void>((resolve) => window.setTimeout(resolve, ms));
+}
+
+function FormScreen() {
+  const [server, setServer] = useState<"saves" | "fails">("saves");
+  const [access, setAccess] = useState<"edit" | "view">("edit");
+
+  const save = async (values: ProfileValues) => {
+    await wait(1200);
+    if (server === "fails") throw new Error("The server did not answer");
+    if (takenUsernames.includes(values.username)) return { fieldErrors: { username: "This username is taken. Try another one." } };
+  };
+
+  return (
+    <div className="flex flex-col">
+      <AppPageHeader
+        title="Form states"
+        description="Empty a field, try the username admin, or let the server fail."
+        actions={
+          <div className="flex flex-wrap gap-2">
+            <SegmentedControl aria-label="Server answer" size="sm" value={server} onValueChange={setServer}>
+              <SegmentedControlItem value="saves">Server saves</SegmentedControlItem>
+              <SegmentedControlItem value="fails">Server fails</SegmentedControlItem>
+            </SegmentedControl>
+            <SegmentedControl aria-label="Access" size="sm" value={access} onValueChange={setAccess}>
+              <SegmentedControlItem value="edit">Can edit</SegmentedControlItem>
+              <SegmentedControlItem value="view">View only</SegmentedControlItem>
+            </SegmentedControl>
+          </div>
+        }
+      />
+      <div className="flex justify-center p-4 md:p-10">
+        <FormStates key={access} readOnly={access === "view"} onSave={save} />
+      </div>
+    </div>
+  );
+}
+
 function content(slug: ScreenSlug): ReactNode {
   switch (slug) {
     case "overview":
@@ -207,6 +249,8 @@ function content(slug: ScreenSlug): ReactNode {
       );
     case "errors":
       return <ErrorsScreen />;
+    case "form":
+      return <FormScreen />;
   }
 }
 

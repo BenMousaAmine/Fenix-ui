@@ -155,6 +155,7 @@ export const blockItems: Record<BlockCategory, ReadonlyArray<string>> = {
     "signup-form",
     "forgot-password",
     "verify-code",
+    "form-states",
     "onboarding-wizard",
     "onboarding-checklist",
     "inbox",

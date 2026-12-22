@@ -4575,6 +4575,30 @@
       ]
     },
     {
+      "name": "form-states",
+      "type": "registry:block",
+      "title": "Form States",
+      "description": "Profile form with errors on each field, saving, a locked field, view only, a server error with retry and undo.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@fenix-ui/base",
+        "@fenix-ui/alert",
+        "@fenix-ui/button",
+        "@fenix-ui/input",
+        "@fenix-ui/textarea",
+        "@fenix-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/fenix-ui/blocks/form-states.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/form-states.tsx"
+        }
+      ]
+    },
+    {
       "name": "onboarding-wizard",
       "type": "registry:block",
       "title": "Onboarding Wizard",
