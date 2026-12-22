@@ -85,3 +85,4 @@ The main path is the easy part. Before showing a design, answer these in one lin
 - An error says what happened and what to do now. It does not apologize or show a code alone.
 - Headings state facts when they can: "4 rooms free tonight" beats "Availability".
 - Write in the language of the product, with real names, amounts and dates for that market. No lorem ipsum, no invented ratings or customers presented as real.
+- Voice, tone by moment, plurals, formats and the final search are in [writing.md](writing.md).

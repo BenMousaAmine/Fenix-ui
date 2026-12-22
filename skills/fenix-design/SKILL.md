@@ -7,7 +7,7 @@ description: Design and build web interfaces with the Fenix UI library the way a
 
 The order is fixed: **think, direct, choose, build, check**. Do not open the catalog before step 3. A page that starts from components ends up looking like a list of components.
 
-The person using this skill should not have to ask for performance, small functions, toasts, confirmations or loading states. They are part of every result.
+The person using this skill should not have to ask for performance, small functions, toasts, confirmations, loading states, type and spacing details, motion or clear wording. They are part of every result.
 
 Instructions from the user and the project's own CLAUDE.md win over everything here.
 
@@ -16,7 +16,7 @@ Instructions from the user and the project's own CLAUDE.md win over everything h
 | Job | What to do |
 |---|---|
 | Small change: a fix, a label, one more field | Follow `rules/fenix.md` and the existing `DESIGN.md`. Skip steps 1 to 3. |
-| New screen, `DESIGN.md` exists | Step 1 in short form, then only the layout and signature parts of step 2. Ask nothing that `DESIGN.md` already answers. |
+| New screen, `DESIGN.md` exists | Step 1 in short form, then only the layout and signature parts of step 2, with research only when the pattern is new to the project. Ask nothing that `DESIGN.md` already answers. |
 | New project or full redesign | Every step, starting with the preview in step 2. Ask the questions once, then save the answers. |
 
 ## Setup, once per project
@@ -33,10 +33,10 @@ For a redesign, also list what the product does today, as that file explains. A 
 
 ## 2. Direct
 
-Read [references/direction.md](references/direction.md).
+Read [references/direction.md](references/direction.md). For a new product, a redesign, or a pattern not yet built in this project, also read [references/research.md](references/research.md) and look at how existing products solve the job, after collecting from the subject's world and before naming the defaults. Do the same when the user says "like X" or sends a screenshot. Skip it for small changes and when `DESIGN.md` already decides.
 
-- New project or redesign: follow [references/preview.md](references/preview.md). First a small working preview of the direction you recommend, with the Fenix pieces it uses and the choices the user can change. Wait for the answer, then write `DESIGN.md` with [references/design-file.md](references/design-file.md) and follow the six steps after the answer, up to the plan for the code.
-- The user asks for alternatives: present 2 or 3 directions that differ in structure, not only in color, and recommend one.
+- New project or redesign: follow [references/preview.md](references/preview.md). First a small working preview: the direction you recommend, one or two others as switchable versions of the same piece, the Fenix pieces they use and the choices the user can change. Wait for the answer, then write `DESIGN.md` with [references/design-file.md](references/design-file.md) and follow the six steps after the answer, up to the plan for the code.
+- The user asks for more alternatives: add them as versions in the same preview, different in structure, not only in color.
 - The user asked not to be interrupted, or nobody can answer: choose the recommended one, build it, and say in one line which direction it is and why.
 - `DESIGN.md` exists: stay inside it and decide only this screen's layout and where the signature appears.
 
@@ -54,13 +54,20 @@ Reuse in this order: a piece already in the project, a Fenix piece, a native ele
 
 ## 4. Build
 
-Follow [rules/fenix.md](rules/fenix.md). Read [references/code.md](references/code.md) before writing a page or anything that loads or changes data, and [references/feedback.md](references/feedback.md) before writing an action or a waiting state.
+Read each file when its moment comes:
+
+- [rules/fenix.md](rules/fenix.md): always.
+- [references/code.md](references/code.md): before a page or anything that loads or changes data.
+- [references/feedback.md](references/feedback.md): before an action or a waiting state.
+- [references/craft.md](references/craft.md): before writing the markup of a new screen or restyling one. Go through its last table before showing the result.
+- [references/motion.md](references/motion.md): before adding or changing any animation, transition or gesture.
+- [references/writing.md](references/writing.md): before writing or changing any text people see.
 
 ## 5. Check
 
-Run the project's typecheck. If the page can be opened in a browser, look at it at 390 px and at desktop width, in light and dark.
+Run the project's typecheck. Then read [references/check.md](references/check.md) and try the screen with its passes: the worst real data, every state, every width from 320 to 1920 px, a phone, and nothing that jumps. Look in light and dark. For a small change, do only the passes it can affect. Remove the temporary route before finishing.
 
-Then use it. Follow every flow to its end, with real clicks, drags and keys, including cancel, undo and the way back. A screenshot does not show a button that does nothing, or a message that covers what the person is looking at. Without a browser tool, drive a headless one from a script. Say which flows you did not try.
+Then use it. Follow every flow to its end, with real clicks, drags and keys, including cancel, undo and the way back. A screenshot does not show a button that does nothing, or a message that covers what the person is looking at. Without a browser tool, drive a headless one from a script. Say which flows, states and widths you did not try.
 
 Then answer each question and fix every "no":
 
@@ -70,8 +77,11 @@ Then answer each question and fix every "no":
 4. Do loading, empty, filtered-empty and error states exist, and can you reach each one?
 5. Follow the imports of each `"use client"` file. Is everything they pull into the browser really needed there?
 6. Does every function and component do one thing?
-7. Does it work with the keyboard alone and with reduced motion?
+7. Does it work with the keyboard alone and with reduced motion, and does everything that moves have a reason from [references/motion.md](references/motion.md)?
+8. If research was done: measure each win it promised against the best number recorded. Is every one on the screen?
 
 ## Report
 
 Say what the page helps the person do, the one design decision worth knowing, and anything that is still fake, such as sample data or an action without a backend. Do not narrate the steps.
+
+If the user corrected something during the task, propose the rules worth keeping, as "Learning from corrections" in [references/design-file.md](references/design-file.md) explains, and write only the ones they approve.

@@ -69,3 +69,27 @@ The loader idea for this product and when it appears.
 - Add a component pattern the second time it appears, not the first.
 - Do not replace a decision the user made without asking.
 - If the code and the file disagree, say so and ask which one is right.
+
+## Learning from corrections
+
+A correction that stays in the conversation has to be made again next week. At the end of a task, read the conversation from the start and collect:
+
+- what the user corrected in words
+- the same nudge repeated, such as "tighter" and then "tighter still": note where it stopped, not the steps
+- what they undid, refused, or changed by hand in a file
+- an unusual choice they confirmed
+
+Keep only what a new session would get wrong again on a different screen. Leave out bugs, and texts or data that belong to one page. Then write each one as a rule:
+
+- **For the kind of thing, not the one instance.** With the exact value or token.
+- **With the reason, in the user's words.** If they gave none, ask. Do not supply one.
+- **Once.** If `DESIGN.md` already has the rule and it was broken, rewrite that line so it leaves no room, with an exact value or a "never". If the new correction contradicts it, show both and ask.
+- **Checked by a tool when code can reveal it.** Propose a lint rule or a restricted token as well.
+
+```
+Said      "the rows still breathe too much, I need to see the whole morning"
+Too small The appointments table has 36 px rows
+Rule      Lists used all day have 36 px rows (`h-9`). "I need to see the whole morning"
+```
+
+Show the proposed rules and write only the approved ones, under "Do's and Don'ts". Never add a rule the user did not express, even a good one. With nothing to learn, say nothing.

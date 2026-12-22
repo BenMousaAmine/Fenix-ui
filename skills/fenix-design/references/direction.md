@@ -12,6 +12,8 @@ Write down, from the real trade behind the product:
 
 Use at least one object for structure and one color for the palette. Decoration with those objects as icons does not count.
 
+Then see how existing products solve the same job, with [research.md](research.md). Keep this order: the subject first, so the competitors do not decide what you see in it.
+
 ## 2. Name the defaults and refuse them
 
 List the three choices you would make for any page of this kind, then replace each one:
@@ -38,7 +40,7 @@ Each can be right for a brief that calls for it. None is right by habit.
 
 ## 3. Propose directions that differ in structure
 
-For a new project write two or three. Show the one you recommend as a [preview](preview.md) and keep the others for when the user asks. Two palettes on the same layout are one direction. Each one fits in this form:
+For a new project write two or three. Show them as versions the user can switch in one [preview](preview.md), the recommended one first. Two palettes on the same layout are one direction. Each one fits in this form:
 
 ```
 Name        two or three words

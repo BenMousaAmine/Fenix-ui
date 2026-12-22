@@ -23,7 +23,7 @@ paths:
 - Import from the file, not from an index that re-exports everything.
 - `next/image` with real sizes, `next/font` for fonts.
 - Paginate or virtualize lists that can pass 100 rows.
-- Animate only `transform` and `opacity`.
+- In new code, movement animates only `transform` and `opacity`. For height, use `accordion` or `collapsible`.
 
 ## Every action answers
 
@@ -41,15 +41,24 @@ Confirmation buttons name the outcome, such as "Delete invoice" and "Keep it", n
 
 ## Every view has its states
 
-Loading, empty for the first time, empty because of a filter, error with Retry, very long text, one item and many items. An empty view says what will appear there and offers the first step.
+Loading, empty for the first time, empty because of a filter, error with Retry, no permission where roles exist, missing optional data, very long text, one item and many items. An empty view says what will appear there and offers the first step. Nothing moves by itself when a state changes.
 
 ## Access
 
 Everything works from the keyboard with a visible focus. Icon buttons have an `aria-label`. Color is never the only signal. Touch targets are at least 44 px. Reduced motion is respected.
 
+## Words
+
+- One word per thing and per act, everywhere. Reuse the product's existing terms, its form of address and its capitalization.
+- Format numbers, dates and money with `Intl` and the market's locale. Write each plural form as a whole sentence, with its own text for zero.
+
 ## Fenix
 
 - Use semantic tokens such as `bg-card` and `text-muted-foreground`. No hex values in components.
-- Take motion from `spring` in `lib/motion`: `micro`, `snappy`, `smooth`, `sheet`, `release`, `delight`, `effect`. Do not invent durations.
+- Two text colors: `text-foreground` and `text-muted-foreground`. Never lighten them with opacity. Brand color as text is `text-fenix-blue-11`. `text-primary` is safe only on a page or a card.
+- Space around a group is at least twice the space inside it. Nested corners: outer radius = inner radius + padding.
+- `tabular-nums` on every number that changes or sits in a column. Paragraphs stop at `max-w-[33em]`.
+- Take motion from `spring` in `lib/motion`: `micro`, `snappy`, `smooth`, `sheet`, `release`, `delight`, `effect`. In CSS use `duration-[var(--fenix-duration-snappy)] ease-spring`, and `duration-150` for color. Never `transition-all`.
+- Fenix components already animate themselves: add no second animation. Put `<MotionProvider>` from `@/components/motion-provider` around the app in the root layout. In a project without that file, use `<MotionConfig reducedMotion="user">` from `motion/react`. On actions repeated all day, only the part that changed moves. From the keyboard, nothing does.
 - One `<Toaster />`, in the root layout.
 - Follow `DESIGN.md` when it exists.
