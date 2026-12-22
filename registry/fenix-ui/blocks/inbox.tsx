@@ -108,7 +108,7 @@ function Inbox({ messages: initialMessages = demoMessages, className }: InboxPro
             Search mail
           </label>
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-          <input id={`${id}-search`} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search…" className="h-9 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-body-sm outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50" />
+          <input id={`${id}-search`} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search…" className="h-9 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-body-sm pointer-coarse:text-body outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50" />
         </div>
         <SegmentedControl value={filter} onValueChange={setFilter} size="sm" aria-label="Filter" className="w-full">
           <SegmentedControlItem value="all">All</SegmentedControlItem>

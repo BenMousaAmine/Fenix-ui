@@ -8,15 +8,15 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-primary text-primary-foreground shadow-xs hover:bg-fenix-blue-10",
+        primary: "bg-primary text-primary-foreground shadow-xs [--button-hover:var(--primary-hover,var(--fenix-blue-10))] dark:[--button-hover:var(--primary-hover,color-mix(in_oklab,var(--primary)_92%,var(--fenix-black)))] hover:bg-(--button-hover)",
         soft: "bg-fenix-blue-3 text-fenix-blue-11 hover:bg-fenix-blue-4 aria-expanded:bg-fenix-blue-4",
         secondary: "bg-secondary text-secondary-foreground hover:bg-fenix-gray-5",
         outline: "border-border bg-card text-foreground shadow-xs hover:bg-accent aria-expanded:bg-accent",
         ghost: "text-foreground hover:bg-accent aria-expanded:bg-accent",
-        destructive: "bg-destructive text-destructive-foreground shadow-xs hover:bg-fenix-red-11",
+        destructive: "bg-destructive text-destructive-foreground shadow-xs [--button-hover:var(--fenix-red-11)] dark:[--button-hover:var(--fenix-red-7)] hover:bg-(--button-hover)",
         "destructive-soft": "bg-danger-soft text-danger-text hover:bg-fenix-red-6/40",
         glass: "text-foreground hover:brightness-105",
-        link: "h-auto rounded-sm px-0 text-primary underline-offset-4 hover:underline",
+        link: "h-auto rounded-sm px-0 text-(color:--button-link) [--button-link:var(--fenix-blue-11)] dark:[--button-link:color-mix(in_oklab,var(--primary),var(--fenix-white)_var(--fenix-text-lift))] underline-offset-4 hover:underline",
       },
       size: {
         xs: "h-7 rounded-md px-2.5 text-caption [&_svg:not([class*='size-'])]:size-3.5",

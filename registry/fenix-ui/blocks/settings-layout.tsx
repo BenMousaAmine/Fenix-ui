@@ -80,7 +80,7 @@ function SettingsSaveBar({ dirty, saving = false, onReset, onSave, message = "Yo
           exit={{ opacity: 0, y: 24, scale: 0.98 }}
           transition={spring.sheet}
           data-material="frosted-thick"
-          className="sticky bottom-4 z-10 mt-6 flex items-center justify-between gap-3 rounded-2xl p-2 pl-4 shadow-lg"
+          className="sticky bottom-[max(1rem,env(safe-area-inset-bottom))] z-10 mt-6 flex items-center justify-between gap-3 rounded-2xl p-2 pl-4 shadow-lg"
         >
           <span className="text-body-sm font-medium">{message}</span>
           <span className="flex gap-2">

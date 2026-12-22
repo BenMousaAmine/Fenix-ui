@@ -43,7 +43,7 @@ function GlassControlCenter({ className }: { className?: string }) {
             aria-label={toggle.label}
             onClick={() => setToggles((current) => current.map((entry) => (entry.id === toggle.id ? { ...entry, on: !entry.on } : entry)))}
             className={cn(
-              "fenix-press flex aspect-square items-center justify-center rounded-full outline-none transition-colors duration-150 focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-5",
+              "fenix-press flex aspect-square items-center justify-center rounded-full outline-none transition-[scale,background-color,color] duration-150 focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-5",
               toggle.on ? "bg-primary text-primary-foreground shadow-md" : "bg-foreground/10 text-foreground hover:bg-foreground/15",
             )}
           >
@@ -58,7 +58,7 @@ function GlassControlCenter({ className }: { className?: string }) {
             aria-pressed={focus}
             onClick={() => setFocus((current) => !current)}
             className={cn(
-              "fenix-press flex size-10 shrink-0 items-center justify-center rounded-full outline-none transition-colors duration-150 focus-visible:ring-3 focus-visible:ring-ring/50",
+              "fenix-press flex size-10 shrink-0 items-center justify-center rounded-full outline-none transition-[scale,background-color,color] duration-150 focus-visible:ring-3 focus-visible:ring-ring/50",
               focus ? "bg-fenix-indigo-9 text-white" : "bg-foreground/10 text-foreground",
             )}
           >
@@ -67,11 +67,11 @@ function GlassControlCenter({ className }: { className?: string }) {
           </button>
           <span className="flex min-w-0 flex-col">
             <span className="text-body-sm font-medium leading-tight">Do not disturb</span>
-            <span className="truncate text-caption text-foreground/70">{focus ? "On until tomorrow" : "Off"}</span>
+            <span className="truncate text-caption text-foreground">{focus ? "On until tomorrow" : "Off"}</span>
           </span>
         </Tile>
         <Tile className="flex flex-col justify-center gap-1">
-          <span className="text-caption text-foreground/70">Connected to</span>
+          <span className="text-caption text-foreground">Connected to</span>
           <span className="truncate text-body-sm font-medium">{toggles[0]?.on ? "Home · 5 GHz" : "No network"}</span>
         </Tile>
       </div>

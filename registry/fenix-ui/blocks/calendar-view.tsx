@@ -181,7 +181,7 @@ function CalendarView({ events, today = "2026-11-30", defaultView = "month", cla
                   const isToday = day === todayDay;
                   return (
                     <div key={day} role="cell" aria-label={`${dayLabel.format(date)}, ${items.length ? `${items.length} ${items.length === 1 ? "event" : "events"}` : "no events"}`} className={cn("flex min-h-16 flex-col gap-1 border-r border-border p-1 last:border-r-0 sm:min-h-24 sm:p-1.5", !inMonth && "bg-muted/30")}>
-                      <span className={cn("flex size-6 items-center justify-center self-end rounded-full text-caption tabular-nums sm:self-start", isToday ? "bg-primary font-semibold text-primary-foreground" : inMonth ? "text-foreground" : "text-muted-foreground/60")}>
+                      <span className={cn("flex size-6 items-center justify-center self-end rounded-full text-caption tabular-nums sm:self-start", isToday ? "bg-primary font-semibold text-primary-foreground" : inMonth ? "text-foreground" : "text-muted-foreground")}>
                         {date.getUTCDate()}
                       </span>
                       <div className="hidden flex-col gap-0.5 sm:flex">

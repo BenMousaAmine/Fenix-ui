@@ -36,7 +36,7 @@ function GlassSidebar({ sections, value, onValueChange, footer, label = "Sidebar
       <nav aria-label={label} className="flex flex-col gap-4">
         {sections.map((section, sectionIndex) => (
           <div key={section.title ?? sectionIndex} className="flex flex-col gap-0.5">
-            {section.title && <p className="px-2.5 pb-1 text-caption font-semibold text-foreground/55">{section.title}</p>}
+            {section.title && <p className="px-2.5 pb-1 text-caption text-foreground">{section.title}</p>}
             {section.items.map((item) => {
               const active = item.id === value;
               return (
@@ -46,15 +46,15 @@ function GlassSidebar({ sections, value, onValueChange, footer, label = "Sidebar
                   aria-current={active ? "page" : undefined}
                   onClick={() => onValueChange(item.id)}
                   className={cn(
-                    "flex w-full items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-left text-body-sm outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-4.5 [&_svg]:shrink-0",
+                    "flex w-full items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-left text-body-sm font-medium outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-4.5 [&_svg]:shrink-0",
                     active
-                      ? "bg-white/45 font-medium shadow-[inset_0_1px_0_rgb(255_255_255/0.7),0_4px_10px_-6px_rgb(0_0_0/0.25)] dark:bg-white/12 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.15)] [&_svg]:text-primary"
-                      : "text-foreground/85 hover:bg-white/20 dark:hover:bg-white/6 [&_svg]:text-foreground/60",
+                      ? "bg-white/45 font-semibold shadow-[inset_0_1px_0_rgb(255_255_255/0.7),0_4px_10px_-6px_rgb(0_0_0/0.25)] dark:bg-white/12 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.15)] [&_svg]:text-primary"
+                      : "text-foreground hover:bg-white/20 dark:hover:bg-white/6 [&_svg]:text-foreground/60",
                   )}
                 >
                   {item.icon}
                   <span className="min-w-0 flex-1 truncate">{item.label}</span>
-                  {item.count !== undefined && <span className="text-caption tabular-nums text-foreground/55">{item.count}</span>}
+                  {item.count !== undefined && <span className="text-caption font-normal tabular-nums text-foreground">{item.count}</span>}
                 </button>
               );
             })}

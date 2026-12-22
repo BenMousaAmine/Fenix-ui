@@ -45,7 +45,7 @@ function OrderSummary({ lines: provided, discount, shipping = 5.9, threshold = 7
             <li key={line.key} className="flex items-center gap-3">
               <span className="relative">
                 <ProductArt icon={product.icon} hue={product.hue} tint={product.colors.find((color) => color.name === line.color)?.hex} className="size-14 rounded-xl" />
-                <span className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full bg-fenix-gray-9 text-caption font-semibold text-white">{line.quantity}</span>
+                <span className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full bg-muted-foreground text-caption font-semibold text-background">{line.quantity}</span>
               </span>
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate text-body-sm font-medium">{product.name}</span>

@@ -72,7 +72,7 @@ function IntegrationsDirectory({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search…"
-                className="h-10 w-full rounded-xl border border-border bg-card pl-9 pr-3 text-body-sm outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="h-10 w-full rounded-xl border border-border bg-card pl-9 pr-3 text-body-sm pointer-coarse:text-body outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
               />
             </div>
             <nav aria-label="Categories" className="flex gap-1 overflow-x-auto lg:flex-col [scrollbar-width:none]">

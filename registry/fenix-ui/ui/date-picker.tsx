@@ -8,7 +8,7 @@ import { Calendar } from "@/registry/fenix-ui/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/fenix-ui/ui/popover";
 
 const triggerClasses =
-  "fenix-press flex h-9 w-full min-w-56 select-none items-center gap-2 rounded-lg border border-input bg-card px-3 text-left text-body-sm shadow-xs outline-none hover:border-fenix-gray-8 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 data-popup-open:border-ring [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground";
+  "fenix-press flex h-9 w-full min-w-56 select-none items-center gap-2 rounded-lg border border-input bg-card px-3 text-left text-body-sm pointer-coarse:text-body shadow-xs outline-none hover:border-fenix-gray-10 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 data-popup-open:border-ring [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground";
 
 function formatDate(date: Date, locale?: Partial<Locale>): string {
   return new Intl.DateTimeFormat(locale?.code, { day: "numeric", month: "short", year: "numeric" }).format(date);

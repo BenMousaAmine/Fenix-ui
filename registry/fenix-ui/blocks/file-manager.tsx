@@ -186,7 +186,7 @@ function FileManager({ initialItems = seed, quota = 100 * 1024 ** 3, onDownload,
           if (event.key === "Enter") event.currentTarget.blur();
           if (event.key === "Escape") setRenaming(null);
         }}
-        className="w-full rounded-md border border-primary bg-background px-1.5 py-0.5 text-body-sm outline-none"
+        className="w-full rounded-md border border-primary bg-background px-1.5 py-0.5 text-body-sm pointer-coarse:text-body/5 outline-none"
       />
     ) : (
       <span className="truncate text-body-sm font-medium">{item.name}</span>
@@ -234,7 +234,7 @@ function FileManager({ initialItems = seed, quota = 100 * 1024 ** 3, onDownload,
             Search files
           </label>
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-          <input id={`${id}-search`} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search all files…" className="h-9 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-body-sm outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:w-56" />
+          <input id={`${id}-search`} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search all files…" className="h-9 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-body-sm pointer-coarse:text-body outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:w-56" />
         </div>
         <SegmentedControl value={view} onValueChange={setView} size="sm" aria-label="View">
           <SegmentedControlItem value="grid" aria-label="Grid">
@@ -310,7 +310,7 @@ function FileManager({ initialItems = seed, quota = 100 * 1024 ** 3, onDownload,
       </AnimatePresence>
       <AnimatePresence>
         {uploads.length > 0 && (
-          <motion.section aria-label="Uploads in progress" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 16 }} transition={spring.sheet} data-material="frosted-thick" className="fixed bottom-4 right-4 z-30 flex w-80 flex-col gap-3 rounded-2xl p-4 shadow-xl">
+          <motion.section aria-label="Uploads in progress" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 16 }} transition={spring.sheet} data-material="frosted-thick" className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-30 flex w-80 flex-col gap-3 rounded-2xl p-4 shadow-xl">
             <p className="text-body-sm font-medium">
               Uploading {uploads.length} {uploads.length === 1 ? "file" : "files"}…
             </p>

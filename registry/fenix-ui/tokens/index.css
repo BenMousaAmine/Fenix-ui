@@ -55,6 +55,8 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-scrim: var(--scrim);
+  --text-color-primary: color-mix(in oklab, var(--primary), var(--fenix-text-pole) var(--fenix-text-lift));
+  --text-color-destructive: color-mix(in oklab, var(--destructive), var(--fenix-text-pole) var(--fenix-danger-text-lift));
 
   --color-fenix-blue-1: var(--fenix-blue-1);
   --color-fenix-blue-2: var(--fenix-blue-2);

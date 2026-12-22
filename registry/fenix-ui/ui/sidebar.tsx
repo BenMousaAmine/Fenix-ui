@@ -115,18 +115,21 @@ function Sidebar({ side = "left", variant = "sidebar", collapsible = "icon", cla
     );
   }
 
+  const edge = `env(safe-area-inset-${side}, 0px)`;
+  const sideInset = side === "left" ? "pl-(--sidebar-edge)" : "pr-(--sidebar-edge)";
+
   if (isMobile) {
     return (
       <Drawer open={openMobile} onOpenChange={(next) => setOpenMobile(next)} swipeDirection={side} showSwipeHandle={false}>
         <DrawerContent
           data-sidebar="sidebar"
           data-mobile="true"
-          className="p-0 text-sidebar-foreground data-[swipe-axis=x]:[--drawer-content-width:var(--sidebar-width)] data-[swipe-axis=x]:sm:[--drawer-content-width:var(--sidebar-width)]"
-          style={{ "--sidebar-width": SIDEBAR_WIDTH_MOBILE } as CSSProperties}
+          className="p-0 text-sidebar-foreground data-[swipe-axis=x]:[--drawer-content-width:calc(var(--sidebar-width)+var(--sidebar-edge))] data-[swipe-axis=x]:sm:[--drawer-content-width:calc(var(--sidebar-width)+var(--sidebar-edge))]"
+          style={{ "--sidebar-width": SIDEBAR_WIDTH_MOBILE, "--sidebar-edge": edge } as CSSProperties}
         >
           <DrawerTitle className="sr-only">Navigation</DrawerTitle>
           <DrawerDescription className="sr-only">App navigation menu</DrawerDescription>
-          <div className="flex size-full flex-col">{children}</div>
+          <div className={cn("flex size-full flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]", sideInset)}>{children}</div>
         </DrawerContent>
       </Drawer>
     );
@@ -141,23 +144,24 @@ function Sidebar({ side = "left", variant = "sidebar", collapsible = "icon", cla
       data-collapsible={state === "collapsed" ? collapsible : ""}
       data-variant={variant}
       data-side={side}
+      style={{ "--sidebar-edge": inset ? `max(0px, ${edge} - 0.5rem)` : edge } as CSSProperties}
       className="group peer hidden text-sidebar-foreground md:block"
     >
       <div
         data-slot="sidebar-gap"
         className={cn(
-          "relative w-(--sidebar-width) bg-transparent transition-[width] duration-[var(--fenix-duration-smooth)] ease-spring group-data-[collapsible=offcanvas]:w-0 group-data-[side=right]:rotate-180",
-          inset ? "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+--spacing(4))]" : "group-data-[collapsible=icon]:w-(--sidebar-width-icon)",
+          "relative w-[calc(var(--sidebar-width)+var(--sidebar-edge))] bg-transparent transition-[width] duration-[var(--fenix-duration-smooth)] ease-spring group-data-[collapsible=offcanvas]:w-0 group-data-[side=right]:rotate-180",
+          inset ? "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+var(--sidebar-edge)+--spacing(4))]" : "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+var(--sidebar-edge))]",
         )}
       />
       <div
         data-slot="sidebar-container"
         data-side={side}
         className={cn(
-          "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-[var(--fenix-duration-smooth)] ease-spring md:flex data-[side=left]:left-0 data-[side=right]:right-0 data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)] data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]",
+          "fixed inset-y-0 z-10 hidden h-svh w-[calc(var(--sidebar-width)+var(--sidebar-edge))] transition-[left,right,width] duration-[var(--fenix-duration-smooth)] ease-spring md:flex data-[side=left]:left-0 data-[side=right]:right-0 data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc((var(--sidebar-width)+var(--sidebar-edge))*-1)] data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc((var(--sidebar-width)+var(--sidebar-edge))*-1)]",
           inset
-            ? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+--spacing(4)+2px)]"
-            : "group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-r group-data-[side=right]:border-l group-data-[side=left]:border-sidebar-border group-data-[side=right]:border-sidebar-border",
+            ? "p-2 pt-[max(0.5rem,env(safe-area-inset-top))] pb-[max(0.5rem,env(safe-area-inset-bottom))] group-data-[side=left]:pl-[calc(0.5rem+var(--sidebar-edge))] group-data-[side=right]:pr-[calc(0.5rem+var(--sidebar-edge))] group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+var(--sidebar-edge)+--spacing(4)+2px)]"
+            : "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+var(--sidebar-edge))] group-data-[side=left]:border-r group-data-[side=right]:border-l group-data-[side=left]:border-sidebar-border group-data-[side=right]:border-sidebar-border",
           className,
         )}
         {...props}
@@ -166,7 +170,7 @@ function Sidebar({ side = "left", variant = "sidebar", collapsible = "icon", cla
           data-slot="sidebar-inner"
           data-sidebar="sidebar"
           data-material={variant === "floating" ? "frosted-regular" : undefined}
-          className={cn("flex size-full flex-col", variant === "floating" ? "rounded-2xl" : "bg-sidebar")}
+          className={cn("flex size-full flex-col", variant === "floating" ? "rounded-2xl" : "bg-sidebar", !inset && ["pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]", sideInset])}
         >
           {children}
         </div>
@@ -205,7 +209,7 @@ function SidebarRail({ className, ...props }: ComponentProps<"button">) {
       tabIndex={-1}
       onClick={toggleSidebar}
       className={cn(
-        "absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 transition-all duration-150 after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 hover:after:bg-sidebar-border group-data-[side=left]:-right-4 group-data-[side=right]:left-0 sm:flex in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize",
+        "absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 hover:after:bg-sidebar-border group-data-[side=left]:-right-4 group-data-[side=right]:left-0 sm:flex in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize",
         className,
       )}
       {...props}
@@ -261,7 +265,7 @@ function SidebarGroupLabel({ className, ...props }: ComponentProps<"div">) {
     <div
       data-slot="sidebar-group-label"
       className={cn(
-        "flex h-8 shrink-0 select-none items-center rounded-md px-2.5 text-caption font-medium text-sidebar-foreground/60 transition-[margin,opacity] duration-[var(--fenix-duration-smooth)] ease-spring group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0",
+        "flex h-8 shrink-0 select-none items-center rounded-md px-2.5 text-caption font-medium text-sidebar-foreground/65 transition-[margin,opacity] duration-[var(--fenix-duration-smooth)] ease-spring group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0",
         className,
       )}
       {...props}

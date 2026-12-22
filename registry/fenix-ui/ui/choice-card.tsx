@@ -16,7 +16,7 @@ type ChoiceContent = {
 };
 
 const cardClasses =
-  "fenix-press group/choice relative flex w-full cursor-default select-none items-start gap-3 rounded-2xl border border-border bg-card p-4 text-left shadow-xs outline-none transition-[border-color,background-color,box-shadow] duration-150 hover:border-fenix-gray-8 focus-visible:ring-3 focus-visible:ring-ring/50 data-checked:border-primary data-checked:bg-fenix-blue-2 data-checked:shadow-[0_0_0_1px_var(--primary)] data-disabled:cursor-not-allowed data-disabled:opacity-[var(--fenix-opacity-disabled)]";
+  "fenix-press group/choice relative flex w-full cursor-default select-none items-start gap-3 rounded-2xl border border-border bg-card p-4 text-left shadow-xs outline-none transition-[scale,border-color,background-color,box-shadow] duration-150 hover:border-fenix-gray-8 focus-visible:ring-3 focus-visible:ring-ring/50 data-checked:border-primary data-checked:bg-fenix-blue-2 data-checked:shadow-[0_0_0_1px_var(--primary)] data-disabled:cursor-not-allowed data-disabled:opacity-[var(--fenix-opacity-disabled)]";
 
 function ChoiceBody({ label, description, icon, aside }: Omit<ChoiceContent, "indicator">) {
   return (

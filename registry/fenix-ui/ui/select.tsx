@@ -25,7 +25,7 @@ function SelectTrigger({ className, size = "md", children, ...props }: SelectTri
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "fenix-press flex w-fit min-w-40 select-none items-center justify-between gap-2 whitespace-nowrap rounded-lg border border-input bg-card px-3 text-body-sm text-foreground shadow-xs outline-none hover:border-fenix-gray-8 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-[var(--fenix-opacity-disabled)] aria-invalid:border-destructive data-placeholder:text-muted-foreground data-popup-open:border-ring data-[size=md]:h-9 data-[size=sm]:h-8 data-[size=sm]:text-footnote [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "fenix-press flex w-fit min-w-40 select-none items-center justify-between gap-2 whitespace-nowrap rounded-lg border border-input bg-card px-3 text-body-sm pointer-coarse:text-body text-foreground shadow-xs outline-none hover:border-fenix-gray-10 not-focus-visible:data-readonly:border-border focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-[var(--fenix-opacity-disabled)] aria-invalid:border-destructive data-placeholder:text-muted-foreground data-popup-open:border-ring data-[size=md]:h-9 data-[size=sm]:h-8 data-[size=sm]:text-footnote [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className,
       )}
       {...props}

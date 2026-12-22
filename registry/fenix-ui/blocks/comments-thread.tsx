@@ -45,7 +45,7 @@ function Composer({ me, placeholder, onSend, onCancel, autoFocus = false }: { me
             if (event.key === "Escape") onCancel?.();
           }}
           placeholder={placeholder}
-          className="min-h-9 w-full resize-none rounded-2xl border border-border bg-background px-3.5 py-2 text-body-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
+          className="min-h-9 w-full resize-none rounded-2xl border border-border bg-background px-3.5 py-2 text-body-sm pointer-coarse:text-body/5 outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
         />
         {(text || onCancel) && (
           <div className="flex justify-end gap-2">

@@ -78,11 +78,15 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/fenix-ui/components/motion-provider.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "registry/fenix-ui/components/theme-toggle.tsx",
           "type": "registry:component"
         }
       ],
-      "docs": "Import the tokens in globals.css right after @import \"tailwindcss\": @import \"../styles/fenix/index.css\". Load Geist and Geist Mono with next/font/google using the --font-geist-sans and --font-geist-mono variables. Mount <LensFilter /> once in the layout to enable liquid glass."
+      "docs": "Import the tokens in globals.css right after @import \"tailwindcss\": @import \"../styles/fenix/index.css\". Load Geist and Geist Mono with next/font/google using the --font-geist-sans and --font-geist-mono variables. Mount <LensFilter /> once in the layout to enable liquid glass. Wrap the app in <MotionProvider> in the layout so pieces built with Motion follow the reduced motion setting of the device."
     },
     {
       "name": "spinner",

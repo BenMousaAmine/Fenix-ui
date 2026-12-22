@@ -102,11 +102,11 @@ function Frame({ children }: { children: ReactNode }) {
           </TemplateLink>
         )}
       </aside>
-      <main id="content" className="min-w-0 border-border pb-20 md:pb-0 xl:border-r">
+      <main id="content" className="min-w-0 border-border pb-[calc(4.5rem+max(0.5rem,env(safe-area-inset-bottom)))] md:pb-0 xl:border-r">
         {children}
       </main>
       {!wide && <Suggestions />}
-      <button type="button" aria-label="Post" onClick={() => setComposer(true)} className="fixed bottom-20 right-4 z-[var(--fenix-z-sticky)] flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg md:hidden">
+      <button type="button" aria-label="Post" onClick={() => setComposer(true)} className="fixed bottom-[calc(4.5rem+max(0.5rem,env(safe-area-inset-bottom)))] right-4 z-[var(--fenix-z-sticky)] flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg md:hidden">
         <PenSquare className="size-6" />
       </button>
       <nav aria-label="Sections" data-material="frosted-thick" className="fixed inset-x-0 bottom-0 z-[var(--fenix-z-sticky)] grid grid-cols-5 rounded-none border-x-0 border-b-0 px-1 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 shadow-none md:hidden">

@@ -141,7 +141,7 @@ function ArticlePage({
         <h1 className="mt-4 text-balance text-display tracking-tight">{title}</h1>
         <p className="mt-6 text-pretty text-body-lg text-muted-foreground">{excerpt}</p>
         <div className="mt-8 flex flex-wrap items-center gap-4 border-y border-border py-4">
-          <span className="flex size-10 items-center justify-center rounded-full bg-fenix-blue-9 text-footnote font-medium text-white" aria-hidden="true">
+          <span className="flex size-10 items-center justify-center rounded-full bg-primary text-footnote font-medium text-primary-foreground" aria-hidden="true">
             {initials}
           </span>
           <span className="flex flex-col">

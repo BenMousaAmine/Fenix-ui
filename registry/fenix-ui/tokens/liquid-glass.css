@@ -121,7 +121,7 @@
   --sidebar-accent: color-mix(in oklch, var(--fenix-gray-4) var(--lg-solid), color-mix(in oklch, var(--fenix-gray-12) 9%, transparent));
   --border: color-mix(in oklch, var(--fenix-gray-6) var(--lg-solid), color-mix(in oklch, var(--fenix-gray-12) 11%, transparent));
   --sidebar-border: color-mix(in oklch, var(--fenix-gray-6) var(--lg-solid), color-mix(in oklch, var(--fenix-gray-12) 11%, transparent));
-  --input: color-mix(in oklch, var(--fenix-gray-7) var(--lg-solid), color-mix(in oklch, var(--fenix-gray-12) 16%, transparent));
+  --input: color-mix(in oklch, color-mix(in oklab, var(--fenix-gray-9) 75%, var(--fenix-gray-8)) var(--lg-solid), color-mix(in oklch, var(--fenix-gray-12) 48%, transparent));
   --muted-foreground: color-mix(in oklch, var(--fenix-gray-11) 72%, var(--fenix-gray-12));
   --fenix-material-fallback: color-mix(in oklch, var(--lg-card-solid) 94%, transparent);
 }
@@ -151,7 +151,7 @@
   --sidebar: color-mix(in oklch, var(--fenix-gray-1) var(--lg-side), transparent);
   --border: color-mix(in oklch, var(--fenix-gray-5) var(--lg-solid), color-mix(in oklch, var(--fenix-gray-12) 12%, transparent));
   --sidebar-border: color-mix(in oklch, var(--fenix-gray-5) var(--lg-solid), color-mix(in oklch, var(--fenix-gray-12) 12%, transparent));
-  --input: color-mix(in oklch, var(--fenix-gray-6) var(--lg-solid), color-mix(in oklch, var(--fenix-gray-12) 18%, transparent));
+  --input: color-mix(in oklch, color-mix(in oklab, var(--fenix-gray-9) 60%, var(--fenix-gray-8)) var(--lg-solid), color-mix(in oklch, var(--fenix-gray-12) 38%, transparent));
   --muted-foreground: var(--fenix-gray-11);
 }
 

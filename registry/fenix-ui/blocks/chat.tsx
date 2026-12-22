@@ -207,7 +207,7 @@ function Chat({ channels: initialChannels = demoChannels, className }: { channel
             onChange={(event) => setText(event.target.value)}
             onKeyDown={onKey}
             placeholder={`Message #${current.name}`}
-            className="max-h-40 min-h-9 resize-none bg-transparent px-2 py-1.5 text-body-sm outline-none [field-sizing:content] placeholder:text-muted-foreground"
+            className="max-h-40 min-h-9 resize-none bg-transparent px-2 py-1.5 text-body-sm pointer-coarse:text-body/5 outline-none [field-sizing:content] placeholder:text-muted-foreground"
           />
           <div className="flex items-center gap-1">
             <input

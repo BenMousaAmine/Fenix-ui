@@ -38,7 +38,7 @@ function AuditLog({ entries = demo, onExport, className }: { entries?: ReadonlyA
       <div className="flex flex-col gap-3">
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by person, action or IP address" aria-label="Search the log" className="h-9 w-full rounded-lg border border-input bg-background pl-9 pr-3 text-body-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40" />
+          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by person, action or IP address" aria-label="Search the log" className="h-9 w-full rounded-lg border border-input bg-background pl-9 pr-3 text-body-sm pointer-coarse:text-body outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40" />
         </div>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Categories">
           <button type="button" aria-pressed={category === null} onClick={() => setCategory(null)} className="rounded-full border border-border px-3 py-1 text-footnote transition-colors aria-pressed:border-primary aria-pressed:bg-fenix-blue-3 aria-pressed:text-fenix-blue-11">

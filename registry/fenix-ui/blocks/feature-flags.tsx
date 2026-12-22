@@ -51,7 +51,7 @@ function FeatureFlags({ flags: initial = demo, onCreate, className }: { flags?: 
         <div className="flex gap-2">
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-            <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search flags" aria-label="Search flags" className="h-9 w-48 rounded-lg border border-input bg-background pl-9 pr-3 text-body-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40" />
+            <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search flags" aria-label="Search flags" className="h-9 w-48 rounded-lg border border-input bg-background pl-9 pr-3 text-body-sm pointer-coarse:text-body outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40" />
           </div>
           {onCreate && (
             <Button size="sm" onClick={onCreate}>

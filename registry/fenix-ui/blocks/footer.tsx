@@ -63,7 +63,7 @@ function Footer({
               </label>
               <div className="flex gap-2">
                 <Input id={`${id}-email`} type="email" autoComplete="email" placeholder="name@company.com" value={email} onChange={(event) => setEmail(event.target.value)} disabled={done} />
-                <button type="submit" disabled={done} aria-label={done ? "Subscribed" : "Subscribe"} className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground outline-none transition-colors hover:bg-fenix-blue-10 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:bg-success-soft disabled:text-success-text">
+                <button type="submit" disabled={done} aria-label={done ? "Subscribed" : "Subscribe"} className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground outline-none transition-colors [--subscribe-hover:var(--primary-hover,var(--fenix-blue-10))] dark:[--subscribe-hover:var(--primary-hover,color-mix(in_oklab,var(--primary)_92%,var(--fenix-black)))] hover:bg-(--subscribe-hover) focus-visible:ring-3 focus-visible:ring-ring/50 disabled:bg-success-soft disabled:text-success-text">
                   {done ? <Check className="size-4" /> : <ArrowRight className="size-4" />}
                 </button>
               </div>

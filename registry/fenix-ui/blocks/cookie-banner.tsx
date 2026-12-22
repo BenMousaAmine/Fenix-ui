@@ -72,7 +72,7 @@ function CookieBanner({ categories = defaultCategories, storageKey = "fenix-cons
             exit={{ opacity: 0, y: 24, scale: 0.98 }}
             transition={spring.sheet}
             data-material="frosted-thick"
-            className={cn("z-[var(--fenix-z-toast)] flex w-[min(26rem,calc(100vw-2rem))] flex-col gap-4 rounded-3xl p-5 shadow-xl", placement === "fixed" ? "fixed bottom-4 left-4" : "relative", className)}
+            className={cn("z-[var(--fenix-z-toast)] flex w-[min(26rem,calc(100vw-2rem))] flex-col gap-4 rounded-3xl p-5 shadow-xl", placement === "fixed" ? "fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4" : "relative", className)}
           >
             <div className="flex gap-3">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-fenix-amber-3 text-fenix-amber-11">

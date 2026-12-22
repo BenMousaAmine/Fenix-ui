@@ -40,10 +40,6 @@ function sameValues(a: ProfileValues, b: ProfileValues) {
   return fieldOrder.every((key) => a[key] === b[key]);
 }
 
-function describedBy(...ids: ReadonlyArray<string | false | undefined>) {
-  return ids.filter(Boolean).join(" ") || undefined;
-}
-
 function FieldMessage({ id, error, children }: { id: string; error?: string; children?: ReactNode }) {
   if (error) {
     return (
@@ -85,7 +81,7 @@ function TextField({ id, label, value, error, description, readOnly, onValueChan
   );
 }
 
-function BioField({ id, value, error, readOnly, onValueChange, onBlur }: Omit<TextFieldProps, "label" | "description">) {
+function BioField({ id, value, error, description, readOnly, onValueChange, onBlur }: Omit<TextFieldProps, "label">) {
   const over = value.length > bioLimit;
   return (
     <div className="flex flex-col gap-1.5">
@@ -97,8 +93,10 @@ function BioField({ id, value, error, readOnly, onValueChange, onBlur }: Omit<Te
           {value.length}/{bioLimit}
         </span>
       </div>
-      <Textarea id={id} value={value} readOnly={readOnly} rows={3} onChange={(event) => onValueChange(event.target.value)} onBlur={onBlur} aria-invalid={error ? true : undefined} aria-describedby={describedBy(`${id}-count`, error && `${id}-error`)} />
-      <FieldMessage id={id} error={error} />
+      <Textarea id={id} value={value} readOnly={readOnly} rows={3} onChange={(event) => onValueChange(event.target.value)} onBlur={onBlur} aria-invalid={error ? true : undefined} aria-describedby={`${id}-count ${error ? `${id}-error` : `${id}-description`}`} />
+      <FieldMessage id={id} error={error}>
+        {description}
+      </FieldMessage>
     </div>
   );
 }
@@ -110,7 +108,7 @@ function LockedEmail({ id, email }: { id: string; email: string }) {
         Work email
       </label>
       <div className="relative">
-        <Input id={id} value={email} readOnly aria-describedby={`${id}-description`} className="bg-muted pr-9 text-muted-foreground hover:border-input" />
+        <Input id={id} value={email} readOnly aria-describedby={`${id}-description`} className="bg-muted pr-9 text-muted-foreground" />
         <Lock className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
       </div>
       <FieldMessage id={id}>Managed by your company&apos;s sign-in. Ask an admin to change it.</FieldMessage>
@@ -287,7 +285,7 @@ function FormStates({ defaultValues = sampleProfile, onSave, readOnly = false, r
         <TextField {...fieldProps("username")} label="Username" autoComplete="username" spellCheck={false} description={`Your page: fenix.app/${values.username || "username"}`} />
         <LockedEmail id={fieldId("email")} email={values.email} />
         <TextField {...fieldProps("website")} label="Website" autoComplete="url" inputMode="url" placeholder="https://" description="Optional." />
-        <BioField {...fieldProps("bio")} />
+        <BioField {...fieldProps("bio")} description="What you do, in a line or two." />
       </fieldset>
       {failed && <SaveFailed retrying={saving} />}
       {!readOnly && <SaveBar dirty={dirty} saving={saving} failed={failed} onDiscard={discard} />}

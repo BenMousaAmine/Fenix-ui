@@ -66,7 +66,7 @@ function RecentPurchases({ purchases = defaultPurchases, interval = 9000, visibl
           exit={reduce ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
           transition={spring.sheet}
           data-material="frosted-thick"
-          className={cn("z-[var(--fenix-z-toast)] flex w-[min(22rem,calc(100vw-2rem))] items-center gap-3 rounded-2xl p-3 pr-10 shadow-xl", placement === "fixed" ? "fixed bottom-4 left-4" : "relative", className)}
+          className={cn("z-[var(--fenix-z-toast)] flex w-[min(22rem,calc(100vw-2rem))] items-center gap-3 rounded-2xl p-3 pr-10 shadow-xl", placement === "fixed" ? "fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4" : "relative", className)}
         >
           <ProductArt icon={product.icon} hue={product.hue} className="size-14 shrink-0 rounded-xl" />
           <p className="text-footnote">

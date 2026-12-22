@@ -41,18 +41,18 @@ function GlassMenuBar({ app = "Notes", menus = ["File", "Edit", "View", "Window"
         <span className="hidden min-w-0 items-center gap-0.5 sm:flex">
           {menus.map((menu) =>
             onMenu ? (
-              <button key={menu} type="button" onClick={() => onMenu(menu)} className="rounded-md px-2 py-0.5 text-foreground/85 outline-none hover:bg-foreground/10 focus-visible:ring-3 focus-visible:ring-ring/50">
+              <button key={menu} type="button" onClick={() => onMenu(menu)} className="rounded-md px-2 py-0.5 text-foreground outline-none hover:bg-foreground/10 focus-visible:ring-3 focus-visible:ring-ring/50">
                 {menu}
               </button>
             ) : (
-              <span key={menu} className="px-2 py-0.5 text-foreground/85">
+              <span key={menu} className="px-2 py-0.5 text-foreground">
                 {menu}
               </span>
             ),
           )}
         </span>
       </nav>
-      <div className="ml-auto flex shrink-0 items-center gap-3 text-foreground/85">
+      <div className="ml-auto flex shrink-0 items-center gap-3 text-foreground">
         <span className="hidden items-center gap-1 tabular-nums sm:flex">
           <BatteryMedium className="size-4.5" aria-hidden="true" />
           <span className="sr-only">Battery at</span>

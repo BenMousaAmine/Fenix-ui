@@ -7,7 +7,7 @@
   --fenix-blue-6: oklch(0.85 0.092 262);
   --fenix-blue-7: oklch(0.79 0.118 262);
   --fenix-blue-8: oklch(0.715 0.15 262);
-  --fenix-blue-9: oklch(0.58 0.23 262);
+  --fenix-blue-9: oklch(0.573 0.23 262);
   --fenix-blue-10: oklch(0.54 0.23 262);
   --fenix-blue-11: oklch(0.5 0.2 262);
   --fenix-blue-12: oklch(0.3 0.11 262);
@@ -59,7 +59,7 @@
   --fenix-red-6: oklch(0.84 0.09 25);
   --fenix-red-7: oklch(0.76 0.133 25);
   --fenix-red-8: oklch(0.68 0.177 25);
-  --fenix-red-9: oklch(0.6 0.22 25);
+  --fenix-red-9: oklch(0.588 0.22 25);
   --fenix-red-10: oklch(0.55 0.205 25);
   --fenix-red-11: oklch(0.5 0.19 25);
   --fenix-red-12: oklch(0.3 0.099 25);
@@ -201,11 +201,14 @@
   --destructive: var(--fenix-red-9);
   --destructive-foreground: var(--fenix-white);
   --border: var(--fenix-gray-6);
-  --input: var(--fenix-gray-7);
-  --ring: var(--fenix-blue-8);
+  --input: color-mix(in oklab, var(--fenix-gray-9) 75%, var(--fenix-gray-8));
+  --ring: color-mix(in oklab, var(--fenix-blue-12) 75%, var(--fenix-gray-12));
+  --fenix-text-pole: var(--fenix-black);
+  --fenix-text-lift: 2%;
+  --fenix-danger-text-lift: 2%;
 
   --success: var(--fenix-green-9);
-  --success-foreground: var(--fenix-white);
+  --success-foreground: var(--fenix-black);
   --success-soft: var(--fenix-green-3);
   --success-text: var(--fenix-green-11);
   --warning: var(--fenix-amber-9);
@@ -232,7 +235,7 @@
   --sidebar-accent: var(--fenix-gray-4);
   --sidebar-accent-foreground: var(--fenix-gray-12);
   --sidebar-border: var(--fenix-gray-6);
-  --sidebar-ring: var(--fenix-blue-8);
+  --sidebar-ring: color-mix(in oklab, var(--fenix-blue-12) 75%, var(--fenix-gray-12));
 
   --scrim: oklch(0.16 0.01 262 / 0.5);
 }
@@ -246,7 +249,7 @@
   --fenix-blue-6: oklch(0.395 0.125 262);
   --fenix-blue-7: oklch(0.455 0.145 262);
   --fenix-blue-8: oklch(0.53 0.175 262);
-  --fenix-blue-9: oklch(0.6 0.23 262);
+  --fenix-blue-9: oklch(0.573 0.23 262);
   --fenix-blue-10: oklch(0.66 0.21 262);
   --fenix-blue-11: oklch(0.78 0.14 262);
   --fenix-blue-12: oklch(0.92 0.05 262);
@@ -297,7 +300,7 @@
   --fenix-red-6: oklch(0.4 0.12 25);
   --fenix-red-7: oklch(0.48 0.15 25);
   --fenix-red-8: oklch(0.56 0.18 25);
-  --fenix-red-9: oklch(0.64 0.21 25);
+  --fenix-red-9: oklch(0.588 0.21 25);
   --fenix-red-10: oklch(0.72 0.165 25);
   --fenix-red-11: oklch(0.8 0.12 25);
   --fenix-red-12: oklch(0.92 0.041 25);
@@ -423,7 +426,12 @@
   --card: var(--fenix-gray-2);
   --popover: var(--fenix-gray-2);
   --border: var(--fenix-gray-5);
-  --input: var(--fenix-gray-6);
+  --input: color-mix(in oklab, var(--fenix-gray-9) 60%, var(--fenix-gray-8));
+  --ring: color-mix(in oklab, var(--fenix-blue-11) 85%, var(--fenix-blue-12));
+  --sidebar-ring: color-mix(in oklab, var(--fenix-blue-11) 85%, var(--fenix-blue-12));
+  --fenix-text-pole: var(--fenix-white);
+  --fenix-text-lift: 10%;
+  --fenix-danger-text-lift: 10%;
 
   --chart-1: oklch(0.66 0.2 262);
   --chart-2: oklch(0.74 0.12 200);

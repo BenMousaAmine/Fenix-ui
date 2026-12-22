@@ -34,7 +34,7 @@ function GlassNotifications({ notifications, onOpen, className }: GlassNotificat
   const dismiss = (id: string) => setItems((current) => current.filter((item) => item.id !== id));
 
   if (!items.length) {
-    return <p className={cn("w-full max-w-sm py-6 text-center text-body-sm text-foreground/70", className)}>No new notifications</p>;
+    return <p className={cn("w-full max-w-sm py-6 text-center text-body-sm text-foreground", className)}>No new notifications</p>;
   }
 
   return (
@@ -81,11 +81,11 @@ function GlassNotifications({ notifications, onOpen, className }: GlassNotificat
                     className="flex min-w-0 flex-1 flex-col text-left outline-none focus-visible:underline"
                   >
                     <span className="flex items-baseline justify-between gap-2">
-                      <span className="truncate text-caption font-semibold uppercase tracking-wide text-foreground/60">{item.app}</span>
-                      <span className="shrink-0 text-caption text-foreground/55">{item.time}</span>
+                      <span className="truncate text-caption text-foreground">{item.app}</span>
+                      <span className="shrink-0 text-caption text-foreground">{item.time}</span>
                     </span>
                     <span className="truncate text-body-sm font-semibold">{item.title}</span>
-                    <span className="line-clamp-2 text-footnote text-foreground/75">{item.body}</span>
+                    <span className="line-clamp-2 text-footnote text-foreground">{item.body}</span>
                   </button>
                   {!behind && (
                     <button
@@ -103,7 +103,7 @@ function GlassNotifications({ notifications, onOpen, className }: GlassNotificat
           })}
         </AnimatePresence>
       </motion.ol>
-      {!expanded && items.length > 1 && <p className="px-1 text-caption text-foreground/60">{items.length - 1} more · select the stack to expand</p>}
+      {!expanded && items.length > 1 && <p className="px-1 text-caption text-foreground">{items.length - 1} more · select the stack to expand</p>}
     </section>
   );
 }

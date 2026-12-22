@@ -163,7 +163,7 @@ function Stories({ stories = demo, me = users[0] as SocialUser, duration = 5, on
                   setReply("");
                 }}
               >
-                <input value={reply} onChange={(event) => setReply(event.target.value)} aria-label="Reply to story" placeholder="Reply…" className="h-11 flex-1 rounded-full border border-white/40 bg-transparent px-4 text-body-sm text-white outline-none placeholder:text-white/70 focus-visible:border-white" />
+                <input value={reply} onChange={(event) => setReply(event.target.value)} aria-label="Reply to story" placeholder="Reply…" className="h-11 flex-1 rounded-full border border-white/40 bg-transparent px-4 text-body-sm pointer-coarse:text-body text-white outline-none placeholder:text-white/70 focus-visible:border-white" />
                 <button type="button" aria-pressed={liked} aria-label="Like" onClick={() => setLiked((value) => !value)} className="flex size-11 items-center justify-center rounded-full hover:bg-white/15">
                   <motion.span animate={liked && !reduce ? { scale: [1, 1.4, 1] } : { scale: 1 }}>
                     <Heart className={cn("size-6", liked && "fill-[oklch(0.65_0.24_15)] text-[oklch(0.65_0.24_15)]")} />

@@ -54,6 +54,17 @@ const presets: ReadonlyArray<{ id: string; label: string; color: Oklch }> = [
   { id: "graphite", label: "Graphite", color: { l: 0.32, c: 0.02, h: 262 } },
 ];
 
+const labelColors: Record<"white" | "black", Oklch> = {
+  white: { l: 0.995, c: 0.002, h: 262 },
+  black: { l: 0.16, c: 0.01, h: 262 },
+};
+
+const minLabelContrast = 4.55;
+
+const hoverShift = 0.035;
+
+const maxHoverMix = 0.3;
+
 const defaultTheme: ThemeSettings = { primary: { l: 0.58, c: 0.23, h: 262 }, neutral: "cool", radius: 0.625, font: "geist" };
 
 function round(value: number, digits = 3): number {
@@ -138,16 +149,24 @@ function oklchToHex(color: Oklch): string {
     .join("")}`;
 }
 
+function reachLabelContrast(color: Oklch, label: "white" | "black"): Oklch {
+  const step = label === "white" ? -0.001 : 0.001;
+  let current = clampToGamut(color);
+  while (contrast(current, labelColors[label]) < minLabelContrast) current = clampToGamut({ ...color, l: round(current.l + step) });
+  return current;
+}
+
 function scaleColors(base: Oklch): { light: Array<Oklch>; dark: Array<Oklch> } {
   const { l, c, h } = base;
+  const label = foregroundFor(base);
   const light = lightLightness.map((lightness, index) => ({ l: lightness, c: c * (lightChroma[index] ?? 0), h }));
-  light.push({ l, c, h });
+  light.push(reachLabelContrast({ l, c, h }, label));
   light.push({ l: l > 0.72 ? l - 0.05 : l - 0.04, c, h });
   light.push({ l: Math.min(0.52, l - 0.06), c: c * 0.85, h });
   light.push({ l: 0.3, c: c * 0.45, h });
   const dark = darkLightness.map((lightness, index) => ({ l: lightness, c: c * (darkChroma[index] ?? 0), h }));
   const l9 = l < 0.6 ? l + 0.02 : l;
-  dark.push({ l: l9, c, h });
+  dark.push(reachLabelContrast({ l: l9, c, h }, label));
   dark.push({ l: Math.min(0.9, l9 + 0.06), c: c * 0.92, h });
   dark.push({ l: 0.78, c: c * 0.6, h });
   dark.push({ l: 0.92, c: c * 0.2, h });
@@ -170,22 +189,58 @@ function generateNeutral(neutral: NeutralId, brandHue: number): Scale {
 }
 
 function foregroundFor(color: Oklch): "white" | "black" {
-  const white = { l: 0.995, c: 0.002, h: 262 };
-  const black = { l: 0.16, c: 0.01, h: 262 };
-  return contrast(color, white) >= contrast(color, black) ? "white" : "black";
+  const shown = clampToGamut(color);
+  return contrast(shown, labelColors.white) >= contrast(shown, labelColors.black) ? "white" : "black";
+}
+
+function mixColors(from: Oklch, to: Oklch, amount: number): Oklch {
+  const [a1, b1] = [from.c * Math.cos((from.h * Math.PI) / 180), from.c * Math.sin((from.h * Math.PI) / 180)];
+  const [a2, b2] = [to.c * Math.cos((to.h * Math.PI) / 180), to.c * Math.sin((to.h * Math.PI) / 180)];
+  const a = a1 + (a2 - a1) * amount;
+  const b = b1 + (b2 - b1) * amount;
+  return { l: from.l + (to.l - from.l) * amount, c: Math.hypot(a, b), h: ((Math.atan2(b, a) * 180) / Math.PI + 360) % 360 };
+}
+
+function textLift(color: Oklch, pole: Oklch, surface: Oklch): number {
+  let percent = 0;
+  while (percent < 100 && contrast(mixColors(color, pole, percent / 100), surface) < minLabelContrast) percent += 1;
+  return percent;
+}
+
+function hoverColor(color: Oklch, label: "white" | "black", mode: "light" | "dark"): string {
+  const away = label === "white" ? "black" : "white";
+  const share = (pole: "white" | "black") => hoverShift / Math.abs(labelColors[pole].l - color.l);
+  const canDarken = label === "black" && mode === "light" && contrast(mixColors(color, labelColors.black, share("black")), labelColors.black) >= minLabelContrast;
+  const pole = !canDarken && share(away) <= maxHoverMix ? away : label;
+  return `color-mix(in oklab, var(--primary), var(--fenix-${pole}) ${round(share(pole) * 100, 1)}%)`;
+}
+
+function primaryStates(primary: Oklch, neutral: NeutralId): Scale {
+  const colors = scaleColors(primary);
+  const grays = generateNeutral(neutral, primary.h);
+  const label = foregroundFor(colors.light[8] ?? primary);
+  const lines = (step9: Oklch, pole: Oklch, surface: Oklch, mode: "light" | "dark") => [`  --fenix-text-lift: ${textLift(step9, pole, surface)}%;`, `  --primary-hover: ${hoverColor(step9, label, mode)};`];
+  return {
+    light: lines(colors.light[8] ?? primary, labelColors.black, parse(grays.light[1] ?? "") ?? labelColors.white, "light"),
+    dark: lines(colors.dark[8] ?? primary, labelColors.white, parse(grays.dark[1] ?? "") ?? labelColors.black, "dark"),
+  };
 }
 
 function themeReport(settings: ThemeSettings) {
   const colors = scaleColors(settings.primary);
   const step9 = colors.light[8] ?? settings.primary;
   const fg = foregroundFor(step9);
-  const fgColor = fg === "white" ? { l: 0.995, c: 0.002, h: 262 } : { l: 0.16, c: 0.01, h: 262 };
   return {
     foreground: fg,
-    button: contrast(step9, fgColor),
+    button: contrast(step9, labelColors[fg]),
     text: contrast(colors.light[10] ?? step9, colors.light[1] ?? step9),
     darkText: contrast(colors.dark[10] ?? step9, colors.dark[1] ?? step9),
   };
+}
+
+function shadowColor(neutral: NeutralId, brandHue: number): string {
+  const { hue, chroma } = neutrals[neutral];
+  return `0.22 ${round((0.02 * chroma) / 0.016)} ${round(hue ?? brandHue, 1)}`;
 }
 
 function isDefault(settings: ThemeSettings): boolean {
@@ -196,12 +251,13 @@ function buildThemeCss(settings: ThemeSettings): string {
   if (isDefault(settings)) return "";
   const primary = generateScale(settings.primary);
   const neutral = generateNeutral(settings.neutral, settings.primary.h);
+  const states = primaryStates(settings.primary, settings.neutral);
   const report = themeReport(settings);
   const foreground = report.foreground === "white" ? "var(--fenix-white)" : "var(--fenix-black)";
   const block = (scale: Scale["light"], gray: Scale["light"]) => [...scale.map((value, index) => `  --fenix-blue-${index + 1}: ${value};`), ...gray.map((value, index) => `  --fenix-gray-${index + 1}: ${value};`)].join("\n");
-  const shared = [`  --primary-foreground: ${foreground};`, `  --sidebar-primary-foreground: ${foreground};`, `  --info-foreground: ${foreground};`, `  --chart-1: var(--fenix-blue-9);`, `  --radius: ${settings.radius}rem;`, `  --fenix-hue: ${round(settings.primary.h, 1)};`, `  --fenix-chroma: ${round(settings.primary.c)};`].join("\n");
-  return `:root {\n${block(primary.light, neutral.light)}\n${shared}\n}\n\n.dark {\n${block(primary.dark, neutral.dark)}\n}\n\n:root,\nbody {\n  --fenix-font-sans: ${fontStacks[settings.font]};\n}\n`;
+  const shared = [`  --primary-foreground: ${foreground};`, `  --sidebar-primary-foreground: ${foreground};`, `  --info-foreground: ${foreground};`, `  --chart-1: var(--fenix-blue-9);`, `  --fenix-shadow-color: ${shadowColor(settings.neutral, settings.primary.h)};`, `  --radius: ${settings.radius}rem;`, `  --fenix-hue: ${round(settings.primary.h, 1)};`, `  --fenix-chroma: ${round(settings.primary.c)};`, ...states.light].join("\n");
+  return `:root {\n${block(primary.light, neutral.light)}\n${shared}\n}\n\n.dark {\n${block(primary.dark, neutral.dark)}\n  --fenix-shadow-color: 0 0 0;\n${states.dark.join("\n")}\n}\n\n:root,\nbody {\n  --fenix-font-sans: ${fontStacks[settings.font]};\n}\n`;
 }
 
-export { buildThemeCss, clampToGamut, contrast, defaultTheme, fonts, fontStacks, foregroundFor, format, generateNeutral, generateScale, hexToOklch, isDefault, neutrals, oklchToHex, parse, presets, scaleColors, themeReport };
+export { buildThemeCss, clampToGamut, contrast, defaultTheme, fonts, fontStacks, foregroundFor, format, generateNeutral, generateScale, hexToOklch, isDefault, neutrals, oklchToHex, parse, presets, primaryStates, scaleColors, themeReport };
 export type { FontId, NeutralId, Oklch, Scale, ThemeSettings };

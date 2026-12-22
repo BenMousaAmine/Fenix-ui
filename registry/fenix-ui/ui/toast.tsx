@@ -6,6 +6,16 @@ import { CircleAlert, CircleCheck, Info, TriangleAlert } from "lucide-react";
 import { Toaster as Sonner, toast, type ToasterProps } from "sonner";
 import { Spinner } from "@/registry/fenix-ui/ui/spinner";
 
+const safeOffset = (distance: string) => ({
+  top: `max(${distance}, env(safe-area-inset-top))`,
+  right: `max(${distance}, env(safe-area-inset-right))`,
+  bottom: `max(${distance}, env(safe-area-inset-bottom))`,
+  left: `max(${distance}, env(safe-area-inset-left))`,
+});
+
+const desktopOffset = safeOffset("24px");
+const mobileOffset = safeOffset("16px");
+
 function Toaster({ ...props }: ToasterProps) {
   const { theme = "system" } = useTheme();
   return (
@@ -13,6 +23,8 @@ function Toaster({ ...props }: ToasterProps) {
       theme={theme as ToasterProps["theme"]}
       className="toaster group"
       gap={10}
+      offset={desktopOffset}
+      mobileOffset={mobileOffset}
       icons={{
         success: <CircleCheck className="size-4 text-success" />,
         info: <Info className="size-4 text-info" />,

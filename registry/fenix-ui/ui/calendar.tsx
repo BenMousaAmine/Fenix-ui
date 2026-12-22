@@ -89,9 +89,9 @@ function CalendarDayButton({ className, day, modifiers, locale, ...props }: Comp
       data-range-middle={modifiers.range_middle || undefined}
       className={cn(
         "relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 rounded-(--cell-radius) border-0 font-normal leading-none tabular-nums",
-        "data-outside:text-muted-foreground data-outside:opacity-70",
+        "data-outside:text-muted-foreground",
         "data-today:font-semibold data-today:not-data-selected-single:not-data-range-start:not-data-range-end:text-primary",
-        "data-selected-single:bg-primary data-selected-single:text-primary-foreground data-selected-single:hover:bg-fenix-blue-10",
+        "data-selected-single:bg-primary data-selected-single:text-primary-foreground data-selected-single:hover:bg-[var(--primary-hover,var(--fenix-blue-10))] dark:data-selected-single:hover:bg-[var(--primary-hover,color-mix(in_oklab,var(--primary)_92%,var(--fenix-black)))]",
         "data-range-start:bg-primary data-range-start:text-primary-foreground data-range-end:bg-primary data-range-end:text-primary-foreground",
         "data-range-middle:rounded-none data-range-middle:bg-transparent data-range-middle:text-fenix-blue-12 data-range-middle:hover:bg-fenix-blue-4",
         "group-data-[focused=true]/day:ring-3 group-data-[focused=true]/day:ring-ring/50",

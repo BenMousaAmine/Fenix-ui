@@ -49,7 +49,7 @@ function GlassWeatherWidget({ city = "San Francisco", temperature = 72, conditio
         <Icon className="size-7 text-fenix-amber-9" aria-hidden="true" />
       </div>
       <p className="mt-2 text-caption font-medium">{summary}</p>
-      <p className="text-caption text-foreground/65">
+      <p className="text-caption text-foreground">
         H:{high}° L:{low}°
       </p>
       <ul className="mt-3 grid grid-cols-4 gap-1 border-t border-white/25 pt-3 text-center dark:border-white/10">
@@ -57,7 +57,7 @@ function GlassWeatherWidget({ city = "San Francisco", temperature = 72, conditio
           const HourIcon = conditionIcons[hour.condition];
           return (
             <li key={hour.time} className="flex flex-col items-center gap-1 text-caption">
-              <span className="text-foreground/65">{hour.time}</span>
+              <span className="text-foreground">{hour.time}</span>
               <HourIcon className="size-4 text-fenix-amber-9" aria-label={hour.condition} />
               <span className="font-medium tabular-nums">{hour.temperature}°</span>
             </li>
@@ -86,7 +86,7 @@ const defaultEvents: ReadonlyArray<GlassCalendarEvent> = [
 function GlassCalendarWidget({ weekday = "Monday", day = 30, events = defaultEvents, className }: GlassCalendarWidgetProps) {
   return (
     <Widget label={`Calendar, ${weekday} ${day}`} className={cn("aspect-auto min-h-44", className)}>
-      <span className="text-caption font-semibold uppercase tracking-wide text-fenix-red-9">{weekday}</span>
+      <span className="text-caption font-semibold uppercase tracking-wide text-danger-text">{weekday}</span>
       <span className="text-[2.5rem] font-light leading-tight tabular-nums">{day}</span>
       <ul className="mt-auto flex flex-col gap-1.5">
         {events.slice(0, 3).map((event) => (
@@ -94,7 +94,7 @@ function GlassCalendarWidget({ weekday = "Monday", day = 30, events = defaultEve
             <span aria-hidden="true" className={cn("w-1 shrink-0 rounded-full", event.color)} />
             <span className="flex min-w-0 flex-col">
               <span className="truncate text-caption font-medium">{event.title}</span>
-              <span className="text-[0.6875rem] leading-tight text-foreground/60">{event.time}</span>
+              <span className="text-[0.6875rem] leading-tight text-foreground">{event.time}</span>
             </span>
           </li>
         ))}
@@ -131,7 +131,7 @@ function Sparkline({ points, up }: { points: ReadonlyArray<number>; up: boolean 
 function GlassStocksWidget({ stocks = defaultStocks, className }: GlassStocksWidgetProps) {
   return (
     <Widget label="Stocks" className={cn("max-w-80 aspect-auto", className)}>
-      <span className="text-caption font-semibold text-foreground/65">Stocks</span>
+      <span className="text-caption font-semibold text-foreground">Stocks</span>
       <ul className="mt-2 flex flex-col divide-y divide-white/25 dark:divide-white/10">
         {stocks.map((stock) => {
           const up = stock.change >= 0;
@@ -139,12 +139,12 @@ function GlassStocksWidget({ stocks = defaultStocks, className }: GlassStocksWid
             <li key={stock.symbol} className="flex items-center gap-3 py-2">
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="text-body-sm font-semibold">{stock.symbol}</span>
-                <span className="truncate text-caption text-foreground/60">{stock.name}</span>
+                <span className="truncate text-caption text-foreground">{stock.name}</span>
               </span>
               <Sparkline points={stock.points} up={up} />
               <span className="flex w-16 flex-col items-end">
                 <span className="text-body-sm font-medium tabular-nums">{stock.price.toFixed(2)}</span>
-                <span className={cn("rounded-md px-1 text-caption font-medium tabular-nums text-white", up ? "bg-fenix-green-9" : "bg-fenix-red-9")}>
+                <span className={cn("rounded-md px-1 text-caption font-medium tabular-nums", up ? "bg-success text-success-foreground" : "bg-destructive text-destructive-foreground")}>
                   {up ? "+" : ""}
                   {stock.change.toFixed(2)}%
                 </span>
@@ -190,7 +190,7 @@ function Ring({ level, low, children }: { level: number; low: boolean; children:
 function GlassBatteryWidget({ devices = defaultDevices, className }: GlassBatteryWidgetProps) {
   return (
     <Widget label="Batteries" className={cn("max-w-80 aspect-auto", className)}>
-      <span className="text-caption font-semibold text-foreground/65">Batteries</span>
+      <span className="text-caption font-semibold text-foreground">Batteries</span>
       <ul className="mt-3 grid grid-cols-4 gap-2">
         {devices.slice(0, 4).map((device) => {
           const Icon = deviceIcons[device.kind];

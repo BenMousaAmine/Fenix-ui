@@ -173,7 +173,7 @@ function ThemePanel({ className }: { className?: string }) {
               if (parsed) setPrimary(parsed);
             }}
             spellCheck={false}
-            className="h-8 w-28 rounded-lg border border-input bg-card px-2 font-mono text-caption uppercase outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
+            className="h-8 w-28 rounded-lg border border-input bg-card px-2 font-mono text-caption pointer-coarse:text-body uppercase outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
           />
           <span aria-hidden="true" className="size-6 rounded-md border border-border" style={{ background: `oklch(${settings.primary.l} ${settings.primary.c} ${settings.primary.h})` }} />
         </div>

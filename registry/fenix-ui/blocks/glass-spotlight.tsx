@@ -76,14 +76,14 @@ function GlassSpotlight({ items, onSelect, placeholder = "Spotlight Search", cla
           onKeyDown={onKeyDown}
           placeholder={placeholder}
           spellCheck={false}
-          className="min-w-0 flex-1 bg-transparent text-title-sm font-normal outline-none placeholder:text-foreground/45"
+          className="min-w-0 flex-1 bg-transparent text-title-sm font-normal outline-none placeholder:text-muted-foreground"
         />
-        <kbd className="hidden shrink-0 rounded-md bg-white/30 px-1.5 py-0.5 font-mono text-caption text-foreground/60 ring-1 ring-white/30 sm:inline dark:bg-white/10 dark:ring-white/10">⌘ Space</kbd>
+        <kbd className="hidden shrink-0 rounded-md bg-white/30 px-1.5 py-0.5 font-mono text-caption text-foreground ring-1 ring-white/30 sm:inline dark:bg-white/10 dark:ring-white/10">⌘ Space</kbd>
       </div>
       <div id={`${id}-list`} role="listbox" aria-label="Results" className="max-h-80 overflow-y-auto border-t border-white/25 p-2 dark:border-white/10">
         {groups.map(([group, entries]) => (
           <div key={group} role="group" aria-label={group} className="flex flex-col">
-            <p className="px-2.5 pb-1 pt-2 text-caption font-semibold text-foreground/55" aria-hidden="true">
+            <p className="px-2.5 pb-1 pt-2 text-caption text-foreground" aria-hidden="true">
               {group}
             </p>
             {entries.map(({ item, index }) => {
@@ -103,7 +103,7 @@ function GlassSpotlight({ items, onSelect, placeholder = "Spotlight Search", cla
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col">
                     <span className="truncate text-body-sm font-medium">{item.title}</span>
-                    {item.subtitle && <span className={cn("truncate text-caption", selected ? "text-primary-foreground/80" : "text-foreground/60")}>{item.subtitle}</span>}
+                    {item.subtitle && <span className={cn("truncate text-caption", selected ? "text-primary-foreground" : "text-foreground")}>{item.subtitle}</span>}
                   </span>
                   {selected && <CornerDownLeft className="size-4 shrink-0 opacity-80" aria-hidden="true" />}
                 </div>
@@ -111,7 +111,7 @@ function GlassSpotlight({ items, onSelect, placeholder = "Spotlight Search", cla
             })}
           </div>
         ))}
-        {!results.length && <p className="px-2.5 py-6 text-center text-body-sm text-foreground/60">No results for “{query}”</p>}
+        {!results.length && <p className="px-2.5 py-6 text-center text-body-sm text-foreground">No results for “{query}”</p>}
       </div>
     </GlassSurface>
   );

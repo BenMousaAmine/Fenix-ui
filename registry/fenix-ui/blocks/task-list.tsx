@@ -67,7 +67,7 @@ function TaskRow({ task, onChange, onDelete }: { task: Task; onChange: (task: Ta
           <Star className={cn("size-4", task.important ? "fill-fenix-amber-9 text-fenix-amber-9" : "text-muted-foreground")} />
         </motion.span>
       </button>
-      <Button variant="ghost" size="icon-xs" aria-label={`Delete: ${task.title}`} onClick={() => onDelete(task)} className="opacity-0 transition-opacity focus-visible:opacity-100 group-hover/task:opacity-100 max-sm:opacity-100">
+      <Button variant="ghost" size="icon-xs" aria-label={`Delete: ${task.title}`} onClick={() => onDelete(task)} className="opacity-0 transition-[scale,opacity] focus-visible:opacity-100 group-hover/task:opacity-100 max-sm:opacity-100">
         <Trash2 />
       </Button>
     </Reorder.Item>
@@ -128,7 +128,7 @@ function TaskList({ initialTasks = seed, className }: { initialTasks?: ReadonlyA
         <span className="flex items-center pl-2 text-muted-foreground">
           <Plus className="size-4" aria-hidden="true" />
         </span>
-        <input id={`${id}-title`} value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Add a task and press Enter" className="min-w-0 flex-1 bg-transparent text-body-sm outline-none placeholder:text-muted-foreground" />
+        <input id={`${id}-title`} value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Add a task and press Enter" className="min-w-0 flex-1 bg-transparent text-body-sm pointer-coarse:text-body/5 outline-none placeholder:text-muted-foreground" />
         <Select items={dueOptions} value={due} onValueChange={(value) => setDue(value as Due)}>
           <SelectTrigger size="sm" aria-label="Due date" className="w-40 border-0 bg-muted shadow-none">
             <SelectValue />

@@ -66,7 +66,7 @@ function Alert({ className, tone = "info", appearance = "soft", icon, onClose, c
           type="button"
           aria-label={closeLabel}
           onClick={onClose}
-          className="fenix-press -m-1 flex size-7 shrink-0 items-center justify-center rounded-lg opacity-70 outline-none transition-[opacity,background-color] duration-150 hover:bg-current/10 hover:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-4"
+          className="fenix-press -m-1 flex size-7 shrink-0 items-center justify-center rounded-lg opacity-80 outline-none transition-[scale,opacity,background-color] duration-150 hover:bg-current/10 hover:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-4"
         >
           <X />
         </button>
@@ -80,7 +80,7 @@ function AlertTitle({ className, ...props }: ComponentProps<"p">) {
 }
 
 function AlertDescription({ className, ...props }: ComponentProps<"div">) {
-  return <div data-slot="alert-description" className={cn("text-pretty opacity-90 in-data-[appearance=outline]:text-muted-foreground in-data-[appearance=outline]:opacity-100", className)} {...props} />;
+  return <div data-slot="alert-description" className={cn("text-pretty in-data-[appearance=outline]:text-muted-foreground", className)} {...props} />;
 }
 
 function AlertActions({ className, ...props }: ComponentProps<"div">) {

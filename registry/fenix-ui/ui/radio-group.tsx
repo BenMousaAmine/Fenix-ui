@@ -13,7 +13,7 @@ function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
     <RadioPrimitive.Root
       data-slot="radio-group-item"
       className={cn(
-        "fenix-press peer inline-flex size-[1.125rem] shrink-0 items-center justify-center rounded-full border border-input bg-card shadow-xs outline-none hover:border-fenix-gray-8 focus-visible:ring-3 focus-visible:ring-ring/50 data-checked:border-primary data-checked:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-[var(--fenix-opacity-disabled)]",
+        "fenix-press peer inline-flex size-[1.125rem] shrink-0 items-center justify-center rounded-full border border-input bg-card shadow-xs outline-none hover:border-fenix-gray-10 focus-visible:ring-3 focus-visible:ring-ring/50 data-checked:border-primary data-checked:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-[var(--fenix-opacity-disabled)]",
         className,
       )}
       {...props}

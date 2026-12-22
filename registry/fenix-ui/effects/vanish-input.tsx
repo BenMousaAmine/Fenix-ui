@@ -102,7 +102,7 @@ function VanishInput({ placeholders, onSubmit, label = "Ask anything", interval 
         value={value}
         onChange={(event) => setValue(event.target.value)}
         aria-label={label}
-        className={cn("relative z-[1] h-full w-full bg-transparent pl-5 pr-14 text-body-sm text-foreground outline-none", vanishing && "text-transparent")}
+        className={cn("relative z-[1] h-full w-full bg-transparent pl-5 pr-14 text-body-sm pointer-coarse:text-body text-foreground outline-none", vanishing && "text-transparent")}
       />
       <AnimatePresence mode="wait" initial={false}>
         {!value && !vanishing && (
@@ -113,7 +113,7 @@ function VanishInput({ placeholders, onSubmit, label = "Ask anything", interval 
             animate={{ y: 0, opacity: 1 }}
             exit={reduce ? undefined : { y: -8, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="pointer-events-none absolute left-5 truncate pr-14 text-body-sm text-muted-foreground"
+            className="pointer-events-none absolute left-5 truncate pr-14 text-body-sm pointer-coarse:text-body text-muted-foreground"
           >
             {placeholders[index]}
           </motion.span>
@@ -123,7 +123,7 @@ function VanishInput({ placeholders, onSubmit, label = "Ask anything", interval 
         type="submit"
         aria-label="Send"
         disabled={!value.trim()}
-        className="fenix-press absolute right-1.5 z-[2] flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground outline-none transition-opacity focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-40"
+        className="fenix-press absolute right-1.5 z-[2] flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground outline-none transition-[scale,opacity] focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-40"
       >
         <ArrowUp className="size-4" aria-hidden="true" />
       </button>

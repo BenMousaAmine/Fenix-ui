@@ -73,7 +73,7 @@ function TransactionList({ transactions = demo, title = "Transactions", limit, o
       </div>
       <div className="relative">
         <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search transactions" aria-label="Search transactions" className="h-10 w-full rounded-xl border border-border bg-background pl-9 pr-3 text-body-sm outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50" />
+        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search transactions" aria-label="Search transactions" className="h-10 w-full rounded-xl border border-border bg-background pl-9 pr-3 text-body-sm pointer-coarse:text-body outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50" />
       </div>
       <div className="flex flex-col gap-4" aria-live="polite">
         {groups.length === 0 && <p className="py-8 text-center text-body-sm text-muted-foreground">No transactions found.</p>}
@@ -138,7 +138,7 @@ function TransactionList({ transactions = demo, title = "Transactions", limit, o
                 ))}
               </dl>
               {(onSplit || onReport) && (
-                <div className="flex gap-2 px-4 pb-6">
+                <div className="flex gap-2 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
                   {onSplit && (
                     <Button variant="outline" className="flex-1" onClick={() => onSplit(open)}>
                       Split expense

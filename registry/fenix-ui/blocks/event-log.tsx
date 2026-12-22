@@ -81,7 +81,7 @@ function EventLog({ initialCount = 40, className }: { initialCount?: number; cla
       <div className="flex flex-wrap items-center gap-2 border-b border-border p-3">
         <div className="relative min-w-48 flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search message, request id or path" aria-label="Search events" className="h-9 w-full rounded-lg border border-input bg-background pl-9 pr-3 text-body-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40" />
+          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search message, request id or path" aria-label="Search events" className="h-9 w-full rounded-lg border border-input bg-background pl-9 pr-3 text-body-sm pointer-coarse:text-body outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40" />
         </div>
         <Select items={services} value={service} onValueChange={(value) => setService(String(value))}>
           <SelectTrigger size="sm" aria-label="Service" className="w-40 min-w-0">

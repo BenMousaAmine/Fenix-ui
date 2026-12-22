@@ -119,6 +119,7 @@
   }
 
   .fenix-press {
+    -webkit-tap-highlight-color: transparent;
     transition-property: scale, background-color, border-color, color, box-shadow, opacity;
     transition-duration: var(--fenix-duration-micro);
     transition-timing-function: var(--fenix-ease-spring);
@@ -140,6 +141,10 @@
     .fenix-dialog[data-starting-style],
     .fenix-dialog[data-ending-style] {
       scale: 1;
+    }
+
+    .fenix-press {
+      -webkit-tap-highlight-color: initial;
     }
 
     .fenix-press:active:not(:disabled, [data-disabled]) {

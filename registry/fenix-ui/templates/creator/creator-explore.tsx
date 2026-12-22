@@ -20,7 +20,7 @@ export default function CreatorExplore() {
     <div className="flex flex-col gap-4 px-4 py-4">
       <div className="relative">
         <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search photos, people and tags" aria-label="Search" className="h-11 w-full rounded-full border border-input bg-card pl-11 pr-4 text-body-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40" />
+        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search photos, people and tags" aria-label="Search" className="h-11 w-full rounded-full border border-input bg-card pl-11 pr-4 text-body-sm pointer-coarse:text-body outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40" />
       </div>
       <div className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none]" role="group" aria-label="Tags">
         {Object.keys(tags).map((item) => (

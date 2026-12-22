@@ -157,7 +157,7 @@ function FileUpload({ accept = [], maxSize, multiple = true, maxFiles, upload = 
         onDragOver={(event) => event.preventDefault()}
         onDragLeave={onDragLeave}
         onDrop={onDrop}
-        className="group/drop relative flex cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-input bg-muted/30 px-6 py-10 text-center transition-[border-color,background-color] duration-150 hover:border-fenix-gray-8 hover:bg-muted/50 has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/40 data-dragging:border-primary data-dragging:bg-fenix-blue-2 data-disabled:pointer-events-none data-disabled:opacity-[var(--fenix-opacity-disabled)]"
+        className="group/drop relative flex cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-input bg-muted/30 px-6 py-10 text-center transition-[border-color,background-color] duration-150 hover:border-fenix-gray-10 hover:bg-muted/50 has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/40 data-dragging:border-primary data-dragging:bg-fenix-blue-2 data-disabled:pointer-events-none data-disabled:opacity-[var(--fenix-opacity-disabled)]"
       >
         <span className="flex size-12 items-center justify-center rounded-2xl bg-card text-primary shadow-sm ring-1 ring-border transition-transform duration-[var(--fenix-duration-snappy)] ease-spring group-data-dragging/drop:-translate-y-1 group-data-dragging/drop:scale-110 motion-reduce:transform-none">
           <UploadCloud className="size-5" aria-hidden="true" />
@@ -165,7 +165,7 @@ function FileUpload({ accept = [], maxSize, multiple = true, maxFiles, upload = 
         <span className="flex flex-col gap-1">
           <span className="text-body-sm font-medium">{dragging ? "Drop to upload" : label}</span>
           <span className="text-footnote text-muted-foreground">
-            or <span className="font-medium text-primary underline-offset-4 group-hover/drop:underline">browse files</span>
+            or <span className="font-medium text-fenix-blue-11 dark:text-primary underline-offset-4 group-hover/drop:underline">browse files</span>
           </span>
           {(hint || rules) && <span className="text-caption text-muted-foreground">{hint ?? rules}</span>}
         </span>

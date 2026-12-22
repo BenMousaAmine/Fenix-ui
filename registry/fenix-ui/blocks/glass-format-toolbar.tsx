@@ -37,7 +37,7 @@ const aligns: ReadonlyArray<{ id: GlassTextAlign; label: string; icon: ReactNode
 ];
 
 const itemClass =
-  "fenix-press flex size-9 shrink-0 items-center justify-center rounded-full outline-none transition-colors hover:bg-white/30 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-foreground aria-pressed:text-background dark:hover:bg-white/10 [&_svg]:size-4.5";
+  "fenix-press flex size-9 shrink-0 items-center justify-center rounded-full outline-none transition-[scale,background-color,color] hover:bg-white/30 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-foreground aria-pressed:text-background dark:hover:bg-white/10 [&_svg]:size-4.5";
 
 function Divider() {
   return <span aria-hidden="true" className="mx-0.5 h-5 w-px shrink-0 bg-foreground/15" />;

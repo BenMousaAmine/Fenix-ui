@@ -22,9 +22,9 @@ function InputGroup({ className, size = "md", appearance = "default", ...props }
       data-material={appearance === "glass" ? "frosted-thin" : undefined}
       role="group"
       className={cn(
-        "flex w-full min-w-0 items-center overflow-hidden rounded-lg border border-input bg-card text-foreground shadow-xs transition-[border-color,box-shadow,background-color] duration-150 hover:border-fenix-gray-8 has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/40 has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]]:ring-3 has-[input[aria-invalid=true]]:ring-destructive/20 has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-[var(--fenix-opacity-disabled)]",
+        "flex w-full min-w-0 items-center overflow-hidden rounded-lg border border-input bg-card text-foreground shadow-xs transition-[border-color,box-shadow,background-color] duration-150 hover:border-fenix-gray-10 has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/40 has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]]:ring-3 has-[input[aria-invalid=true]]:ring-destructive/20 has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-[var(--fenix-opacity-disabled)]",
         appearance === "filled" && "border-transparent bg-muted shadow-none hover:border-transparent hover:bg-fenix-gray-4 has-[input:focus-visible]:bg-card",
-        appearance === "glass" && "border-[var(--m-rim)] bg-[var(--m-bg)] shadow-[inset_0_1px_3px_rgb(0_0_0/0.14)] hover:border-[var(--m-rim)] [&_input]:placeholder:text-foreground/55",
+        appearance === "glass" && "border-[var(--m-rim)] bg-[var(--m-bg)] shadow-[inset_0_1px_3px_rgb(0_0_0/0.14)] hover:border-[var(--m-rim)]",
         groupSizes[size],
         className,
       )}
@@ -38,7 +38,7 @@ function InputGroupInput({ className, ...props }: InputPrimitive.Props) {
     <InputPrimitive
       data-slot="input-group-input"
       className={cn(
-        "h-full w-full min-w-0 flex-1 bg-transparent px-3 text-inherit outline-none placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground disabled:cursor-not-allowed",
+        "h-full w-full min-w-0 flex-1 bg-transparent px-3 text-inherit pointer-coarse:text-body outline-none placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground disabled:cursor-not-allowed",
         className,
       )}
       {...props}
@@ -62,7 +62,7 @@ function InputGroupAddon({ className, align = "start", variant = "icon", ...prop
         variant === "icon" && (align === "start" ? "-mr-1.5 pl-3" : "-ml-1.5 pr-1"),
         variant === "icon" && align === "end" && "[&:not(:has(button))]:pr-3",
         variant === "text" && "bg-muted/60 px-3",
-        variant === "text" && (align === "start" ? "border-r border-input" : "border-l border-input"),
+        variant === "text" && (align === "start" ? "border-r border-border" : "border-l border-border"),
         align === "start" ? "order-first" : "order-last",
         className,
       )}

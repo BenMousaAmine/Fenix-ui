@@ -43,7 +43,7 @@ function Frame({ children }: { children: ReactNode }) {
           EC
         </span>
       </aside>
-      <main id="content" className="min-w-0 flex-1 pb-[4.5rem] md:pb-0">
+      <main id="content" className="min-w-0 flex-1 pb-[calc(4rem+max(0.5rem,env(safe-area-inset-bottom)))] md:pb-0">
         {children}
       </main>
       <nav aria-label="Sections" data-material="frosted-thick" className="fixed inset-x-0 bottom-0 z-[var(--fenix-z-sticky)] grid grid-cols-5 rounded-none border-x-0 border-b-0 px-1 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 shadow-none md:hidden">

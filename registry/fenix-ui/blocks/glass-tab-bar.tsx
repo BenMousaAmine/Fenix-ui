@@ -52,8 +52,8 @@ function GlassTabBar({ items, value, onValueChange, action, label = "Main", clas
               onClick={() => onValueChange(item.id)}
               onKeyDown={(event) => move(event, index)}
               className={cn(
-                "fenix-press relative flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-[1.6rem] px-2 py-1.5 text-caption font-medium outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
-                active ? "text-primary" : "text-foreground/75 hover:text-foreground",
+                "fenix-press relative flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-[1.6rem] px-2 py-1.5 text-caption outline-none transition-[scale,background-color,color] focus-visible:ring-3 focus-visible:ring-ring/50",
+                active ? "font-semibold text-foreground [&_svg]:stroke-[2.5] [&_svg]:text-primary" : "text-foreground [&_svg]:stroke-[1.5]",
               )}
             >
               {active && (

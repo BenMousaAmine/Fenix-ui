@@ -45,7 +45,7 @@ function Frame({ children }: { children: ReactNode }) {
           </span>
         </div>
       </aside>
-      <div className="flex min-w-0 flex-col pb-20 md:pb-0">
+      <div className="flex min-w-0 flex-col pb-[calc(4.5rem+max(0.5rem,env(safe-area-inset-bottom)))] md:pb-0">
         <header data-material="frosted-regular" className="sticky top-0 z-[var(--fenix-z-sticky)] flex h-14 items-center gap-3 rounded-none border-x-0 border-t-0 px-4 shadow-none md:px-8">
           <h1 className="text-body font-semibold">{current?.label}</h1>
           <span aria-hidden="true" className="ml-auto flex size-8 items-center justify-center rounded-full bg-fenix-blue-3 text-caption font-semibold text-fenix-blue-11 md:hidden">

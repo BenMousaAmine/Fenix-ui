@@ -126,7 +126,7 @@ function ComboboxChip({ className, children, ...props }: ComboboxPrimitive.Chip.
 }
 
 function ComboboxChipsInput({ className, ...props }: ComboboxPrimitive.Input.Props) {
-  return <ComboboxPrimitive.Input data-slot="combobox-chips-input" className={cn("h-7 min-w-20 flex-1 bg-transparent px-1.5 outline-none placeholder:text-muted-foreground", className)} {...props} />;
+  return <ComboboxPrimitive.Input data-slot="combobox-chips-input" className={cn("h-7 min-w-20 flex-1 bg-transparent px-1.5 pointer-coarse:text-body outline-none placeholder:text-muted-foreground", className)} {...props} />;
 }
 
 function useComboboxAnchor() {

@@ -89,7 +89,7 @@ function GlassBottomSheet({ title, subtitle, children, detent, defaultDetent = "
           </button>
           <div className="flex w-full flex-col">
             <span className="text-title-sm">{title}</span>
-            {subtitle && <span className="text-footnote text-foreground/65">{subtitle}</span>}
+            {subtitle && <span className="text-footnote text-foreground">{subtitle}</span>}
           </div>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5">{children}</div>

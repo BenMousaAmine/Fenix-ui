@@ -108,7 +108,7 @@ function PageJump({ page, pageCount, onPageChange, size }: { page: number; pageC
           if (event.key === "Enter") commit();
         }}
         className={cn(
-          "w-12 rounded-md border border-input bg-card text-center text-foreground shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40",
+          "w-12 rounded-md border border-input bg-card text-center pointer-coarse:text-body text-foreground shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40",
           size === "sm" ? "h-8" : "h-9",
         )}
       />

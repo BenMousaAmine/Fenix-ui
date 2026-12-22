@@ -152,7 +152,7 @@ export function DataTableColumnHeader<TData extends RowData, TValue>({ column, t
       data-sorted={sorted ? "true" : undefined}
     >
       <span className="truncate">{title}</span>
-      {sorted === "asc" ? <ArrowUp /> : sorted === "desc" ? <ArrowDown /> : <ChevronsUpDown className="opacity-50" />}
+      {sorted === "asc" ? <ArrowUp /> : sorted === "desc" ? <ArrowDown /> : <ChevronsUpDown className="opacity-70" />}
     </button>
   );
 }
@@ -883,7 +883,7 @@ export function DataTable<TData extends RowData>({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={spring.snappy}
-            className="sticky bottom-4 z-20 mx-auto flex w-fit items-center gap-2 rounded-2xl py-1.5 pl-4 pr-1.5 text-body-sm"
+            className="sticky bottom-[max(1rem,env(safe-area-inset-bottom))] z-20 mx-auto flex w-fit items-center gap-2 rounded-2xl py-1.5 pl-4 pr-1.5 text-body-sm"
           >
             <span className="font-medium tabular-nums">{selectedRows.length} selected</span>
             <Separator orientation="vertical" className="mx-1 h-5" />

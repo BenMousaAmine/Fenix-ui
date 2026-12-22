@@ -57,7 +57,7 @@ function GlassNowPlaying({ tracks = defaultTracks, className }: GlassNowPlayingP
         <span aria-hidden="true" className="size-14 shrink-0 rounded-2xl shadow-md ring-1 ring-white/20" style={{ background: track.artwork }} />
         <div className="flex min-w-0 flex-1 flex-col">
           <span className="truncate text-body-sm font-semibold">{track.title}</span>
-          <span className="truncate text-footnote text-foreground/70">{track.artist}</span>
+          <span className="truncate text-footnote text-foreground">{track.artist}</span>
         </div>
         <button
           type="button"
@@ -71,7 +71,7 @@ function GlassNowPlaying({ tracks = defaultTracks, className }: GlassNowPlayingP
       </div>
       <div className="flex flex-col gap-1">
         <Slider material="glass" value={position} max={duration} onValueChange={(next) => setPosition(Array.isArray(next) ? (next[0] ?? 0) : (next as number))} aria-label="Track position" />
-        <div className="flex justify-between font-mono text-caption tabular-nums text-foreground/70">
+        <div className="flex justify-between font-mono text-caption tabular-nums text-foreground">
           <span>{time(position)}</span>
           <span>-{time(Math.max(0, duration - position))}</span>
         </div>
