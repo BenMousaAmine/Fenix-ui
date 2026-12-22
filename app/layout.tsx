@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/components/showcase/site-links";
 import { fontVariables } from "@/components/showcase/look/fonts";
 import { lookById, siteCss, startLook } from "@/components/showcase/look/looks";
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           <LensFilter />
           <LiquidGlassLens />
         </Providers>
+        <Analytics />
       </body>
     </html>
   );
