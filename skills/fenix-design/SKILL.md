@@ -24,6 +24,8 @@ Instructions from the user and the project's own CLAUDE.md win over everything h
 1. Read `DESIGN.md` at the project root if it exists.
 2. If `.claude/rules/fenix.md` is missing, copy [rules/fenix.md](rules/fenix.md) there and tell the user in one line. It keeps the rules active in sessions where this skill does not load. If writing there is not allowed, do not retry: continue with the rules from this skill and mention the missing copy in the report.
 3. Check which Fenix pieces are already in the project (`components/ui`, `components/blocks`, `components/effects`).
+4. If `components.json` has no `@fenix-ui` registry, connect it once with `npx shadcn@latest registry add "@fenix-ui=https://raw.githubusercontent.com/BenMousaAmine/Fenix-ui/main/public/r/{name}.json"`. Without `styles/fenix`, add the base first with `npx shadcn@latest add @fenix-ui/base`, then set up the theme in `globals.css` and the layout as in [Get started](https://github.com/BenMousaAmine/Fenix-ui#get-started). The library needs Next.js 16, React 19, Tailwind CSS 4 and TypeScript: if the project differs, tell the user before installing.
+5. Add every piece with `npx shadcn@latest add @fenix-ui/<name>`, using the names in the catalog. When a file already exists, such as the `utils.ts` from shadcn init or a shadcn `button.tsx`, the command stops and needs `--overwrite`, which replaces that file: ask before using it.
 
 ## 1. Think
 
