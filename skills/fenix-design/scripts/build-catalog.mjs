@@ -119,7 +119,7 @@ const find = createLookup(items);
 const pages = [
   { file: "components.md", title: "Components", intro: "Single pieces. Installed in `components/ui`, imported from `@/components/ui/<name>`.", groups: componentGroups(meta, find) },
   { file: "blocks.md", title: "Blocks", intro: "Sections and whole features. Installed in `components/blocks`, imported from `@/components/blocks/<name>`. Names ending in `-demo-data` are sample data: replace them.", groups: blockGroups(meta, find) },
-  { file: "effects.md", title: "Effects", intro: "Installed in `components/effects`, imported from `@/components/effects/<name>`. One strong effect per marketing page, none on product screens unless it explains a change.", groups: effectGroups(meta, find) },
+  { file: "effects.md", title: "Effects", intro: "Installed in `components/effects`, imported from `@/components/effects/<name>`. How many a screen gets depends on the expression level in `DESIGN.md`: see references/motion.md.", groups: effectGroups(meta, find) },
   { file: "loaders.md", title: "Loaders", intro: "Installed in `components/loaders`, imported from `@/components/loaders/<name>`. When to use one is explained in references/feedback.md.", groups: loaderGroups(meta, find) },
   { file: "foundations.md", title: "Foundations and templates", intro: "The base, theming and glass tools, hooks and complete templates.", groups: foundationGroups(meta, find, items) },
 ];

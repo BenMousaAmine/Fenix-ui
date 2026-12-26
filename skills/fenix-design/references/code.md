@@ -87,7 +87,7 @@ Server actions are public endpoints: check the session and validate the input in
 
 ## Weight
 
-- The catalog marks heavy pieces. Load them with `next/dynamic` and a fallback of the same size, unless they are the first thing on the page.
+- The catalog marks heavy pieces. Load them with `next/dynamic` and a fallback of the same size, unless they are the first thing on the page. A 3D scene is always loaded this way, behind its poster, also in the first view: see [scenes.md](scenes.md).
 - One animated background per page. Canvas and shader effects stop when off screen.
 - Reserve the space of images, charts and late content. Nothing moves after it appears.
 - Parse and format dates and amounts on the server when the locale is known there.

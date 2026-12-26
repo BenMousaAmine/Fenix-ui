@@ -53,6 +53,8 @@ Do not use one for a field error, for something already visible on screen, for a
 
 A generic spinner says "wait". A good loader says what is being prepared. Use one for the important wait of a product: the first load, a payment, a generation, an import. Use it in one or two places, not everywhere.
 
+It is a member of the family in [identity.md](identity.md): it takes one part or one gesture of the mark and moves in the product's motion character. When the mark offers no gesture, take it from the signature or from an object of the subject. The table is the fallback, and a starting point for what the wait can tell:
+
 | Product | What moves | What it becomes | Piece |
 |---|---|---|---|
 | Banking, finance | digits settling column by column | the balance | `balance-loader` |
@@ -69,16 +71,14 @@ A generic spinner says "wait". A good loader says what is being prepared. Use on
 | Developer tools | pipeline steps connecting | the deployment | to build |
 | Health | a slow, even breath, never an alarm | the record | to build |
 
-These are starting points. If the direction has a signature, the loader should come from it.
-
 Fenix loaders use no JavaScript, so they work in `loading.tsx` and as a `Suspense` fallback. Pass `label` with the real activity in the product's language, and set the width with `className="[--loader-size:14rem]"`. The 200 ms delay and the still frame for reduced motion are built in. They never show a made-up amount or date as if it were real: keep it that way.
 
 How to build one:
 
-- Draw it with plain HTML elements inside `loader-frame` and the product's tokens. No video, no animation file, no `"use client"`.
+- Draw it with plain HTML elements, or the part of the mark as inline SVG, inside `loader-frame` and with the product's tokens. No video, no animation file, no `"use client"`.
 - Design the finished picture first. It is what people with reduced motion see. Then animate towards it.
 - Its last frame has the place and the shape of the first frame of the content, so the content seems to grow out of it.
 - One loop lasts about 2 seconds and can stop at any point without a jump.
-- Only `translate`, `rotate`, `scale` and `opacity`, in CSS keyframes.
+- Only `translate`, `rotate`, `scale` and `opacity`, in CSS keyframes. A line that draws itself may use `stroke-dashoffset`.
 - A short text with the real activity: "Preparing 24 labels".
 - One component in `components/loaders/`, with `label` and `className` as props.

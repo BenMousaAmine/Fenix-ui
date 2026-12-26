@@ -2,6 +2,8 @@
 
 The screen was built with kind data, in one state, at one width. Go through these passes before answering the questions in the skill. A small change needs only the passes it can affect.
 
+Try the passes in the mode `DESIGN.md` decides: `light`, `dark`, or each of them when it says `both`. This file finds what is broken. [critique.md](critique.md) comes after it and finds what is mediocre.
+
 ## 1. Feed it the worst real data
 
 Make a second data set with the same type as the demo one. Every value must be something a customer could type, or the limit in the schema. Random characters prove nothing. Pass it where the demo data goes in: the prop, the fixture, the mock. Never edit the markup to force a problem. Spread the difficult values over different rows, so ordinary and extreme sit side by side. Whatever ends up cut must be readable in full somewhere else: `title` does not help on a phone or with a keyboard.

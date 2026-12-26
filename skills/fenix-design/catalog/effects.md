@@ -1,6 +1,6 @@
 # Effects
 
-Installed in `components/effects`, imported from `@/components/effects/<name>`. One strong effect per marketing page, none on product screens unless it explains a change.
+Installed in `components/effects`, imported from `@/components/effects/<name>`. How many a screen gets depends on the expression level in `DESIGN.md`: see references/motion.md.
 
 Generated from registry.json by scripts/build-catalog.mjs. Do not edit by hand.
 

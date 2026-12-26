@@ -1,23 +1,40 @@
 # Motion: what moves, how, and what stays still
 
-Decide in this order: whether it moves, which token, how it leaves. Most elements stop at the first question. Loaders are in [feedback.md](feedback.md).
+Decide in this order: whether it moves, which token, how it leaves. Most elements stop at the first question, but every main screen at `alive` or `showpiece` has something that passes it. Loaders are in [feedback.md](feedback.md).
+
+This file governs interface motion: what answers the person, and what the Fenix pieces do. Its limits are the same for every product. Two other files stand beside it:
+
+- [identity.md](identity.md) has the **motion character**, which says how this product moves: how things enter, in which directions, with or without overshoot, and what it never does. Read it from `## Expression` in `DESIGN.md` before choosing a token.
+- [scenes.md](scenes.md) has the **scenes**: motion authored for this product beyond the catalog, such as 3D, a shader, a drawing, a sequence tied to the scroll. The limit of three moving things in section 5 and the rule of `transform` and `opacity` do not apply inside a scene, and the mark or the loader may also draw a line or use a mask. They still apply to the interface around it. Reduced motion and text that stays still while it is read apply to both.
 
 ## 1. Should it move at all
 
-Finish this sentence first: "It moves so the person can see that…". If the end is "the page is modern", it stays still.
+Finish this sentence first: "It moves so the person can see that…". On a page that sells, the end can be about the subject: "…the chain runs without a sound". If the end is "the page is modern", look for a motion with a better end. If there is none, it stays still.
 
-| Seen | Explains a change | Confirms an action | Keeps the place | Decoration |
-|---|---|---|---|---|
-| All day: rows, tabs, filters | Only the part that changed, `snappy` or faster | Press and color only | A sliding tab indicator | Never |
-| From the keyboard: shortcuts, arrows, Escape | At once | At once | Focus moves at once | Never |
-| Sometimes: dialog, drawer, settings | The Fenix component does it | Component feedback | Grows from its trigger or its edge | No |
-| Once: first run, payment done, landing page | Yes, may take longer | `delight` on one element | Yes | One, in the first view |
+Then take the expression level from `## Expression` in `DESIGN.md`, or decide it with [direction.md](direction.md). The level says how much there must be, not only how much there may be.
 
-Never animate text while it is being read, table cells, numbers that did not change, results that update with each letter, focus travelling between controls, or the sections of a product screen on load or scroll. A chart moves from the old value to the new one, not from zero at every refresh. Fenix menus, popovers and tooltips already open at once from the keyboard. Dialogs do not: see the last table.
+| What | `quiet` | `alive` | `showpiece` |
+|---|---|---|---|
+| State changes: tabs, filters, a saved row | Only the part that changed, `snappy` or faster | The same. What opens in place may use `smooth` | The same as `alive` |
+| Key moments | The change itself, and the signature | Each has its own motion. At least one on every main screen. `delight` for a success | Each has its own motion, and one of them is the first view |
+| Entrances | None. The page is there | First run and empty states, once. `page-transition` between pages | One in the first view, then two to four scroll scenes, each different |
+| Effect pieces | None | Where the person is not working against the clock: home, empty, first run, success | One strong one in the first view, then what the scenes need |
+| Pointer life | Color and press | On what opens or can be picked up | On the things for sale |
+
+A motion moment explains a change or rewards an action. The press of a button or the opening of a menu does not count: every Fenix product has them. An effect piece is one people look at. A piece from "Micro-interactions" in the catalog that carries a state change, such as `swipe-row` or `stateful-button`, counts as a state change at every level.
+
+These limits hold at every level:
+
+- Never animate text while it is being read, table cells, numbers that did not change, results that update with each letter, or focus travelling between controls. A chart moves from the old value to the new one, not from zero at every refresh.
+- Keyboard actions answer at once: shortcuts, arrows, Escape. Fenix menus, popovers and tooltips already do. Dialogs do not: see the last table.
+- Reduced motion keeps the change and drops the travel. Movement animates `transform` and `opacity`. Section 7 has the switches and the few exceptions inside Fenix.
+- A Fenix component that animates itself gets no second animation around it.
 
 ## 2. Which Fenix spring for what
 
 Motion code uses `spring` from `@/lib/motion`. CSS uses `duration-[var(--fenix-duration-snappy)] ease-spring`. The CSS numbers are longer because they include the invisible end of the spring: `spring.snappy` looks finished at about 210 ms, its CSS version ends at 367 ms. Do not "correct" one with the other.
+
+The numbers here are Fenix's defaults. A product's character may retune them, in `lib/motion.ts` and in the CSS variables together, as [identity.md](identity.md) explains. The jobs in the table stay the same: a menu is still `snappy`, whatever `snappy` is worth. In `DESIGN.md`, a ban such as "no overshoot" wins over the bounce written here.
 
 | Element | Token | What Fenix already does |
 |---|---|---|
@@ -42,6 +59,8 @@ Motion code uses `spring` from `@/lib/motion`. CSS uses `duration-[var(--fenix-d
 
 ## 3. Enter and exit
 
+These are the defaults. The character can replace the fade and scale with a drawing, a wipe or a cut, and can forbid a direction. The distances and the shorter exit hold for all.
+
 - **From its cause.** A menu grows from its button, a drawer from its edge, a new row in its place in the list. Fenix popups read `--transform-origin` from Base UI. A dialog belongs to the whole screen and keeps the center.
 - **Almost there already.** Start at opacity 0 and scale 0.95 to 0.98. Scale 0 is only for the small success mark, with `delight`.
 - **Short distance.** 4 to 8 px inside a panel, 12 to 24 px for a floating bar or a page section. Only a drawer travels its full size.
@@ -64,7 +83,7 @@ const leave = toTransition({ ...springSpecs.snappy, duration: springSpecs.snappy
 
 ## 5. Choreography
 
-Write down everything that moves after one click. If the list is longer than three, cut it before choosing any timing.
+Write down everything that moves in the interface after one click. If the list is longer than three, cut it before choosing any timing.
 
 - **One entrance per container.** When a drawer slides in, its rows are already inside. The header, the navigation and whatever the pointer is on stay still.
 - **Together by default.** Use an order only when it says something: reading order, or cause then effect. After "Mark as paid", the row changes first and the total follows.
@@ -95,14 +114,42 @@ Reduced motion keeps the change and removes the travel. Each kind of code has it
 - Height, width and position make the browser lay out the page again on each frame. Fenix accepts it for accordions, indicators and small rows. Do not add it to a page column, a long list or a large image.
 - Blur is a short, one-time touch on small elements: 4 to 6 px for a price or a word, 10 px at most. Never animate the blur of a glass surface or of a full-width area.
 
+## 8. Build a key moment from Fenix pieces
+
+Start from what the person must know or feel, then take the piece that already does it. A piece brings its own motion, so add nothing around it. The mark, the loader, the success mark, the page change and the empty state are designed together as the family, in [identity.md](identity.md). When no piece can carry the moment, it may need a scene of its own: [scenes.md](scenes.md).
+
+| Moment | Piece | When it fits |
+|---|---|---|
+| A number that changes | `number-ticker` | A total, a balance, a score. Only the digits that changed roll, and nothing rolls on load. Not for table cells |
+| An action with a short wait | `stateful-button` | The result is worth seeing on the button itself. It shows loading, success or error, and returns to its label after 1.8 s |
+| A success people wait for | The check mark in `checkout`, with `delight` | Once per task: payment, booking, course finished |
+| A success worth a party | `fireConfetti` from `confetti` | Rare and personal, such as a first sale. Call it when the server has answered: `ConfettiTrigger` fires on the click. Pass the product's `colors` |
+| A confirm by sliding | `slide-to-confirm` | A rare, deliberate act on a phone: open the gate, start the ride. Enter works too. Where [feedback.md](feedback.md) asks for an `alert-dialog`, it goes inside the dialog and does not replace it. Show the result after it: a second press slides the handle back without telling your code |
+| A card that opens into its detail | `expandable-card` | The person must see that it is the same object. It opens a centered panel. From a button, `morphing-popover`. From the bottom edge, `drawer`, which is not a shared element |
+| Something live in the background | `dynamic-island` | A ride, a timer, an upload with two or three states |
+| A first open | `RevealGroup` from `reveal`, or `split-text` for one short title | `alive`: first run only, because it plays again each time it mounts. `showpiece`: the first view. The percentage in `intro-loader` is a timer, not real loading: do not present it as progress |
+| Changing page | `page-transition` | From `alive` up |
+
+**Scroll scenes from Fenix pieces**, for `showpiece`. Each one tells a different part of the story, so do not use the same piece twice:
+
+- `scroll-story`: a process in steps beside a picture that changes. It prints 01, 02, 03, so the steps must be a real sequence.
+- `horizontal-scroll`: something that is long by nature, such as a street, a day or a production line.
+- `scroll-expand`: one photo that deserves the full width.
+- `scroll-line`: a path that links the sections. Draw your own with `path`.
+- `sticky-stack`: three to five things to compare in order. It keeps shrinking its cards with reduced motion, so show a plain list there.
+
+**Under the pointer**: `tilt-card` for an object, `video-preview-card` for something that moves in real life, `spotlight-card` for a surface. A phone has no hover, so each card must say everything without them.
+
 ## Before you show it
 
 Trigger each animation twice quickly, once from the keyboard, and once with reduced motion on.
 
 | If you find | Do this |
 |---|---|
-| The same fade and rise on every section | Keep one in the first view, or none |
+| A main screen at `alive` or `showpiece` with no motion moment | Go back to its key moment and give it one from section 8. This is a defect, the same as `transition-all` |
+| The same fade and rise on every section | Keep one at most. On a `showpiece` page give the others a scene of their own |
 | `transition-all` | Name the two or three properties that change |
+| Something that enters, moves or bounces in a way the character forbids | Change it, or use another piece |
 | A duration or a curve typed by hand | The token from section 2, or `duration-150` for color |
 | `motion.div` around a Fenix popup, dialog or drawer | Remove it |
 | A command palette opened all day that still zooms in | `className="transition-none"` on `CommandDialog` |

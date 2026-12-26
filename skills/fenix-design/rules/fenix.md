@@ -23,7 +23,7 @@ paths:
 - Import from the file, not from an index that re-exports everything.
 - `next/image` with real sizes, `next/font` for fonts.
 - Paginate or virtualize lists that can pass 100 rows.
-- In new code, movement animates only `transform` and `opacity`. For height, use `accordion` or `collapsible`.
+- In new code, interface movement animates only `transform` and `opacity`. For height, use `accordion` or `collapsible`. Only a scene or a family member written in `DESIGN.md` may do more.
 
 ## Every action answers
 
@@ -41,7 +41,7 @@ Confirmation buttons name the outcome, such as "Delete invoice" and "Keep it", n
 
 ## Every view has its states
 
-Loading, empty for the first time, empty because of a filter, error with Retry, no permission where roles exist, missing optional data, very long text, one item and many items. An empty view says what will appear there and offers the first step. Nothing moves by itself when a state changes.
+Loading, empty for the first time, empty because of a filter, error with Retry, no permission where roles exist, missing optional data, very long text, one item and many items. An empty view says what will appear there and offers the first step. The content around it does not jump when a state changes.
 
 ## Access
 
@@ -61,4 +61,5 @@ Everything works from the keyboard with a visible focus. Icon buttons have an `a
 - Take motion from `spring` in `lib/motion`: `micro`, `snappy`, `smooth`, `sheet`, `release`, `delight`, `effect`. In CSS use `duration-[var(--fenix-duration-snappy)] ease-spring`, and `duration-150` for color. Never `transition-all`.
 - Fenix components already animate themselves: add no second animation. Put `<MotionProvider>` from `@/components/motion-provider` around the app in the root layout. In a project without that file, use `<MotionConfig reducedMotion="user">` from `motion/react`. On actions repeated all day, only the part that changed moves. From the keyboard, nothing does.
 - One `<Toaster />`, in the root layout.
-- Follow `DESIGN.md` when it exists.
+- Follow `DESIGN.md` when it exists. Its `Expression` section sets level, material, mode, depth, the motion character with its bans, and the family: reuse its loader, success mark and page change. `quiet`: motion only for state changes and the signature. `alive`: also a motion moment on every main screen, and page transitions. `showpiece`: a strong first view and two to four scroll scenes. Less than the level asks is a defect too.
+- What it does not decide, do not add: no invented logo, no 3D or other scene. Without that section, treat a tool as `quiet`, keep the material, mode and motion the project has, and say so in one line.

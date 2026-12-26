@@ -1,8 +1,8 @@
 # DESIGN.md: decisions that stay
 
-Save the chosen direction at the project root as `DESIGN.md`, so no session asks the same question twice. The format follows the open DESIGN.md specification (alpha), so other tools can read it too. The last three sections are Fenix additions: the specification allows unknown headings.
+Save the chosen direction at the project root as `DESIGN.md`, so no session asks the same question twice. The format follows the open DESIGN.md specification (alpha), so other tools can read it too. The last four sections are Fenix additions: the specification allows unknown headings.
 
-Write only what was decided. Keep the sections in this order and leave out the empty ones.
+Write only what was decided. Keep the sections in this order and leave out the empty ones. `Expression` is never empty: "no glass", "light only", "flat" and "no scenes" are decisions, and they need their reason too.
 
 ```markdown
 ---
@@ -27,7 +27,7 @@ spacing:
 The idea, the signature and where it appears. The defaults that were refused.
 
 ## Colors
-What each color means, and where color is not used.
+What each color means, and where color is not used. The dark values when the mode is `both`.
 
 ## Typography
 Families, scale, how numbers and dates are set.
@@ -36,13 +36,13 @@ Families, scale, how numbers and dates are set.
 The main pattern, density, widths, what changes on a phone.
 
 ## Elevation & Depth
-The one way surfaces are separated.
+How surfaces are separated, given the material in Expression.
 
 ## Shapes
 Radius and how nested corners relate.
 
 ## Motion & Micro-interaction
-Which Fenix springs are used for what, and what never moves.
+Which Fenix springs are used for what at the level in Expression, the values changed from Fenix's defaults, the pieces edited to follow the character, and what never moves.
 
 ## Voice & Content Strategy
 Language, tone, words to use and to avoid.
@@ -53,6 +53,17 @@ Patterns used at least twice, with the piece and the props.
 ## Do's and Don'ts
 Short rules specific to this product.
 
+## Expression
+Level: `quiet`, `alive` or `showpiece` for each area, with the reason.
+Material: solid, or which glass and where, with the reason.
+Mode: `light`, `dark` or `both`, with the reason.
+Depth: `flat`, `layered` or `3D`, with the reason.
+Motion character: the sentence, then one line each for Enters, Directions, Overshoot, Order, Speed, Never.
+Mark: the path of the supplied file, or "stand-in, waits for your logo".
+Family, one line each: mark, loader, success mark, page change, empty state, app icon. A refused one with its reason.
+Scenes, one line each: the sentence it makes people understand, the technique, the weight, the still for reduced motion.
+Key moments, one line each: what the person must know or feel, what moves, the Fenix pieces.
+
 ## People and Jobs
 The briefs from the thinking step, one per main screen.
 
@@ -60,7 +71,7 @@ The briefs from the thinking step, one per main screen.
 Which actions are confirmed, which can be undone, where toasts appear.
 
 ## Loading
-The loader idea for this product and when it appears.
+When the family's loader appears, and what the other waits show.
 ```
 
 ## Keeping it true
